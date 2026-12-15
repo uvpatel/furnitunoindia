@@ -245,7 +245,7 @@ export function SiteHeader({
               src="/images/logo.png"
               alt="Furnituno Logo"
               width={150}
-              height={23}
+              height={30}
               priority
               className="h-auto w-[150px]"
             />
