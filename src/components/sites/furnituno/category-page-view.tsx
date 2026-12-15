@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { BRAND, CATEGORIES, getCategoryBySlug, getProductsByCategory } from "@/lib/furnituno-data";
 import { ProductCard } from "./product-card";
+import { StaggerContainer } from "@/components/animations/stagger-container";
+import { StaggerItem } from "@/components/animations/stagger-item";
+import { Reveal } from "@/components/animations/reveal";
 import { ArrowUpRightIcon } from "./icons";
 
 export function CategoryPageView({ categorySlug }: { categorySlug: string }) {
@@ -15,7 +18,7 @@ export function CategoryPageView({ categorySlug }: { categorySlug: string }) {
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-black/10 pb-8">
         <div>
           <p className="text-[13px] text-[#6f6962] mb-2">
-            <Link href="/collections" className="hover:text-[#151311]">
+            <Link href="/collections" className="brand-link">
               Collections
             </Link>{" "}
             / {category.name}
@@ -29,11 +32,13 @@ export function CategoryPageView({ categorySlug }: { categorySlug: string }) {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-9">
+      <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-9">
         {products.map((product) => (
-          <ProductCard key={product.slug} product={product} />
+          <StaggerItem key={product.slug}>
+            <ProductCard product={product} />
+          </StaggerItem>
         ))}
-      </div>
+      </StaggerContainer>
 
       {/* Related Categories */}
       <div className="border-t border-black/10 pt-12 space-y-6">
@@ -45,7 +50,7 @@ export function CategoryPageView({ categorySlug }: { categorySlug: string }) {
             <Link
               key={cat.slug}
               href={cat.route}
-              className="h-10 rounded-full bg-[#f4f2ef] px-5 text-[14px] text-[#151311] inline-flex items-center hover:bg-[#ece6de] transition-colors"
+              className="h-10 rounded-full bg-[#f4f2ef] px-5 text-[14px] text-[#151311] inline-flex items-center hover:bg-[#ece6de] brand-link"
             >
               {cat.name}
             </Link>
@@ -54,7 +59,7 @@ export function CategoryPageView({ categorySlug }: { categorySlug: string }) {
       </div>
 
       {/* Global Closing CTA */}
-      <div className="rounded-[24px] bg-[#f4f2ef] px-8 py-10 md:px-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <Reveal className="rounded-[24px] bg-[#f4f2ef] px-8 py-10 md:px-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="space-y-1.5">
           <h2 className="font-display text-[28px] font-normal text-[#151311]">
             {BRAND.closingHeading}
@@ -65,12 +70,12 @@ export function CategoryPageView({ categorySlug }: { categorySlug: string }) {
         </div>
         <Link
           href="/contacts"
-          className="inline-flex h-11 items-center gap-2 rounded-full bg-[#151311] px-6 text-[14px] text-white hover:opacity-85 transition-opacity shrink-0 self-start md:self-auto"
+          className="brand-button inline-flex h-11 items-center gap-2 rounded-full px-6 text-[14px] font-medium shrink-0 self-start md:self-auto"
         >
           <span>Contact Us</span>
           <ArrowUpRightIcon className="w-3.5 h-3.5" />
         </Link>
-      </div>
+      </Reveal>
     </div>
   );
 }

@@ -36,10 +36,10 @@ export function FreshPicksCarousel({ items }: { items: ProductItem[] }) {
         </div>
         <Link
           href="/collections"
-          className="inline-flex h-10 items-center gap-2 rounded-full bg-[#151311] px-5 text-[14px] text-white hover:opacity-85 transition-opacity shrink-0"
+          className="brand-button group inline-flex h-10 items-center gap-2 rounded-full px-5 text-[14px] font-medium shrink-0"
         >
           <span>Discover More</span>
-          <ArrowUpRightIcon className="w-3.5 h-3.5" />
+          <ArrowUpRightIcon className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </Link>
       </div>
 
@@ -58,14 +58,14 @@ export function FreshPicksCarousel({ items }: { items: ProductItem[] }) {
               <img
                 src={item.hoverImage}
                 alt={item.name}
-                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                className="h-full w-full object-cover transition-transform duration-600 ease-out group-hover:scale-[1.04]"
               />
             </div>
             <div className="mt-3 flex items-baseline justify-between gap-2">
-              <span className="text-[13px] text-[#6f6962]">{item.category}</span>
-              <span className="text-[13px] font-medium text-[#151311]">Bespoke</span>
+              <span className="text-[13px] text-[#6f6962] brand-link-group">{item.category}</span>
+              <span className="text-[13px] font-medium text-[var(--color-brand-terracotta)]">Bespoke</span>
             </div>
-            <h3 className="mt-0.5 text-[15px] font-medium text-[#151311] group-hover:opacity-75 transition-opacity">
+            <h3 className="mt-0.5 text-[15px] font-medium text-[#151311] brand-link-group">
               {item.name}
             </h3>
           </Link>
@@ -76,8 +76,8 @@ export function FreshPicksCarousel({ items }: { items: ProductItem[] }) {
       <div className="mt-8 flex items-center justify-between gap-6">
         <div className="relative h-[2px] flex-1 bg-black/10 overflow-hidden rounded-full">
           <div
-            className="absolute inset-y-0 left-0 bg-[#151311] transition-all duration-300"
-            style={{ width: `${Math.round(progress * 100)}%` }}
+            className="h-full w-full origin-left bg-[var(--color-brand-terracotta)] transition-transform duration-300 ease-out"
+            style={{ transform: `scaleX(${progress})` }}
           />
         </div>
         <div className="flex items-center gap-2.5 shrink-0">
@@ -85,17 +85,17 @@ export function FreshPicksCarousel({ items }: { items: ProductItem[] }) {
             type="button"
             aria-label="Previous"
             onClick={() => scrollByCard(-1)}
-            className="w-10 h-10 rounded-full bg-[#f4f2ef] text-[#151311] flex items-center justify-center hover:bg-[#ece6de] transition-colors cursor-pointer"
+            className="brand-button-secondary group w-10 h-10 rounded-full bg-transparent flex items-center justify-center cursor-pointer"
           >
-            <ArrowLeftIcon className="w-4 h-4" />
+            <ArrowLeftIcon className="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-0.5" />
           </button>
           <button
             type="button"
             aria-label="Next"
             onClick={() => scrollByCard(1)}
-            className="w-10 h-10 rounded-full bg-[#151311] text-white flex items-center justify-center hover:opacity-85 transition-opacity cursor-pointer"
+            className="brand-button group w-10 h-10 rounded-full flex items-center justify-center cursor-pointer"
           >
-            <ArrowRightIcon className="w-4 h-4" />
+            <ArrowRightIcon className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
           </button>
         </div>
       </div>

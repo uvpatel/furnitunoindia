@@ -11,16 +11,17 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground [a]:hover:bg-primary/80",
+        default:
+          "bg-[var(--color-brand-terracotta)] text-white hover:bg-[var(--color-brand-terracotta-hover)] transition-colors duration-250",
         outline:
-          "border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
+          "border-[var(--color-brand-terracotta)] text-[var(--color-brand-terracotta)] bg-transparent hover:bg-[var(--color-brand-terracotta)] hover:text-white aria-expanded:bg-[var(--color-brand-terracotta)] aria-expanded:text-white transition-colors duration-250",
         secondary:
-          "bg-secondary text-secondary-foreground hover:bg-secondary/80 aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
+          "bg-secondary text-[var(--color-brand-terracotta)] border border-[var(--color-brand-terracotta)] hover:bg-[var(--color-brand-terracotta)] hover:text-white aria-expanded:bg-[var(--color-brand-terracotta)] aria-expanded:text-white transition-colors duration-250",
         ghost:
-          "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50",
+          "hover:bg-muted hover:text-[var(--color-brand-sage)] aria-expanded:bg-muted aria-expanded:text-[var(--color-brand-sage)] transition-colors duration-250",
         destructive:
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
-        link: "text-primary underline-offset-4 hover:underline",
+        link: "text-primary underline-offset-4 hover:text-[var(--color-brand-sage)] hover:underline transition-colors duration-250",
       },
       size: {
         default:

@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BRAND, PROJECTS } from "@/lib/furnituno-data";
 import { ArrowUpRightIcon } from "@/components/sites/furnituno/icons";
+import { StaggerContainer } from "@/components/animations/stagger-container";
+import { StaggerItem } from "@/components/animations/stagger-item";
+import { Reveal } from "@/components/animations/reveal";
 
 export const metadata: Metadata = {
   title: "Our Projects — Portfolio & Completed Works | Furnituno India",
@@ -24,14 +27,14 @@ export default function OurProjectsPage() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+      <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
         {PROJECTS.map((proj) => (
-          <div key={proj.slug} className="group flex flex-col">
+          <StaggerItem key={proj.slug} className="group flex flex-col">
             <div className="overflow-hidden rounded-[20px] bg-[#f4f2ef] aspect-[4/3]">
               <img
                 src={proj.image}
                 alt={`${proj.title} — ${proj.location}`}
-                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
               />
             </div>
             <div className="mt-4 space-y-1">
@@ -45,28 +48,12 @@ export default function OurProjectsPage() {
               </div>
               <p className="text-[14px] text-[#6f6962]">{proj.scope}</p>
             </div>
-          </div>
+          </StaggerItem>
         ))}
-      </div>
+      </StaggerContainer>
 
       {/* Closing CTA */}
-      <div className="rounded-[24px] bg-[#2e2824] text-white px-8 py-10 md:px-14 md:py-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div className="space-y-2">
-          <h2 className="font-display text-[28px] md:text-[34px] font-normal">
-            {BRAND.closingHeading}
-          </h2>
-          <p className="text-[14px] text-white/75">
-            {BRAND.phone} · {BRAND.email} · {BRAND.address}
-          </p>
-        </div>
-        <Link
-          href="/contacts"
-          className="inline-flex h-11 items-center gap-2 rounded-full bg-white px-6 text-[14px] font-medium text-[#151311] hover:bg-[#f4f2ef] transition-colors shrink-0 self-start md:self-auto"
-        >
-          <span>Discuss a project</span>
-          <ArrowUpRightIcon className="w-3.5 h-3.5" />
-        </Link>
-      </div>
+   
     </div>
   );
 }

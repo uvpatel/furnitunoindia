@@ -1,13 +1,16 @@
 "use client";
 
 import Link from "next/link";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { BRAND, PRODUCTS } from "@/lib/furnituno-data";
+import { DURATION, EASE_OUT } from "@/components/animations/motion-tokens";
 import { useStore } from "@/components/sites/furnituno/store-provider";
 import { ProductCard } from "@/components/sites/furnituno/product-card";
 import { ArrowUpRightIcon } from "@/components/sites/furnituno/icons";
 
 export default function CartPage() {
   const { bag, updateBagQty, removeFromBag } = useStore();
+  const reduceMotion = useReducedMotion();
   const totalCount = bag.reduce((sum, i) => sum + i.quantity, 0);
   const suggestions = PRODUCTS.slice(4, 8);
 
@@ -24,65 +27,76 @@ export default function CartPage() {
               <p className="text-[15px] text-[#6f6962]">Your bag is empty.</p>
             </div>
           ) : (
-            bag.map((item) => (
-              <div
-                key={`${item.slug}-${item.finish}`}
-                className="flex items-center gap-5 rounded-[20px] bg-[#f4f2ef] p-4"
-              >
-                <Link
-                  href={`/products/${item.slug}`}
-                  className="w-24 h-24 rounded-xl bg-white overflow-hidden shrink-0"
+            <AnimatePresence mode="popLayout" initial={false}>
+              {bag.map((item) => (
+                <motion.div
+                  layout={!reduceMotion}
+                  key={`${item.slug}-${item.finish}`}
+                  initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
+                  animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
+                  exit={
+                    reduceMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, scale: 0.96, transition: { duration: DURATION.fast } }
+                  }
+                  transition={{ duration: DURATION.ui, ease: EASE_OUT }}
+                  className="flex items-center gap-5 rounded-[20px] bg-[#f4f2ef] p-4"
                 >
-                  <img
-                    src={item.image}
-                    alt={item.name}
-                    className="w-full h-full object-contain p-2"
-                  />
-                </Link>
-                <div className="flex-1 min-w-0 space-y-1">
                   <Link
                     href={`/products/${item.slug}`}
-                    className="font-display text-[18px] text-[#151311] block truncate"
+                    className="w-24 h-24 rounded-xl bg-white overflow-hidden shrink-0"
                   >
-                    {item.name}
+                    <img
+                      src={item.image}
+                      alt={item.name}
+                      className="w-full h-full object-contain p-2"
+                    />
                   </Link>
-                  <p className="text-[13px] text-[#6f6962]">
-                    {item.category} · {item.finish}
-                  </p>
-                  <div className="pt-2 flex items-center gap-4">
-                    <div className="inline-flex items-center rounded-full bg-white px-3 h-8 gap-3 text-[13px]">
+                  <div className="flex-1 min-w-0 space-y-1">
+                    <Link
+                      href={`/products/${item.slug}`}
+                      className="font-display text-[18px] text-[#151311] block truncate brand-link"
+                    >
+                      {item.name}
+                    </Link>
+                    <p className="text-[13px] text-[#6f6962]">
+                      {item.category} · {item.finish}
+                    </p>
+                    <div className="pt-2 flex items-center gap-4">
+                      <div className="inline-flex items-center rounded-full bg-white px-3 h-8 gap-3 text-[13px]">
+                        <button
+                          type="button"
+                          onClick={() => updateBagQty(item.slug, item.finish, -1)}
+                          className="text-[#6f6962] brand-link active:scale-90 transition-transform cursor-pointer"
+                        >
+                          −
+                        </button>
+                        <span className="font-medium">{item.quantity}</span>
+                        <button
+                          type="button"
+                          onClick={() => updateBagQty(item.slug, item.finish, 1)}
+                          className="text-[#6f6962] brand-link active:scale-90 transition-transform cursor-pointer"
+                        >
+                          +
+                        </button>
+                      </div>
                       <button
                         type="button"
-                        onClick={() => updateBagQty(item.slug, item.finish, -1)}
-                        className="cursor-pointer"
+                        onClick={() => removeFromBag(item.slug, item.finish)}
+                        className="text-[13px] text-[#6f6962] brand-link cursor-pointer"
                       >
-                        −
-                      </button>
-                      <span className="font-medium">{item.quantity}</span>
-                      <button
-                        type="button"
-                        onClick={() => updateBagQty(item.slug, item.finish, 1)}
-                        className="cursor-pointer"
-                      >
-                        +
+                        Remove
                       </button>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => removeFromBag(item.slug, item.finish)}
-                      className="text-[13px] text-[#6f6962] hover:text-[#151311] cursor-pointer"
-                    >
-                      Remove
-                    </button>
                   </div>
-                </div>
-              </div>
-            ))
+                </motion.div>
+              ))}
+            </AnimatePresence>
           )}
 
           <Link
             href="/collections"
-            className="inline-block pt-2 text-[14px] font-medium text-[#151311] hover:opacity-75"
+            className="inline-block pt-2 text-[14px] font-medium text-[#151311] brand-link"
           >
             ← Continue exploring collections
           </Link>
@@ -93,7 +107,7 @@ export default function CartPage() {
           <div className="space-y-2.5 text-[14px]">
             <div className="flex justify-between">
               <span className="text-[#6f6962]">Selected pieces</span>
-              <span className="text-[#151311] font-medium">{totalCount}</span>
+              <span className="text-[var(--color-brand-terracotta)] font-medium">{totalCount}</span>
             </div>
             <div className="flex justify-between">
               <span className="text-[#6f6962]">Customization</span>
@@ -107,7 +121,7 @@ export default function CartPage() {
 
           <Link
             href="/checkout"
-            className="h-12 w-full rounded-full bg-[#151311] text-white text-[14px] font-medium inline-flex items-center justify-center gap-2 hover:opacity-85 transition-opacity"
+            className="brand-button h-12 w-full rounded-full text-[14px] font-medium inline-flex items-center justify-center gap-2"
           >
             <span>Proceed to quote request</span>
             <ArrowUpRightIcon className="w-3.5 h-3.5" />

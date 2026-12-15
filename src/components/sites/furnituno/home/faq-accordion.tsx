@@ -1,10 +1,13 @@
 "use client";
 
 import React, { useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { FaqItem } from "@/types/furnituno";
+import { DURATION, EASE_OUT } from "@/components/animations/motion-tokens";
 
 export function FaqAccordion({ items }: { items: FaqItem[] }) {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
+  const reduceMotion = useReducedMotion();
 
   return (
     <div className="divide-y divide-black/10 border-t border-b border-black/10">
@@ -16,20 +19,44 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
               type="button"
               aria-expanded={isOpen}
               onClick={() => setOpenIdx(isOpen ? null : idx)}
-              className="flex w-full items-center justify-between gap-4 text-left cursor-pointer"
+              className="group flex w-full items-center justify-between gap-4 text-left cursor-pointer"
             >
-              <span className="font-display text-[17px] md:text-[18px] font-normal text-[#151311]">
+              <span className="font-display text-[17px] md:text-[18px] font-normal text-[#151311] brand-link-group">
                 {item.number}. {item.question}
               </span>
-              <span className="w-8 h-8 rounded-full bg-[#f4f2ef] flex items-center justify-center text-[18px] text-[#151311] shrink-0">
+              <span
+                className={`w-8 h-8 rounded-full flex items-center justify-center text-[18px] shrink-0 transition-[background-color,color,transform] duration-200 ${
+                  isOpen
+                    ? "bg-[var(--color-brand-terracotta)] text-white"
+                    : "bg-[#f4f2ef] text-[#151311] group-hover:text-[var(--color-brand-sage)]"
+                }`}
+              >
                 {isOpen ? "−" : "+"}
               </span>
             </button>
-            {isOpen && (
-              <p className="mt-3 pr-10 text-[15px] leading-[1.65] text-[#6f6962]">
-                {item.answer}
-              </p>
-            )}
+            <AnimatePresence initial={false}>
+              {isOpen && (
+                <motion.div
+                  initial={
+                    reduceMotion ? { opacity: 0 } : { opacity: 0, height: 0 }
+                  }
+                  animate={
+                    reduceMotion
+                      ? { opacity: 1 }
+                      : { opacity: 1, height: "auto" }
+                  }
+                  exit={
+                    reduceMotion ? { opacity: 0 } : { opacity: 0, height: 0 }
+                  }
+                  transition={{ duration: DURATION.fast, ease: EASE_OUT }}
+                  className="overflow-hidden"
+                >
+                  <p className="mt-3 pr-10 text-[15px] leading-[1.65] text-[#6f6962]">
+                    {item.answer}
+                  </p>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         );
       })}

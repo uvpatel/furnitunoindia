@@ -39,6 +39,12 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-brand-sage: var(--color-brand-sage);
+  --color-brand-sage-hover: var(--color-brand-sage-hover);
+  --color-brand-terracotta: var(--color-brand-terracotta);
+  --color-brand-terracotta-hover: var(--color-brand-terracotta-hover);
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
   --font-sans: "Furnituno Outfit", ui-sans-serif, system-ui, sans-serif;
   --font-heading: "Furnituno Lexend", ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, monospace;
@@ -66,6 +72,19 @@
 }
 
 :root {
+  --color-brand-sage: #939E80;
+  --color-brand-terracotta: #A56247;
+
+  --color-text-primary: #151311;
+  --color-text-secondary: #6f6962;
+
+  --color-brand-sage-hover: #939E80;
+  --color-brand-terracotta-hover: #8F5039;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
   --bp-bg: #ffffff;
   --bp-stone: #f4f2ef;
   --bp-stone-alt: #ece6de;
@@ -100,7 +119,7 @@
   --destructive: #c2584b;
   --border: rgba(21, 19, 17, 0.1);
   --input: rgba(21, 19, 17, 0.12);
-  --ring: rgba(21, 19, 17, 0.28);
+  --ring: rgba(165, 98, 71, 0.35);
   --radius: 0.75rem;
 }
 
@@ -208,10 +227,127 @@
   animation: bp-rise-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* Centralized Brand Interaction Utilities */
+.brand-link {
+  transition:
+    color 250ms ease,
+    background-color 250ms ease,
+    border-color 250ms ease;
+}
+
+.brand-link:hover,
+.brand-link:focus-visible {
+  color: var(--color-brand-sage-hover);
+}
+
+.brand-link-group {
+  transition: color 250ms ease;
+}
+
+.group:hover .brand-link-group,
+.group:focus-visible .brand-link-group {
+  color: var(--color-brand-sage-hover);
+}
+
+.brand-button {
+  background-color: var(--color-brand-terracotta);
+  color: #ffffff;
+  transition:
+    background-color 200ms var(--ease-out),
+    color 200ms var(--ease-out),
+    border-color 200ms var(--ease-out),
+    transform 160ms var(--ease-out),
+    opacity 200ms var(--ease-out);
+}
+
+.brand-button:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .brand-button:hover {
+    background-color: var(--color-brand-terracotta-hover);
+  }
+}
+
+.brand-button-secondary {
+  border: 1px solid var(--color-brand-terracotta);
+  color: var(--color-brand-terracotta);
+  transition:
+    background-color 200ms var(--ease-out),
+    color 200ms var(--ease-out),
+    border-color 200ms var(--ease-out),
+    transform 160ms var(--ease-out);
+}
+
+.brand-button-secondary:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .brand-button-secondary:hover {
+    background-color: var(--color-brand-terracotta);
+    color: #ffffff;
+  }
+}
+
+@keyframes brand-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.brand-skeleton {
+  background: linear-gradient(
+    90deg,
+    #f4f2ef 25%,
+    #ece6de 50%,
+    #f4f2ef 75%
+  );
+  background-size: 200% 100%;
+  animation: brand-shimmer 1.6s linear infinite;
+}
+
+.brand-input {
+  border: 1px solid transparent;
+  transition:
+    border-color 250ms ease,
+    box-shadow 250ms ease,
+    background-color 250ms ease;
+}
+
+.brand-input:focus,
+.brand-input:focus-within {
+  border-color: var(--color-brand-terracotta);
+  box-shadow: 0 0 0 3px rgba(165, 98, 71, 0.14);
+  outline: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .bp-reveal {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+
+  .brand-link,
+  .brand-link-group,
+  .brand-button,
+  .brand-button-secondary,
+  .brand-input {
+    transition: none;
+  }
+
+  .brand-button:active,
+  .brand-button-secondary:active {
+    transform: none;
+  }
+
+  .brand-skeleton {
+    animation: none;
+    background: #f4f2ef;
   }
 }

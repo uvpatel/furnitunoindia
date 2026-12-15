@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { PRODUCTS } from "@/lib/furnituno-data";
+import { StaggerContainer } from "@/components/animations/stagger-container";
+import { StaggerItem } from "@/components/animations/stagger-item";
 import { useStore } from "@/components/sites/furnituno/store-provider";
 import { ProductCard } from "@/components/sites/furnituno/product-card";
 
@@ -28,17 +30,19 @@ export default function WishlistPage() {
           </p>
           <Link
             href="/collections"
-            className="inline-block text-[14px] font-medium text-[#151311] underline underline-offset-4"
+            className="inline-block text-[14px] font-medium text-[#151311] underline underline-offset-4 brand-link"
           >
             Browse collections
           </Link>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-9">
+        <StaggerContainer immediate className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-9">
           {savedProducts.map((p) => (
-            <ProductCard key={p.slug} product={p} />
+            <StaggerItem key={p.slug}>
+              <ProductCard product={p} />
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerContainer>
       )}
 
       <div className="border-t border-black/10 pt-12 space-y-7">

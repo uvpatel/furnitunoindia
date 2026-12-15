@@ -51,7 +51,7 @@ export default function FaqPage() {
         </div>
         <Link
           href="/contacts"
-          className="inline-flex h-11 items-center gap-2 rounded-full bg-white px-6 text-[14px] font-medium text-[#151311] hover:bg-[#f4f2ef] transition-colors shrink-0 self-start md:self-auto"
+          className="brand-button inline-flex h-11 items-center gap-2 rounded-full px-6 text-[14px] font-medium shrink-0 self-start md:self-auto"
         >
           <span>Contact Us</span>
           <ArrowUpRightIcon className="w-3.5 h-3.5" />

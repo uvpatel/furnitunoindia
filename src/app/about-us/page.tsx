@@ -9,6 +9,10 @@ import {
   WHY_US_BENEFITS,
 } from "@/lib/furnituno-data";
 import { ArrowUpRightIcon, QuoteIcon, ServiceGlyph, StarIcon } from "@/components/sites/furnituno/icons";
+import { Reveal } from "@/components/animations/reveal";
+import { ImageReveal } from "@/components/animations/image-reveal";
+import { StaggerContainer } from "@/components/animations/stagger-container";
+import { StaggerItem } from "@/components/animations/stagger-item";
 
 export const metadata: Metadata = {
   title: "About Us — Welcome to a World of Luxury | Furnituno India",
@@ -40,25 +44,24 @@ export default function AboutUsPage() {
           </div>
         </div>
 
-        <div className="overflow-hidden rounded-[22px] bg-[#f4f2ef]">
-          <img
-            src={HERO_ASSETS.workshopHero}
-            alt="Furnituno workshop and artisans"
-            className="w-full h-[320px] sm:h-[460px] lg:h-[540px] object-cover"
-          />
-        </div>
+        <ImageReveal
+          src={HERO_ASSETS.workshopHero}
+          alt="Furnituno workshop and artisans"
+          immediate
+          containerClassName="rounded-[22px]"
+          className="w-full h-[320px] sm:h-[460px] lg:h-[540px] object-cover"
+        />
       </div>
 
       {/* Brand Story: From Vision to Perfection */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <div className="lg:col-span-6">
-          <div className="overflow-hidden rounded-[22px] bg-[#f4f2ef]">
-            <img
-              src={HERO_ASSETS.storyHands}
-              alt="Artisanal tailoring and furniture craft"
-              className="w-full h-[360px] lg:h-[440px] object-cover"
-            />
-          </div>
+          <ImageReveal
+            src={HERO_ASSETS.storyHands}
+            alt="Artisanal tailoring and furniture craft"
+            containerClassName="rounded-[22px]"
+            className="w-full h-[360px] lg:h-[440px] object-cover"
+          />
         </div>
 
         <div className="lg:col-span-6 space-y-5">
@@ -78,10 +81,10 @@ export default function AboutUsPage() {
             </p>
           </div>
         </div>
-      </div>
+      </Reveal>
 
       {/* Key Legacy Stats */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 border-t border-b border-black/10 py-10">
+      <Reveal className="grid grid-cols-2 lg:grid-cols-4 gap-8 border-t border-b border-black/10 py-10">
         <div>
           <p className="font-display text-[36px] md:text-[42px] font-normal text-[#151311]">1981</p>
           <p className="text-[14px] text-[#6f6962]">Maruti Furniture heritage</p>
@@ -98,10 +101,10 @@ export default function AboutUsPage() {
           <p className="font-display text-[36px] md:text-[42px] font-normal text-[#151311]">5 Countries</p>
           <p className="text-[14px] text-[#6f6962]">Italy, Turkey, Bali, Vietnam &amp; China</p>
         </div>
-      </div>
+      </Reveal>
 
       {/* International Sourcing & Indian Craftsmanship */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <Reveal className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         <div className="rounded-[20px] bg-[#f4f2ef] p-8 md:p-10 space-y-4">
           <h2 className="font-display text-[28px] font-normal text-[#151311]">
             International Sourcing
@@ -125,10 +128,10 @@ export default function AboutUsPage() {
             With a focus on quality materials, sustainable practices, and artistic integrity, our Indian-made pieces not only elevate living spaces but also honor the deep-rooted traditions of design and craftsmanship that define our culture.
           </p>
         </div>
-      </div>
+      </Reveal>
 
       {/* Testimonials */}
-      <div className="space-y-8">
+      <Reveal className="space-y-8">
         <div className="flex items-end justify-between gap-4">
           <div>
             <p className="text-[13px] text-[#6f6962] mb-1.5">testimonials</p>
@@ -138,7 +141,7 @@ export default function AboutUsPage() {
           </div>
           <Link
             href="/our-projects"
-            className="inline-flex h-10 items-center rounded-full bg-[#151311] px-5 text-[14px] text-white hover:opacity-85 transition-opacity shrink-0"
+            className="brand-button inline-flex h-10 items-center rounded-full px-5 text-[14px] font-medium shrink-0"
           >
             More Reviews
           </Link>
@@ -152,10 +155,10 @@ export default function AboutUsPage() {
             >
               <div className="space-y-5">
                 <div className="flex items-center justify-between">
-                  <div className="w-10 h-10 rounded-[10px] bg-[#f4f2ef] flex items-center justify-center text-[#151311]">
+                  <div className="w-10 h-10 rounded-[10px] bg-[#f4f2ef] flex items-center justify-center text-[var(--color-brand-terracotta)]">
                     <QuoteIcon className="w-5 h-5" />
                   </div>
-                  <div className="flex items-center gap-1 text-[#151311]">
+                  <div className="flex items-center gap-1 text-[var(--color-brand-terracotta)]">
                     {Array.from({ length: 5 }).map((_, i) => (
                       <StarIcon key={i} className="w-3.5 h-3.5" />
                     ))}
@@ -170,7 +173,7 @@ export default function AboutUsPage() {
             </div>
           ))}
         </div>
-      </div>
+      </Reveal>
 
       {/* Why Choose Furnituno? */}
       <div className="space-y-8">
@@ -181,13 +184,13 @@ export default function AboutUsPage() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+        <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
           {WHY_US_BENEFITS.map((b, i) => (
-            <div
+            <StaggerItem
               key={b.title}
               className="rounded-[18px] bg-[#f4f2ef] p-6 space-y-3"
             >
-              <div className="w-10 h-10 rounded-[10px] bg-white flex items-center justify-center text-[#151311]">
+              <div className="w-10 h-10 rounded-[10px] bg-white flex items-center justify-center text-[var(--color-brand-terracotta)]">
                 <ServiceGlyph
                   type={i % 2 === 0 ? "bespoke" : "sourcing"}
                   className="w-5 h-5"
@@ -199,9 +202,9 @@ export default function AboutUsPage() {
               <p className="text-[13px] leading-[1.6] text-[#6f6962]">
                 {b.description}
               </p>
-            </div>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerContainer>
       </div>
 
       {/* Partnering with Global Icons */}
@@ -227,31 +230,33 @@ export default function AboutUsPage() {
           </h2>
           <Link
             href="/blog-page"
-            className="inline-flex h-10 items-center rounded-full bg-[#151311] px-5 text-[14px] text-white hover:opacity-85 transition-opacity"
+            className="brand-button inline-flex h-10 items-center rounded-full px-5 text-[14px] font-medium"
           >
             View all
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {latestPosts.map((post) => (
-            <Link key={post.slug} href={`/blog-page/${post.slug}`} className="group block">
-              <div className="overflow-hidden rounded-[16px] bg-[#f4f2ef] aspect-[4/3]">
-                <img
-                  src={post.image}
-                  alt={post.title}
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                />
-              </div>
-              <p className="mt-3 text-[13px] text-[#6f6962]">
-                {post.date} — {post.category}
-              </p>
-              <h3 className="mt-1 font-display text-[19px] font-normal leading-snug text-[#151311] group-hover:opacity-75">
-                {post.title}
-              </h3>
-            </Link>
+            <StaggerItem key={post.slug}>
+              <Link href={`/blog-page/${post.slug}`} className="group block">
+                <div className="overflow-hidden rounded-[16px] bg-[#f4f2ef] aspect-[4/3]">
+                  <img
+                    src={post.image}
+                    alt={post.title}
+                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                  />
+                </div>
+                <p className="mt-3 text-[13px] text-[#6f6962]">
+                  {post.date} — {post.category}
+                </p>
+                <h3 className="mt-1 font-display text-[19px] font-normal leading-snug text-[#151311] brand-link-group">
+                  {post.title}
+                </h3>
+              </Link>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerContainer>
       </div>
 
       {/* Dark Closing Showroom CTA */}
@@ -269,14 +274,14 @@ export default function AboutUsPage() {
           <div className="flex flex-wrap gap-3">
             <Link
               href="/contacts"
-              className="inline-flex h-11 items-center gap-2 rounded-full bg-white px-6 text-[14px] font-medium text-[#151311] hover:bg-[#f4f2ef] transition-colors"
+              className="brand-button inline-flex h-11 items-center gap-2 rounded-full px-6 text-[14px] font-medium"
             >
               <span>Make an Inquiry</span>
               <ArrowUpRightIcon className="w-3.5 h-3.5" />
             </Link>
             <Link
               href="/collections"
-              className="inline-flex h-11 items-center rounded-full border border-white/25 px-6 text-[14px] text-white hover:bg-white/10 transition-colors"
+              className="inline-flex h-11 items-center rounded-full border border-white/30 px-6 text-[14px] text-white transition-colors duration-250 hover:border-[var(--color-brand-terracotta)] hover:bg-[var(--color-brand-terracotta)]"
             >
               Our Product Range
             </Link>

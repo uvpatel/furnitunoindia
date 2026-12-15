@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { BRAND } from "@/lib/furnituno-data";
+import { LoadingSpinner } from "@/components/animations/loading-spinner";
 import { useStore } from "@/components/sites/furnituno/store-provider";
 
 export default function CheckoutPage() {
@@ -14,12 +15,14 @@ export default function CheckoutPage() {
   const [phone, setPhone] = useState("");
   const [city, setCity] = useState("Ahmedabad / Anand");
   const [deliveryMethod, setDeliveryMethod] = useState("Doorstep delivery across India");
+  const [submitting, setSubmitting] = useState(false);
 
   const canSubmit = Boolean(email.trim() && name.trim() && phone.trim());
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!canSubmit) return;
+    if (!canSubmit || submitting) return;
+    setSubmitting(true);
     submitInquiryOrder({
       customerName: name.trim(),
       email: email.trim(),
@@ -45,7 +48,7 @@ export default function CheckoutPage() {
         <div className="lg:col-span-8 space-y-8">
           <div className="space-y-4">
             <h2 className="font-display text-[22px] font-normal text-[#151311]">
-              <span className="text-[13px] text-[#6f6962] mr-2">01</span> Contact
+              <span className="text-[13px] font-medium text-[var(--color-brand-terracotta)] mr-2">01</span> Contact
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <input
@@ -54,7 +57,7 @@ export default function CheckoutPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="h-12 w-full rounded-[12px] bg-[#f4f2ef] px-4 text-[14px] text-[#151311] placeholder:text-[#6f6962] focus:outline-none"
+                className="brand-input h-12 w-full rounded-[12px] bg-[#f4f2ef] px-4 text-[14px] text-[#151311] placeholder:text-[#6f6962] focus:bg-white"
               />
               <input
                 type="tel"
@@ -62,14 +65,14 @@ export default function CheckoutPage() {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="Phone / WhatsApp (+91 ...)"
-                className="h-12 w-full rounded-[12px] bg-[#f4f2ef] px-4 text-[14px] text-[#151311] placeholder:text-[#6f6962] focus:outline-none"
+                className="brand-input h-12 w-full rounded-[12px] bg-[#f4f2ef] px-4 text-[14px] text-[#151311] placeholder:text-[#6f6962] focus:bg-white"
               />
             </div>
           </div>
 
           <div className="space-y-4">
             <h2 className="font-display text-[22px] font-normal text-[#151311]">
-              <span className="text-[13px] text-[#6f6962] mr-2">02</span> Project &amp; Location
+              <span className="text-[13px] font-medium text-[var(--color-brand-terracotta)] mr-2">02</span> Project &amp; Location
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <input
@@ -78,21 +81,21 @@ export default function CheckoutPage() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Full name"
-                className="h-12 w-full rounded-[12px] bg-[#f4f2ef] px-4 text-[14px] text-[#151311] placeholder:text-[#6f6962] focus:outline-none"
+                className="brand-input h-12 w-full rounded-[12px] bg-[#f4f2ef] px-4 text-[14px] text-[#151311] placeholder:text-[#6f6962] focus:bg-white"
               />
               <input
                 type="text"
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
                 placeholder="City / Project location"
-                className="h-12 w-full rounded-[12px] bg-[#f4f2ef] px-4 text-[14px] text-[#151311] placeholder:text-[#6f6962] focus:outline-none"
+                className="brand-input h-12 w-full rounded-[12px] bg-[#f4f2ef] px-4 text-[14px] text-[#151311] placeholder:text-[#6f6962] focus:bg-white"
               />
             </div>
           </div>
 
           <div className="space-y-3">
             <h2 className="font-display text-[22px] font-normal text-[#151311]">
-              <span className="text-[13px] text-[#6f6962] mr-2">03</span> Coordination Preference
+              <span className="text-[13px] font-medium text-[var(--color-brand-terracotta)] mr-2">03</span> Coordination Preference
             </h2>
             {[
               {
@@ -107,36 +110,52 @@ export default function CheckoutPage() {
                 title: "Anand studio consultation",
                 desc: BRAND.address,
               },
-            ].map((opt) => (
-              <label
-                key={opt.title}
-                className="flex items-start gap-3 rounded-[16px] border border-black/12 p-4 cursor-pointer"
-              >
-                <input
-                  type="radio"
-                  name="deliveryMethod"
-                  checked={deliveryMethod === opt.title}
-                  onChange={() => setDeliveryMethod(opt.title)}
-                  className="mt-1 accent-[#151311]"
-                />
-                <div>
-                  <p className="text-[14px] font-medium text-[#151311]">{opt.title}</p>
-                  <p className="text-[13px] text-[#6f6962]">{opt.desc}</p>
-                </div>
-              </label>
-            ))}
+            ].map((opt) => {
+              const selected = deliveryMethod === opt.title;
+              return (
+                <label
+                  key={opt.title}
+                  className={`flex items-start gap-3 rounded-[16px] border p-4 cursor-pointer transition-colors duration-250 ${
+                    selected
+                      ? "border-[var(--color-brand-terracotta)] bg-[#f4f2ef]/50"
+                      : "border-black/12 hover:border-[var(--color-brand-sage)]"
+                  }`}
+                >
+                  <input
+                    type="radio"
+                    name="deliveryMethod"
+                    checked={selected}
+                    onChange={() => setDeliveryMethod(opt.title)}
+                    className="mt-1 accent-[var(--color-brand-terracotta)]"
+                  />
+                  <div>
+                    <p className="text-[14px] font-medium text-[#151311]">{opt.title}</p>
+                    <p className="text-[13px] text-[#6f6962]">{opt.desc}</p>
+                  </div>
+                </label>
+              );
+            })}
           </div>
 
           <button
             type="submit"
-            disabled={!canSubmit}
-            className={`h-12 w-full rounded-full text-[15px] font-medium transition-opacity ${
-              canSubmit
-                ? "bg-[#151311] text-white hover:opacity-85 cursor-pointer"
+            disabled={!canSubmit || submitting}
+            className={`h-12 w-full rounded-full text-[15px] font-medium inline-flex items-center justify-center gap-2 ${
+              canSubmit && !submitting
+                ? "brand-button cursor-pointer"
                 : "bg-[#eeeae5] text-[#6f6962] cursor-not-allowed"
             }`}
           >
-            {canSubmit ? "Submit bespoke inquiry" : "Complete your details to continue"}
+            {submitting ? (
+              <>
+                <LoadingSpinner size="sm" light />
+                <span>Submitting inquiry</span>
+              </>
+            ) : canSubmit ? (
+              "Submit bespoke inquiry"
+            ) : (
+              "Complete your details to continue"
+            )}
           </button>
         </div>
 
@@ -145,7 +164,7 @@ export default function CheckoutPage() {
           {bag.length === 0 ? (
             <div className="rounded-xl bg-white/70 p-6 text-center text-[13px] text-[#6f6962]">
               No pieces added yet.{" "}
-              <Link href="/collections" className="underline text-[#151311]">
+              <Link href="/collections" className="underline text-[#151311] brand-link">
                 Explore collections
               </Link>
             </div>
@@ -171,8 +190,8 @@ export default function CheckoutPage() {
 
           <div className="border-t border-black/10 pt-4 space-y-2 text-[13px] text-[#6f6962]">
             <p>
-              Questions? Call <a href={BRAND.phoneHref} className="text-[#151311] underline">{BRAND.phone}</a> or email{" "}
-              <a href={BRAND.emailHref} className="text-[#151311] underline">{BRAND.email}</a>.
+              Questions? Call <a href={BRAND.phoneHref} className="text-[#151311] underline brand-link">{BRAND.phone}</a> or email{" "}
+              <a href={BRAND.emailHref} className="text-[#151311] underline brand-link">{BRAND.email}</a>.
             </p>
           </div>
         </aside>

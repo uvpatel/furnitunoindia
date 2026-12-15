@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { PRODUCTS } from "@/lib/furnituno-data";
+import { StaggerContainer } from "@/components/animations/stagger-container";
+import { StaggerItem } from "@/components/animations/stagger-item";
 import { useStore } from "@/components/sites/furnituno/store-provider";
 import { ProductCard } from "@/components/sites/furnituno/product-card";
 
@@ -25,20 +27,20 @@ export default function OrdersPage() {
           <p className="text-[15px] text-[#6f6962]">No inquiries yet.</p>
           <Link
             href="/collections"
-            className="inline-block text-[14px] font-medium text-[#151311] underline underline-offset-4"
+            className="inline-block text-[14px] font-medium text-[#151311] underline underline-offset-4 brand-link"
           >
             Browse collections
           </Link>
         </div>
       ) : (
-        <div className="space-y-4">
+        <StaggerContainer immediate className="space-y-4">
           {orders.map((ord) => (
-            <div
+            <StaggerItem
               key={ord.id}
               className="rounded-[20px] border border-black/10 bg-white p-6 space-y-3"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="font-display text-[18px] text-[#151311]">{ord.id}</p>
+                <p className="font-display text-[18px] text-[var(--color-brand-terracotta)]">{ord.id}</p>
                 <span className="text-[13px] text-[#6f6962]">{ord.createdAt}</span>
               </div>
               <p className="text-[14px] text-[#6f6962]">
@@ -54,9 +56,9 @@ export default function OrdersPage() {
                   </span>
                 ))}
               </div>
-            </div>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerContainer>
       )}
 
       <div className="border-t border-black/10 pt-12 space-y-7">

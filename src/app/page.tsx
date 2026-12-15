@@ -1,7 +1,6 @@
 import Link from "next/link";
 import {
   BLOG_ARTICLES,
-  BRAND,
   CATEGORIES,
   FAQS,
   HERO_ASSETS,
@@ -13,10 +12,14 @@ import {
 import { ArrowUpRightIcon, QuoteIcon, ServiceGlyph, StarIcon } from "@/components/sites/furnituno/icons";
 import { ProductCard } from "@/components/sites/furnituno/product-card";
 import { Reveal } from "@/components/sites/furnituno/reveal";
+import { StaggerContainer } from "@/components/animations/stagger-container";
+import { StaggerItem } from "@/components/animations/stagger-item";
+import { ImageReveal } from "@/components/animations/image-reveal";
 import { HeroSection } from "@/components/sites/furnituno/home/hero-section";
 import { FreshPicksCarousel } from "@/components/sites/furnituno/home/fresh-picks-carousel";
 import { RoomHotspotsSection } from "@/components/sites/furnituno/home/room-hotspots";
 import { FaqAccordion } from "@/components/sites/furnituno/home/faq-accordion";
+import { SiteHeader } from "@/components/sites/furnituno/header";
 
 export default function HomePage() {
   const featuredProducts = PRODUCTS.filter((p) => p.featuredHome).slice(0, 8);
@@ -28,6 +31,8 @@ export default function HomePage() {
   return (
     <div>
       {/* 1. Hero Section */}
+       <SiteHeader variant="standard" />
+
       <HeroSection />
 
       {/* 2. Signature Collection 8-Card Product Grid */}
@@ -43,30 +48,31 @@ export default function HomePage() {
           </div>
           <Link
             href="/collections"
-            className="inline-flex h-11 items-center gap-2 rounded-full bg-[#151311] px-6 text-[14px] text-white hover:opacity-85 transition-opacity shrink-0 self-start sm:self-auto"
+            className="brand-button inline-flex h-11 items-center gap-2 rounded-full px-6 text-[14px] font-medium shrink-0 self-start sm:self-auto"
           >
             <span>Discover More</span>
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-9">
+        <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-9">
           {featuredProducts.map((product) => (
-            <ProductCard key={product.slug} product={product} />
+            <StaggerItem key={product.slug}>
+              <ProductCard product={product} />
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerContainer>
       </Reveal>
 
       {/* 3. Brand Introduction ("Welcome to Furnituno") + 4 Services Strip */}
       <Reveal className="bp-container py-16 md:py-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <div className="lg:col-span-6">
-            <div className="overflow-hidden rounded-[20px] bg-[#f4f2ef]">
-              <img
-                src={HERO_ASSETS.aboutRoom}
-                alt="Warm tailored living interior by Furnituno"
-                className="w-full h-[320px] sm:h-[410px] object-cover"
-              />
-            </div>
+            <ImageReveal
+              src={HERO_ASSETS.aboutRoom}
+              alt="Warm tailored living interior by Furnituno"
+              containerClassName="rounded-[20px]"
+              className="w-full h-[320px] sm:h-[410px] object-cover"
+            />
           </div>
 
           <div className="lg:col-span-6 space-y-5">
@@ -85,7 +91,7 @@ export default function HomePage() {
             <div className="pt-2">
               <Link
                 href="/about-us"
-                className="inline-flex h-11 items-center rounded-full bg-[#151311] px-6 text-[14px] text-white hover:opacity-85 transition-opacity"
+                className="brand-button inline-flex h-11 items-center rounded-full px-6 text-[14px] font-medium"
               >
                 Discover More
               </Link>
@@ -97,7 +103,7 @@ export default function HomePage() {
         <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
           {SERVICES.map((svc) => (
             <div key={svc.id} className="flex items-start gap-3.5">
-              <div className="w-11 h-11 rounded-[12px] bg-[#f4f2ef] flex items-center justify-center text-[#151311] shrink-0">
+              <div className="w-11 h-11 rounded-[12px] bg-[#f4f2ef] flex items-center justify-center text-[var(--color-brand-terracotta)] shrink-0">
                 <ServiceGlyph type={svc.icon} className="w-5 h-5" />
               </div>
               <div className="space-y-1">
@@ -135,7 +141,7 @@ export default function HomePage() {
                 From sleek straight designs to spacious modular arrangements crafted for luxury.
               </p>
             </div>
-            <span className="relative z-10 mt-6 inline-flex h-10 w-fit items-center rounded-full bg-white px-5 text-[14px] font-medium text-[#151311]">
+            <span className="relative z-10 mt-6 inline-flex h-10 w-fit items-center rounded-full bg-white px-5 text-[14px] font-medium text-[#151311] transition-colors duration-250 group-hover:bg-[var(--color-brand-terracotta)] group-hover:text-white">
               Discover Living
             </span>
           </Link>
@@ -159,7 +165,7 @@ export default function HomePage() {
                 Exquisite tables and chairs blending timeless craftsmanship with modern elegance.
               </p>
             </div>
-            <span className="relative z-10 mt-6 inline-flex h-10 w-fit items-center rounded-full bg-white px-5 text-[14px] font-medium text-[#151311]">
+            <span className="relative z-10 mt-6 inline-flex h-10 w-fit items-center rounded-full bg-white px-5 text-[14px] font-medium text-[#151311] transition-colors duration-250 group-hover:bg-[var(--color-brand-terracotta)] group-hover:text-white">
               Discover Dining
             </span>
           </Link>
@@ -179,10 +185,10 @@ export default function HomePage() {
             <h2 className="font-display text-[30px] md:text-[36px] font-normal leading-[1.15] text-[#2e2824]">
               Luxury Meets Craftsmanship
             </h2>
-            <div className="w-24 h-px bg-[#2e2824]/15" />
+            <div className="w-24 h-px bg-[var(--color-brand-terracotta)]/45" />
             <div className="grid grid-cols-3 gap-4 w-full max-w-[290px]">
               <div className="flex flex-col items-center gap-2">
-                <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#151311]">
+                <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[var(--color-brand-terracotta)]">
                   <ServiceGlyph type="bespoke" className="w-4 h-4" />
                 </div>
                 <span className="text-[12px] leading-tight text-[#151311]">
@@ -190,7 +196,7 @@ export default function HomePage() {
                 </span>
               </div>
               <div className="flex flex-col items-center gap-2">
-                <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#151311]">
+                <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[var(--color-brand-terracotta)]">
                   <ServiceGlyph type="sourcing" className="w-4 h-4" />
                 </div>
                 <span className="text-[12px] leading-tight text-[#151311]">
@@ -198,7 +204,7 @@ export default function HomePage() {
                 </span>
               </div>
               <div className="flex flex-col items-center gap-2">
-                <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#151311]">
+                <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[var(--color-brand-terracotta)]">
                   <ServiceGlyph type="turnkey" className="w-4 h-4" />
                 </div>
                 <span className="text-[12px] leading-tight text-[#151311]">
@@ -208,7 +214,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/collections"
-              className="inline-flex h-11 items-center rounded-full bg-[#151311] px-6 text-[14px] text-white hover:opacity-85 transition-opacity"
+              className="brand-button inline-flex h-11 items-center rounded-full px-6 text-[14px] font-medium"
             >
               Explore the collection
             </Link>
@@ -241,38 +247,39 @@ export default function HomePage() {
           </div>
           <Link
             href="/collections"
-            className="inline-flex h-10 items-center rounded-full bg-[#151311] px-5 text-[14px] text-white hover:opacity-85 transition-opacity shrink-0"
+            className="brand-button inline-flex h-10 items-center rounded-full px-5 text-[14px] font-medium shrink-0"
           >
             View all
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {homeCategories.map((cat) => (
-            <Link
-              key={cat.slug}
-              href={cat.route}
-              className="group overflow-hidden rounded-[20px] bg-[#f4f2ef] p-3 flex flex-col"
-            >
-              <div className="relative overflow-hidden rounded-[14px] aspect-[4/3]">
-                <img
-                  src={cat.image}
-                  alt={cat.name}
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                />
-                <span className="absolute top-3 right-3 w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#151311] shadow-sm transition-transform group-hover:scale-105">
-                  <ArrowUpRightIcon className="w-4 h-4" />
-                </span>
-              </div>
-              <div className="flex items-center justify-between px-2 pt-3.5 pb-1">
-                <h3 className="font-display text-[18px] font-normal text-[#151311]">
-                  {cat.name}
-                </h3>
-                <span className="text-[13px] text-[#6f6962]">{cat.tagline}</span>
-              </div>
-            </Link>
+            <StaggerItem key={cat.slug}>
+              <Link
+                href={cat.route}
+                className="group overflow-hidden rounded-[20px] bg-[#f4f2ef] p-3 flex flex-col"
+              >
+                <div className="relative overflow-hidden rounded-[14px] aspect-[4/3]">
+                  <img
+                    src={cat.image}
+                    alt={cat.name}
+                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                  />
+                  <span className="absolute top-3 right-3 w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#151311] shadow-sm transition-all duration-250 group-hover:scale-105 group-hover:text-[var(--color-brand-sage)]">
+                    <ArrowUpRightIcon className="w-4 h-4" />
+                  </span>
+                </div>
+                <div className="flex items-center justify-between px-2 pt-3.5 pb-1">
+                  <h3 className="font-display text-[18px] font-normal text-[#151311] brand-link-group">
+                    {cat.name}
+                  </h3>
+                  <span className="text-[13px] text-[#6f6962] brand-link-group">{cat.tagline}</span>
+                </div>
+              </Link>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerContainer>
       </Reveal>
 
       {/* 8. Client Testimonials + Frequent Questions */}
@@ -291,10 +298,10 @@ export default function HomePage() {
               >
                 <div className="space-y-5">
                   <div className="flex items-center justify-between">
-                    <div className="w-10 h-10 rounded-[10px] bg-[#f4f2ef] flex items-center justify-center text-[#151311]">
+                    <div className="w-10 h-10 rounded-[10px] bg-[#f4f2ef] flex items-center justify-center text-[var(--color-brand-terracotta)]">
                       <QuoteIcon className="w-5 h-5" />
                     </div>
-                    <div className="flex items-center gap-1 text-[#151311]">
+                    <div className="flex items-center gap-1 text-[var(--color-brand-terracotta)]">
                       {Array.from({ length: 5 }).map((_, i) => (
                         <StarIcon key={i} className="w-3.5 h-3.5" />
                       ))}
@@ -324,7 +331,7 @@ export default function HomePage() {
             <div className="pt-2">
               <Link
                 href="/contacts"
-                className="inline-flex h-11 items-center gap-2 rounded-full bg-[#151311] px-6 text-[14px] text-white hover:opacity-85 transition-opacity"
+                className="brand-button inline-flex h-11 items-center gap-2 rounded-full px-6 text-[14px] font-medium"
               >
                 <span>Contact Us</span>
                 <ArrowUpRightIcon className="w-3.5 h-3.5" />
@@ -349,31 +356,33 @@ export default function HomePage() {
           </div>
           <Link
             href="/our-projects"
-            className="inline-flex h-10 items-center rounded-full bg-[#151311] px-5 text-[14px] text-white hover:opacity-85 transition-opacity shrink-0"
+            className="brand-button inline-flex h-10 items-center rounded-full px-5 text-[14px] font-medium shrink-0"
           >
             View all
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {homeProjects.map((proj) => (
-            <Link key={proj.slug} href="/our-projects" className="group block">
-              <div className="overflow-hidden rounded-[18px] bg-[#f4f2ef] aspect-[4/3]">
-                <img
-                  src={proj.image}
-                  alt={proj.title}
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                />
-              </div>
-              <div className="mt-3 flex items-baseline justify-between gap-2">
-                <h3 className="font-display text-[19px] font-normal text-[#151311]">
-                  {proj.title}
-                </h3>
-                <span className="text-[13px] text-[#6f6962]">{proj.location}</span>
-              </div>
-            </Link>
+            <StaggerItem key={proj.slug}>
+              <Link href="/our-projects" className="group block">
+                <div className="overflow-hidden rounded-[18px] bg-[#f4f2ef] aspect-[4/3]">
+                  <img
+                    src={proj.image}
+                    alt={proj.title}
+                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                  />
+                </div>
+                <div className="mt-3 flex items-baseline justify-between gap-2">
+                  <h3 className="font-display text-[19px] font-normal text-[#151311] brand-link-group">
+                    {proj.title}
+                  </h3>
+                  <span className="text-[13px] text-[#6f6962] brand-link-group">{proj.location}</span>
+                </div>
+              </Link>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerContainer>
       </Reveal>
 
       {/* 10. Our Blog Preview */}
@@ -384,34 +393,36 @@ export default function HomePage() {
           </h2>
           <Link
             href="/blog-page"
-            className="inline-flex h-10 items-center rounded-full bg-[#151311] px-5 text-[14px] text-white hover:opacity-85 transition-opacity shrink-0"
+            className="brand-button inline-flex h-10 items-center rounded-full px-5 text-[14px] font-medium shrink-0"
           >
             View all
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {homeArticles.map((art) => (
-            <Link key={art.slug} href={`/blog-page/${art.slug}`} className="group block">
-              <div className="overflow-hidden rounded-[16px] bg-[#f4f2ef] aspect-[4/3]">
-                <img
-                  src={art.image}
-                  alt={art.title}
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                />
-              </div>
-              <p className="mt-4 text-[13px] text-[#6f6962]">
-                {art.category} · {art.date}
-              </p>
-              <h3 className="mt-1.5 font-display text-[22px] font-normal leading-[1.25] text-[#151311] group-hover:opacity-75 transition-opacity">
-                {art.title}
-              </h3>
-              <p className="mt-2 text-[14px] leading-[1.6] text-[#6f6962]">{art.excerpt}</p>
-            </Link>
+            <StaggerItem key={art.slug}>
+              <Link href={`/blog-page/${art.slug}`} className="group block">
+                <div className="overflow-hidden rounded-[16px] bg-[#f4f2ef] aspect-[4/3]">
+                  <img
+                    src={art.image}
+                    alt={art.title}
+                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                  />
+                </div>
+                <p className="mt-4 text-[13px] text-[#6f6962]">
+                  {art.category} · {art.date}
+                </p>
+                <h3 className="mt-1.5 font-display text-[22px] font-normal leading-[1.25] text-[#151311] brand-link-group">
+                  {art.title}
+                </h3>
+                <p className="mt-2 text-[14px] leading-[1.6] text-[#6f6962]">{art.excerpt}</p>
+              </Link>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerContainer>
       </Reveal>
-
+          
      
     </div>
   );

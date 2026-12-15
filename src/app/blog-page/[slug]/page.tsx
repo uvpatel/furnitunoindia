@@ -2,6 +2,9 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BLOG_ARTICLES, getArticleBySlug } from "@/lib/furnituno-data";
+import { ImageReveal } from "@/components/animations/image-reveal";
+import { StaggerContainer } from "@/components/animations/stagger-container";
+import { StaggerItem } from "@/components/animations/stagger-item";
 
 export async function generateStaticParams() {
   return BLOG_ARTICLES.map((a) => ({ slug: a.slug }));
@@ -36,7 +39,7 @@ export default async function BlogArticlePage({
   return (
     <article className="bp-container py-12 md:py-16 space-y-16">
       <div className="max-w-[820px] mx-auto space-y-5">
-        <Link href="/blog-page" className="text-[13px] text-[#6f6962] hover:text-[#151311]">
+        <Link href="/blog-page" className="text-[13px] text-[#6f6962] brand-link">
           ‹ All articles
         </Link>
         <p className="text-[13px] text-[#6f6962]">
@@ -48,13 +51,13 @@ export default async function BlogArticlePage({
         <p className="text-[16px] leading-[1.6] text-[#6f6962]">{article.excerpt}</p>
       </div>
 
-      <div className="max-w-[1000px] mx-auto overflow-hidden rounded-[22px] bg-[#f4f2ef]">
-        <img
-          src={article.image}
-          alt={article.title}
-          className="w-full h-[300px] sm:h-[460px] object-cover"
-        />
-      </div>
+      <ImageReveal
+        src={article.image}
+        alt={article.title}
+        immediate
+        containerClassName="max-w-[1000px] mx-auto rounded-[22px]"
+        className="w-full h-[300px] sm:h-[460px] object-cover"
+      />
 
       <div className="max-w-[680px] mx-auto space-y-6">
         {article.paragraphs.map((p, i) => (
@@ -71,7 +74,7 @@ export default async function BlogArticlePage({
         <div className="border-t border-black/10 pt-6 flex justify-end">
           <Link
             href={`/blog-page/${nextArticle.slug}`}
-            className="text-[14px] font-medium text-[#151311] hover:opacity-70"
+            className="text-[14px] font-medium text-[#151311] brand-link"
           >
             {nextArticle.title} ›
           </Link>
@@ -82,25 +85,27 @@ export default async function BlogArticlePage({
         <h2 className="font-display text-[28px] font-normal text-[#151311]">
           Keep reading
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {keepReading.map((art) => (
-            <Link key={art.slug} href={`/blog-page/${art.slug}`} className="group block">
-              <div className="overflow-hidden rounded-[16px] bg-[#f4f2ef] aspect-[4/3]">
-                <img
-                  src={art.image}
-                  alt={art.title}
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                />
-              </div>
-              <p className="mt-3 text-[13px] text-[#6f6962]">
-                {art.date} — {art.category}
-              </p>
-              <h3 className="mt-1 font-display text-[19px] font-normal text-[#151311] group-hover:opacity-75">
-                {art.title}
-              </h3>
-            </Link>
+            <StaggerItem key={art.slug}>
+              <Link href={`/blog-page/${art.slug}`} className="group block">
+                <div className="overflow-hidden rounded-[16px] bg-[#f4f2ef] aspect-[4/3]">
+                  <img
+                    src={art.image}
+                    alt={art.title}
+                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                  />
+                </div>
+                <p className="mt-3 text-[13px] text-[#6f6962]">
+                  {art.date} — {art.category}
+                </p>
+                <h3 className="mt-1 font-display text-[19px] font-normal text-[#151311] brand-link-group">
+                  {art.title}
+                </h3>
+              </Link>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerContainer>
       </div>
     </article>
   );

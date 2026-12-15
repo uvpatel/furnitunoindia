@@ -18,7 +18,6 @@ export const BRAND = {
   founded: 2020,
   founder: "ID Harsh Kharadi",
   tagline: "Luxury at Your Fingertips",
-  closingHeading: "Let’s Create Something Exceptional!",
   phone: "+91 94090 40767",
   phoneHref: "tel:+919409040767",
   email: "info@furnitunoindia.com",
@@ -140,7 +139,7 @@ export const CATEGORIES: CategoryMeta[] = [
     tagline: "Elegant Comfort",
     description:
       "From sleek straight designs to spacious modular arrangements, our bespoke sofas are crafted for luxury and comfort.",
-    image: IMG.catLiving,
+    image: "/collections/2-1024x683.png",
     group: "Lounge & Living",
     featuredOnHome: true,
   },
@@ -151,7 +150,7 @@ export const CATEGORIES: CategoryMeta[] = [
     tagline: "Sophisticated Gatherings",
     description:
       "Elevate your dining experience with our exquisite tables, blending timeless craftsmanship with modern elegance.",
-    image: IMG.catDining,
+    image: "/collections/Monologue-London-2024-Nube-Lito-Tavolo2_4d9baaa1-b6b2-4d1f-82db-36e0f55df2f0-1024x683.png",
     group: "Tables & Chairs",
     featuredOnHome: true,
   },
@@ -162,7 +161,7 @@ export const CATEGORIES: CategoryMeta[] = [
     tagline: "Luxury & Relaxation",
     description:
       "Experience luxury and comfort with our bespoke beds, crafted for restful sleep and elegant aesthetics.",
-    image: IMG.catBedroom,
+    image: "/collections/pixelcut-export-82-1024x683.png",
     group: "Bedroom Furniture",
     featuredOnHome: true,
   },
@@ -173,7 +172,7 @@ export const CATEGORIES: CategoryMeta[] = [
     tagline: "Style & Comfort",
     description:
       "A perfect blend of style and comfort, our armchairs are designed to elevate any space with their luxurious aesthetics.",
-    image: IMG.armchairHover,
+    image: "/collections/Chassis-Black-Ash-Solid-Wood-Armchair-and-Orange-Fabric-Upholstery-1024x683.png",
     group: "Lounge & Living",
     featuredOnHome: true,
   },
@@ -184,7 +183,7 @@ export const CATEGORIES: CategoryMeta[] = [
     tagline: "Living Centerpieces",
     description:
       "Designed to be the centerpiece of any living space, our coffee tables combine elegance and functionality.",
-    image: IMG.catStorage,
+    image: "/collections/Monologue-London-2024-Zanat-Sinya-Coffee-Table-Sebastian-Herkner-01-600x400.png",
     group: "Tables & Chairs",
     featuredOnHome: true,
   },
@@ -195,7 +194,7 @@ export const CATEGORIES: CategoryMeta[] = [
     tagline: "Timeless Design",
     description:
       "A perfect blend of style and function, our consoles add sophistication to any space with their timeless design.",
-    image: IMG.catDecor,
+    image: "/collections/03-2-600x400.png",
     group: "Tables & Chairs",
     featuredOnHome: true,
   },
@@ -206,7 +205,7 @@ export const CATEGORIES: CategoryMeta[] = [
     tagline: "Refined Dining Seating",
     description:
       "Designed for comfort, our dining chairs perfectly complement any table, offering a refined touch to your dining experience.",
-    image: IMG.chairHover,
+    image: "/collections/Monologue-London-2022-House-of-Finn-Juhl-46-Armstol-Light-Oak-Cognac-Leather-v13.0000-1024x683.png",
     group: "Tables & Chairs",
   },
   {
@@ -216,7 +215,7 @@ export const CATEGORIES: CategoryMeta[] = [
     tagline: "Ultimate Relaxation",
     description:
       "Unwind in style with our bespoke loungers, designed for ultimate relaxation and timeless elegance.",
-    image: IMG.sofaHover,
+    image: "/collections/6-1024x683.png",
     group: "Lounge & Living",
   },
   {
@@ -226,7 +225,7 @@ export const CATEGORIES: CategoryMeta[] = [
     tagline: "Soft & Versatile",
     description:
       "Soft, stylish, and versatile—our puffy seating adds a touch of elegance while offering comfort for any space.",
-    image: IMG.poufHover,
+    image: "/collections/smurf-small-dekupe-kapak-1-768x512.png",
     group: "Lounge & Living",
   },
   {
@@ -236,7 +235,7 @@ export const CATEGORIES: CategoryMeta[] = [
     tagline: "Soothing Craft",
     description:
       "Blending timeless comfort with modern craftsmanship, our rocking chairs provide a soothing and stylish addition to any space.",
-    image: IMG.catLighting,
+    image: "/collections/ロッキングチェア-1024x683.png",
     group: "Lounge & Living",
   },
   {
@@ -245,7 +244,7 @@ export const CATEGORIES: CategoryMeta[] = [
     name: "Recliners",
     tagline: "Custom Comfort",
     description: "Tailored reclining seating crafted for residential lounges and private media rooms.",
-    image: IMG.sofaHover,
+    image: "/collections/1-600x400.png",
     group: "More",
   },
   {
@@ -254,7 +253,7 @@ export const CATEGORIES: CategoryMeta[] = [
     name: "Book Shelves",
     tagline: "Architectural Storage",
     description: "Custom shelving systems in solid timber and fine veneers.",
-    image: IMG.shelfHover,
+    image: "/collections/Legend_8-768x512.png",
     group: "More",
   },
   {
@@ -263,7 +262,7 @@ export const CATEGORIES: CategoryMeta[] = [
     name: "Bar Chair",
     tagline: "Hospitality & Counter",
     description: "Sculpted bar and counter seating for residential kitchens and hospitality spaces.",
-    image: IMG.stoolHover,
+    image: "/collections/Banqueta_pedrita_1-1024x683.png",
     group: "More",
   },
   {
@@ -272,7 +271,7 @@ export const CATEGORIES: CategoryMeta[] = [
     name: "Kids",
     tagline: "Thoughtful Youth Spaces",
     description: "Made-to-order bedroom and study furniture tailored for younger spaces.",
-    image: IMG.nightstandHover,
+    image: "/collections/20.30.1408.00_1_6d516688-09af-448b-900a-e52ed379573c_1080x-600x540.png",
     group: "More",
   },
   {
@@ -281,7 +280,7 @@ export const CATEGORIES: CategoryMeta[] = [
     name: "Sofa Cum Bed",
     tagline: "Dual-Purpose Living",
     description: "Convertible lounge seating crafted for modern apartments and guest rooms.",
-    image: IMG.bedHover,
+    image: "/collections/Sofa_Bed_2-768x512.png",
     group: "Bedroom Furniture",
   },
   {
@@ -290,7 +289,7 @@ export const CATEGORIES: CategoryMeta[] = [
     name: "Bench",
     tagline: "Entry & Dining Seating",
     description: "Upholstered and solid-wood benches tailored to your dimensions.",
-    image: IMG.cabinetHover,
+    image: "/collections/Navy_velvet-1024x683.png",
     group: "Tables & Chairs",
   },
   {
@@ -299,7 +298,7 @@ export const CATEGORIES: CategoryMeta[] = [
     name: "Lamps",
     tagline: "Ambient Lighting",
     description: "Statement lighting curated for living, dining, and hospitality interiors.",
-    image: IMG.pendantHover,
+    image: "/collections/RheaFloorLampBlackWhiteSquare_1570x-768x768.png",
     group: "More",
   },
 ];

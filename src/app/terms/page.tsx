@@ -42,7 +42,7 @@ export default function TermsPage() {
           <ul className="space-y-2 text-[14px] text-[#6f6962]">
             {BLOCKS.map((b) => (
               <li key={b.id}>
-                <a href={`#${b.id}`} className="hover:text-[#151311]">
+                <a href={`#${b.id}`} className="brand-link">
                   {b.title}
                 </a>
               </li>

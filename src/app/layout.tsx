@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { StoreProvider } from "@/components/sites/furnituno/store-provider";
+import { MotionProvider } from "@/components/animations/motion-provider";
+import { InitialLoader } from "@/components/animations/initial-loader";
 import { LenisProvider } from "@/components/sites/furnituno/lenis-provider";
 import { SiteHeader } from "@/components/sites/furnituno/header";
 import { SiteFooter } from "@/components/sites/furnituno/footer";
@@ -21,14 +23,17 @@ export default function RootLayout({
   return (
     <html lang="en" className="h-full antialiased">
       <body className="min-h-full flex flex-col bg-white text-[#151311]">
-        <StoreProvider>
-          <LenisProvider />
-          <SiteHeader />
-          <main className="flex-1">{children}</main>
-          <SiteFooter />
-          <BagDrawer />
-          <PromoModal />
-        </StoreProvider>
+        <MotionProvider>
+          <StoreProvider>
+            <InitialLoader />
+            <LenisProvider />
+            <SiteHeader />
+            <main className="flex-1">{children}</main>
+            <SiteFooter />
+            <BagDrawer />
+            <PromoModal />
+          </StoreProvider>
+        </MotionProvider>
       </body>
     </html>
   );

@@ -1,16 +1,21 @@
 "use client";
 
 import React, { useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { DURATION, EASE_OUT } from "@/components/animations/motion-tokens";
+import { LoadingSpinner } from "@/components/animations/loading-spinner";
 import { ArrowRightIcon } from "./icons";
 
 export function ContactInquiryForm() {
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const reduceMotion = useReducedMotion();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [service, setService] = useState("Bespoke Furniture & Design Studio");
   const [budget, setBudget] = useState("");
   const [timeframe, setTimeframe] = useState("");
   const [fileName, setFileName] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -25,39 +30,56 @@ export function ContactInquiryForm() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !email.trim()) return;
-    setSubmitted(true);
+    if (!name.trim() || !email.trim() || submitting) return;
+    setSubmitting(true);
+    window.setTimeout(() => {
+      setSubmitting(false);
+      setSubmitted(true);
+    }, 320);
   };
 
-  if (submitted) {
-    return (
-      <div className="rounded-[20px] bg-[#f4f2ef] p-8 md:p-10 space-y-4">
-        <h3 className="font-display text-[26px] font-normal text-[#151311]">
-          Thank you for reaching out
-        </h3>
-        <p className="text-[15px] leading-[1.6] text-[#6f6962]">
-          We have received your inquiry for <strong>{service}</strong>. Our studio team will connect with you shortly to guide you towards the best solutions for your space.
-        </p>
-        <button
-          type="button"
-          onClick={() => {
-            setSubmitted(false);
-            setName("");
-            setEmail("");
-            setBudget("");
-            setTimeframe("");
-            clearFile();
-          }}
-          className="h-11 rounded-full bg-[#151311] text-white px-6 text-[14px] font-medium cursor-pointer"
-        >
-          Send another inquiry
-        </button>
-      </div>
-    );
-  }
-
   return (
-    <form onSubmit={handleSubmit} className="space-y-5">
+    <AnimatePresence mode="wait">
+      {submitted ? (
+        <motion.div
+          key="inquiry-success"
+          initial={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.98, y: 8 }}
+          animate={reduceMotion ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: DURATION.ui, ease: EASE_OUT }}
+          className="rounded-[20px] bg-[#f4f2ef] p-8 md:p-10 space-y-4"
+        >
+          <h3 className="font-display text-[26px] font-normal text-[#151311]">
+            Thank you for reaching out
+          </h3>
+          <p className="text-[15px] leading-[1.6] text-[#6f6962]">
+            We have received your inquiry for <strong>{service}</strong>. Our studio team will connect with you shortly to guide you towards the best solutions for your space.
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              setSubmitted(false);
+              setName("");
+              setEmail("");
+              setBudget("");
+              setTimeframe("");
+              clearFile();
+            }}
+            className="brand-button h-11 rounded-full px-6 text-[14px] font-medium cursor-pointer"
+          >
+            Send another inquiry
+          </button>
+        </motion.div>
+      ) : (
+        <motion.form
+          key="inquiry-form"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: DURATION.fast, ease: EASE_OUT }}
+          onSubmit={handleSubmit}
+          className="space-y-5"
+        >
       <div className="space-y-1.5">
         <label className="text-[13px] font-medium text-[#151311] block" htmlFor="inq-name">
           Name
@@ -69,7 +91,7 @@ export function ContactInquiryForm() {
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="Your full name"
-          className="h-12 w-full rounded-[12px] bg-[#f4f2ef] px-4 text-[14px] text-[#151311] placeholder:text-[#6f6962] focus:outline-none focus:ring-1 focus:ring-[#151311]/25"
+          className="brand-input h-12 w-full rounded-[12px] bg-[#f4f2ef] px-4 text-[14px] text-[#151311] placeholder:text-[#6f6962] focus:bg-white"
         />
       </div>
 
@@ -84,7 +106,7 @@ export function ContactInquiryForm() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="you@example.com"
-          className="h-12 w-full rounded-[12px] bg-[#f4f2ef] px-4 text-[14px] text-[#151311] placeholder:text-[#6f6962] focus:outline-none focus:ring-1 focus:ring-[#151311]/25"
+          className="brand-input h-12 w-full rounded-[12px] bg-[#f4f2ef] px-4 text-[14px] text-[#151311] placeholder:text-[#6f6962] focus:bg-white"
         />
       </div>
 
@@ -96,7 +118,7 @@ export function ContactInquiryForm() {
           id="inq-service"
           value={service}
           onChange={(e) => setService(e.target.value)}
-          className="h-12 w-full rounded-[12px] bg-[#f4f2ef] px-4 text-[14px] text-[#151311] focus:outline-none focus:ring-1 focus:ring-[#151311]/25"
+          className="brand-input h-12 w-full rounded-[12px] bg-[#f4f2ef] px-4 text-[14px] text-[#151311] focus:bg-white"
         >
           <option value="Bespoke Furniture & Design Studio">
             Bespoke Furniture &amp; Design Studio
@@ -122,7 +144,7 @@ export function ContactInquiryForm() {
             value={budget}
             onChange={(e) => setBudget(e.target.value)}
             placeholder="Approximate project budget"
-            className="h-12 w-full rounded-[12px] bg-[#f4f2ef] px-4 text-[14px] text-[#151311] placeholder:text-[#6f6962] focus:outline-none focus:ring-1 focus:ring-[#151311]/25"
+            className="brand-input h-12 w-full rounded-[12px] bg-[#f4f2ef] px-4 text-[14px] text-[#151311] placeholder:text-[#6f6962] focus:bg-white"
           />
         </div>
 
@@ -136,7 +158,7 @@ export function ContactInquiryForm() {
             value={timeframe}
             onChange={(e) => setTimeframe(e.target.value)}
             placeholder="e.g. 2–3 months"
-            className="h-12 w-full rounded-[12px] bg-[#f4f2ef] px-4 text-[14px] text-[#151311] placeholder:text-[#6f6962] focus:outline-none focus:ring-1 focus:ring-[#151311]/25"
+            className="brand-input h-12 w-full rounded-[12px] bg-[#f4f2ef] px-4 text-[14px] text-[#151311] placeholder:text-[#6f6962] focus:bg-white"
           />
         </div>
       </div>
@@ -160,7 +182,7 @@ export function ContactInquiryForm() {
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="h-10 rounded-full bg-[#f4f2ef] px-5 text-[13px] font-medium text-[#151311] hover:bg-[#ece6de] transition-colors cursor-pointer"
+            className="brand-button-secondary h-10 rounded-full bg-transparent px-5 text-[13px] font-medium cursor-pointer"
           >
             Choose File
           </button>
@@ -170,7 +192,7 @@ export function ContactInquiryForm() {
               <button
                 type="button"
                 onClick={clearFile}
-                className="text-[#6f6962] underline underline-offset-2 hover:text-[#151311] cursor-pointer"
+                className="text-[#6f6962] underline underline-offset-2 brand-link cursor-pointer"
               >
                 Delete uploaded file
               </button>
@@ -181,11 +203,23 @@ export function ContactInquiryForm() {
 
       <button
         type="submit"
-        className="h-12 rounded-full bg-[#151311] text-white px-7 text-[14px] font-medium inline-flex items-center gap-2 hover:opacity-85 transition-opacity cursor-pointer"
+        disabled={submitting}
+        className="brand-button group h-12 rounded-full px-7 text-[14px] font-medium inline-flex items-center gap-2 cursor-pointer disabled:opacity-70"
       >
-        <span>Send Inquiry</span>
-        <ArrowRightIcon className="w-4 h-4" />
+        {submitting ? (
+          <>
+            <LoadingSpinner size="sm" light />
+            <span>Sending Inquiry</span>
+          </>
+        ) : (
+          <>
+            <span>Send Inquiry</span>
+            <ArrowRightIcon className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+          </>
+        )}
       </button>
-    </form>
+    </motion.form>
+      )}
+    </AnimatePresence>
   );
 }

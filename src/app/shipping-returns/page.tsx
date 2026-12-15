@@ -49,7 +49,7 @@ export default function ShippingReturnsPage() {
           <ul className="space-y-2 text-[14px] text-[#6f6962]">
             {SECTIONS.map((s) => (
               <li key={s.id}>
-                <a href={`#${s.id}`} className="hover:text-[#151311]">
+                <a href={`#${s.id}`} className="brand-link">
                   {s.title}
                 </a>
               </li>

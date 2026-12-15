@@ -3,7 +3,14 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { ProductItem } from "@/types/furnituno";
+import {
+  DURATION,
+  EASE_OUT,
+  SPRING_TACTILE,
+  VIEWPORT_ONCE,
+} from "@/components/animations/motion-tokens";
 import { useStore } from "./store-provider";
 import { ProductCard } from "./product-card";
 import {
@@ -26,15 +33,24 @@ export function ProductDetailClient({
 }) {
   const router = useRouter();
   const { addToBag, toggleWishlist, isWishlisted } = useStore();
+  const reduceMotion = useReducedMotion();
   const [slideIdx, setSlideIdx] = useState(0);
+  const [zoomed, setZoomed] = useState(false);
   const [selectedFinish, setSelectedFinish] = useState<string>(
     product.swatches[0]?.name ?? "Custom Studio Finish"
   );
   const [qty, setQty] = useState(1);
+  const [addedFeedback, setAddedFeedback] = useState(false);
   const [openAcc, setOpenAcc] = useState<string>("Materials");
 
   const saved = isWishlisted(product.slug);
   const slides = product.gallery;
+
+  const handleAddToBag = () => {
+    addToBag(product, selectedFinish, qty);
+    setAddedFeedback(true);
+    window.setTimeout(() => setAddedFeedback(false), 1400);
+  };
 
   const accordions = [
     { title: "Materials", body: product.materials },
@@ -51,13 +67,13 @@ export function ProductDetailClient({
     <div className="bp-container py-8 md:py-12 space-y-16">
       {/* Breadcrumb */}
       <nav className="text-[13px] text-[#6f6962] flex items-center gap-2">
-        <Link href="/collections" className="hover:text-[#151311]">
+        <Link href="/collections" className="brand-link">
           Collections
         </Link>
         <span>›</span>
         <Link
           href={`/${product.categorySlug}`}
-          className="hover:text-[#151311]"
+          className="brand-link"
         >
           {product.category}
         </Link>
@@ -68,26 +84,51 @@ export function ProductDetailClient({
         {/* Left Gallery */}
         <div className="lg:col-span-7 space-y-3.5">
           <div className="relative overflow-hidden rounded-[20px] bg-[#f4f2ef] aspect-[4/4.3]">
-            <img
-              src={slides[slideIdx]}
-              alt={`${product.name} view ${slideIdx + 1}`}
-              className="h-full w-full object-contain p-6 sm:p-10"
-            />
+            <AnimatePresence mode="wait">
+              <motion.button
+                key={slides[slideIdx]}
+                type="button"
+                aria-label={zoomed ? "Reset zoom" : "Zoom product image"}
+                onClick={() => setZoomed((z) => !z)}
+                initial={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.99 }}
+                animate={
+                  reduceMotion
+                    ? { opacity: 1 }
+                    : { opacity: 1, scale: zoomed ? 1.2 : 1 }
+                }
+                exit={reduceMotion ? { opacity: 0 } : { opacity: 0 }}
+                transition={{ duration: DURATION.ui, ease: EASE_OUT }}
+                className={`block h-full w-full ${
+                  zoomed ? "cursor-zoom-out" : "cursor-zoom-in"
+                }`}
+              >
+                <img
+                  src={slides[slideIdx]}
+                  alt={`${product.name} view ${slideIdx + 1}`}
+                  className="h-full w-full object-contain p-6 sm:p-10"
+                />
+              </motion.button>
+            </AnimatePresence>
+
             <button
               type="button"
               aria-label="Previous image"
-              onClick={() =>
-                setSlideIdx((i) => (i - 1 + slides.length) % slides.length)
-              }
-              className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 text-[#151311] flex items-center justify-center shadow-sm hover:bg-white cursor-pointer"
+              onClick={() => {
+                setZoomed(false);
+                setSlideIdx((i) => (i - 1 + slides.length) % slides.length);
+              }}
+              className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 text-[#151311] flex items-center justify-center shadow-sm hover:bg-white brand-link active:scale-95 transition-transform duration-150 cursor-pointer"
             >
               <ArrowLeftIcon className="w-4 h-4" />
             </button>
             <button
               type="button"
               aria-label="Next image"
-              onClick={() => setSlideIdx((i) => (i + 1) % slides.length)}
-              className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 text-[#151311] flex items-center justify-center shadow-sm hover:bg-white cursor-pointer"
+              onClick={() => {
+                setZoomed(false);
+                setSlideIdx((i) => (i + 1) % slides.length);
+              }}
+              className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 text-[#151311] flex items-center justify-center shadow-sm hover:bg-white brand-link active:scale-95 transition-transform duration-150 cursor-pointer"
             >
               <ArrowRightIcon className="w-4 h-4" />
             </button>
@@ -98,9 +139,14 @@ export function ProductDetailClient({
                   key={idx}
                   type="button"
                   aria-label={`View image ${idx + 1}`}
-                  onClick={() => setSlideIdx(idx)}
-                  className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                    idx === slideIdx ? "w-5 bg-[#151311]" : "w-1.5 bg-[#151311]/25"
+                  onClick={() => {
+                    setZoomed(false);
+                    setSlideIdx(idx);
+                  }}
+                  className={`h-1.5 rounded-full transition-all duration-200 cursor-pointer ${
+                    idx === slideIdx
+                      ? "w-5 bg-[var(--color-brand-terracotta)]"
+                      : "w-1.5 bg-[#151311]/25 hover:bg-[var(--color-brand-sage)]"
                   }`}
                 />
               ))}
@@ -112,9 +158,14 @@ export function ProductDetailClient({
               <button
                 key={idx}
                 type="button"
-                onClick={() => setSlideIdx(idx)}
-                className={`aspect-square overflow-hidden rounded-[12px] bg-[#f4f2ef] p-1.5 cursor-pointer transition-all ${
-                  idx === slideIdx ? "ring-2 ring-[#151311]" : "opacity-75 hover:opacity-100"
+                onClick={() => {
+                  setZoomed(false);
+                  setSlideIdx(idx);
+                }}
+                className={`aspect-square overflow-hidden rounded-[12px] bg-[#f4f2ef] p-1.5 cursor-pointer transition-[opacity,transform,box-shadow] duration-200 active:scale-95 ${
+                  idx === slideIdx
+                    ? "ring-2 ring-[var(--color-brand-terracotta)]"
+                    : "opacity-75 hover:opacity-100"
                 }`}
               >
                 <img
@@ -150,15 +201,16 @@ export function ProductDetailClient({
               {product.swatches.map((sw) => {
                 const active = selectedFinish === sw.name;
                 return (
-                  <button
+                  <motion.button
                     key={sw.name}
                     type="button"
                     aria-label={sw.name}
                     title={sw.name}
+                    whileTap={reduceMotion ? undefined : { scale: 0.9 }}
                     onClick={() => setSelectedFinish(sw.name)}
-                    className={`w-8 h-8 rounded-full border cursor-pointer transition-transform ${
+                    className={`w-8 h-8 rounded-full border cursor-pointer transition-transform duration-150 ${
                       active
-                        ? "ring-2 ring-[#151311] ring-offset-2 scale-105"
+                        ? "ring-2 ring-[var(--color-brand-terracotta)] ring-offset-2 scale-105"
                         : "border-black/15 hover:scale-105"
                     }`}
                     style={{ backgroundColor: sw.color }}
@@ -176,7 +228,7 @@ export function ProductDetailClient({
                   type="button"
                   aria-label="Decrease quantity"
                   onClick={() => setQty((q) => Math.max(1, q - 1))}
-                  className="text-[18px] text-[#6f6962] hover:text-[#151311] cursor-pointer"
+                  className="text-[18px] text-[#6f6962] brand-link active:scale-90 transition-transform cursor-pointer"
                 >
                   −
                 </button>
@@ -185,51 +237,66 @@ export function ProductDetailClient({
                   type="button"
                   aria-label="Increase quantity"
                   onClick={() => setQty((q) => q + 1)}
-                  className="text-[18px] text-[#6f6962] hover:text-[#151311] cursor-pointer"
+                  className="text-[18px] text-[#6f6962] brand-link active:scale-90 transition-transform cursor-pointer"
                 >
                   +
                 </button>
               </div>
 
-              <button
+              <motion.button
                 type="button"
-                onClick={() => addToBag(product, selectedFinish, qty)}
-                className="flex-1 h-12 rounded-full bg-[#151311] text-white text-[15px] font-medium hover:opacity-85 transition-opacity cursor-pointer"
+                whileTap={reduceMotion ? undefined : { scale: 0.98 }}
+                onClick={handleAddToBag}
+                className="brand-button flex-1 h-12 rounded-full text-[15px] font-medium cursor-pointer"
               >
-                Add to bag
-              </button>
+                {addedFeedback ? "Added to bag ✓" : "Add to bag"}
+              </motion.button>
             </div>
 
             <button
               type="button"
               onClick={handleRequestQuote}
-              className="w-full h-12 rounded-full bg-[#eeeae5] text-[#151311] text-[15px] font-medium hover:bg-[#ece6de] transition-colors cursor-pointer"
+              className="brand-button-secondary w-full h-12 rounded-full bg-transparent text-[15px] font-medium cursor-pointer"
             >
               Request bespoke quote
             </button>
 
-            <button
+            <motion.button
               type="button"
+              whileTap={reduceMotion ? undefined : { scale: 0.96 }}
               onClick={() => toggleWishlist(product.slug)}
-              className="inline-flex items-center gap-2 text-[14px] text-[#151311] hover:opacity-70 pt-1 cursor-pointer"
+              className={`inline-flex items-center gap-2 text-[14px] brand-link pt-1 cursor-pointer ${
+                saved ? "font-medium text-[var(--color-brand-terracotta)]" : "text-[#151311]"
+              }`}
             >
-              <HeartIcon filled={saved} className="w-4 h-4" />
+              <motion.span
+                key={saved ? "saved" : "unsaved"}
+                initial={reduceMotion ? false : { scale: 0.8 }}
+                animate={{ scale: 1 }}
+                transition={SPRING_TACTILE}
+                className="inline-flex"
+              >
+                <HeartIcon
+                  filled={saved}
+                  className={`w-4 h-4 ${saved ? "text-[var(--color-brand-terracotta)]" : ""}`}
+                />
+              </motion.span>
               <span>{saved ? "Saved to wishlist" : "Save for later"}</span>
-            </button>
+            </motion.button>
           </div>
 
           {/* Guarantees */}
           <div className="space-y-3 border-t border-black/10 pt-5 text-[14px] text-[#6f6962]">
             <div className="flex items-center gap-3">
-              <ServiceGlyph type="bespoke" className="w-4 h-4 text-[#151311] shrink-0" />
+              <ServiceGlyph type="bespoke" className="w-4 h-4 text-[var(--color-brand-terracotta)] shrink-0" />
               <span>Custom materials, finishes, and dimensions tailored to your space</span>
             </div>
             <div className="flex items-center gap-3">
-              <ServiceGlyph type="sourcing" className="w-4 h-4 text-[#151311] shrink-0" />
+              <ServiceGlyph type="sourcing" className="w-4 h-4 text-[var(--color-brand-terracotta)] shrink-0" />
               <span>Curated global sourcing &amp; doorstep delivery across India</span>
             </div>
             <div className="flex items-center gap-3">
-              <ServiceGlyph type="turnkey" className="w-4 h-4 text-[#151311] shrink-0" />
+              <ServiceGlyph type="turnkey" className="w-4 h-4 text-[var(--color-brand-terracotta)] shrink-0" />
               <span>Turnkey coordination for residential, hotel &amp; commercial projects</span>
             </div>
           </div>
@@ -242,19 +309,44 @@ export function ProductDetailClient({
                 <div key={acc.title} className="py-4">
                   <button
                     type="button"
+                    aria-expanded={isOpen}
                     onClick={() => setOpenAcc(isOpen ? "" : acc.title)}
-                    className="flex w-full items-center justify-between text-left text-[15px] font-medium text-[#151311] cursor-pointer"
+                    className="flex w-full items-center justify-between text-left text-[15px] font-medium text-[#151311] brand-link cursor-pointer"
                   >
                     <span>{acc.title}</span>
-                    <span className="text-[18px] text-[#6f6962]">
+                    <span
+                      className={`text-[18px] transition-colors duration-200 ${
+                        isOpen ? "text-[var(--color-brand-terracotta)]" : "text-[#6f6962]"
+                      }`}
+                    >
                       {isOpen ? "−" : "+"}
                     </span>
                   </button>
-                  {isOpen && (
-                    <p className="mt-2.5 text-[14px] leading-[1.6] text-[#6f6962]">
-                      {acc.body}
-                    </p>
-                  )}
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={
+                          reduceMotion ? { opacity: 0 } : { opacity: 0, height: 0 }
+                        }
+                        animate={
+                          reduceMotion
+                            ? { opacity: 1 }
+                            : { opacity: 1, height: "auto" }
+                        }
+                        exit={
+                          reduceMotion
+                            ? { opacity: 0 }
+                            : { opacity: 0, height: 0 }
+                        }
+                        transition={{ duration: DURATION.fast, ease: EASE_OUT }}
+                        className="overflow-hidden"
+                      >
+                        <p className="mt-2.5 text-[14px] leading-[1.6] text-[#6f6962]">
+                          {acc.body}
+                        </p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
               );
             })}
@@ -263,7 +355,13 @@ export function ProductDetailClient({
       </div>
 
       {/* About this piece & Specification card */}
-      <div className="rounded-[24px] bg-[#f4f2ef] p-8 md:p-12 grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <motion.div
+        initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 16 }}
+        whileInView={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
+        viewport={VIEWPORT_ONCE}
+        transition={{ duration: reduceMotion ? 0.18 : 0.48, ease: EASE_OUT }}
+        className="rounded-[24px] bg-[#f4f2ef] p-8 md:p-12 grid grid-cols-1 lg:grid-cols-12 gap-10"
+      >
         <div className="lg:col-span-6 space-y-3">
           <p className="text-[13px] font-medium text-[#151311]">About this piece</p>
           <p className="text-[15px] leading-[1.7] text-[#6f6962]">{product.about}</p>
@@ -294,7 +392,7 @@ export function ProductDetailClient({
             </div>
           </dl>
         </div>
-      </div>
+      </motion.div>
 
       {/* Related Products */}
       <div className="space-y-7">
@@ -302,8 +400,20 @@ export function ProductDetailClient({
           You may also like
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-9">
-          {related.map((p) => (
-            <ProductCard key={p.slug} product={p} />
+          {related.map((p, idx) => (
+            <motion.div
+              key={p.slug}
+              initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 14 }}
+              whileInView={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
+              viewport={VIEWPORT_ONCE}
+              transition={{
+                duration: reduceMotion ? 0.16 : 0.42,
+                delay: reduceMotion ? 0 : idx * 0.05,
+                ease: EASE_OUT,
+              }}
+            >
+              <ProductCard product={p} />
+            </motion.div>
           ))}
         </div>
       </div>
@@ -311,14 +421,14 @@ export function ProductDetailClient({
       {/* Prev / Next navigation */}
       <div className="border-t border-black/10 pt-6 flex items-center justify-between text-[14px] text-[#151311]">
         {prevProduct ? (
-          <Link href={`/products/${prevProduct.slug}`} className="hover:opacity-70">
+          <Link href={`/products/${prevProduct.slug}`} className="brand-link">
             ‹ {prevProduct.name}
           </Link>
         ) : (
           <span />
         )}
         {nextProduct ? (
-          <Link href={`/products/${nextProduct.slug}`} className="hover:opacity-70">
+          <Link href={`/products/${nextProduct.slug}`} className="brand-link">
             {nextProduct.name} ›
           </Link>
         ) : (
