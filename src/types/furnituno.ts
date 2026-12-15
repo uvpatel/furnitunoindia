@@ -35,12 +35,19 @@ export interface ProductItem {
   freshPick?: boolean;
 }
 
+export type ProjectCategory = "Residential" | "Commercial" | "Studio" | "Custom";
+
 export interface ProjectItem {
   slug: string;
   title: string;
   location: string;
   scope: string;
   image: string;
+  category: ProjectCategory;
+  tagline: string;
+  materials?: string[];
+  deliverables?: string[];
+  timeline?: string;
   featuredOnHome?: boolean;
 }
 

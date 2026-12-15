@@ -235,7 +235,7 @@ export function SiteHeader({
           <Link
             href="/"
             aria-label="Furnituno Home"
-            className={`shrink-0 transition-opacity duration-200 hover:opacity-80 ${
+            className={`inline-flex shrink-0 items-center transition-opacity duration-200 hover:opacity-80 ${
               variant === "centered"
                 ? "col-start-2 row-start-1 justify-self-center"
                 : "col-start-1 row-start-1 justify-self-start"
@@ -244,10 +244,14 @@ export function SiteHeader({
             <Image
               src="/images/logo.png"
               alt="Furnituno Logo"
-              width={150}
-              height={30}
+              width={250}
+              height={20}
               priority
-              className="h-auto w-[150px]"
+              className={`block h-auto ${
+                variant === "centered"
+                  ? "w-[152px] sm:w-[190px] md:w-[204px] lg:w-[228px] xl:w-[250px]"
+                  : "w-[156px] sm:w-[190px] md:w-[200px] lg:w-[196px] xl:w-[220px]"
+              }`}
             />
           </Link>
 

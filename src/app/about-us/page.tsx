@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ABOUT_PARTNERS,
-  BLOG_ARTICLES,
   BRAND,
   HERO_ASSETS,
   TESTIMONIALS,
@@ -21,20 +20,17 @@ export const metadata: Metadata = {
 };
 
 export default function AboutUsPage() {
-  const latestPosts = BLOG_ARTICLES.slice(0, 6);
-
   return (
     <div className="bp-container py-12 md:py-16 space-y-20">
       {/* Top Hero Header */}
       <div className="space-y-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-          <div className="lg:col-span-7">
-            <p className="text-[13px] text-[#6f6962] mb-2">about Us</p>
-            <h1 className="font-display text-[40px] md:text-[52px] font-normal leading-[1.08] tracking-[-0.025em] text-[#151311]">
+        <div className="grid grid-cols-1 gap-y-8 lg:grid-cols-12 lg:gap-x-16 items-start">
+          <div className="lg:col-span-6">
+            <h1 className="font-display text-[clamp(2.5rem,4vw,3.75rem)] font-medium leading-[1.02] tracking-[-0.035em] text-[#151311] text-balance">
               Welcome to a World of Luxury
             </h1>
           </div>
-          <div className="lg:col-span-5 space-y-3 text-[15px] leading-[1.6] text-[#6f6962]">
+          <div className="max-w-[58ch] space-y-5 text-pretty text-[16px] leading-[1.7] text-[#6f6962] lg:col-span-6">
             <p>
               The story of Furnituno began with a vision to redefine how Indian homes experience luxury. Inspired by global design trends and driven by a passion for interiors, ID Harsh Kharadi embarked on a journey to bring world‑class furniture to Indian spaces. Rooted in Anand, Gujarat, this mission bridges international elegance with the rich tradition of Indian craftsmanship.
             </p>
@@ -222,42 +218,7 @@ export default function AboutUsPage() {
         </div>
       </div>
 
-      {/* Latest Posts */}
-      <div className="space-y-8">
-        <div className="flex items-end justify-between gap-4">
-          <h2 className="font-display text-[30px] md:text-[36px] font-normal text-[#151311]">
-            See Our Latest Posts
-          </h2>
-          <Link
-            href="/blog-page"
-            className="brand-button inline-flex h-10 items-center rounded-full px-5 text-[14px] font-medium"
-          >
-            View all
-          </Link>
-        </div>
 
-        <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {latestPosts.map((post) => (
-            <StaggerItem key={post.slug}>
-              <Link href={`/blog-page/${post.slug}`} className="group block">
-                <div className="overflow-hidden rounded-[16px] bg-[#f4f2ef] aspect-[4/3]">
-                  <img
-                    src={post.image}
-                    alt={post.title}
-                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-                  />
-                </div>
-                <p className="mt-3 text-[13px] text-[#6f6962]">
-                  {post.date} — {post.category}
-                </p>
-                <h3 className="mt-1 font-display text-[19px] font-normal leading-snug text-[#151311] brand-link-group">
-                  {post.title}
-                </h3>
-              </Link>
-            </StaggerItem>
-          ))}
-        </StaggerContainer>
-      </div>
 
     
     </div>

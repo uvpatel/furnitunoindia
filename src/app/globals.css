@@ -326,6 +326,27 @@
   outline: none;
 }
 
+/* Native modal dialog scroll containment & entrance */
+dialog.project-dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 24px);
+}
+
+dialog.project-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(21, 19, 17, 0.56);
+  backdrop-filter: blur(4px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-bento-card:hover .project-card-media {
+    transform: scale(1.045);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .bp-reveal {
     opacity: 1;

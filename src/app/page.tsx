@@ -20,6 +20,7 @@ import { FreshPicksCarousel } from "@/components/sites/furnituno/home/fresh-pick
 import { RoomHotspotsSection } from "@/components/sites/furnituno/home/room-hotspots";
 import { FaqAccordion } from "@/components/sites/furnituno/home/faq-accordion";
 import { SiteHeader } from "@/components/sites/furnituno/header";
+import Testimonial from "@/components/home/Testimonial";
 
 export default function HomePage() {
   const featuredProducts = PRODUCTS.filter((p) => p.featuredHome).slice(0, 8);
@@ -283,67 +284,7 @@ export default function HomePage() {
       </Reveal>
 
       {/* 8. Client Testimonials + Frequent Questions */}
-      <Reveal className="bp-container py-12 md:py-20 space-y-20">
-        <div>
-          <p className="text-[13px] text-[#6f6962] mb-1.5">Testimonials</p>
-          <h2 className="font-display text-[30px] md:text-[36px] font-normal tracking-[-0.02em] text-[#151311] mb-8">
-            What Clients Say About Us
-          </h2>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {TESTIMONIALS.map((t) => (
-              <div
-                key={t.author}
-                className="rounded-[20px] border border-black/10 bg-white p-7 md:p-8 flex flex-col justify-between gap-6"
-              >
-                <div className="space-y-5">
-                  <div className="flex items-center justify-between">
-                    <div className="w-10 h-10 rounded-[10px] bg-[#f4f2ef] flex items-center justify-center text-[var(--color-brand-terracotta)]">
-                      <QuoteIcon className="w-5 h-5" />
-                    </div>
-                    <div className="flex items-center gap-1 text-[var(--color-brand-terracotta)]">
-                      {Array.from({ length: 5 }).map((_, i) => (
-                        <StarIcon key={i} className="w-3.5 h-3.5" />
-                      ))}
-                    </div>
-                  </div>
-                  <p className="text-[16px] leading-[1.65] text-[#151311]">{t.quote}</p>
-                </div>
-
-                <div>
-                  <p className="text-[15px] font-medium text-[#151311]">{t.author}</p>
-                  <p className="text-[13px] text-[#6f6962]">{t.role}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Frequent Questions (S-08) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          <div className="lg:col-span-5 space-y-4">
-            <h2 className="font-display text-[30px] md:text-[36px] font-normal tracking-[-0.02em] text-[#151311]">
-              Frequent questions
-            </h2>
-            <p className="text-[15px] leading-[1.6] text-[#6f6962] max-w-[380px]">
-              Furnituno: Bringing the world&apos;s finest designs to your doorstep.
-            </p>
-            <div className="pt-2">
-              <Link
-                href="/contacts"
-                className="brand-button inline-flex h-11 items-center gap-2 rounded-full px-6 text-[14px] font-medium"
-              >
-                <span>Contact Us</span>
-                <ArrowUpRightIcon className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-          </div>
-
-          <div className="lg:col-span-7">
-            <FaqAccordion items={FAQS} />
-          </div>
-        </div>
-      </Reveal>
+      <Testimonial />
 
       {/* 9. Recent Works (Projects) */}
       <Reveal className="bp-container py-12 md:py-20">

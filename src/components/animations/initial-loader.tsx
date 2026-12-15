@@ -67,10 +67,10 @@ export function InitialLoader() {
             <Image
               src="/images/logo.png"
               alt="Furnituno"
-              width={168}
-              height={26}
+              width={184}
+              height={15}
               priority
-              className="h-auto w-[168px]"
+              className="block h-auto w-[184px]"
             />
 
             <div className="h-[2px] w-40 overflow-hidden rounded-full bg-[#f4f2ef]">
