@@ -26,7 +26,7 @@ export function CatalogBrowser({
 
   const filterChips = [
     { slug: "all", name: "All" },
-    ...CATEGORIES.slice(0, 10).map((c) => ({ slug: c.slug, name: c.name })),
+    ...CATEGORIES.map((c) => ({ slug: c.slug, name: c.name })),
   ];
 
   const filteredProducts = useMemo(() => {
@@ -71,7 +71,7 @@ export function CatalogBrowser({
                     <img
                       src={cat.image}
                       alt={cat.name}
-                      className="h-full w-full object-cover transition-transform duration-600 ease-out group-hover:scale-[1.04]"
+                      className="h-full w-full object-contain object-center p-5 transition-transform duration-600 ease-out group-hover:scale-[1.04]"
                     />
                   </div>
                   <div className="mt-3.5 space-y-1">
@@ -96,8 +96,9 @@ export function CatalogBrowser({
         </div>
       )}
 
-      {/* Filterable Product Catalog */}
-      {/* <div className="space-y-7">
+      {/* Filterable Product Catalog (shown on /shop or when searching/filtering /collections) */}
+      {!showCategoryGrid && (
+      <div className="space-y-7">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-t border-black/10 pt-10">
           <div className="flex flex-wrap items-center gap-2">
             {filterChips.map((chip) => {
@@ -181,7 +182,8 @@ export function CatalogBrowser({
             ))}
           </div>
         )}
-      </div> */}
+      </div>
+      )}
     </div>
   );
 }

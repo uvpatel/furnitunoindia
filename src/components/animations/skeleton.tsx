@@ -27,7 +27,7 @@ export function PageHeaderSkeleton() {
 export function ProductCardSkeleton() {
   return (
     <div className="flex flex-col">
-      <Skeleton className="aspect-square w-full rounded-[16px]" />
+      <Skeleton className="aspect-[4/5] w-full rounded-[16px]" />
       <div className="mt-3 space-y-2">
         <Skeleton className="h-4 w-3/4 rounded-full" />
         <Skeleton className="h-3.5 w-1/3 rounded-full" />

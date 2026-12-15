@@ -58,7 +58,11 @@ export function FreshPicksCarousel({ items }: { items: ProductItem[] }) {
               <img
                 src={item.hoverImage}
                 alt={item.name}
-                className="h-full w-full object-cover transition-transform duration-600 ease-out group-hover:scale-[1.04]"
+                className={`h-full w-full transition-transform duration-600 ease-out group-hover:scale-[1.04] ${
+                  item.hoverFit === "contain"
+                    ? "object-contain object-center p-5 sm:p-6"
+                    : "object-cover object-center"
+                }`}
               />
             </div>
             <div className="mt-3 flex items-baseline justify-between gap-2">

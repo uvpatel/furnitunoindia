@@ -270,7 +270,6 @@ export function RoomHotspotsSection() {
               <img
                 src={active.product.studioImage}
                 alt=""
-                loading="lazy"
                 decoding="async"
                 className="h-14 w-14 shrink-0 rounded-[10px] bg-white object-contain p-1.5"
               />

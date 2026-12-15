@@ -105,7 +105,11 @@ export function ProductDetailClient({
                 <img
                   src={slides[slideIdx]}
                   alt={`${product.name} view ${slideIdx + 1}`}
-                  className="h-full w-full object-contain p-6 sm:p-10"
+                  className={`h-full w-full ${
+                    product.galleryFits?.[slideIdx] === "cover"
+                      ? "object-cover object-center"
+                      : "object-contain object-center p-6 sm:p-10"
+                  }`}
                 />
               </motion.button>
             </AnimatePresence>
@@ -171,7 +175,11 @@ export function ProductDetailClient({
                 <img
                   src={src}
                   alt={`${product.name} thumbnail ${idx + 1}`}
-                  className="h-full w-full object-cover rounded-[8px]"
+                  className={`h-full w-full rounded-[8px] ${
+                    product.galleryFits?.[idx] === "cover"
+                      ? "object-cover object-center"
+                      : "object-contain object-center p-1"
+                  }`}
                 />
               </button>
             ))}
@@ -382,6 +390,14 @@ export function ProductDetailClient({
               <dt className="text-[#6f6962]">Category</dt>
               <dd className="col-span-2 text-[#151311] font-medium">{product.category}</dd>
             </div>
+            {product.dimensions && product.dimensions.length > 0 && (
+              <div className="py-3 grid grid-cols-3 gap-4">
+                <dt className="text-[#6f6962]">Dimensions</dt>
+                <dd className="col-span-2 text-[#151311] font-medium">
+                  {product.dimensions.join(" · ")}
+                </dd>
+              </div>
+            )}
             <div className="py-3 grid grid-cols-3 gap-4">
               <dt className="text-[#6f6962]">Customization</dt>
               <dd className="col-span-2 text-[#151311] font-medium">{product.customization}</dd>

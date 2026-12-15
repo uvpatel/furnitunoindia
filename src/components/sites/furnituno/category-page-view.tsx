@@ -32,7 +32,7 @@ export function CategoryPageView({ categorySlug }: { categorySlug: string }) {
         </p>
       </div>
 
-      <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-9">
+      <StaggerContainer immediate className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-9">
         {products.map((product) => (
           <StaggerItem key={product.slug}>
             <ProductCard product={product} />

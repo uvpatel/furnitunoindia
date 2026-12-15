@@ -3,12 +3,12 @@ import type {
   CategoryMeta,
   FaqItem,
   ProductItem,
-  ProductSwatch,
   ProjectItem,
   RoomHotspot,
   ServicePillar,
   TestimonialItem,
 } from "@/types/furnituno";
+import { COLLECTION_PRODUCTS } from "./furnituno-products";
 
 export const BRAND = {
   name: "FURNITUNO",
@@ -174,7 +174,7 @@ export const CATEGORIES: CategoryMeta[] = [
     description:
       "A perfect blend of style and comfort, our armchairs are designed to elevate any space with their luxurious aesthetics.",
     image: "/collections/Chassis-Black-Ash-Solid-Wood-Armchair-and-Orange-Fabric-Upholstery-1024x683.png",
-    group: "Lounge & Living",
+    group: "Tables & Chairs",
     featuredOnHome: true,
   },
   {
@@ -196,7 +196,7 @@ export const CATEGORIES: CategoryMeta[] = [
     description:
       "A perfect blend of style and function, our consoles add sophistication to any space with their timeless design.",
     image: "/collections/03-2-600x400.png",
-    group: "Tables & Chairs",
+    group: "Lounge & Living",
     featuredOnHome: true,
   },
   {
@@ -237,47 +237,50 @@ export const CATEGORIES: CategoryMeta[] = [
     description:
       "Blending timeless comfort with modern craftsmanship, our rocking chairs provide a soothing and stylish addition to any space.",
     image: "/collections/ロッキングチェア-1024x683.png",
-    group: "Lounge & Living",
+    group: "Tables & Chairs",
   },
   {
     slug: "recliners",
-    route: "/collections?category=recliners",
+    route: "/recliners",
     name: "Recliners",
     tagline: "Custom Comfort",
     description: "Tailored reclining seating crafted for residential lounges and private media rooms.",
     image: "/collections/1-600x400.png",
-    group: "More",
+    group: "Lounge & Living",
   },
   {
     slug: "book-shelves",
-    route: "/collections?category=book-shelves",
+    route: "/book-shelves",
     name: "Book Shelves",
     tagline: "Architectural Storage",
-    description: "Custom shelving systems in solid timber and fine veneers.",
+    description:
+      "From minimal open frames to grand closed cabinets, our bespoke bookshelves are crafted for elegance and organization.",
     image: "/collections/Legend_8-768x512.png",
-    group: "More",
+    group: "Lounge & Living",
   },
   {
     slug: "bar-chair",
-    route: "/collections?category=bar-chair",
+    route: "/bar-chair",
     name: "Bar Chair",
     tagline: "Hospitality & Counter",
-    description: "Sculpted bar and counter seating for residential kitchens and hospitality spaces.",
+    description:
+      "Elevate your kitchen island or bar area with stylish, ergonomic seating crafted for comfort and sophistication.",
     image: "/collections/Banqueta_pedrita_1-1024x683.png",
-    group: "More",
+    group: "Tables & Chairs",
   },
   {
     slug: "kids",
-    route: "/collections?category=kids",
+    route: "/kids",
     name: "Kids",
     tagline: "Thoughtful Youth Spaces",
-    description: "Made-to-order bedroom and study furniture tailored for younger spaces.",
+    description:
+      "From playful themes to practical storage beds, our kids’ beds are designed for sweet dreams and smart living.",
     image: "/collections/20.30.1408.00_1_6d516688-09af-448b-900a-e52ed379573c_1080x-600x540.png",
-    group: "More",
+    group: "Bedroom Furniture",
   },
   {
     slug: "sofa-cum-bed",
-    route: "/collections?category=sofa-cum-bed",
+    route: "/sofa-cum-bed",
     name: "Sofa Cum Bed",
     tagline: "Dual-Purpose Living",
     description: "Convertible lounge seating crafted for modern apartments and guest rooms.",
@@ -286,353 +289,33 @@ export const CATEGORIES: CategoryMeta[] = [
   },
   {
     slug: "bench",
-    route: "/collections?category=bench",
+    route: "/bench",
     name: "Bench",
     tagline: "Entry & Dining Seating",
-    description: "Upholstered and solid-wood benches tailored to your dimensions.",
+    description:
+      "Versatile and stylish, our benches add a touch of functionality and finesse to your bedroom or entryway.",
     image: "/collections/Navy_velvet-1024x683.png",
-    group: "Tables & Chairs",
+    group: "Bedroom Furniture",
   },
   {
     slug: "lamps",
-    route: "/collections?category=lamps",
+    route: "/lamps",
     name: "Lamps",
     tagline: "Ambient Lighting",
-    description: "Statement lighting curated for living, dining, and hospitality interiors.",
+    description:
+      "From minimalist silhouettes to grand statement pieces, our bespoke lamps are crafted to illuminate your space with elegance and warmth.",
     image: "/collections/RheaFloorLampBlackWhiteSquare_1570x-768x768.png",
-    group: "More",
+    group: "Bedroom Furniture",
   },
 ];
 
-const DEFAULT_SWATCHES: ProductSwatch[] = [
-  { name: "Ivory Bouclé", color: "#EFECE6" },
-  { name: "Warm Walnut", color: "#6E5038" },
-  { name: "Charcoal Weave", color: "#363330" },
-];
-
-type RawProductDef = [
-  name: string,
-  category: string,
-  categorySlug: string,
-  studio: string,
-  hover: string,
-  badge?: ProductItem["badge"],
-  featuredHome?: boolean,
-  freshPick?: boolean,
-  aboutOverride?: string,
-];
-
-function slugify(input: string): string {
-  return input
-    .toLowerCase()
-    .replace(/&/g, "and")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)/g, "");
-}
-
-const RAW_PRODUCTS: RawProductDef[] = [
-  // Sofa (from content.md 3.4)
-  ["The 57 Sofa", "Sofa", "sofa", IMG.sofaStudio, IMG.sofaHover, "Signature", true],
-  ["The Baker Sofa", "Sofa", "sofa", IMG.sofaStudio, IMG.catLiving, "Bespoke"],
-  ["Parka", "Sofa", "sofa", IMG.sofaStudio, IMG.sofaHover, "Imported", false, true],
-  ["Bamboo", "Sofa", "sofa", IMG.sofaStudio, IMG.catLiving],
-  ["Como", "Sofa", "sofa", IMG.sofaStudio, IMG.sofaHover],
-  ["Itineraire", "Sofa", "sofa", IMG.sofaStudio, IMG.catLiving],
-  ["Klem", "Sofa", "sofa", IMG.sofaStudio, IMG.sofaHover],
-  ["Allure", "Sofa", "sofa", IMG.sofaStudio, IMG.catLiving],
-  ["Allure Wood", "Sofa", "sofa", IMG.sofaStudio, IMG.sofaHover],
-  ["A-Propos", "Sofa", "sofa", IMG.sofaStudio, IMG.catLiving],
-  ["Aston Villa Figure", "Sofa", "sofa", IMG.sofaStudio, IMG.sofaHover],
-  ["Beliani Mariferd", "Sofa", "sofa", IMG.sofaStudio, IMG.catLiving],
-  ["Fly SC3", "Sofa", "sofa", IMG.sofaStudio, IMG.sofaHover],
-  ["Fox Xanax", "Sofa", "sofa", IMG.sofaStudio, IMG.catLiving],
-  ["Havana Kanape", "Sofa", "sofa", IMG.sofaStudio, IMG.sofaHover],
-  ["Orbis", "Sofa", "sofa", IMG.sofaStudio, IMG.catLiving],
-  ["Camaleonda", "Sofa", "sofa", IMG.sofaStudio, IMG.sofaHover, "Bespoke"],
-  ["Chester One", "Sofa", "sofa", IMG.sofaStudio, IMG.catLiving],
-  ["Alba Corner", "Sofa", "sofa", IMG.sofaStudio, IMG.sofaHover],
-  ["Elegant Corner", "Sofa", "sofa", IMG.sofaStudio, IMG.catLiving],
-  ["Play Corner", "Sofa", "sofa", IMG.sofaStudio, IMG.sofaHover],
-  ["Quatro", "Sofa", "sofa", IMG.sofaStudio, IMG.catLiving],
-  ["Natura", "Sofa", "sofa", IMG.sofaStudio, IMG.sofaHover],
-
-  // Armchairs (from content.md 3.7)
-  [
-    "Eden Rock",
-    "Armchairs",
-    "armchairs",
-    IMG.armchairStudio,
-    IMG.armchairHover,
-    "Signature",
-    true,
-    false,
-    "Featured vertical design of the Eden Rock collection — crafted to anchor living rooms, hospitality suites, and bespoke residential lounges.",
-  ],
-  ["Laguna", "Armchairs", "armchairs", IMG.armchairStudio, IMG.armchairHover, "Bespoke", false, true],
-  ["Walrus", "Armchairs", "armchairs", IMG.armchairStudio, IMG.catLiving],
-  ["Scarlett", "Armchairs", "armchairs", IMG.armchairStudio, IMG.armchairHover],
-  ["Leibal", "Armchairs", "armchairs", IMG.armchairStudio, IMG.catLiving],
-  ["Da La Espada", "Armchairs", "armchairs", IMG.armchairStudio, IMG.armchairHover],
-  ["Cradle", "Armchairs", "armchairs", IMG.armchairStudio, IMG.catLiving],
-  ["Chassis", "Armchairs", "armchairs", IMG.armchairStudio, IMG.armchairHover],
-  ["Clark", "Armchairs", "armchairs", IMG.armchairStudio, IMG.catLiving],
-  ["Jay Lounge", "Armchairs", "armchairs", IMG.armchairStudio, IMG.armchairHover],
-  ["Artemis", "Armchairs", "armchairs", IMG.armchairStudio, IMG.catLiving],
-  ["Bolster Profile Chair", "Armchairs", "armchairs", IMG.armchairStudio, IMG.armchairHover],
-  ["2019", "Armchairs", "armchairs", IMG.armchairStudio, IMG.catLiving],
-  ["ÅHUS B30", "Armchairs", "armchairs", IMG.armchairStudio, IMG.armchairHover],
-  ["Azores Armless Lounge", "Armchairs", "armchairs", IMG.armchairStudio, IMG.catLiving],
-  ["Baxter Greta Chair", "Armchairs", "armchairs", IMG.armchairStudio, IMG.armchairHover],
-  ["Boboli", "Armchairs", "armchairs", IMG.armchairStudio, IMG.catLiving],
-  ["Boborelax Lounge", "Armchairs", "armchairs", IMG.armchairStudio, IMG.armchairHover],
-  ["Bold Lounge Chair", "Armchairs", "armchairs", IMG.armchairStudio, IMG.catLiving],
-  ["Evelyn", "Armchairs", "armchairs", IMG.armchairStudio, IMG.armchairHover],
-  ["Five to Nine Daybed", "Armchairs", "armchairs", IMG.armchairStudio, IMG.catLiving],
-  ["Fort Lounge Chair", "Armchairs", "armchairs", IMG.armchairStudio, IMG.armchairHover],
-  ["Harrison", "Armchairs", "armchairs", IMG.armchairStudio, IMG.catLiving],
-  ["Hubba", "Armchairs", "armchairs", IMG.armchairStudio, IMG.armchairHover],
-  ["Jade Senior", "Armchairs", "armchairs", IMG.armchairStudio, IMG.catLiving],
-  ["Joy", "Armchairs", "armchairs", IMG.armchairStudio, IMG.armchairHover],
-  ["Litho Slipper", "Armchairs", "armchairs", IMG.armchairStudio, IMG.catLiving],
-  ["Little Petra High", "Armchairs", "armchairs", IMG.armchairStudio, IMG.armchairHover],
-  ["Lucky", "Armchairs", "armchairs", IMG.armchairStudio, IMG.catLiving],
-  ["Mela Lounge", "Armchairs", "armchairs", IMG.armchairStudio, IMG.armchairHover],
-  ["MonoSlipper", "Armchairs", "armchairs", IMG.armchairStudio, IMG.catLiving],
-  ["Nora", "Armchairs", "armchairs", IMG.armchairStudio, IMG.armchairHover],
-  ["Octane", "Armchairs", "armchairs", IMG.armchairStudio, IMG.catLiving],
-  ["Obris", "Armchairs", "armchairs", IMG.armchairStudio, IMG.armchairHover],
-  ["ORR", "Armchairs", "armchairs", IMG.armchairStudio, IMG.catLiving],
-  ["Oze Daybed", "Armchairs", "armchairs", IMG.armchairStudio, IMG.armchairHover],
-  ["Suzenne Lounge Chair", "Armchairs", "armchairs", IMG.armchairStudio, IMG.catLiving],
-  ["Times Lounge", "Armchairs", "armchairs", IMG.armchairStudio, IMG.armchairHover],
-  ["Vanno Line", "Armchairs", "armchairs", IMG.armchairStudio, IMG.catLiving],
-  ["Whisky Chair", "Armchairs", "armchairs", IMG.armchairStudio, IMG.armchairHover],
-  ["Archibald Gran Comfort Ottoman", "Armchairs", "armchairs", IMG.armchairStudio, IMG.catLiving],
-  ["Ginger Ale", "Armchairs", "armchairs", IMG.armchairStudio, IMG.armchairHover],
-  ["Oxford", "Armchairs", "armchairs", IMG.armchairStudio, IMG.catLiving],
-  ["Kome chair", "Armchairs", "armchairs", IMG.armchairStudio, IMG.armchairHover],
-  ["Quatro chair", "Armchairs", "armchairs", IMG.armchairStudio, IMG.catLiving],
-  ["ERA", "Armchairs", "armchairs", IMG.armchairStudio, IMG.armchairHover],
-
-  // Dining (from content.md 3.5)
-  ["Tami", "Dining", "dining", IMG.diningStudio, IMG.diningHover, "Signature", true],
-  ["Litho", "Dining", "dining", IMG.diningStudio, IMG.catDining, "Imported", false, true],
-  ["Nin", "Dining", "dining", IMG.diningStudio, IMG.diningHover],
-  ["Pearl", "Dining", "dining", IMG.diningStudio, IMG.catDining],
-  ["Romanso", "Dining", "dining", IMG.diningStudio, IMG.diningHover],
-  ["Asymmetric", "Dining", "dining", IMG.diningStudio, IMG.catDining],
-  ["Grid Coffee Table", "Dining", "dining", IMG.diningStudio, IMG.diningHover],
-  ["Lakri", "Dining", "dining", IMG.diningStudio, IMG.catDining],
-  ["Mesa Dua", "Dining", "dining", IMG.diningStudio, IMG.diningHover],
-  ["Mewoma", "Dining", "dining", IMG.diningStudio, IMG.catDining],
-  ["Nabucco", "Dining", "dining", IMG.diningStudio, IMG.diningHover],
-  ["Pivot", "Dining", "dining", IMG.diningStudio, IMG.catDining],
-  ["Bolero Ravel", "Dining", "dining", IMG.diningStudio, IMG.diningHover],
-  ["Gordon", "Dining", "dining", IMG.diningStudio, IMG.catDining],
-  ["Jane", "Dining", "dining", IMG.diningStudio, IMG.diningHover],
-  ["Jobs Meeting Table", "Dining", "dining", IMG.diningStudio, IMG.catDining],
-  ["Kirk", "Dining", "dining", IMG.diningStudio, IMG.diningHover],
-
-  // Chairs (from content.md 3.6)
-  ["Ray", "Chairs", "chairs", IMG.chairStudio, IMG.chairHover, "Bespoke", true],
-  ["Collinet", "Chairs", "chairs", IMG.chairStudio, IMG.chairHover, "Imported", false, true],
-  ["Elanta", "Chairs", "chairs", IMG.chairStudio, IMG.catDining],
-  ["Berlin", "Chairs", "chairs", IMG.chairStudio, IMG.chairHover],
-  ["Circle", "Chairs", "chairs", IMG.chairStudio, IMG.catDining],
-  ["Arches", "Chairs", "chairs", IMG.chairStudio, IMG.chairHover],
-  ["46 Chair", "Chairs", "chairs", IMG.chairStudio, IMG.catDining],
-  ["Stig", "Chairs", "chairs", IMG.chairStudio, IMG.chairHover],
-  ["Artisan Lounge", "Chairs", "chairs", IMG.chairStudio, IMG.catDining],
-  ["Fin", "Chairs", "chairs", IMG.chairStudio, IMG.chairHover],
-  ["Nila", "Chairs", "chairs", IMG.chairStudio, IMG.catDining],
-  ["Tesa", "Chairs", "chairs", IMG.chairStudio, IMG.chairHover],
-  ["Artisan Ging", "Chairs", "chairs", IMG.chairStudio, IMG.catDining],
-  ["Isadora", "Chairs", "chairs", IMG.chairStudio, IMG.chairHover],
-  ["Molly", "Chairs", "chairs", IMG.chairStudio, IMG.catDining],
-  ["Petra", "Chairs", "chairs", IMG.chairStudio, IMG.chairHover],
-
-  // Rocking Chairs (from content.md 3.8)
-  ["Khali", "Rocking Chairs", "rocking-chairs", IMG.stoolStudio, IMG.stoolHover, "Bespoke"],
-  ["Moebius", "Rocking Chairs", "rocking-chairs", IMG.stoolStudio, IMG.catLiving],
-  ["Martha", "Rocking Chairs", "rocking-chairs", IMG.stoolStudio, IMG.stoolHover],
-
-  // Coffee Tables (from content.md 3.9)
-  ["Track", "Coffee Tables", "coffee-tables", IMG.sculptedTableStudio, IMG.sculptedTableHover, "Signature", true],
-  ["Ore", "Coffee Tables", "coffee-tables", IMG.sideTableStudio, IMG.sideTableHover, "Custom", false, true],
-  ["Quintet", "Coffee Tables", "coffee-tables", IMG.sculptedTableStudio, IMG.sculptedTableHover],
-  ["Forte", "Coffee Tables", "coffee-tables", IMG.sideTableStudio, IMG.sideTableHover],
-  ["Melody", "Coffee Tables", "coffee-tables", IMG.sculptedTableStudio, IMG.sculptedTableHover],
-  ["Sinya", "Coffee Tables", "coffee-tables", IMG.sideTableStudio, IMG.sideTableHover],
-  ["Palette", "Coffee Tables", "coffee-tables", IMG.sculptedTableStudio, IMG.sculptedTableHover],
-  ["Nicola", "Coffee Tables", "coffee-tables", IMG.sideTableStudio, IMG.sideTableHover],
-  ["Nenuphar", "Coffee Tables", "coffee-tables", IMG.sculptedTableStudio, IMG.sculptedTableHover],
-  ["Povison", "Coffee Tables", "coffee-tables", IMG.sideTableStudio, IMG.sideTableHover],
-  ["Ritz", "Coffee Tables", "coffee-tables", IMG.sculptedTableStudio, IMG.sculptedTableHover],
-  ["PARIS PANAME", "Coffee Tables", "coffee-tables", IMG.sideTableStudio, IMG.sideTableHover],
-  ["Strophe", "Coffee Tables", "coffee-tables", IMG.sculptedTableStudio, IMG.sculptedTableHover],
-  ["ORA", "Coffee Tables", "coffee-tables", IMG.sideTableStudio, IMG.sideTableHover],
-  ["IBO", "Coffee Tables", "coffee-tables", IMG.sculptedTableStudio, IMG.sculptedTableHover],
-  ["Marlon", "Coffee Tables", "coffee-tables", IMG.sideTableStudio, IMG.sideTableHover],
-  ["Duo Low", "Coffee Tables", "coffee-tables", IMG.sculptedTableStudio, IMG.sculptedTableHover],
-  ["Bottle", "Coffee Tables", "coffee-tables", IMG.sideTableStudio, IMG.sideTableHover],
-  ["Mokka", "Coffee Tables", "coffee-tables", IMG.sculptedTableStudio, IMG.sculptedTableHover],
-  ["Astral", "Coffee Tables", "coffee-tables", IMG.sideTableStudio, IMG.sideTableHover],
-  ["Torino", "Coffee Tables", "coffee-tables", IMG.sculptedTableStudio, IMG.sculptedTableHover],
-
-  // Beds (from content.md 3.10)
-  ["Nara", "Beds", "beds", IMG.bedStudio, IMG.bedHover, "Signature", true],
-  ["Dallas", "Beds", "beds", IMG.bedStudio, IMG.catBedroom, "Bespoke", false, true],
-  ["Sophie", "Beds", "beds", IMG.bedStudio, IMG.bedHover],
-  ["Carlton", "Beds", "beds", IMG.bedStudio, IMG.catBedroom],
-  ["Suite", "Beds", "beds", IMG.bedStudio, IMG.bedHover],
-  ["Leonardo", "Beds", "beds", IMG.bedStudio, IMG.catBedroom],
-  ["Bubble", "Beds", "beds", IMG.bedStudio, IMG.bedHover],
-  ["Grand Hotel", "Beds", "beds", IMG.bedStudio, IMG.catBedroom],
-  ["Aurore", "Beds", "beds", IMG.bedStudio, IMG.bedHover],
-  ["Baxter Couch", "Beds", "beds", IMG.bedStudio, IMG.catBedroom],
-  ["Baxter So Soft", "Beds", "beds", IMG.bedStudio, IMG.bedHover],
-  ["Blissfully Ever After", "Beds", "beds", IMG.bedStudio, IMG.catBedroom],
-  ["Grand Nepoleon", "Beds", "beds", IMG.bedStudio, IMG.bedHover],
-  ["Lola Darling", "Beds", "beds", IMG.bedStudio, IMG.catBedroom],
-  ["Marty", "Beds", "beds", IMG.bedStudio, IMG.bedHover],
-  ["Milky Way", "Beds", "beds", IMG.bedStudio, IMG.catBedroom],
-  ["PARESSE", "Beds", "beds", IMG.bedStudio, IMG.bedHover],
-  ["Tender", "Beds", "beds", IMG.bedStudio, IMG.catBedroom],
-  ["Walnut Grove", "Beds", "beds", IMG.bedStudio, IMG.bedHover],
-  ["Archibald", "Beds", "beds", IMG.bedStudio, IMG.catBedroom],
-  ["Barlow", "Beds", "beds", IMG.bedStudio, IMG.bedHover],
-  ["Volare", "Beds", "beds", IMG.bedStudio, IMG.catBedroom],
-  ["Volare Due", "Beds", "beds", IMG.bedStudio, IMG.bedHover],
-  ["Mamy Blue", "Beds", "beds", IMG.bedStudio, IMG.catBedroom],
-  ["Capella", "Beds", "beds", IMG.bedStudio, IMG.bedHover],
-  ["Bretagne", "Beds", "beds", IMG.bedStudio, IMG.catBedroom],
-  ["Scott", "Beds", "beds", IMG.bedStudio, IMG.bedHover],
-  ["Ziggy Baldacchino", "Beds", "beds", IMG.bedStudio, IMG.catBedroom],
-  ["Resim", "Beds", "beds", IMG.bedStudio, IMG.bedHover],
-  ["Neo Grande", "Beds", "beds", IMG.bedStudio, IMG.catBedroom],
-  ["Live Edge", "Beds", "beds", IMG.bedStudio, IMG.bedHover],
-  ["Meridian Sanctuary", "Beds", "beds", IMG.bedStudio, IMG.catBedroom],
-
-  // Consoles (from content.md 3.11)
-  ["Arya", "Consoles", "consoles", IMG.consoleStudio, IMG.consoleHover, "Signature", true],
-  ["Merto", "Consoles", "consoles", IMG.cabinetStudio, IMG.cabinetHover, "Custom", false, true],
-  ["Speed Up", "Consoles", "consoles", IMG.consoleStudio, IMG.consoleHover],
-  ["Palis", "Consoles", "consoles", IMG.cabinetStudio, IMG.cabinetHover],
-  ["Bermuda", "Consoles", "consoles", IMG.consoleStudio, IMG.consoleHover],
-  ["Holly", "Consoles", "consoles", IMG.cabinetStudio, IMG.cabinetHover],
-  ["Komoda", "Consoles", "consoles", IMG.consoleStudio, IMG.consoleHover],
-  ["Lester", "Consoles", "consoles", IMG.cabinetStudio, IMG.cabinetHover],
-  ["Chubby", "Consoles", "consoles", IMG.consoleStudio, IMG.consoleHover],
-  ["Shark", "Consoles", "consoles", IMG.cabinetStudio, IMG.cabinetHover],
-  ["MCQueen Low Chest", "Consoles", "consoles", IMG.consoleStudio, IMG.consoleHover],
-  ["Sideboard", "Consoles", "consoles", IMG.cabinetStudio, IMG.cabinetHover],
-  ["Wooden Cabinet", "Consoles", "consoles", IMG.consoleStudio, IMG.consoleHover],
-  ["Trilogy Buffet", "Consoles", "consoles", IMG.cabinetStudio, IMG.cabinetHover],
-  ["Cube Desk", "Consoles", "consoles", IMG.consoleStudio, IMG.consoleHover],
-  ["Fidelio", "Consoles", "consoles", IMG.cabinetStudio, IMG.cabinetHover],
-  ["Fidelio Low", "Consoles", "consoles", IMG.consoleStudio, IMG.consoleHover],
-  ["Trust Regular Desk", "Consoles", "consoles", IMG.cabinetStudio, IMG.cabinetHover],
-  ["Trust Small Desk", "Consoles", "consoles", IMG.consoleStudio, IMG.consoleHover],
-
-  // Loungers (from content.md 3.12)
-  ["Rico Divan", "Loungers", "loungers", IMG.nightstandStudio, IMG.nightstandHover, "Bespoke", true],
-  ["Reece", "Loungers", "loungers", IMG.sofaStudio, IMG.sofaHover],
-  ["Grid", "Loungers", "loungers", IMG.nightstandStudio, IMG.nightstandHover],
-  ["Bon Ton", "Loungers", "loungers", IMG.sofaStudio, IMG.sofaHover],
-  ["Lilypad", "Loungers", "loungers", IMG.nightstandStudio, IMG.nightstandHover],
-  ["Torres", "Loungers", "loungers", IMG.sofaStudio, IMG.sofaHover],
-  ["Epoq", "Loungers", "loungers", IMG.nightstandStudio, IMG.nightstandHover],
-  ["Lepli", "Loungers", "loungers", IMG.sofaStudio, IMG.sofaHover],
-  ["Brera", "Loungers", "loungers", IMG.nightstandStudio, IMG.nightstandHover],
-  ["Boborelax", "Loungers", "loungers", IMG.sofaStudio, IMG.sofaHover],
-  ["Dormeuse", "Loungers", "loungers", IMG.nightstandStudio, IMG.nightstandHover],
-  ["Fabric Chaise", "Loungers", "loungers", IMG.sofaStudio, IMG.sofaHover],
-  ["Adley Pouf", "Loungers", "loungers", IMG.poufStudio, IMG.poufHover],
-  ["Bay Lounge Foster", "Loungers", "loungers", IMG.sofaStudio, IMG.sofaHover],
-
-  // Puffy (from content.md 3.13)
-  ["Smurf", "Ottoman & Puffy", "puffy", IMG.poufStudio, IMG.poufHover, "Custom", false, true],
-  ["Duo Bench", "Ottoman & Puffy", "puffy", IMG.poufStudio, IMG.poufHover],
-  ["Alfa Makeup", "Ottoman & Puffy", "puffy", IMG.poufStudio, IMG.poufHover],
-  ["Fox lagom", "Ottoman & Puffy", "puffy", IMG.poufStudio, IMG.poufHover],
-  ["Ruru", "Ottoman & Puffy", "puffy", IMG.poufStudio, IMG.poufHover],
-  ["T&T", "Ottoman & Puffy", "puffy", IMG.poufStudio, IMG.poufHover],
-  ["Gaof", "Ottoman & Puffy", "puffy", IMG.poufStudio, IMG.poufHover],
-  ["Adriana Hoyos", "Ottoman & Puffy", "puffy", IMG.poufStudio, IMG.poufHover],
-  ["Delfin", "Ottoman & Puffy", "puffy", IMG.poufStudio, IMG.poufHover],
-  ["Mio", "Ottoman & Puffy", "puffy", IMG.poufStudio, IMG.poufHover],
-  ["Steve", "Ottoman & Puffy", "puffy", IMG.poufStudio, IMG.poufHover],
-  ["Tenere", "Ottoman & Puffy", "puffy", IMG.poufStudio, IMG.poufHover],
-  ["Adley", "Ottoman & Puffy", "puffy", IMG.poufStudio, IMG.poufHover],
-  ["Wam", "Ottoman & Puffy", "puffy", IMG.poufStudio, IMG.poufHover],
-  ["Rollins", "Ottoman & Puffy", "puffy", IMG.poufStudio, IMG.poufHover],
-  ["Squash", "Ottoman & Puffy", "puffy", IMG.poufStudio, IMG.poufHover],
-
-  // Additional menu categories from content.md
-  ["Lamps Collection", "Lamps", "lamps", IMG.pendantStudio, IMG.pendantHover, "Imported"],
-  ["Atelier Book Shelf", "Book Shelves", "book-shelves", IMG.shelfStudio, IMG.shelfHover, "Bespoke"],
-  ["Studio Bar Chair", "Bar Chair", "bar-chair", IMG.stoolStudio, IMG.stoolHover, "Custom"],
-  ["Curated Decor Accents", "Decor", "decor", IMG.vaseStudio, IMG.vaseHover],
-];
-
-const CATEGORY_DESCRIPTIONS: Record<string, string> = {
-  sofa: "From sleek straight designs to spacious modular arrangements, our bespoke sofas are crafted for luxury and comfort.",
-  dining: "Elevate your dining experience with our exquisite tables, blending timeless craftsmanship with modern elegance.",
-  chairs: "Designed for comfort, our dining chairs perfectly complement any table, offering a refined touch to your dining experience.",
-  armchairs: "A perfect blend of style and comfort, our armchairs are designed to elevate any space with their luxurious aesthetics.",
-  "rocking-chairs": "Blending timeless comfort with modern craftsmanship, our rocking chairs provide a soothing and stylish addition to any space.",
-  "coffee-tables": "Designed to be the centerpiece of any living space, our coffee tables combine elegance and functionality.",
-  beds: "Experience luxury and comfort with our bespoke beds, crafted for restful sleep and elegant aesthetics.",
-  consoles: "A perfect blend of style and function, our consoles add sophistication to any space with their timeless design.",
-  loungers: "Unwind in style with our bespoke loungers, designed for ultimate relaxation and timeless elegance.",
-  puffy: "Soft, stylish, and versatile—our puffy seating adds a touch of elegance while offering comfort for any space.",
-};
-
-const usedSlugs = new Set<string>();
-export const PRODUCTS: ProductItem[] = RAW_PRODUCTS.map(
-  ([name, category, categorySlug, studio, hover, badge, featuredHome, freshPick, aboutOverride]) => {
-    let slug = slugify(name);
-    if (usedSlugs.has(slug)) {
-      slug = `${slug}-${categorySlug}`;
-    }
-    usedSlugs.add(slug);
-    const shortDesc =
-      CATEGORY_DESCRIPTIONS[categorySlug] ??
-      "Crafted to order with customizable materials, finishes, and dimensions for residential and hospitality interiors.";
-
-    return {
-      slug,
-      name,
-      category,
-      categorySlug,
-      badge,
-      shortDescription: shortDesc,
-      about:
-        aboutOverride ??
-        `${name} is part of Furnituno’s curated ${category} collection, combining Indian artisanal craftsmanship with global design sensibilities. Dimensions, materials, and finishes can be customized to suit residential homes, hotels, and commercial spaces.`,
-      materials:
-        "Customizable timber frames, artisanal veneers, natural upholstery fabrics, and curated international finishes selected to your project specification.",
-      craftsmanship:
-        "Built on the legacy of Maruti Furniture (established 1981) and Furnituno’s Anand studio, combining precision joinery with hand-finished detailing.",
-      sourcing:
-        "Available as Indian-made bespoke furniture or factory-direct international sourcing from trusted partners in Italy, Turkey, Bali, Vietnam, and China.",
-      origin: "Anand, Gujarat & Global Partner Workshops",
-      customization: "Custom dimensions, materials & finishes available",
-      studioImage: studio,
-      hoverImage: hover,
-      gallery: [studio, hover, HERO_ASSETS.atelierLeft, HERO_ASSETS.atelierRight],
-      swatches: DEFAULT_SWATCHES,
-      featuredHome,
-      freshPick,
-    };
-  }
-);
+export const PRODUCTS: ProductItem[] = COLLECTION_PRODUCTS;
 
 export const ROOM_HOTSPOTS: RoomHotspot[] = [
   {
     id: "hs-lamps",
-    productSlug: "lamps-collection",
-    title: "Lamps Collection",
+    productSlug: "rhea-floor-lamp",
+    title: "Rhea Floor Lamp",
     category: "Lamps",
     xPct: 22,
     yPct: 33,
@@ -640,9 +323,9 @@ export const ROOM_HOTSPOTS: RoomHotspot[] = [
   },
   {
     id: "hs-decor",
-    productSlug: "curated-decor-accents",
-    title: "Curated Decor Accents",
-    category: "Decor",
+    productSlug: "celta",
+    title: "Celta",
+    category: "Book Shelves",
     xPct: 44,
     yPct: 33,
     cardPosition: "below",

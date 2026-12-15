@@ -26,24 +26,42 @@ export function ProductCard({
     window.setTimeout(() => setAddedFlash(false), 1200);
   };
 
+  const studioFitClass =
+    product.studioFit === "cover"
+      ? "object-cover object-center"
+      : "object-contain object-center p-5 sm:p-6";
+  const hoverFitClass =
+    product.hoverFit === "cover"
+      ? "object-cover object-center"
+      : "object-contain object-center p-5 sm:p-6";
+  const hasDistinctHover = Boolean(product.hoverImage && product.hoverImage !== product.studioImage);
+
   return (
-    <div className="group flex flex-col">
-      <div className="relative aspect-square w-full overflow-hidden rounded-[16px] bg-[#f4f2ef] transition-shadow duration-300 group-hover:shadow-[0_12px_28px_rgba(21,19,17,0.06)]">
+    <div className="group flex h-full flex-col">
+      <div className="relative aspect-[4/5] w-full shrink-0 overflow-hidden rounded-[16px] bg-[#f4f2ef] transition-shadow duration-300 group-hover:shadow-[0_12px_28px_rgba(21,19,17,0.06)]">
         <Link
           href={`/products/${product.slug}`}
-          className="block w-full h-full relative"
+          className="relative flex h-full w-full items-center justify-center"
           aria-label={product.name}
         >
           <img
             src={product.studioImage}
             alt={product.name}
-            className="h-full w-full object-contain p-4 transition-[opacity,transform] duration-500 ease-out group-hover:scale-[1.04] group-hover:opacity-0"
+            loading="lazy"
+            decoding="async"
+            className={`h-full w-full ${studioFitClass} transition-[opacity,transform] duration-500 ease-out group-hover:scale-[1.04] ${
+              hasDistinctHover ? "group-hover:opacity-0" : ""
+            }`}
           />
-          <img
-            src={product.hoverImage}
-            alt={`${product.name} in interior`}
-            className="absolute inset-0 h-full w-full object-cover opacity-0 transition-[opacity,transform] duration-500 ease-out group-hover:scale-[1.04] group-hover:opacity-100"
-          />
+          {hasDistinctHover && (
+            <img
+              src={product.hoverImage}
+              alt={`${product.name} alternate view`}
+              loading="lazy"
+              decoding="async"
+              className={`absolute inset-0 h-full w-full ${hoverFitClass} opacity-0 transition-[opacity,transform] duration-500 ease-out group-hover:scale-[1.04] group-hover:opacity-100`}
+            />
+          )}
         </Link>
 
         {/* Top-left badge */}
@@ -96,13 +114,13 @@ export function ProductCard({
       </div>
 
       {/* Text meta below */}
-      <Link href={`/products/${product.slug}`} className="mt-3 block space-y-0.5">
+      <Link href={`/products/${product.slug}`} className="mt-3 flex flex-1 flex-col justify-between gap-1">
         <div className="flex items-baseline justify-between gap-2">
-          <h3 className="font-heading text-[15px] font-medium text-[#151311] leading-snug brand-link-group">
+          <h3 className="font-heading text-[15px] font-medium text-[#151311] leading-snug line-clamp-2 brand-link-group">
             {product.name}
           </h3>
         </div>
-        <p className="font-label text-[13px] text-[#6f6962] brand-link-group">{product.category}</p>
+        <p className="font-label mt-auto text-[13px] text-[#6f6962] brand-link-group">{product.category}</p>
       </Link>
     </div>
   );

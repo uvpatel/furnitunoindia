@@ -262,11 +262,11 @@ export default function HomePage() {
                 href={cat.route}
                 className="group overflow-hidden rounded-[20px] bg-[#f4f2ef] p-3 flex flex-col"
               >
-                <div className="relative overflow-hidden rounded-[14px] aspect-[4/3]">
+                <div className="relative overflow-hidden rounded-[14px] bg-white aspect-[4/3]">
                   <img
                     src={cat.image}
                     alt={cat.name}
-                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                    className="h-full w-full object-contain object-center p-4 transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                   />
                   <span className="absolute top-3 right-3 w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#151311] shadow-sm transition-all duration-250 group-hover:scale-105 group-hover:text-[var(--color-brand-sage)]">
                     <ArrowUpRightIcon className="w-4 h-4" />

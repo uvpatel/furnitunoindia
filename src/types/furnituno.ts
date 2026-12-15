@@ -14,7 +14,10 @@ export interface ProductSwatch {
   color: string;
 }
 
+export type ImageFitMode = "contain" | "cover";
+
 export interface ProductItem {
+  id: string;
   slug: string;
   name: string;
   category: string;
@@ -27,9 +30,16 @@ export interface ProductItem {
   sourcing: string;
   origin: string;
   customization: string;
+  dimensions?: string[];
+  image: string;
+  images: string[];
+  sourceUrl: string;
   studioImage: string;
   hoverImage: string;
+  studioFit: ImageFitMode;
+  hoverFit: ImageFitMode;
   gallery: string[];
+  galleryFits: ImageFitMode[];
   swatches: ProductSwatch[];
   featuredHome?: boolean;
   freshPick?: boolean;

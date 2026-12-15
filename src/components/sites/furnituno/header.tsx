@@ -205,10 +205,13 @@ export function SiteHeader({
   };
 
   const activeNavClass =
-    "font-medium text-[var(--color-brand-terracotta)]";
+    "text-[var(--color-brand-terracotta)]";
 
   const inactiveNavClass =
     "text-[var(--color-text-primary)]";
+
+  const navLinkBaseClass =
+    "inline-flex min-h-11 items-center justify-center whitespace-nowrap px-2 xl:px-4 text-[14px] leading-none no-underline transition-colors duration-150 hover:text-[var(--color-brand-terracotta)] focus-visible:text-[var(--color-brand-terracotta)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-terracotta)]";
 
   const headerGridClass =
     variant === "centered"
@@ -259,7 +262,7 @@ export function SiteHeader({
           <nav
             aria-label="Main navigation"
             onMouseLeave={() => setMegaOpen(false)}
-            className={`hidden items-center justify-center gap-7 lg:flex ${
+            className={`hidden items-center justify-center gap-2 lg:flex ${
               variant === "centered"
                 ? "col-span-3 col-start-1 row-start-2"
                 : "col-start-2 row-start-1"
@@ -290,28 +293,14 @@ export function SiteHeader({
                   >
                     <Link
                       href={item.href}
+                      aria-current={active ? "page" : undefined}
                       aria-haspopup="true"
                       aria-expanded={megaOpen}
-                      className={`relative whitespace-nowrap py-1 text-[14px] leading-none no-underline transition-colors ${
+                      className={`${navLinkBaseClass} ${
                         active ? activeNavClass : inactiveNavClass
                       }`}
                     >
                       {item.label}
-
-                      {active && (
-                        <motion.span
-                          layoutId={
-                            reduceMotion
-                              ? undefined
-                              : "header-active-nav"
-                          }
-                          transition={{
-                            duration: DURATION.fast,
-                            ease: EASE_OUT,
-                          }}
-                          className="absolute -bottom-1 left-0 right-0 h-[2px] rounded-full bg-[var(--color-brand-terracotta)]"
-                        />
-                      )}
                     </Link>
 
                     {/* Collections Mega Menu */}
@@ -385,26 +374,12 @@ export function SiteHeader({
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`relative whitespace-nowrap py-1 text-[14px] leading-none no-underline transition-colors ${
+                  aria-current={active ? "page" : undefined}
+                  className={`${navLinkBaseClass} ${
                     active ? activeNavClass : inactiveNavClass
                   }`}
                 >
                   {item.label}
-
-                  {active && (
-                    <motion.span
-                      layoutId={
-                        reduceMotion
-                          ? undefined
-                          : "header-active-nav"
-                      }
-                      transition={{
-                        duration: DURATION.fast,
-                        ease: EASE_OUT,
-                      }}
-                      className="absolute -bottom-1 left-0 right-0 h-[2px] rounded-full bg-[var(--color-brand-terracotta)]"
-                    />
-                  )}
                 </Link>
               );
             })}
@@ -489,7 +464,11 @@ export function SiteHeader({
                               alt={product.name}
                               width={44}
                               height={44}
-                              className="h-11 w-11 shrink-0 rounded-lg bg-[#f4f2ef] object-cover"
+                              className={`h-11 w-11 shrink-0 rounded-lg bg-[#f4f2ef] ${
+                                product.studioFit === "cover"
+                                  ? "object-cover"
+                                  : "object-contain p-1"
+                              }`}
                             />
 
                             <div className="min-w-0">
