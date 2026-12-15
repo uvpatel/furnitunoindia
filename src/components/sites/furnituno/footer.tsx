@@ -96,7 +96,7 @@ export function SiteFooter() {
             </div>
 
             {/* Right 3 Columns */}
-            <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8 lg:pl-12">
+            <div className="lg:col-span-7 grid grid-cols-2 gap-8 lg:pl-12">
               <div className="space-y-3.5">
                 <p className="text-[14px] font-medium text-white">Collections</p>
                 <ul className="space-y-2.5 text-[14px] text-white/66">
@@ -164,36 +164,6 @@ export function SiteFooter() {
                 </ul>
               </div>
 
-              <div className="space-y-3.5">
-                <p className="text-[14px] font-medium text-white">Help</p>
-                <ul className="space-y-2.5 text-[14px] text-white/66">
-                  <li>
-                    <Link href="/faq" className="hover:text-white transition-colors">
-                      Frequent questions
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/shipping-returns" className="hover:text-white transition-colors">
-                      Sourcing &amp; Delivery
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/orders" className="hover:text-white transition-colors">
-                      Your inquiries
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/cart" className="hover:text-white transition-colors">
-                      Selection bag
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/checkout" className="hover:text-white transition-colors">
-                      Request quote
-                    </Link>
-                  </li>
-                </ul>
-              </div>
             </div>
           </div>
 

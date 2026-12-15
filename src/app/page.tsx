@@ -412,26 +412,7 @@ export default function HomePage() {
         </div>
       </Reveal>
 
-      {/* 11. Closing Conversion Banner */}
-      <Reveal className="bp-container pt-8 pb-4">
-        <div className="rounded-[24px] bg-[#f4f2ef] px-8 py-10 md:px-14 md:py-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="space-y-2 max-w-[540px]">
-            <h2 className="font-display text-[28px] md:text-[34px] font-normal tracking-[-0.02em] text-[#151311]">
-              {BRAND.closingHeading}
-            </h2>
-            <p className="text-[15px] text-[#6f6962]">
-              {BRAND.phone} · {BRAND.email} · {BRAND.address}
-            </p>
-          </div>
-          <Link
-            href="/contacts"
-            className="inline-flex h-12 items-center gap-2 rounded-full bg-[#151311] px-7 text-[15px] font-medium text-white hover:opacity-85 transition-opacity shrink-0 self-start md:self-auto"
-          >
-            <span>Make an Inquiry</span>
-            <ArrowUpRightIcon className="w-4 h-4" />
-          </Link>
-        </div>
-      </Reveal>
+     
     </div>
   );
 }
