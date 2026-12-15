@@ -84,9 +84,7 @@ export function SiteFooter() {
                   <FurnitunoLogo />
                 </Link>
 
-                <p className="max-w-[340px] text-[14px] leading-[1.6] text-white/70">
-                  {BRAND.tagline}. {BRAND.closingHeading}
-                </p>
+               
 
                 <div className="space-y-1 pt-1 text-[14px] text-white/80">
                   <p>

@@ -97,7 +97,7 @@ export function CatalogBrowser({
       )}
 
       {/* Filterable Product Catalog */}
-      <div className="space-y-7">
+      {/* <div className="space-y-7">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-t border-black/10 pt-10">
           <div className="flex flex-wrap items-center gap-2">
             {filterChips.map((chip) => {
@@ -181,7 +181,7 @@ export function CatalogBrowser({
             ))}
           </div>
         )}
-      </div>
+      </div> */}
     </div>
   );
 }

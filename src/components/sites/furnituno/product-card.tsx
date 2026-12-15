@@ -47,7 +47,9 @@ export function ProductCard({
         </Link>
 
         {/* Top-left badge */}
-        {product.badge && product.badge !== "Bespoke" && (
+        {product.badge &&
+          product.badge !== "Bespoke" &&
+          product.badge !== "Signature" && (
           <motion.span
             initial={reduceMotion ? false : { opacity: 0, y: -4 }}
             animate={{ opacity: 1, y: 0 }}
