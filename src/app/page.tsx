@@ -17,10 +17,11 @@ import { StaggerItem } from "@/components/animations/stagger-item";
 import { ImageReveal } from "@/components/animations/image-reveal";
 import { HeroSection } from "@/components/sites/furnituno/home/hero-section";
 import { FreshPicksCarousel } from "@/components/sites/furnituno/home/fresh-picks-carousel";
-import { RoomHotspotsSection } from "@/components/sites/furnituno/home/room-hotspots";
+
 import { FaqAccordion } from "@/components/sites/furnituno/home/faq-accordion";
 import { SiteHeader } from "@/components/sites/furnituno/header";
 import Testimonial from "@/components/home/Testimonial";
+import { RoomHotspotsSection } from "@/components/sites/furnituno/home/room-hotspots";
 
 export default function HomePage() {
   const featuredProducts = PRODUCTS.filter((p) => p.featuredHome).slice(0, 8);
@@ -40,7 +41,7 @@ export default function HomePage() {
       <Reveal className="bp-container pt-16 md:pt-24 pb-10">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div className="space-y-1.5 max-w-[540px]">
-            <h2 className="font-display text-[30px] md:text-[36px] font-normal tracking-[-0.02em] text-[#151311]">
+            <h2 className="font-heading text-[30px] md:text-[36px] font-normal tracking-[-0.02em] text-[#151311]">
               The Furnituno Signature Collection
             </h2>
             <p className="text-[15px] text-[#6f6962]">
@@ -77,8 +78,8 @@ export default function HomePage() {
           </div>
 
           <div className="lg:col-span-6 space-y-5">
-            <p className="text-[13px] tracking-[0.02em] text-[#6f6962]">who we are</p>
-            <h2 className="font-display text-[36px] md:text-[48px] font-normal leading-[1.1] tracking-[-0.025em] text-[#151311]">
+            <p className="eyebrow font-label text-[13px] tracking-[0.02em] text-[#6f6962]">who we are</p>
+            <h2 className="font-heading text-[36px] md:text-[48px] font-normal leading-[1.1] tracking-[-0.025em] text-[#151311]">
               Welcome to Furnituno
             </h2>
             <div className="space-y-4 text-[15px] leading-[1.65] text-[#6f6962]">
@@ -108,7 +109,7 @@ export default function HomePage() {
                 <ServiceGlyph type={svc.icon} className="w-5 h-5" />
               </div>
               <div className="space-y-1">
-                <h3 className="text-[13px] font-medium tracking-[0.02em] text-[#151311]">
+                <h3 className="font-heading text-[13px] font-medium tracking-[0.02em] text-[#151311]">
                   {svc.title}
                 </h3>
                 <p className="text-[13px] leading-[1.55] text-[#6f6962]">
@@ -134,8 +135,8 @@ export default function HomePage() {
             />
             <div className="absolute inset-0 bg-gradient-to-r from-[#151311]/85 via-[#151311]/55 to-transparent" />
             <div className="relative z-10 max-w-[320px] space-y-2.5">
-              <p className="text-[12px] uppercase tracking-[0.08em] text-white/75">Living</p>
-              <h2 className="font-display text-[32px] md:text-[36px] font-normal leading-[1.12] text-white">
+              <p className="eyebrow font-label text-[12px] uppercase tracking-[0.08em] text-white/75">Living</p>
+              <h2 className="font-heading text-[32px] md:text-[36px] font-normal leading-[1.12] text-white">
                 Elegant Comfort
               </h2>
               <p className="text-[14px] text-white/80">
@@ -158,8 +159,8 @@ export default function HomePage() {
             />
             <div className="absolute inset-0 bg-gradient-to-r from-[#151311]/85 via-[#151311]/55 to-transparent" />
             <div className="relative z-10 max-w-[340px] space-y-2.5">
-              <p className="text-[12px] uppercase tracking-[0.08em] text-white/75">Dining</p>
-              <h2 className="font-display text-[32px] md:text-[36px] font-normal leading-[1.12] text-white">
+              <p className="eyebrow font-label text-[12px] uppercase tracking-[0.08em] text-white/75">Dining</p>
+              <h2 className="font-heading text-[32px] md:text-[36px] font-normal leading-[1.12] text-white">
                 Sophisticated Gatherings
               </h2>
               <p className="text-[14px] text-white/80">
@@ -183,7 +184,7 @@ export default function HomePage() {
           </div>
 
           <div className="lg:col-span-4 flex flex-col items-center justify-center text-center px-8 py-10 space-y-6">
-            <h2 className="font-display text-[30px] md:text-[36px] font-normal leading-[1.15] text-[#2e2824]">
+            <h2 className="font-heading text-[30px] md:text-[36px] font-normal leading-[1.15] text-[#2e2824]">
               Luxury Meets Craftsmanship
             </h2>
             <div className="w-24 h-px bg-[var(--color-brand-terracotta)]/45" />
@@ -192,7 +193,7 @@ export default function HomePage() {
                 <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[var(--color-brand-terracotta)]">
                   <ServiceGlyph type="bespoke" className="w-4 h-4" />
                 </div>
-                <span className="text-[12px] leading-tight text-[#151311]">
+                <span className="font-label text-[12px] leading-tight text-[#151311]">
                   Indian craft
                 </span>
               </div>
@@ -200,7 +201,7 @@ export default function HomePage() {
                 <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[var(--color-brand-terracotta)]">
                   <ServiceGlyph type="sourcing" className="w-4 h-4" />
                 </div>
-                <span className="text-[12px] leading-tight text-[#151311]">
+                <span className="font-label text-[12px] leading-tight text-[#151311]">
                   Global sourcing
                 </span>
               </div>
@@ -208,7 +209,7 @@ export default function HomePage() {
                 <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[var(--color-brand-terracotta)]">
                   <ServiceGlyph type="turnkey" className="w-4 h-4" />
                 </div>
-                <span className="text-[12px] leading-tight text-[#151311]">
+                <span className="font-label text-[12px] leading-tight text-[#151311]">
                   Turnkey support
                 </span>
               </div>
@@ -241,8 +242,8 @@ export default function HomePage() {
       <Reveal className="bp-container py-16 md:py-24">
         <div className="flex items-end justify-between gap-4 mb-8">
           <div>
-            <p className="text-[13px] text-[#6f6962] mb-1">Luxury &amp; Relaxation</p>
-            <h2 className="font-display text-[30px] md:text-[36px] font-normal tracking-[-0.02em] text-[#151311]">
+            <p className="eyebrow font-label text-[13px] text-[#6f6962] mb-1">Luxury &amp; Relaxation</p>
+            <h2 className="font-heading text-[30px] md:text-[36px] font-normal tracking-[-0.02em] text-[#151311]">
               Explore Our Collections
             </h2>
           </div>
@@ -272,10 +273,10 @@ export default function HomePage() {
                   </span>
                 </div>
                 <div className="flex items-center justify-between px-2 pt-3.5 pb-1">
-                  <h3 className="font-display text-[18px] font-normal text-[#151311] brand-link-group">
+                  <h3 className="font-heading text-[18px] font-normal text-[#151311] brand-link-group">
                     {cat.name}
                   </h3>
-                  <span className="text-[13px] text-[#6f6962] brand-link-group">{cat.tagline}</span>
+                  <span className="font-label text-[13px] text-[#6f6962] brand-link-group">{cat.tagline}</span>
                 </div>
               </Link>
             </StaggerItem>
@@ -290,8 +291,8 @@ export default function HomePage() {
       <Reveal className="bp-container py-12 md:py-20">
         <div className="flex items-end justify-between gap-4 mb-8">
           <div>
-            <p className="text-[13px] text-[#6f6962] mb-1">recent works</p>
-            <h2 className="font-display text-[30px] md:text-[36px] font-normal tracking-[-0.02em] text-[#151311]">
+            <p className="eyebrow font-label text-[13px] text-[#6f6962] mb-1">recent works</p>
+            <h2 className="font-heading text-[30px] md:text-[36px] font-normal tracking-[-0.02em] text-[#151311]">
               Our Projects
             </h2>
           </div>
@@ -315,10 +316,10 @@ export default function HomePage() {
                   />
                 </div>
                 <div className="mt-3 flex items-baseline justify-between gap-2">
-                  <h3 className="font-display text-[19px] font-normal text-[#151311] brand-link-group">
+                  <h3 className="font-heading text-[19px] font-normal text-[#151311] brand-link-group">
                     {proj.title}
                   </h3>
-                  <span className="text-[13px] text-[#6f6962] brand-link-group">{proj.location}</span>
+                  <span className="font-label text-[13px] text-[#6f6962] brand-link-group">{proj.location}</span>
                 </div>
               </Link>
             </StaggerItem>
@@ -329,7 +330,7 @@ export default function HomePage() {
       {/* 10. Our Blog Preview */}
       <Reveal className="bp-container py-12 md:py-16">
         <div className="flex items-end justify-between gap-4 mb-8">
-          <h2 className="font-display text-[30px] md:text-[36px] font-normal tracking-[-0.02em] text-[#151311]">
+          <h2 className="font-heading text-[30px] md:text-[36px] font-normal tracking-[-0.02em] text-[#151311]">
             Our Blog
           </h2>
           <Link
@@ -351,10 +352,10 @@ export default function HomePage() {
                     className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                   />
                 </div>
-                <p className="mt-4 text-[13px] text-[#6f6962]">
+                <p className="font-label mt-4 text-[13px] text-[#6f6962]">
                   {art.category} · {art.date}
                 </p>
-                <h3 className="mt-1.5 font-display text-[22px] font-normal leading-[1.25] text-[#151311] brand-link-group">
+                <h3 className="mt-1.5 font-heading text-[22px] font-normal leading-[1.25] text-[#151311] brand-link-group">
                   {art.title}
                 </h3>
                 <p className="mt-2 text-[14px] leading-[1.6] text-[#6f6962]">{art.excerpt}</p>

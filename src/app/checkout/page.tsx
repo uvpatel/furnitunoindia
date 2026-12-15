@@ -36,10 +36,10 @@ export default function CheckoutPage() {
   return (
     <div className="bp-container py-12 md:py-16 space-y-10">
       <div className="flex items-center justify-between">
-        <h1 className="font-display text-[40px] md:text-[52px] font-normal leading-[1.08] tracking-[-0.025em] text-[#151311]">
+        <h1 className="font-heading text-[40px] md:text-[52px] font-normal leading-[1.08] tracking-[-0.025em] text-[#151311]">
           Quote &amp; Inquiry Request
         </h1>
-        <span className="text-[13px] text-[#6f6962] hidden sm:inline">
+        <span className="font-label text-[13px] text-[#6f6962] hidden sm:inline">
           {BRAND.fullName}
         </span>
       </div>
@@ -47,8 +47,8 @@ export default function CheckoutPage() {
       <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
         <div className="lg:col-span-8 space-y-8">
           <div className="space-y-4">
-            <h2 className="font-display text-[22px] font-normal text-[#151311]">
-              <span className="text-[13px] font-medium text-[var(--color-brand-terracotta)] mr-2">01</span> Contact
+            <h2 className="font-heading text-[22px] font-normal text-[#151311]">
+              <span className="font-label text-[13px] font-medium text-[var(--color-brand-terracotta)] mr-2">01</span> Contact
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <input
@@ -71,8 +71,8 @@ export default function CheckoutPage() {
           </div>
 
           <div className="space-y-4">
-            <h2 className="font-display text-[22px] font-normal text-[#151311]">
-              <span className="text-[13px] font-medium text-[var(--color-brand-terracotta)] mr-2">02</span> Project &amp; Location
+            <h2 className="font-heading text-[22px] font-normal text-[#151311]">
+              <span className="font-label text-[13px] font-medium text-[var(--color-brand-terracotta)] mr-2">02</span> Project &amp; Location
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <input
@@ -94,8 +94,8 @@ export default function CheckoutPage() {
           </div>
 
           <div className="space-y-3">
-            <h2 className="font-display text-[22px] font-normal text-[#151311]">
-              <span className="text-[13px] font-medium text-[var(--color-brand-terracotta)] mr-2">03</span> Coordination Preference
+            <h2 className="font-heading text-[22px] font-normal text-[#151311]">
+              <span className="font-label text-[13px] font-medium text-[var(--color-brand-terracotta)] mr-2">03</span> Coordination Preference
             </h2>
             {[
               {

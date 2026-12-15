@@ -70,10 +70,10 @@ export function PromoModal() {
             />
 
             <div className="flex-1 flex flex-col gap-3.5 p-7 sm:p-10 min-w-0 overflow-y-auto">
-              <div className="text-[14px] font-medium tracking-[0.01em] text-[#6f6962]">
+              <div className="eyebrow font-label text-[14px] font-medium tracking-[0.01em] text-[#6f6962]">
                 Welcome to {BRAND.fullName}
               </div>
-              <h2 className="font-display text-[30px] sm:text-[32px] font-normal leading-[1.15] tracking-[-0.02em] text-[#151311]">
+              <h2 className="font-heading text-[30px] sm:text-[32px] font-normal leading-[1.15] tracking-[-0.02em] text-[#151311]">
                 {BRAND.closingHeading}
               </h2>
               <p className="text-[15px] leading-[1.6] text-[#6f6962]">
@@ -85,7 +85,7 @@ export function PromoModal() {
                 onClick={handleCopy}
                 className="group mt-1 flex items-center justify-between gap-3 py-3 pl-[18px] pr-3 bg-[#f4f2ef] rounded-[12px] cursor-pointer text-left border border-transparent hover:border-[var(--color-brand-terracotta)]/30 active:scale-[0.99] transition-[border-color,transform] duration-200"
               >
-                <span className="font-display text-[16px] font-medium tracking-[0.02em] text-[#151311] brand-link-group">
+                <span className="font-body text-[16px] font-medium tracking-[0.02em] text-[#151311] brand-link-group">
                   {BRAND.phone}
                 </span>
                 <span

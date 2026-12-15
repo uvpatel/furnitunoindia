@@ -26,7 +26,7 @@ export default function AboutUsPage() {
       <div className="space-y-8">
         <div className="grid grid-cols-1 gap-y-8 lg:grid-cols-12 lg:gap-x-16 items-start">
           <div className="lg:col-span-6">
-            <h1 className="font-display text-[clamp(2.5rem,4vw,3.75rem)] font-medium leading-[1.02] tracking-[-0.035em] text-[#151311] text-balance">
+            <h1 className="font-heading text-[clamp(2.5rem,4vw,3.75rem)] font-medium leading-[1.02] tracking-[-0.035em] text-[#151311] text-balance">
               Welcome to a World of Luxury
             </h1>
           </div>
@@ -61,8 +61,8 @@ export default function AboutUsPage() {
         </div>
 
         <div className="lg:col-span-6 space-y-5">
-          <p className="text-[13px] text-[#6f6962]">Our story</p>
-          <h2 className="font-display text-[32px] md:text-[40px] font-normal leading-[1.12] tracking-[-0.02em] text-[#151311]">
+          <p className="eyebrow font-label text-[13px] text-[#6f6962]">Our story</p>
+          <h2 className="font-heading text-[32px] md:text-[40px] font-normal leading-[1.12] tracking-[-0.02em] text-[#151311]">
             From Vision to Perfection
           </h2>
           <div className="space-y-4 text-[15px] leading-[1.65] text-[#6f6962]">
@@ -82,19 +82,19 @@ export default function AboutUsPage() {
       {/* Key Legacy Stats */}
       <Reveal className="grid grid-cols-2 lg:grid-cols-4 gap-8 border-t border-b border-black/10 py-10">
         <div>
-          <p className="font-display text-[36px] md:text-[42px] font-normal text-[#151311]">1981</p>
+          <p className="font-heading text-[36px] md:text-[42px] font-normal text-[#151311]">1981</p>
           <p className="text-[14px] text-[#6f6962]">Maruti Furniture heritage</p>
         </div>
         <div>
-          <p className="font-display text-[36px] md:text-[42px] font-normal text-[#151311]">2020</p>
+          <p className="font-heading text-[36px] md:text-[42px] font-normal text-[#151311]">2020</p>
           <p className="text-[14px] text-[#6f6962]">Furnituno founded by ID Harsh Kharadi</p>
         </div>
         <div>
-          <p className="font-display text-[36px] md:text-[42px] font-normal text-[#151311]">15+ yrs</p>
+          <p className="font-heading text-[36px] md:text-[42px] font-normal text-[#151311]">15+ yrs</p>
           <p className="text-[14px] text-[#6f6962]">Bespoke design &amp; manufacturing</p>
         </div>
         <div>
-          <p className="font-display text-[36px] md:text-[42px] font-normal text-[#151311]">5 Countries</p>
+          <p className="font-heading text-[36px] md:text-[42px] font-normal text-[#151311]">5 Countries</p>
           <p className="text-[14px] text-[#6f6962]">Italy, Turkey, Bali, Vietnam &amp; China</p>
         </div>
       </Reveal>
@@ -102,7 +102,7 @@ export default function AboutUsPage() {
       {/* International Sourcing & Indian Craftsmanship */}
       <Reveal className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         <div className="rounded-[20px] bg-[#f4f2ef] p-8 md:p-10 space-y-4">
-          <h2 className="font-display text-[28px] font-normal text-[#151311]">
+          <h2 className="font-heading text-[28px] font-normal text-[#151311]">
             International Sourcing
           </h2>
           <p className="text-[15px] leading-[1.65] text-[#6f6962]">
@@ -114,7 +114,7 @@ export default function AboutUsPage() {
         </div>
 
         <div className="rounded-[20px] bg-[#f4f2ef] p-8 md:p-10 space-y-4">
-          <h2 className="font-display text-[28px] font-normal text-[#151311]">
+          <h2 className="font-heading text-[28px] font-normal text-[#151311]">
             Rooted in Indian Craftsmanship
           </h2>
           <p className="text-[15px] leading-[1.65] text-[#6f6962]">
@@ -130,8 +130,8 @@ export default function AboutUsPage() {
       <Reveal className="space-y-8">
         <div className="flex items-end justify-between gap-4">
           <div>
-            <p className="text-[13px] text-[#6f6962] mb-1.5">testimonials</p>
-            <h2 className="font-display text-[32px] md:text-[38px] font-normal text-[#151311]">
+            <p className="eyebrow font-label text-[13px] text-[#6f6962] mb-1.5">testimonials</p>
+            <h2 className="font-heading text-[32px] md:text-[38px] font-normal text-[#151311]">
               What Clients Say About Us
             </h2>
           </div>
@@ -174,8 +174,8 @@ export default function AboutUsPage() {
       {/* Why Choose Furnituno? */}
       <div className="space-y-8">
         <div>
-          <p className="text-[13px] text-[#6f6962] mb-1.5">Why Us</p>
-          <h2 className="font-display text-[32px] md:text-[38px] font-normal text-[#151311]">
+          <p className="eyebrow font-label text-[13px] text-[#6f6962] mb-1.5">Why Us</p>
+          <h2 className="font-heading text-[32px] md:text-[38px] font-normal text-[#151311]">
             Why Choose Furnituno?
           </h2>
         </div>
@@ -192,7 +192,7 @@ export default function AboutUsPage() {
                   className="w-5 h-5"
                 />
               </div>
-              <h3 className="font-display text-[17px] font-normal text-[#151311]">
+              <h3 className="font-heading text-[17px] font-normal text-[#151311]">
                 {b.title}
               </h3>
               <p className="text-[13px] leading-[1.6] text-[#6f6962]">
@@ -205,12 +205,12 @@ export default function AboutUsPage() {
 
       {/* Partnering with Global Icons */}
       <div className="border-t border-b border-black/10 py-10 space-y-5">
-        <p className="text-[13px] text-[#6f6962]">Partnering with Global Icons</p>
+        <p className="eyebrow font-label text-[13px] text-[#6f6962]">Partnering with Global Icons</p>
         <div className="flex flex-wrap items-center justify-between gap-4">
           {ABOUT_PARTNERS.map((partner) => (
             <span
               key={partner}
-              className="font-display text-[16px] md:text-[18px] text-[#151311]/75"
+              className="font-heading text-[16px] md:text-[18px] text-[#151311]/75"
             >
               {partner}
             </span>

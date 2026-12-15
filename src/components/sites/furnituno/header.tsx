@@ -343,7 +343,7 @@ export function SiteHeader({
                           <div className="grid grid-cols-3 gap-8 rounded-[20px] border border-black/10 bg-white p-8 shadow-[0_24px_64px_rgba(21,19,17,0.12)]">
                             {CATEGORY_MENU_GROUPS.map((group) => (
                               <div key={group.label}>
-                                <p className="mb-4 font-display text-[22px] font-medium tracking-[-0.02em] text-[var(--color-text-primary)]">
+                                <p className="mb-4 font-heading text-[22px] font-medium tracking-[-0.02em] text-[var(--color-text-primary)]">
                                   {group.label}
                                 </p>
 
@@ -496,13 +496,13 @@ export function SiteHeader({
                               <p className="truncate text-[14px] font-medium text-[var(--color-text-primary)]">
                                 {product.name}
                               </p>
-                              <p className="text-[12px] text-[var(--color-text-secondary)]">
+                              <p className="font-label text-[12px] text-[var(--color-text-secondary)]">
                                 {product.category}
                               </p>
                             </div>
                           </div>
 
-                          <span className="shrink-0 text-[12px] font-medium text-[var(--color-brand-terracotta)]">
+                          <span className="font-label shrink-0 text-[12px] font-medium text-[var(--color-brand-terracotta)]">
                             Bespoke
                           </span>
                         </Link>
@@ -690,7 +690,7 @@ export function SiteHeader({
                     key={item.href}
                     href={item.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className={`group flex items-center justify-between py-4 font-display text-[20px] no-underline ${
+                    className={`group flex items-center justify-between py-4 font-body text-[20px] no-underline ${
                       isActive
                         ? activeNavClass
                         : inactiveNavClass

@@ -124,7 +124,7 @@ export default function ContactPage() {
           <nav className="a-down bg-white/60 backdrop-blur-md rounded-2xl shadow-sm pl-3 sm:pl-4 pr-2 py-2 w-full sm:w-auto sm:self-start flex items-center gap-3 sm:gap-6">
             <Link
               href="/"
-              className="font-display text-sm font-bold tracking-[0.12em] whitespace-nowrap"
+              className="font-heading text-sm font-bold tracking-[0.12em] whitespace-nowrap"
               style={{ color: TERRACOTTA }}
             >
               FURNITUNO
@@ -163,13 +163,13 @@ export default function ContactPage() {
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
             <div className="lg:max-w-lg xl:max-w-2xl shrink-0">
               <p
-                className="a-up text-xs uppercase tracking-[0.2em] text-white/80 mb-3"
+                className="eyebrow font-label a-up text-xs uppercase tracking-[0.2em] text-white/80 mb-3"
                 style={delay(200)}
               >
                 Contacts
               </p>
               <h1
-                className="a-up text-white text-3xl sm:text-4xl xl:text-5xl font-medium leading-tight drop-shadow-lg"
+                className="font-heading a-up text-white text-3xl sm:text-4xl xl:text-5xl font-medium leading-tight drop-shadow-lg"
                 style={delay(350)}
               >
                 Get in touch for
@@ -177,7 +177,6 @@ export default function ContactPage() {
                 bespoke{' '}
                 <span
                   style={{
-                    fontFamily: "'Instrument Serif', serif",
                     fontStyle: 'italic',
                     fontWeight: 400,
                   }}
@@ -224,7 +223,7 @@ export default function ContactPage() {
             >
               <div className="bg-white rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden p-4 sm:p-6 flex flex-col gap-4">
                 <h2
-                  className="text-xl sm:text-2xl font-semibold tracking-tight"
+                  className="font-heading text-xl sm:text-2xl font-semibold tracking-tight"
                   style={{ color: INK }}
                 >
                   Make an inquiry 👋
@@ -277,7 +276,7 @@ export default function ContactPage() {
                     >
                       <IconCheck size={22} stroke={2.25} />
                     </div>
-                    <h3 className="text-base font-semibold" style={{ color: INK }}>
+                    <h3 className="font-heading text-base font-semibold" style={{ color: INK }}>
                       You're all set!
                     </h3>
                     <p className="text-sm" style={{ color: MUTED }}>

@@ -42,10 +42,10 @@ export default async function BlogArticlePage({
         <Link href="/blog-page" className="text-[13px] text-[#6f6962] brand-link">
           ‹ All articles
         </Link>
-        <p className="text-[13px] text-[#6f6962]">
+        <p className="eyebrow font-label text-[13px] text-[#6f6962]">
           {article.category} · {article.date} · {article.readTime}
         </p>
-        <h1 className="font-display text-[36px] md:text-[48px] font-normal leading-[1.1] tracking-[-0.025em] text-[#151311]">
+        <h1 className="font-heading text-[36px] md:text-[48px] font-normal leading-[1.1] tracking-[-0.025em] text-[#151311]">
           {article.title}
         </h1>
         <p className="text-[16px] leading-[1.6] text-[#6f6962]">{article.excerpt}</p>
@@ -63,7 +63,7 @@ export default async function BlogArticlePage({
         {article.paragraphs.map((p, i) => (
           <div key={i} className="space-y-2.5">
             {p.heading && (
-              <h2 className="font-display text-[26px] font-normal text-[#151311] pt-2">
+              <h2 className="font-heading text-[26px] font-normal text-[#151311] pt-2">
                 {p.heading}
               </h2>
             )}
@@ -82,7 +82,7 @@ export default async function BlogArticlePage({
       </div>
 
       <div className="border-t border-black/10 pt-12 space-y-7">
-        <h2 className="font-display text-[28px] font-normal text-[#151311]">
+        <h2 className="font-heading text-[28px] font-normal text-[#151311]">
           Keep reading
         </h2>
         <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -96,10 +96,10 @@ export default async function BlogArticlePage({
                     className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                   />
                 </div>
-                <p className="mt-3 text-[13px] text-[#6f6962]">
+                <p className="font-label mt-3 text-[13px] text-[#6f6962]">
                   {art.date} — {art.category}
                 </p>
-                <h3 className="mt-1 font-display text-[19px] font-normal text-[#151311] brand-link-group">
+                <h3 className="mt-1 font-heading text-[19px] font-normal text-[#151311] brand-link-group">
                   {art.title}
                 </h3>
               </Link>

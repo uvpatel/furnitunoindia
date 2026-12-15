@@ -28,8 +28,8 @@ export default function TermsPage() {
   return (
     <div className="bp-container py-12 md:py-16 space-y-12">
       <div className="border-b border-black/10 pb-8 max-w-[700px] space-y-3">
-        <p className="text-[13px] text-[#6f6962]">Legal</p>
-        <h1 className="font-display text-[40px] md:text-[52px] font-normal leading-[1.08] tracking-[-0.025em] text-[#151311]">
+        <p className="eyebrow font-label text-[13px] text-[#6f6962]">Legal</p>
+        <h1 className="font-heading text-[40px] md:text-[52px] font-normal leading-[1.08] tracking-[-0.025em] text-[#151311]">
           Terms of service
         </h1>
         <p className="text-[15px] text-[#6f6962]">

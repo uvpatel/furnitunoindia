@@ -59,7 +59,7 @@ export function BagDrawer() {
           >
             {/* Header */}
             <div className="flex items-center justify-between px-7 pt-6 pb-4">
-              <h2 className="font-display text-[24px] font-normal text-[#151311]">Your bag</h2>
+              <h2 className="font-heading text-[24px] font-normal text-[#151311]">Your bag</h2>
               <button
                 type="button"
                 aria-label="Close"
@@ -154,7 +154,7 @@ export function BagDrawer() {
                                 +
                               </button>
                             </div>
-                            <span className="text-[12px] font-medium text-[var(--color-brand-terracotta)]">
+                            <span className="font-label text-[12px] font-medium text-[var(--color-brand-terracotta)]">
                               Bespoke
                             </span>
                           </div>

@@ -15,7 +15,7 @@ export default function WishlistPage() {
   return (
     <div className="bp-container py-12 md:py-16 space-y-16">
       <div className="space-y-2">
-        <h1 className="font-display text-[40px] md:text-[52px] font-normal leading-[1.08] tracking-[-0.025em] text-[#151311]">
+        <h1 className="font-heading text-[40px] md:text-[52px] font-normal leading-[1.08] tracking-[-0.025em] text-[#151311]">
           Your wishlist
         </h1>
         <p className="text-[15px] text-[#6f6962]">
@@ -46,7 +46,7 @@ export default function WishlistPage() {
       )}
 
       <div className="border-t border-black/10 pt-12 space-y-7">
-        <h2 className="font-display text-[28px] font-normal text-[#151311]">
+        <h2 className="font-heading text-[28px] font-normal text-[#151311]">
           More to consider
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-9">

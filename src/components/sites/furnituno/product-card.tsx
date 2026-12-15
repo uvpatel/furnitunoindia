@@ -54,7 +54,7 @@ export function ProductCard({
             initial={reduceMotion ? false : { opacity: 0, y: -4 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: DURATION.ui, ease: EASE_OUT }}
-            className="pointer-events-none absolute top-3 left-3 rounded-full bg-[var(--color-brand-terracotta)] px-3 py-1 text-[12px] font-medium text-white shadow-[0_2px_6px_rgba(21,19,17,0.08)]"
+            className="font-label pointer-events-none absolute top-3 left-3 rounded-full bg-[var(--color-brand-terracotta)] px-3 py-1 text-[12px] font-medium text-white shadow-[0_2px_6px_rgba(21,19,17,0.08)]"
           >
             {product.badge}
           </motion.span>
@@ -98,11 +98,11 @@ export function ProductCard({
       {/* Text meta below */}
       <Link href={`/products/${product.slug}`} className="mt-3 block space-y-0.5">
         <div className="flex items-baseline justify-between gap-2">
-          <h3 className="text-[15px] font-medium text-[#151311] leading-snug brand-link-group">
+          <h3 className="font-heading text-[15px] font-medium text-[#151311] leading-snug brand-link-group">
             {product.name}
           </h3>
         </div>
-        <p className="text-[13px] text-[#6f6962] brand-link-group">{product.category}</p>
+        <p className="font-label text-[13px] text-[#6f6962] brand-link-group">{product.category}</p>
       </Link>
     </div>
   );

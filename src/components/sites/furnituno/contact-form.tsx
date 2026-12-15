@@ -49,7 +49,7 @@ export function ContactInquiryForm() {
           transition={{ duration: DURATION.ui, ease: EASE_OUT }}
           className="rounded-[20px] bg-[#f4f2ef] p-8 md:p-10 space-y-4"
         >
-          <h3 className="font-display text-[26px] font-normal text-[#151311]">
+          <h3 className="font-heading text-[26px] font-normal text-[#151311]">
             Thank you for reaching out
           </h3>
           <p className="text-[15px] leading-[1.6] text-[#6f6962]">

@@ -15,8 +15,8 @@ export default function ContactsPage() {
     <div className="bp-container py-12 md:py-16 space-y-12">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-black/10 pb-8">
         <div>
-          <p className="text-[13px] text-[#6f6962] mb-2">Contacts</p>
-          <h1 className="font-display text-[40px] md:text-[52px] font-normal leading-[1.08] tracking-[-0.025em] text-[#151311]">
+          <p className="eyebrow font-label text-[13px] text-[#6f6962] mb-2">Contacts</p>
+          <h1 className="font-heading text-[40px] md:text-[52px] font-normal leading-[1.08] tracking-[-0.025em] text-[#151311]">
             Get in Touch for Bespoke Furniture
           </h1>
         </div>
@@ -29,7 +29,7 @@ export default function ContactsPage() {
         {/* Left: Make an Inquiry Form */}
         <div className="lg:col-span-7 space-y-6">
           <div className="space-y-2">
-            <h2 className="font-display text-[28px] font-normal text-[#151311]">
+            <h2 className="font-heading text-[28px] font-normal text-[#151311]">
               Make an Inquiry
             </h2>
             <p className="text-[15px] text-[#6f6962]">
@@ -55,7 +55,7 @@ export default function ContactsPage() {
                 <ServiceGlyph type="bespoke" className="w-4 h-4 text-[var(--color-brand-terracotta)]" />
               </div>
               <div>
-                <p className="text-[12px] text-[#6f6962]">Email</p>
+                <p className="font-label text-[12px] text-[#6f6962]">Email</p>
                 <a href={BRAND.emailHref} className="font-medium text-[#151311] underline underline-offset-4 brand-link">
                   {BRAND.email}
                 </a>
@@ -67,7 +67,7 @@ export default function ContactsPage() {
                 <ServiceGlyph type="turnkey" className="w-4 h-4 text-[var(--color-brand-terracotta)]" />
               </div>
               <div>
-                <p className="text-[12px] text-[#6f6962]">Phone</p>
+                <p className="font-label text-[12px] text-[#6f6962]">Phone</p>
                 <a href={BRAND.phoneHref} className="font-medium text-[#151311] underline underline-offset-4 brand-link">
                   {BRAND.phone}
                 </a>
@@ -79,7 +79,7 @@ export default function ContactsPage() {
                 <ServiceGlyph type="sourcing" className="w-4 h-4 text-[var(--color-brand-terracotta)]" />
               </div>
               <div>
-                <p className="text-[12px] text-[#6f6962]">Studio location</p>
+                <p className="font-label text-[12px] text-[#6f6962]">Studio location</p>
                 <p className="font-medium text-[#151311]">{BRAND.address}</p>
               </div>
             </div>

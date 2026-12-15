@@ -132,7 +132,7 @@ function ProjectBentoCard({
 
       {/* Top-left frosted category pill */}
       <div className="absolute top-4 left-4 z-10">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-white/18 bg-[#151311]/30 px-3 py-1 text-[11.5px] font-medium tracking-[0.01em] text-white/95 backdrop-blur-md transition-colors duration-200 group-hover:bg-[#151311]/45">
+        <span className="font-label inline-flex items-center gap-1.5 rounded-full border border-white/18 bg-[#151311]/30 px-3 py-1 text-[11.5px] font-medium tracking-[0.01em] text-white/95 backdrop-blur-md transition-colors duration-200 group-hover:bg-[#151311]/45">
           <CategoryBadgeIcon category={project.category} />
           <span>{project.category}</span>
         </span>
@@ -141,10 +141,10 @@ function ProjectBentoCard({
       {/* Bottom content + circular arrow microinteraction */}
       <div className="absolute inset-x-0 bottom-0 z-10 flex items-end justify-between gap-4 p-5 sm:p-6">
         <div className="min-w-0 transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:-translate-y-0.5">
-          <p className="text-[11px] font-medium tracking-[0.04em] text-white/75 opacity-0 translate-y-1 transition-all duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:opacity-100 group-hover:translate-y-0">
+          <p className="font-label text-[11px] font-medium tracking-[0.04em] text-white/75 opacity-0 translate-y-1 transition-all duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:opacity-100 group-hover:translate-y-0">
             {project.location}
           </p>
-          <h2 className="font-display text-[20px] sm:text-[22px] font-normal leading-[1.2] tracking-[-0.015em] text-white">
+          <h2 className="font-heading text-[20px] sm:text-[22px] font-normal leading-[1.2] tracking-[-0.015em] text-white">
             {project.title}
           </h2>
           <p className="mt-0.5 text-[13px] leading-[1.4] text-white/80 line-clamp-1">
@@ -244,12 +244,12 @@ function DesignPhilosophyCard({ onOpen }: DesignPhilosophyCardProps) {
 
       <div className="relative z-10 max-w-[66%] space-y-2.5">
         <div className="flex items-center gap-3">
-          <span className="text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#6f6962] whitespace-nowrap">
+          <span className="eyebrow font-label text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#6f6962] whitespace-nowrap">
             Design Philosophy
           </span>
           <span className="h-px w-10 bg-[#151311]/15" />
         </div>
-        <h2 className="font-display text-[25px] sm:text-[28px] font-normal leading-[1.12] tracking-[-0.025em] text-[#151311]">
+        <h2 className="font-heading text-[25px] sm:text-[28px] font-normal leading-[1.12] tracking-[-0.025em] text-[#151311]">
           Spaces that feel like you.
         </h2>
       </div>
@@ -346,12 +346,12 @@ export function ProjectsShowcase() {
         <header className="flex flex-col md:flex-row md:items-end justify-between gap-5">
           <div className="space-y-2">
             <div className="flex items-center gap-3.5">
-              <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#6f6962]">
+              <span className="eyebrow font-label text-[11px] font-medium uppercase tracking-[0.16em] text-[#6f6962]">
                 Portfolio
               </span>
               <span className="h-px w-20 bg-[#151311]/15" />
             </div>
-            <h1 className="font-display text-[40px] sm:text-[48px] md:text-[56px] font-normal leading-[1.04] tracking-[-0.03em] text-[#151311]">
+            <h1 className="font-heading text-[40px] sm:text-[48px] md:text-[56px] font-normal leading-[1.04] tracking-[-0.03em] text-[#151311]">
               Our Projects
             </h1>
           </div>

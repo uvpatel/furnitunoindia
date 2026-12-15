@@ -30,7 +30,7 @@ export function FreshPicksCarousel({ items }: { items: ProductItem[] }) {
     <section className="bp-container py-16 md:py-24">
       <div className="flex items-end justify-between gap-4 mb-8">
         <div>
-          <h2 className="font-display text-[30px] md:text-[36px] font-normal tracking-[-0.02em] text-[#151311]">
+          <h2 className="font-heading text-[30px] md:text-[36px] font-normal tracking-[-0.02em] text-[#151311]">
             Our Product Range
           </h2>
         </div>
@@ -62,10 +62,10 @@ export function FreshPicksCarousel({ items }: { items: ProductItem[] }) {
               />
             </div>
             <div className="mt-3 flex items-baseline justify-between gap-2">
-              <span className="text-[13px] text-[#6f6962] brand-link-group">{item.category}</span>
-              <span className="text-[13px] font-medium text-[var(--color-brand-terracotta)]">Bespoke</span>
+              <span className="font-label text-[13px] text-[#6f6962] brand-link-group">{item.category}</span>
+              <span className="font-label text-[13px] font-medium text-[var(--color-brand-terracotta)]">Bespoke</span>
             </div>
-            <h3 className="mt-0.5 text-[15px] font-medium text-[#151311] brand-link-group">
+            <h3 className="mt-0.5 font-heading text-[15px] font-medium text-[#151311] brand-link-group">
               {item.name}
             </h3>
           </Link>

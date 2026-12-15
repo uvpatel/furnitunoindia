@@ -1,68 +1,194 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { HERO_ASSETS, PRODUCTS, ROOM_HOTSPOTS } from "@/lib/furnituno-data";
 import { DURATION, EASE_OUT } from "@/components/animations/motion-tokens";
 import { ArrowUpRightIcon } from "../icons";
 
+type Side = "left" | "right" | "top" | "bottom";
+
+/** Pick the side the card opens on so it never clips the scene edge. */
+function getCardSide(x: number, y: number, preferred?: string): Side {
+  if (preferred === "left") return "left";
+  if (preferred === "right") return "right";
+  if (x > 66) return "left";
+  if (x < 34) return "right";
+  return y > 60 ? "top" : "bottom";
+}
+
+const SIDE_CLASS: Record<Side, string> = {
+  left: "right-10 top-1/2 -translate-y-1/2",
+  right: "left-10 top-1/2 -translate-y-1/2",
+  bottom: "left-1/2 top-10 -translate-x-1/2",
+  top: "bottom-10 left-1/2 -translate-x-1/2",
+};
+
+// The card drifts in from the hotspot, so motion always has a direction.
+const SIDE_OFFSET: Record<Side, { x: number; y: number }> = {
+  left: { x: 8, y: 0 },
+  right: { x: -8, y: 0 },
+  bottom: { x: 0, y: -6 },
+  top: { x: 0, y: 6 },
+};
+
+function ChevronIcon({ dir }: { dir: "left" | "right" }) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      aria-hidden="true"
+      className={`h-3.5 w-3.5 ${dir === "left" ? "" : "rotate-180"}`}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M10 3 5 8l5 5" />
+    </svg>
+  );
+}
+
 export function RoomHotspotsSection() {
-  const [activeId, setActiveId] = useState<string>(ROOM_HOTSPOTS[2].id);
   const reduceMotion = useReducedMotion();
 
-  const hotspotProducts = ROOM_HOTSPOTS.map((hs) => ({
-    hotspot: hs,
-    product: PRODUCTS.find((p) => p.slug === hs.productSlug) ?? PRODUCTS[0],
-  }));
+  const hotspotProducts = useMemo(
+    () =>
+      ROOM_HOTSPOTS.map((hs) => ({
+        hotspot: hs,
+        product: PRODUCTS.find((p) => p.slug === hs.productSlug) ?? PRODUCTS[0],
+      })),
+    []
+  );
+
+  const total = hotspotProducts.length;
+  const [activeId, setActiveId] = useState<string>(
+    (ROOM_HOTSPOTS[2] ?? ROOM_HOTSPOTS[0]).id
+  );
+  const activeIndex = Math.max(
+    0,
+    hotspotProducts.findIndex((h) => h.hotspot.id === activeId)
+  );
+  const active = hotspotProducts[activeIndex];
+
+  const rowRef = useRef<HTMLDivElement>(null);
+  const itemRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+  // Hovering a chip must not scroll the strip under the cursor; picking from
+  // the scene or the arrows should bring the chip into view.
+  const shouldScrollRef = useRef(false);
+
+  const select = useCallback((id: string, scrollStrip = true) => {
+    shouldScrollRef.current = scrollStrip;
+    setActiveId(id);
+  }, []);
+
+  const step = (dir: 1 | -1) => {
+    const next = hotspotProducts[(activeIndex + dir + total) % total];
+    select(next.hotspot.id);
+  };
+
+  useEffect(() => {
+    if (!shouldScrollRef.current) return;
+    const row = rowRef.current;
+    const el = itemRefs.current[activeId];
+    if (!row || !el) return;
+    row.scrollTo({
+      left: el.offsetLeft - (row.clientWidth - el.clientWidth) / 2,
+      behavior: reduceMotion ? "auto" : "smooth",
+    });
+  }, [activeId, reduceMotion]);
+
+  const fade = { duration: reduceMotion ? 0 : DURATION.fast, ease: EASE_OUT };
 
   return (
-    <section className="bp-container py-12 md:py-20">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+    <section
+      aria-labelledby="room-hotspots-title"
+      className="bp-container py-12 md:py-20"
+    >
+      <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <p className="text-[13px] text-[#6f6962] mb-1.5">Featured project</p>
-          <h2 className="font-display text-[30px] md:text-[36px] font-normal tracking-[-0.02em] text-[#151311]">
+          <p className="eyebrow font-label mb-1.5 text-[13px] text-[#6f6962]">
+            Featured project
+          </p>
+          <h2
+            id="room-hotspots-title"
+            className="font-heading text-[30px] font-normal tracking-[-0.02em] text-[#151311] md:text-[36px]"
+          >
             Vertical design of the Eden Rock collection
           </h2>
         </div>
         <Link
           href="/collections"
-          className="brand-button group inline-flex h-11 items-center gap-2 rounded-full px-6 text-[14px] font-medium shrink-0 self-start sm:self-auto"
+          className="brand-button group inline-flex h-11 shrink-0 items-center gap-2 self-start rounded-full px-6 text-[14px] font-medium sm:self-auto"
         >
           <span>Discover More</span>
-          <ArrowUpRightIcon className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          <ArrowUpRightIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </Link>
       </div>
 
-      {/* Interactive Room Scene */}
-      <div className="relative overflow-hidden rounded-[20px] bg-[#f4f2ef]">
+      {/* Interactive room scene */}
+      <div
+        role="group"
+        aria-label="Interactive room. Select a dot to see the piece."
+        className="relative overflow-hidden rounded-[20px] bg-[#f4f2ef]"
+      >
         <img
           src={HERO_ASSETS.livingScene}
           alt="Vertical design of the Eden Rock collection living room"
-          className="w-full h-[360px] sm:h-[520px] lg:h-[680px] object-cover"
+          loading="lazy"
+          decoding="async"
+          draggable={false}
+          className="h-[360px] w-full select-none object-cover sm:h-[520px] lg:h-[680px]"
         />
 
         {hotspotProducts.map(({ hotspot, product }) => {
           const isActive = activeId === hotspot.id;
+          const side = getCardSide(
+            hotspot.xPct,
+            hotspot.yPct,
+            hotspot.cardPosition
+          );
+          const offset = SIDE_OFFSET[side];
+
           return (
             <div
               key={hotspot.id}
               style={{ left: `${hotspot.xPct}%`, top: `${hotspot.yPct}%` }}
-              className="absolute -translate-x-1/2 -translate-y-1/2 z-10"
+              className={`absolute -translate-x-1/2 -translate-y-1/2 ${
+                isActive ? "z-30" : "z-10"
+              }`}
             >
               <button
                 type="button"
                 aria-label={`Inspect ${hotspot.title}`}
-                onClick={() => setActiveId(hotspot.id)}
-                onMouseEnter={() => setActiveId(hotspot.id)}
-                className={`group relative flex h-8 w-8 items-center justify-center rounded-full bg-white/95 shadow-[0_4px_16px_rgba(21,19,17,0.22)] transition-transform cursor-pointer ${
+                aria-pressed={isActive}
+                onClick={() => select(hotspot.id)}
+                onMouseEnter={() => select(hotspot.id)}
+                onFocus={() => select(hotspot.id)}
+                // before: widens the touch target to 48px without changing the dot
+                className={`group relative flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-white/95 shadow-[0_4px_16px_rgba(21,19,17,0.22)] outline-none transition-transform before:absolute before:-inset-2 before:content-[''] focus-visible:ring-4 focus-visible:ring-[var(--color-brand-terracotta)]/50 ${
                   isActive
                     ? "scale-110 ring-4 ring-[var(--color-brand-terracotta)]/35"
                     : "hover:scale-110"
                 }`}
               >
+                {isActive && !reduceMotion && (
+                  <motion.span
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded-full bg-[var(--color-brand-terracotta)]/30"
+                    initial={{ scale: 1, opacity: 0.6 }}
+                    animate={{ scale: 2.1, opacity: 0 }}
+                    transition={{
+                      duration: 1.8,
+                      ease: "easeOut",
+                      repeat: Infinity,
+                      repeatDelay: 0.4,
+                    }}
+                  />
+                )}
                 <span
-                  className={`h-2.5 w-2.5 rounded-full transition-colors duration-250 ${
+                  className={`relative h-2.5 w-2.5 rounded-full transition-colors duration-200 ${
                     isActive
                       ? "bg-[var(--color-brand-terracotta)]"
                       : "bg-[#151311] group-hover:bg-[var(--color-brand-sage)]"
@@ -70,91 +196,169 @@ export function RoomHotspotsSection() {
                 />
               </button>
 
-              <AnimatePresence>
-                {isActive && (
-                  <motion.div
-                    initial={
-                      reduceMotion
-                        ? { opacity: 0 }
-                        : { opacity: 0, scale: 0.95, y: 4 }
-                    }
-                    animate={
-                      reduceMotion
-                        ? { opacity: 1 }
-                        : { opacity: 1, scale: 1, y: 0 }
-                    }
-                    exit={
-                      reduceMotion
-                        ? { opacity: 0 }
-                        : { opacity: 0, scale: 0.96, y: 2 }
-                    }
-                    transition={{ duration: DURATION.fast, ease: EASE_OUT }}
-                    className={`hidden sm:block absolute z-20 ${
-                      hotspot.cardPosition === "left"
-                        ? "right-10 top-1/2 -translate-y-1/2"
-                        : "left-1/2 -translate-x-1/2 top-10"
-                    }`}
-                  >
-                    <Link
-                      href={`/products/${product.slug}`}
-                      className="group flex items-center gap-3 w-[228px] rounded-[14px] bg-white p-2.5 shadow-[0_14px_40px_rgba(21,19,17,0.2)]"
+              {/* Positioning lives on the wrapper so motion's transform never
+                  fights the centering translate. */}
+              <div className={`absolute z-20 hidden sm:block ${SIDE_CLASS[side]}`}>
+                <AnimatePresence>
+                  {isActive && (
+                    <motion.div
+                      initial={
+                        reduceMotion
+                          ? { opacity: 0 }
+                          : { opacity: 0, scale: 0.96, x: offset.x, y: offset.y }
+                      }
+                      animate={
+                        reduceMotion
+                          ? { opacity: 1 }
+                          : { opacity: 1, scale: 1, x: 0, y: 0 }
+                      }
+                      exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.97 }}
+                      transition={fade}
                     >
-                      <img
-                        src={product.studioImage}
-                        alt={product.name}
-                        className="w-12 h-12 rounded-lg bg-[#f4f2ef] object-contain p-1 shrink-0"
-                      />
-                      <div className="min-w-0 flex-1">
-                        <p className="text-[13px] font-medium text-[#151311] truncate brand-link-group">
-                          {product.name}
-                        </p>
-                        <p className="text-[12px] text-[#6f6962]">{product.category}</p>
-                        <p className="text-[12px] font-medium text-[var(--color-brand-terracotta)] pt-0.5 brand-link-group">
-                          View piece →
-                        </p>
-                      </div>
-                    </Link>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+                      <Link
+                        href={`/products/${product.slug}`}
+                        className="group/card flex w-[236px] items-center gap-3 rounded-[14px] bg-white p-2.5 shadow-[0_14px_40px_rgba(21,19,17,0.2)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-terracotta)]"
+                      >
+                        <img
+                          src={product.studioImage}
+                          alt=""
+                          loading="lazy"
+                          decoding="async"
+                          className="h-12 w-12 shrink-0 rounded-lg bg-[#f4f2ef] object-contain p-1"
+                        />
+                        <div className="min-w-0 flex-1">
+                          <p className="font-heading brand-link-group truncate text-[13px] font-medium text-[#151311]">
+                            {product.name}
+                          </p>
+                          <p className="font-label text-[12px] text-[#6f6962]">
+                            {product.category}
+                          </p>
+                          <p className="font-label brand-link-group inline-flex items-center gap-1 pt-0.5 text-[12px] font-medium text-[var(--color-brand-terracotta)]">
+                            View piece
+                            <span
+                              aria-hidden="true"
+                              className="transition-transform duration-200 group-hover/card:translate-x-0.5"
+                            >
+                              →
+                            </span>
+                          </p>
+                        </div>
+                      </Link>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
             </div>
           );
         })}
       </div>
 
-      {/* Everything in this space strip */}
+      {/* Mobile: the hover card is hidden below sm, so the selection lives here */}
+      <div className="mt-3 sm:hidden" aria-live="polite">
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={active.hotspot.id}
+            initial={{ opacity: 0, y: reduceMotion ? 0 : 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            transition={fade}
+          >
+            <Link
+              href={`/products/${active.product.slug}`}
+              className="flex items-center gap-3 rounded-[14px] bg-[#f4f2ef] p-2.5"
+            >
+              <img
+                src={active.product.studioImage}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                className="h-14 w-14 shrink-0 rounded-[10px] bg-white object-contain p-1.5"
+              />
+              <div className="min-w-0 flex-1">
+                <p className="font-heading truncate text-[14px] font-medium text-[#151311]">
+                  {active.product.name}
+                </p>
+                <p className="font-label text-[12px] text-[#6f6962]">
+                  {active.product.category}
+                </p>
+              </div>
+              <span className="font-label inline-flex shrink-0 items-center gap-1 pr-1 text-[12px] font-medium text-[var(--color-brand-terracotta)]">
+                View piece <span aria-hidden="true">→</span>
+              </span>
+            </Link>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+
+      {/* Pieces in this space */}
       <div className="mt-5 rounded-[20px] bg-[#f4f2ef] p-5 md:p-6">
-        <div className="flex items-center justify-between mb-4">
-          <p className="text-[15px] font-medium text-[#151311]">Pieces in this space</p>
-          <span className="text-[13px] text-[#6f6962]">{hotspotProducts.length} pieces</span>
+        <div className="mb-4 flex items-center justify-between">
+          <p className="font-heading text-[15px] font-medium text-[#151311]">
+            Pieces in this space
+          </p>
+          <div className="flex items-center gap-2">
+            <span className="font-label text-[13px] tabular-nums text-[#6f6962]">
+              {activeIndex + 1} of {total}
+            </span>
+            {(["left", "right"] as const).map((dir) => (
+              <button
+                key={dir}
+                type="button"
+                aria-label={dir === "left" ? "Previous piece" : "Next piece"}
+                onClick={() => step(dir === "left" ? -1 : 1)}
+                className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#151311] outline-none transition-colors hover:bg-[#151311] hover:text-white focus-visible:ring-2 focus-visible:ring-[var(--color-brand-terracotta)]"
+              >
+                <ChevronIcon dir={dir} />
+              </button>
+            ))}
+          </div>
         </div>
 
-        <div className="bp-scrollbar-none flex gap-3.5 overflow-x-auto pb-1">
-          {hotspotProducts.map(({ hotspot, product }) => (
-            <Link
-              key={hotspot.id}
-              href={`/products/${product.slug}`}
-              onMouseEnter={() => setActiveId(hotspot.id)}
-              className={`group shrink-0 w-[230px] flex items-center gap-3 rounded-[14px] bg-white p-2.5 transition-all ${
-                activeId === hotspot.id
-                  ? "ring-2 ring-[var(--color-brand-terracotta)] shadow-sm"
-                  : "hover:ring-1 hover:ring-[var(--color-brand-sage)]/50"
-              }`}
-            >
-              <div className="w-[62px] h-[62px] rounded-[10px] bg-[#f4f2ef] shrink-0 overflow-hidden">
-                <img
-                  src={product.studioImage}
-                  alt={product.name}
-                  className="w-full h-full object-contain p-1.5"
-                />
-              </div>
-              <div className="min-w-0">
-                <p className="text-[14px] font-medium text-[#151311] truncate brand-link-group">{product.name}</p>
-                <p className="text-[12px] text-[#6f6962]">{product.category}</p>
-                <p className="text-[12px] text-[var(--color-brand-terracotta)] font-medium pt-0.5">Bespoke</p>
-              </div>
-            </Link>
-          ))}
+        <div
+          ref={rowRef}
+          className="bp-scrollbar-none relative flex gap-3.5 overflow-x-auto scroll-smooth p-1 -m-1"
+        >
+          {hotspotProducts.map(({ hotspot, product }) => {
+            const isActive = activeId === hotspot.id;
+            return (
+              <Link
+                key={hotspot.id}
+                ref={(el) => {
+                  itemRefs.current[hotspot.id] = el;
+                }}
+                href={`/products/${product.slug}`}
+                aria-current={isActive ? "true" : undefined}
+                onMouseEnter={() => select(hotspot.id, false)}
+                onFocus={() => select(hotspot.id, false)}
+                className={`group flex w-[250px] shrink-0 items-center gap-3 rounded-[14px] bg-white p-2.5 outline-none transition-shadow duration-200 focus-visible:ring-2 focus-visible:ring-[var(--color-brand-terracotta)] ${
+                  isActive
+                    ? "shadow-sm ring-2 ring-[var(--color-brand-terracotta)]"
+                    : "ring-1 ring-transparent hover:ring-[var(--color-brand-sage)]/50"
+                }`}
+              >
+                <div className="h-[62px] w-[62px] shrink-0 overflow-hidden rounded-[10px] bg-[#f4f2ef]">
+                  <img
+                    src={product.studioImage}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-contain p-1.5"
+                  />
+                </div>
+                <div className="min-w-0">
+                  <p className="font-heading brand-link-group truncate text-[14px] font-medium text-[#151311]">
+                    {product.name}
+                  </p>
+                  <p className="font-label text-[12px] text-[#6f6962]">
+                    {product.category}
+                  </p>
+                  <p className="font-label pt-0.5 text-[12px] font-medium text-[var(--color-brand-terracotta)]">
+                    Bespoke
+                  </p>
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </div>
     </section>

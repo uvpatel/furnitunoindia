@@ -18,8 +18,8 @@ export default async function ShopPage({
     <div className="bp-container py-12 md:py-16">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-4">
         <div>
-          <p className="text-[13px] text-[#6f6962] mb-2">Our Product Range</p>
-          <h1 className="font-display text-[40px] md:text-[52px] font-normal leading-[1.08] tracking-[-0.025em] text-[#151311]">
+          <p className="eyebrow font-label text-[13px] text-[#6f6962] mb-2">Our Product Range</p>
+          <h1 className="font-heading text-[40px] md:text-[52px] font-normal leading-[1.08] tracking-[-0.025em] text-[#151311]">
             Furniture for every room
           </h1>
         </div>

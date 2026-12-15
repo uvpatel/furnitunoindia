@@ -1,40 +1,9 @@
 @import "tailwindcss";
+@config "../../tailwind.config.ts";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
-
-@font-face {
-  font-family: "Furnituno Outfit";
-  src: url("/sites/beetlepro/fonts/font-5aa4d97d6b.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Furnituno Outfit";
-  src: url("/sites/beetlepro/fonts/font-4fdf312879.woff2") format("woff2");
-  font-weight: 500 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Furnituno Lexend";
-  src: url("/sites/beetlepro/fonts/font-a7839052d6.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Furnituno Lexend";
-  src: url("/sites/beetlepro/fonts/font-04f65d637c.woff2") format("woff2");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
 
 @theme inline {
   --color-background: var(--background);
@@ -45,8 +14,7 @@
   --color-brand-terracotta-hover: var(--color-brand-terracotta-hover);
   --color-text-primary: var(--color-text-primary);
   --color-text-secondary: var(--color-text-secondary);
-  --font-sans: "Furnituno Outfit", ui-sans-serif, system-ui, sans-serif;
-  --font-heading: "Furnituno Lexend", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, monospace;
   --color-ring: var(--ring);
   --color-input: var(--input);
@@ -128,7 +96,7 @@
     @apply border-border outline-ring/50;
   }
   html {
-    font-family: "Furnituno Outfit", ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--font-body);
     background-color: var(--bp-bg);
     color: var(--bp-ink);
     -webkit-font-smoothing: antialiased;
@@ -137,12 +105,17 @@
   body {
     background-color: var(--bp-bg);
     color: var(--bp-ink);
-    font-family: "Furnituno Outfit", ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--font-body);
     overflow-x: hidden;
   }
-  h1, h2, h3, h4, .font-display {
-    font-family: "Furnituno Lexend", ui-sans-serif, system-ui, sans-serif;
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
   }
+}
+
+.eyebrow {
+  font-family: var(--font-label);
 }
 
 .bp-container {

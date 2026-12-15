@@ -181,8 +181,8 @@ export function ProductDetailClient({
         {/* Right Info & Controls */}
         <div className="lg:col-span-5 space-y-6">
           <div className="space-y-2.5">
-            <p className="text-[13px] text-[#6f6962]">{product.category}</p>
-            <h1 className="font-display text-[36px] md:text-[42px] font-normal leading-[1.1] tracking-[-0.02em] text-[#151311]">
+            <p className="eyebrow font-label text-[13px] text-[#6f6962]">{product.category}</p>
+            <h1 className="font-heading text-[36px] md:text-[42px] font-normal leading-[1.1] tracking-[-0.02em] text-[#151311]">
               {product.name}
             </h1>
             <p className="text-[15px] leading-[1.6] text-[#6f6962] pt-1">
@@ -363,12 +363,12 @@ export function ProductDetailClient({
         className="rounded-[24px] bg-[#f4f2ef] p-8 md:p-12 grid grid-cols-1 lg:grid-cols-12 gap-10"
       >
         <div className="lg:col-span-6 space-y-3">
-          <p className="text-[13px] font-medium text-[#151311]">About this piece</p>
+          <p className="eyebrow font-label text-[13px] font-medium text-[#151311]">About this piece</p>
           <p className="text-[15px] leading-[1.7] text-[#6f6962]">{product.about}</p>
         </div>
 
         <div className="lg:col-span-6 space-y-3">
-          <p className="text-[13px] font-medium text-[#151311]">Specification</p>
+          <p className="eyebrow font-label text-[13px] font-medium text-[#151311]">Specification</p>
           <dl className="divide-y divide-black/10 text-[14px]">
             <div className="py-3 grid grid-cols-3 gap-4">
               <dt className="text-[#6f6962]">Material</dt>
@@ -396,7 +396,7 @@ export function ProductDetailClient({
 
       {/* Related Products */}
       <div className="space-y-7">
-        <h2 className="font-display text-[30px] font-normal text-[#151311]">
+        <h2 className="font-heading text-[30px] font-normal text-[#151311]">
           You may also like
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-9">

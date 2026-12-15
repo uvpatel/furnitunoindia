@@ -35,6 +35,7 @@ const POSTER_SPEC: SpecState = {
 };
 
 const FURNITUNO_LOOK: LookTokens = {
+  "--ss-font": "var(--font-body), sans-serif",
   "--ss-accent": "#A56247",
   "--ss-well": "#EFE8DF",
   "--ss-canvas": "#FAF7F2",

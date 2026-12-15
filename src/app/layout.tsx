@@ -1,5 +1,27 @@
 import type { Metadata } from "next";
+import { Space_Grotesk, Inter, Manrope } from "next/font/google";
 import "./globals.css";
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-heading",
+  display: "swap",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-body",
+  display: "swap",
+});
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-label",
+  display: "swap",
+});
 import { StoreProvider } from "@/components/sites/furnituno/store-provider";
 import { MotionProvider } from "@/components/animations/motion-provider";
 import { InitialLoader } from "@/components/animations/initial-loader";
@@ -21,8 +43,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full antialiased">
-      <body className="min-h-full flex flex-col bg-white text-[#151311]">
+    <html
+      lang="en"
+      className={`${spaceGrotesk.variable} ${inter.variable} ${manrope.variable} h-full antialiased`}
+    >
+      <body className="min-h-full flex flex-col bg-white text-[#151311] font-body">
         <MotionProvider>
           <StoreProvider>
             <InitialLoader />

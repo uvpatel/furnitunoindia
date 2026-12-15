@@ -21,7 +21,7 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
               onClick={() => setOpenIdx(isOpen ? null : idx)}
               className="group flex w-full items-center justify-between gap-4 text-left cursor-pointer"
             >
-              <span className="font-display text-[17px] md:text-[18px] font-normal text-[#151311] brand-link-group">
+              <span className="font-heading text-[17px] md:text-[18px] font-normal text-[#151311] brand-link-group">
                 {item.number}. {item.question}
               </span>
               <span

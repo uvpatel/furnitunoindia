@@ -14,7 +14,7 @@ export default function OrdersPage() {
   return (
     <div className="bp-container py-12 md:py-16 space-y-16">
       <div className="space-y-2">
-        <h1 className="font-display text-[40px] md:text-[52px] font-normal leading-[1.08] tracking-[-0.025em] text-[#151311]">
+        <h1 className="font-heading text-[40px] md:text-[52px] font-normal leading-[1.08] tracking-[-0.025em] text-[#151311]">
           Your inquiries
         </h1>
         <p className="text-[15px] text-[#6f6962]">
@@ -40,8 +40,8 @@ export default function OrdersPage() {
               className="rounded-[20px] border border-black/10 bg-white p-6 space-y-3"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="font-display text-[18px] text-[var(--color-brand-terracotta)]">{ord.id}</p>
-                <span className="text-[13px] text-[#6f6962]">{ord.createdAt}</span>
+                <p className="font-heading text-[18px] text-[var(--color-brand-terracotta)]">{ord.id}</p>
+                <span className="font-label text-[13px] text-[#6f6962]">{ord.createdAt}</span>
               </div>
               <p className="text-[14px] text-[#6f6962]">
                 {ord.customerName} · {ord.email} · {ord.city} ({ord.deliveryMethod})
@@ -62,7 +62,7 @@ export default function OrdersPage() {
       )}
 
       <div className="border-t border-black/10 pt-12 space-y-7">
-        <h2 className="font-display text-[28px] font-normal text-[#151311]">
+        <h2 className="font-heading text-[28px] font-normal text-[#151311]">
           More to consider
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-9">

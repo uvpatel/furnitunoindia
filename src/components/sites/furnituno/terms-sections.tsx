@@ -106,7 +106,7 @@ export function TermsSections({ blocks }: { blocks: TermsBlock[] }) {
             transition={{ duration: DURATION.fast, ease: EASE_OUT }}
             className="space-y-2.5 py-2"
           >
-            <h2 className="font-display text-[26px] font-normal text-[#151311]">
+            <h2 className="font-heading text-[26px] font-normal text-[#151311]">
               {activeBlock.title}
             </h2>
             <p className="text-[15px] leading-[1.7] text-[#6f6962]">

@@ -19,8 +19,8 @@ export default function BlogPage() {
     <div className="bp-container py-12 md:py-16 space-y-16">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-black/10 pb-8">
         <div>
-          <p className="text-[13px] text-[#6f6962] mb-2">Journal</p>
-          <h1 className="font-display text-[40px] md:text-[52px] font-normal leading-[1.08] tracking-[-0.025em] text-[#151311]">
+          <p className="eyebrow font-label text-[13px] text-[#6f6962] mb-2">Journal</p>
+          <h1 className="font-heading text-[40px] md:text-[52px] font-normal leading-[1.08] tracking-[-0.025em] text-[#151311]">
             Blog Page
           </h1>
         </div>
@@ -43,10 +43,10 @@ export default function BlogPage() {
             />
           </div>
           <div className="lg:col-span-6 space-y-4">
-            <p className="text-[13px] text-[#6f6962]">
+            <p className="font-label text-[13px] text-[#6f6962]">
               {featured.category} · {featured.date}
             </p>
-            <h2 className="font-display text-[30px] md:text-[38px] font-normal leading-[1.15] text-[#151311] brand-link-group">
+            <h2 className="font-heading text-[30px] md:text-[38px] font-normal leading-[1.15] text-[#151311] brand-link-group">
               {featured.title}
             </h2>
             <p className="text-[15px] leading-[1.65] text-[#6f6962]">
@@ -62,7 +62,7 @@ export default function BlogPage() {
 
       {/* More Articles Grid */}
       <div className="space-y-8">
-        <h2 className="font-display text-[26px] font-normal text-[#151311]">
+        <h2 className="font-heading text-[26px] font-normal text-[#151311]">
           More from our blog
         </h2>
 
@@ -77,10 +77,10 @@ export default function BlogPage() {
                     className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                   />
                 </div>
-                <p className="mt-4 text-[13px] text-[#6f6962]">
+                <p className="font-label mt-4 text-[13px] text-[#6f6962]">
                   {art.date} — {art.category}
                 </p>
-                <h3 className="mt-1.5 font-display text-[21px] font-normal leading-[1.25] text-[#151311] brand-link-group">
+                <h3 className="mt-1.5 font-heading text-[21px] font-normal leading-[1.25] text-[#151311] brand-link-group">
                   {art.title}
                 </h3>
                 <p className="mt-2 text-[14px] leading-[1.6] text-[#6f6962]">{art.excerpt}</p>

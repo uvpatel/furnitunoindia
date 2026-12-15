@@ -16,7 +16,7 @@ export default function CartPage() {
 
   return (
     <div className="bp-container py-12 md:py-16 space-y-16">
-      <h1 className="font-display text-[40px] md:text-[52px] font-normal leading-[1.08] tracking-[-0.025em] text-[#151311]">
+      <h1 className="font-heading text-[40px] md:text-[52px] font-normal leading-[1.08] tracking-[-0.025em] text-[#151311]">
         Your bag
       </h1>
 
@@ -55,7 +55,7 @@ export default function CartPage() {
                   <div className="flex-1 min-w-0 space-y-1">
                     <Link
                       href={`/products/${item.slug}`}
-                      className="font-display text-[18px] text-[#151311] block truncate brand-link"
+                      className="font-heading text-[18px] text-[#151311] block truncate brand-link"
                     >
                       {item.name}
                     </Link>
@@ -134,7 +134,7 @@ export default function CartPage() {
       </div>
 
       <div className="border-t border-black/10 pt-12 space-y-7">
-        <h2 className="font-display text-[28px] font-normal text-[#151311]">
+        <h2 className="font-heading text-[28px] font-normal text-[#151311]">
           Pairs well with
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-9">

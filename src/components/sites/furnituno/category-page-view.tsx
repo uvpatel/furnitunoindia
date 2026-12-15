@@ -17,13 +17,13 @@ export function CategoryPageView({ categorySlug }: { categorySlug: string }) {
     <div className="bp-container py-12 md:py-16 space-y-16">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-black/10 pb-8">
         <div>
-          <p className="text-[13px] text-[#6f6962] mb-2">
+          <p className="eyebrow font-label text-[13px] text-[#6f6962] mb-2">
             <Link href="/collections" className="brand-link">
               Collections
             </Link>{" "}
             / {category.name}
           </p>
-          <h1 className="font-display text-[40px] md:text-[52px] font-normal leading-[1.08] tracking-[-0.025em] text-[#151311]">
+          <h1 className="font-heading text-[40px] md:text-[52px] font-normal leading-[1.08] tracking-[-0.025em] text-[#151311]">
             {category.name}
           </h1>
         </div>
@@ -42,7 +42,7 @@ export function CategoryPageView({ categorySlug }: { categorySlug: string }) {
 
       {/* Related Categories */}
       <div className="border-t border-black/10 pt-12 space-y-6">
-        <h2 className="font-display text-[26px] font-normal text-[#151311]">
+        <h2 className="font-heading text-[26px] font-normal text-[#151311]">
           Explore other categories
         </h2>
         <div className="flex flex-wrap gap-2.5">
@@ -61,7 +61,7 @@ export function CategoryPageView({ categorySlug }: { categorySlug: string }) {
       {/* Global Closing CTA */}
       <Reveal className="rounded-[24px] bg-[#f4f2ef] px-8 py-10 md:px-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="space-y-1.5">
-          <h2 className="font-display text-[28px] font-normal text-[#151311]">
+          <h2 className="font-heading text-[28px] font-normal text-[#151311]">
             {BRAND.closingHeading}
           </h2>
           <p className="text-[14px] text-[#6f6962]">

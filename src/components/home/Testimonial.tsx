@@ -48,11 +48,11 @@ return (
       <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
 
         <div className="space-y-3">
-          <p className="text-[12px] font-medium uppercase tracking-[0.18em] text-[#A56247]">
+          <p className="eyebrow font-label text-[12px] font-medium uppercase tracking-[0.18em] text-[#A56247]">
             Testimonials
           </p>
 
-          <h2 className="max-w-[550px] font-display text-[34px] font-normal leading-[1.15] tracking-[-0.035em] text-[#29231F] md:text-[46px]">
+          <h2 className="max-w-[550px] font-heading text-[34px] font-normal leading-[1.15] tracking-[-0.035em] text-[#29231F] md:text-[46px]">
             Stories from the people who
             <span className="text-[#A56247]"> love good design.</span>
           </h2>
@@ -66,7 +66,7 @@ return (
         {/* Slider Controls */}
         <div className="flex items-center gap-3">
 
-          <span className="mr-2 text-[12px] tracking-wide text-[#827970]">
+          <span className="mr-2 font-label text-[12px] tracking-wide text-[#827970]">
             {String(activeTestimonial + 1).padStart(2, "0")} /{" "}
             {String(TESTIMONIALS.length).padStart(2, "0")}
           </span>
@@ -126,21 +126,21 @@ return (
                     ))}
                   </div>
 
-                  <span className="font-display text-[46px] leading-none text-[#D5C8B9]">
+                  <span className="font-heading text-[46px] leading-none text-[#D5C8B9]">
                     “
                   </span>
 
                 </div>
 
                 {/* Review */}
-                <p className="py-6 font-display text-[19px] leading-[1.55] tracking-[-0.015em] text-[#29231F] md:text-[21px]">
+                <p className="py-6 font-body text-[19px] leading-[1.55] tracking-[-0.015em] text-[#29231F] md:text-[21px]">
                   {t.quote}
                 </p>
 
                 {/* Customer Details */}
                 <div className="flex items-center gap-3 border-t border-[#DED8D0] pt-5">
 
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#DDD1C3] font-display text-[15px] text-[#71533F]">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#DDD1C3] font-heading text-[15px] text-[#71533F]">
                     {t.author
                       .split(" ")
                       .map((part) => part[0])
@@ -154,12 +154,12 @@ return (
                       {t.author}
                     </p>
 
-                    <p className="mt-0.5 text-[12px] text-[#827970]">
+                    <p className="mt-0.5 font-label text-[12px] text-[#827970]">
                       {t.role}
                     </p>
                   </div>
 
-                  <div className="ml-auto text-[11px] uppercase tracking-[0.12em] text-[#A56247]">
+                  <div className="ml-auto font-label text-[11px] uppercase tracking-[0.12em] text-[#A56247]">
                     Client
                   </div>
 
@@ -200,11 +200,11 @@ return (
       {/* Left Content */}
       <div className="space-y-5 lg:col-span-5">
 
-        <p className="text-[12px] font-medium uppercase tracking-[0.18em] text-[#A56247]">
+        <p className="eyebrow font-label text-[12px] font-medium uppercase tracking-[0.18em] text-[#A56247]">
           Need to know more?
         </p>
 
-        <h2 className="max-w-[420px] font-display text-[34px] font-normal leading-[1.15] tracking-[-0.035em] text-[#29231F] md:text-[44px]">
+        <h2 className="max-w-[420px] font-heading text-[34px] font-normal leading-[1.15] tracking-[-0.035em] text-[#29231F] md:text-[44px]">
           A few things you might be
           <span className="text-[#A56247]"> wondering.</span>
         </h2>

@@ -37,8 +37,6 @@ function cardPath(leftTop: number, rightTop: number, leftBottom: number, rightBo
 }
 
 const styles = `
-  @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700&display=swap');
-
   .reelmark-hero {
     --rm-paper: #f5f8ef;
     --rm-ink: #101410;
@@ -52,7 +50,7 @@ const styles = `
     isolation: isolate;
     background: var(--rm-paper);
     color: var(--rm-ink);
-    font-family: Inter, Arial, sans-serif;
+    font-family: var(--font-body), sans-serif;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
@@ -157,7 +155,7 @@ const styles = `
     width: 100%;
     margin: 0;
     color: var(--rm-ink);
-    font-family: 'Inter Tight', Inter, sans-serif;
+    font-family: var(--font-heading), sans-serif;
     font-size: 88px;
     font-weight: 700;
     letter-spacing: -0.035em;
@@ -292,7 +290,7 @@ const styles = `
   .reelmark-note {
     position: absolute;
     color: var(--rm-green);
-    font-family: Caveat, 'Comic Sans MS', cursive;
+    font-family: var(--font-label), sans-serif;
     font-size: 30px;
     font-weight: 600;
     line-height: 0.92;
