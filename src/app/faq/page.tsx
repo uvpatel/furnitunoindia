@@ -40,23 +40,7 @@ export default function FaqPage() {
         ))}
       </div>
 
-      <div className="rounded-[24px] bg-[#2e2824] text-white px-8 py-10 md:px-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div className="space-y-2">
-          <h2 className="font-display text-[30px] font-normal">
-            {BRAND.closingHeading}
-          </h2>
-          <p className="text-[14px] text-white/75">
-            {BRAND.phone} · {BRAND.email} · {BRAND.address}
-          </p>
-        </div>
-        <Link
-          href="/contacts"
-          className="brand-button inline-flex h-11 items-center gap-2 rounded-full px-6 text-[14px] font-medium shrink-0 self-start md:self-auto"
-        >
-          <span>Contact Us</span>
-          <ArrowUpRightIcon className="w-3.5 h-3.5" />
-        </Link>
-      </div>
+     
     </div>
   );
 }
