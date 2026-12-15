@@ -1,0 +1,217 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@font-face {
+  font-family: "Furnituno Outfit";
+  src: url("/sites/beetlepro/fonts/font-5aa4d97d6b.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Furnituno Outfit";
+  src: url("/sites/beetlepro/fonts/font-4fdf312879.woff2") format("woff2");
+  font-weight: 500 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Furnituno Lexend";
+  src: url("/sites/beetlepro/fonts/font-a7839052d6.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Furnituno Lexend";
+  src: url("/sites/beetlepro/fonts/font-04f65d637c.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Furnituno Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Furnituno Lexend", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, monospace;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+:root {
+  --bp-bg: #ffffff;
+  --bp-stone: #f4f2ef;
+  --bp-stone-alt: #ece6de;
+  --bp-stone-warm: #eeeae5;
+  --bp-stone-soft: #f1ede7;
+  --bp-ink: #151311;
+  --bp-muted: #6f6962;
+  --bp-espresso: #2e2824;
+  --bp-espresso-mid: #3d3631;
+  --bp-espresso-soft: #4a423c;
+  --bp-espresso-deep: #1f1a17;
+  --bp-green: #3e7b57;
+  --bp-coral: #c2584b;
+  --bp-overlay: rgba(21, 19, 17, 0.6);
+  --bp-border: rgba(21, 19, 17, 0.1);
+  --bp-shadow: 0 2px 6px rgba(110, 80, 50, 0.05), 0 24px 64px rgba(21, 19, 17, 0.1);
+
+  --background: #ffffff;
+  --foreground: #151311;
+  --card: #ffffff;
+  --card-foreground: #151311;
+  --popover: #ffffff;
+  --popover-foreground: #151311;
+  --primary: #151311;
+  --primary-foreground: #ffffff;
+  --secondary: #f4f2ef;
+  --secondary-foreground: #151311;
+  --muted: #f4f2ef;
+  --muted-foreground: #6f6962;
+  --accent: #ece6de;
+  --accent-foreground: #151311;
+  --destructive: #c2584b;
+  --border: rgba(21, 19, 17, 0.1);
+  --input: rgba(21, 19, 17, 0.12);
+  --ring: rgba(21, 19, 17, 0.28);
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    font-family: "Furnituno Outfit", ui-sans-serif, system-ui, sans-serif;
+    background-color: var(--bp-bg);
+    color: var(--bp-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    background-color: var(--bp-bg);
+    color: var(--bp-ink);
+    font-family: "Furnituno Outfit", ui-sans-serif, system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4, .font-display {
+    font-family: "Furnituno Lexend", ui-sans-serif, system-ui, sans-serif;
+  }
+}
+
+.bp-container {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+@media (min-width: 768px) {
+  .bp-container {
+    padding-inline: 40px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .bp-container {
+    padding-inline: 80px;
+  }
+}
+
+.bp-hero-shell {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 12px;
+}
+
+@media (min-width: 1024px) {
+  .bp-hero-shell {
+    padding-inline: 10px;
+  }
+}
+
+.bp-scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.bp-scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes bp-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes bp-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.bp-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bp-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.bp-modal-backdrop {
+  animation: bp-fade-in 0.35s ease both;
+}
+
+.bp-modal-card {
+  animation: bp-rise-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bp-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
