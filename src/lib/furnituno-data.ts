@@ -18,6 +18,7 @@ export const BRAND = {
   founded: 2020,
   founder: "ID Harsh Kharadi",
   tagline: "Luxury at Your Fingertips",
+  closingHeading: "Let’s Create Something Exceptional!",
   phone: "+91 94090 40767",
   phoneHref: "tel:+919409040767",
   email: "info@furnitunoindia.com",
