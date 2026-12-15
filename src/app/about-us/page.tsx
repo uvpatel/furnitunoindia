@@ -259,43 +259,7 @@ export default function AboutUsPage() {
         </StaggerContainer>
       </div>
 
-      {/* Dark Closing Showroom CTA */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 overflow-hidden rounded-[22px] bg-[#2e2824] text-white">
-        <div className="lg:col-span-6 p-8 md:p-12 flex flex-col justify-between gap-6">
-          <div className="space-y-3">
-            <p className="text-[13px] text-white/65">Furnituno Studio · Anand, Gujarat</p>
-            <h2 className="font-display text-[34px] md:text-[42px] font-normal leading-[1.12]">
-              {BRAND.closingHeading}
-            </h2>
-            <p className="text-[15px] leading-[1.65] text-white/75 max-w-[440px]">
-              {BRAND.phone} · {BRAND.email} · {BRAND.address}
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <Link
-              href="/contacts"
-              className="brand-button inline-flex h-11 items-center gap-2 rounded-full px-6 text-[14px] font-medium"
-            >
-              <span>Make an Inquiry</span>
-              <ArrowUpRightIcon className="w-3.5 h-3.5" />
-            </Link>
-            <Link
-              href="/collections"
-              className="inline-flex h-11 items-center rounded-full border border-white/30 px-6 text-[14px] text-white transition-colors duration-250 hover:border-[var(--color-brand-terracotta)] hover:bg-[var(--color-brand-terracotta)]"
-            >
-              Our Product Range
-            </Link>
-          </div>
-        </div>
-
-        <div className="lg:col-span-6 h-[280px] lg:h-auto">
-          <img
-            src={HERO_ASSETS.showroom}
-            alt="Furnituno luxury showroom interior"
-            className="h-full w-full object-cover"
-          />
-        </div>
-      </div>
+    
     </div>
   );
 }

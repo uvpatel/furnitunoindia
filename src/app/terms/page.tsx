@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { BRAND } from "@/lib/furnituno-data";
+import { TermsSections } from "@/components/sites/furnituno/terms-sections";
 
 export const metadata: Metadata = {
   title: "Terms of Service | Furnituno India",
@@ -36,31 +37,7 @@ export default function TermsPage() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-        <aside className="lg:col-span-4 rounded-[18px] bg-[#f4f2ef] p-6 space-y-2.5">
-          <p className="text-[14px] font-medium text-[#151311]">On this page</p>
-          <ul className="space-y-2 text-[14px] text-[#6f6962]">
-            {BLOCKS.map((b) => (
-              <li key={b.id}>
-                <a href={`#${b.id}`} className="brand-link">
-                  {b.title}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </aside>
-
-        <div className="lg:col-span-8 divide-y divide-black/10">
-          {BLOCKS.map((b) => (
-            <section key={b.id} id={b.id} className="py-7 first:pt-0 space-y-2.5">
-              <h2 className="font-display text-[26px] font-normal text-[#151311]">
-                {b.title}
-              </h2>
-              <p className="text-[15px] leading-[1.7] text-[#6f6962]">{b.body}</p>
-            </section>
-          ))}
-        </div>
-      </div>
+      <TermsSections blocks={BLOCKS} />
     </div>
   );
 }
