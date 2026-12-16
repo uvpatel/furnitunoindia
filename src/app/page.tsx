@@ -291,8 +291,6 @@ export default function HomePage() {
       
 
       {/* 9. Recent Works (Projects) */}
-      <OurProjectsPresence homeProjects={homeProjects} />
-        
      
       <OurProjectShowcase />
 

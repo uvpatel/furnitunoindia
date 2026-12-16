@@ -12,6 +12,7 @@ import { Reveal } from "@/components/animations/reveal";
 import { ImageReveal } from "@/components/animations/image-reveal";
 import { StaggerContainer } from "@/components/animations/stagger-container";
 import { StaggerItem } from "@/components/animations/stagger-item";
+import Testimonials from "@/components/home/Testimonial";
 
 export const metadata: Metadata = {
   title: "About Us — Welcome to a World of Luxury | Furnituno India",
@@ -127,50 +128,8 @@ export default function AboutUsPage() {
       </Reveal>
 
       {/* Testimonials */}
-      <Reveal className="space-y-8">
-        <div className="flex items-end justify-between gap-4">
-          <div>
-            <p className="eyebrow font-label text-[13px] text-[#6f6962] mb-1.5">testimonials</p>
-            <h2 className="font-heading text-[32px] md:text-[38px] font-normal text-[#151311]">
-              What Clients Say About Us
-            </h2>
-          </div>
-          <Link
-            href="/our-projects"
-            className="brand-button inline-flex h-10 items-center rounded-full px-5 text-[14px] font-medium shrink-0"
-          >
-            More Reviews
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {TESTIMONIALS.map((t) => (
-            <div
-              key={t.author}
-              className="rounded-[20px] border border-black/10 bg-white p-7 md:p-8 flex flex-col justify-between gap-6"
-            >
-              <div className="space-y-5">
-                <div className="flex items-center justify-between">
-                  <div className="w-10 h-10 rounded-[10px] bg-[#f4f2ef] flex items-center justify-center text-[var(--color-brand-terracotta)]">
-                    <QuoteIcon className="w-5 h-5" />
-                  </div>
-                  <div className="flex items-center gap-1 text-[var(--color-brand-terracotta)]">
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <StarIcon key={i} className="w-3.5 h-3.5" />
-                    ))}
-                  </div>
-                </div>
-                <p className="text-[15px] leading-[1.65] text-[#151311]">{t.quote}</p>
-              </div>
-              <div>
-                <p className="text-[15px] font-medium text-[#151311]">{t.author}</p>
-                <p className="text-[13px] text-[#6f6962]">{t.role}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </Reveal>
-
+     
+ <Testimonials />
       {/* Why Choose Furnituno? */}
       <div className="space-y-8">
         <div>
