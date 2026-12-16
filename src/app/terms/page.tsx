@@ -1,16 +1,22 @@
 import type { Metadata } from "next";
 import { BRAND } from "@/lib/furnituno-data";
-import { TermsSections } from "@/components/sites/furnituno/terms-sections";
+import {
+  LegalPageHeader,
+  LegalSections,
+  type LegalBlock,
+} from "@/components/sites/furnituno/legal-sections";
 
 export const metadata: Metadata = {
   title: "Terms of Service | Furnituno India",
+  description: `Terms governing inquiries, bespoke orders, and international sourcing with ${BRAND.fullName}.`,
 };
 
-const BLOCKS = [
+const BLOCKS: LegalBlock[] = [
   {
     id: "studio",
     title: "Who we are",
     body: `${BRAND.fullName} is a bespoke furniture and design studio based in ${BRAND.address}. Contact us at ${BRAND.email} or ${BRAND.phone}.`,
+    showContactLinks: true,
   },
   {
     id: "bespoke",
@@ -26,18 +32,18 @@ const BLOCKS = [
 
 export default function TermsPage() {
   return (
-    <div className="bp-container py-12 md:py-16 space-y-12">
-      <div className="border-b border-black/10 pb-8 max-w-[700px] space-y-3">
-        <p className="eyebrow font-label text-[13px] text-[#6f6962]">Legal</p>
-        <h1 className="font-heading text-[40px] md:text-[52px] font-normal leading-[1.08] tracking-[-0.025em] text-[#151311]">
-          Terms of service
-        </h1>
-        <p className="text-[15px] text-[#6f6962]">
-          Terms governing inquiries, bespoke orders, and international sourcing with {BRAND.fullName}.
-        </p>
-      </div>
+    <div className="bp-container space-y-12 py-12 md:py-16">
+      <LegalPageHeader
+        title="Terms of service"
+        subtitle={`Terms governing inquiries, bespoke orders, and international sourcing with ${BRAND.fullName}.`}
+        activeRoute="/terms"
+      />
 
-      <TermsSections blocks={BLOCKS} />
+      <LegalSections
+        blocks={BLOCKS}
+        idPrefix="terms"
+        navLabel="Terms of service sections"
+      />
     </div>
   );
 }

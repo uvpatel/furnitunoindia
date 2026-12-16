@@ -1,11 +1,17 @@
 import type { Metadata } from "next";
 import { BRAND } from "@/lib/furnituno-data";
+import {
+  LegalPageHeader,
+  LegalSections,
+  type LegalBlock,
+} from "@/components/sites/furnituno/legal-sections";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | Furnituno India",
+  description: `How ${BRAND.fullName} handles inquiry details, local browser storage, and studio communications.`,
 };
 
-const BLOCKS = [
+const BLOCKS: LegalBlock[] = [
   {
     id: "collect",
     title: "Information we collect",
@@ -25,47 +31,24 @@ const BLOCKS = [
     id: "contact",
     title: "Contact us",
     body: `For privacy questions or to update your records, contact ${BRAND.fullName} at ${BRAND.email} or ${BRAND.phone} (${BRAND.address}).`,
+    showContactLinks: true,
   },
 ];
 
 export default function PrivacyPage() {
   return (
-    <div className="bp-container py-12 md:py-16 space-y-12">
-      <div className="border-b border-black/10 pb-8 max-w-[700px] space-y-3">
-        <p className="eyebrow font-label text-[13px] text-[#6f6962]">Legal</p>
-        <h1 className="font-heading text-[40px] md:text-[52px] font-normal leading-[1.08] tracking-[-0.025em] text-[#151311]">
-          Privacy policy
-        </h1>
-        <p className="text-[15px] text-[#6f6962]">
-          How {BRAND.fullName} handles inquiry details and studio communications.
-        </p>
-      </div>
+    <div className="bp-container space-y-12 py-12 md:py-16">
+      <LegalPageHeader
+        title="Privacy policy"
+        subtitle={`How ${BRAND.fullName} handles inquiry details and studio communications.`}
+        activeRoute="/privacy"
+      />
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-        <aside className="lg:col-span-4 rounded-[18px] bg-[#f4f2ef] p-6 space-y-2.5">
-          <p className="text-[14px] font-medium text-[#151311]">On this page</p>
-          <ul className="space-y-2 text-[14px] text-[#6f6962]">
-            {BLOCKS.map((b) => (
-              <li key={b.id}>
-                <a href={`#${b.id}`} className="brand-link">
-                  {b.title}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </aside>
-
-        <div className="lg:col-span-8 divide-y divide-black/10">
-          {BLOCKS.map((b) => (
-            <section key={b.id} id={b.id} className="py-7 first:pt-0 space-y-2.5">
-              <h2 className="font-heading text-[26px] font-normal text-[#151311]">
-                {b.title}
-              </h2>
-              <p className="text-[15px] leading-[1.7] text-[#6f6962]">{b.body}</p>
-            </section>
-          ))}
-        </div>
-      </div>
+      <LegalSections
+        blocks={BLOCKS}
+        idPrefix="privacy"
+        navLabel="Privacy policy sections"
+      />
     </div>
   );
 }
