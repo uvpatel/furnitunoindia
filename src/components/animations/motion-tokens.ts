@@ -7,6 +7,8 @@ import type { Transition, Variants } from "motion/react";
 export const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 export const EASE_IN_OUT = [0.77, 0, 0.175, 1] as const;
 export const EASE_DRAWER = [0.32, 0.72, 0, 1] as const;
+export const EASE_EDITORIAL = [0.22, 1, 0.36, 1] as const;
+export const EASE_EXIT = [0.65, 0, 0.35, 1] as const;
 
 export const DURATION = {
   press: 0.14,
@@ -28,10 +30,20 @@ export const VIEWPORT_ONCE = {
   amount: 0.08,
 } as const;
 
+export interface StaggerItemVariantOptions {
+  initialScale?: number;
+  duration?: number;
+  ease?: readonly [number, number, number, number];
+  exitDistance?: number;
+  exitScale?: number;
+  exitDuration?: number;
+}
+
 export function createStaggerContainerVariants(
   reduceMotion: boolean | null,
   staggerStep = 0.055,
-  delayChildren = 0.04
+  delayChildren = 0.04,
+  exitStaggerStep = 0.06
 ): Variants {
   if (reduceMotion) {
     return {
@@ -39,6 +51,10 @@ export function createStaggerContainerVariants(
       visible: {
         opacity: 1,
         transition: { duration: 0.18 },
+      },
+      exit: {
+        opacity: 0,
+        transition: { duration: 0.15 },
       },
     };
   }
@@ -52,13 +68,30 @@ export function createStaggerContainerVariants(
         delayChildren,
       },
     },
+    exit: {
+      opacity: 1,
+      transition: {
+        staggerChildren: exitStaggerStep,
+        staggerDirection: -1,
+      },
+    },
   };
 }
 
 export function createStaggerItemVariants(
   reduceMotion: boolean | null,
-  distance = 18
+  distance = 18,
+  options: StaggerItemVariantOptions = {}
 ): Variants {
+  const {
+    initialScale = 1,
+    duration = 0.5,
+    ease = EASE_OUT,
+    exitDistance = 24,
+    exitScale = 0.97,
+    exitDuration = 0.38,
+  } = options;
+
   if (reduceMotion) {
     return {
       hidden: { opacity: 0 },
@@ -66,17 +99,35 @@ export function createStaggerItemVariants(
         opacity: 1,
         transition: { duration: 0.2 },
       },
+      exit: {
+        opacity: 0,
+        transition: { duration: 0.15 },
+      },
     };
   }
 
   return {
-    hidden: { opacity: 0, y: distance },
+    hidden: {
+      opacity: 0,
+      y: distance,
+      ...(initialScale !== 1 ? { scale: initialScale } : {}),
+    },
     visible: {
       opacity: 1,
       y: 0,
+      ...(initialScale !== 1 ? { scale: 1 } : {}),
       transition: {
-        duration: 0.5,
-        ease: EASE_OUT,
+        duration,
+        ease,
+      },
+    },
+    exit: {
+      opacity: 0,
+      y: exitDistance,
+      ...(exitScale !== 1 ? { scale: exitScale } : {}),
+      transition: {
+        duration: exitDuration,
+        ease: EASE_EXIT,
       },
     },
   };

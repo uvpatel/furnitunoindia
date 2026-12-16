@@ -52,7 +52,7 @@ export default function RootLayout({
           <StoreProvider>
             <InitialLoader />
             <LenisProvider />
-            <SiteHeader />
+             <SiteHeader variant="standard" />
             <main className="flex-1">{children}</main>
             <SiteFooter />
             <BagDrawer />

@@ -3,10 +3,10 @@
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { HERO_ASSETS, PROJECTS } from "@/lib/furnituno-data";
+import { PROJECTS } from "@/lib/furnituno-data";
 import type { ProjectCategory, ProjectItem } from "@/types/furnituno";
 import { DURATION, EASE_OUT } from "@/components/animations/motion-tokens";
-import { ArrowUpRightIcon, ServiceGlyph } from "./icons";
+import { ArrowUpRightIcon } from "./icons";
 import {
   ProjectDetailDialog,
   type ActiveModal,
@@ -22,7 +22,7 @@ const FILTER_OPTIONS: FilterOption[] = [
   "Custom",
 ];
 
-// Curated 10 slugs arranged to match the 4-row bento rhythm alongside the studio card
+// Curated 10 slugs arranged into a four-row bento grid.
 const CURATED_ORDER = [
   "kavisha-panorama",
   "courtyard-villa",
@@ -102,66 +102,6 @@ function ProjectBentoCard({
         <p className="mt-1 text-[13px] leading-[1.45] text-white/80 line-clamp-1">
           {project.tagline}
         </p>
-      </div>
-    </motion.button>
-  );
-}
-
-interface DesignPhilosophyCardProps {
-  onOpen: () => void;
-}
-
-function DesignPhilosophyCard({ onOpen }: DesignPhilosophyCardProps) {
-  const reduceMotion = useReducedMotion();
-
-  return (
-    <motion.button
-      type="button"
-      onClick={onOpen}
-      initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 14 }}
-      animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
-      transition={{ duration: reduceMotion ? 0.16 : 0.44, delay: 0.1, ease: EASE_OUT }}
-      whileTap={reduceMotion ? undefined : { scale: 0.99 }}
-      className="group relative flex h-full w-full flex-col justify-between overflow-hidden rounded-[20px] bg-[#f4f2ef] p-6 sm:p-7 text-left border border-black/[0.06] cursor-pointer transition-colors duration-250 hover:bg-[#ece6de] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-terracotta)] focus-visible:ring-offset-2 focus-visible:ring-offset-white"
-    >
-      <div className="flex items-start justify-between gap-4">
-        <div className="space-y-1.5">
-          <p className="eyebrow font-label text-[11.5px] font-medium uppercase tracking-[0.14em] text-[var(--color-brand-terracotta)]">
-            Design Philosophy
-          </p>
-          <p className="font-label text-[12px] text-[#6f6962]">
-            Est. 1981 · Anand &amp; Ahmedabad
-          </p>
-        </div>
-
-        <div className="h-14 w-14 shrink-0 overflow-hidden rounded-[12px] bg-[#ece6de]">
-          <img
-            src={HERO_ASSETS.storyHands}
-            alt="Furnituno artisanal tailoring"
-            className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-105"
-          />
-        </div>
-      </div>
-
-      <div className="space-y-2.5 my-auto py-3">
-        <h2 className="font-heading text-[24px] sm:text-[27px] font-normal leading-[1.15] tracking-[-0.025em] text-[#151311]">
-          Spaces that feel like you.
-        </h2>
-        <p className="text-[13.5px] leading-[1.6] text-[#6f6962]">
-          Blending Indian bespoke craft with curated international pieces, tailored end-to-end for homes and commercial spaces.
-        </p>
-      </div>
-
-      <div className="flex items-center justify-between border-t border-black/8 pt-3.5">
-        <span className="font-label text-[13px] font-medium text-[#151311] transition-colors duration-200 group-hover:text-[var(--color-brand-terracotta)]">
-          Explore our craft &amp; process
-        </span>
-        <span
-          aria-hidden
-          className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#151311] transition-all duration-250 group-hover:bg-[var(--color-brand-terracotta)] group-hover:text-white"
-        >
-          <ArrowUpRightIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-        </span>
       </div>
     </motion.button>
   );
@@ -304,7 +244,7 @@ export function ProjectsShowcase() {
                 />
               )}
 
-              {/* Row 2: 4 + 4 (Philosophy) + 4 */}
+              {/* Row 2: 4 + 4 + 4 */}
               {curated[2] && (
                 <ProjectBentoCard
                   project={curated[2]}
@@ -313,11 +253,6 @@ export function ProjectsShowcase() {
                   className="lg:col-span-4 h-[280px] sm:h-[310px]"
                 />
               )}
-              <div className="lg:col-span-4 h-[280px] sm:h-[310px]">
-                <DesignPhilosophyCard
-                  onOpen={() => setActiveModal({ kind: "philosophy" })}
-                />
-              </div>
               {curated[3] && (
                 <ProjectBentoCard
                   project={curated[3]}
@@ -327,7 +262,6 @@ export function ProjectsShowcase() {
                 />
               )}
 
-              {/* Row 3: 4 + 4 + 4 */}
               {curated[4] && (
                 <ProjectBentoCard
                   project={curated[4]}
@@ -336,6 +270,8 @@ export function ProjectsShowcase() {
                   className="lg:col-span-4 h-[280px] sm:h-[310px]"
                 />
               )}
+
+              {/* Row 3: 4 + 4 + 4 */}
               {curated[5] && (
                 <ProjectBentoCard
                   project={curated[5]}
@@ -353,21 +289,22 @@ export function ProjectsShowcase() {
                 />
               )}
 
-              {/* Row 4: 6 + 3 + 3 */}
               {curated[7] && (
                 <ProjectBentoCard
                   project={curated[7]}
                   index={7}
                   onSelect={(p) => setActiveModal({ kind: "project", project: p })}
-                  className="lg:col-span-6 h-[280px] sm:h-[310px]"
+                  className="lg:col-span-4 h-[280px] sm:h-[310px]"
                 />
               )}
+
+              {/* Row 4: 6 + 6 */}
               {curated[8] && (
                 <ProjectBentoCard
                   project={curated[8]}
                   index={8}
                   onSelect={(p) => setActiveModal({ kind: "project", project: p })}
-                  className="lg:col-span-3 h-[280px] sm:h-[310px]"
+                  className="lg:col-span-6 h-[280px] sm:h-[310px]"
                 />
               )}
               {curated[9] && (
@@ -375,7 +312,7 @@ export function ProjectsShowcase() {
                   project={curated[9]}
                   index={9}
                   onSelect={(p) => setActiveModal({ kind: "project", project: p })}
-                  className="lg:col-span-3 h-[280px] sm:h-[310px]"
+                  className="lg:col-span-6 h-[280px] sm:h-[310px]"
                 />
               )}
 

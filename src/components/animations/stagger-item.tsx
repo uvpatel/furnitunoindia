@@ -8,6 +8,12 @@ interface StaggerItemProps {
   children: ReactNode;
   className?: string;
   distance?: number;
+  scale?: number;
+  duration?: number;
+  ease?: readonly [number, number, number, number];
+  exitDistance?: number;
+  exitScale?: number;
+  exitDuration?: number;
 }
 
 /**
@@ -17,9 +23,22 @@ export function StaggerItem({
   children,
   className,
   distance = 18,
+  scale,
+  duration,
+  ease,
+  exitDistance,
+  exitScale,
+  exitDuration,
 }: StaggerItemProps) {
   const reduceMotion = useReducedMotion();
-  const variants = createStaggerItemVariants(reduceMotion, distance);
+  const variants = createStaggerItemVariants(reduceMotion, distance, {
+    initialScale: scale,
+    duration,
+    ease,
+    exitDistance,
+    exitScale,
+    exitDuration,
+  });
 
   return (
     <motion.div variants={variants} className={className}>

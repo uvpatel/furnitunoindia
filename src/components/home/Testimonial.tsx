@@ -1,238 +1,314 @@
 
 "use client";
 
-import { useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
-import Link from "next/link";
-import { FAQS, TESTIMONIALS } from "@/lib/furnituno-data";
-import { Reveal } from "../animations/reveal";
-import { ArrowUpRightIcon, StarIcon } from "../sites/furnituno/icons";
-import { FaqAccordion } from "../sites/furnituno/home/faq-accordion";
+import React, { useCallback, useEffect } from "react";
+import {
+  motion,
+  useAnimationControls,
+  useReducedMotion,
+} from "motion/react";
 
-// Inside your existing page component:
-export default function Testimonial() {
-  
-const [activeTestimonial, setActiveTestimonial] = useState(0);
-
-const nextTestimonials = () => {
-  setActiveTestimonial((current) =>
-    (current + 1) % TESTIMONIALS.length
-  );
+type Testimonial = {
+  id: number;
+  name: string;
+  role: string;
+  quote: string;
+  rating: string;
+  initials: string;
 };
 
-const previousTestimonials = () => {
-  setActiveTestimonial((current) =>
-    (current - 1 + TESTIMONIALS.length) % TESTIMONIALS.length
-  );
-};
+const testimonials: Testimonial[] = [
+  {
+    id: 1,
+    name: "Michael Grant",
+    role: "Interior Design Client",
+    quote:
+      "The furniture completely transformed our living space. The quality, attention to detail, and overall experience were exceptional.",
+    rating: "5.0",
+    initials: "MG",
+  },
+  {
+    id: 2,
+    name: "Emma Rodriguez",
+    role: "Homeowner",
+    quote:
+      "Every piece feels thoughtfully designed. The craftsmanship and elegance are exactly what we were looking for.",
+    rating: "5.0",
+    initials: "ER",
+  },
+  {
+    id: 3,
+    name: "David Kim",
+    role: "Architect",
+    quote:
+      "A wonderful collection of furniture. The designs bring character and warmth to every corner of the space.",
+    rating: "5.0",
+    initials: "DK",
+  },
+  {
+    id: 4,
+    name: "Sophia Williams",
+    role: "Residential Client",
+    quote:
+      "From the design to the final experience, everything felt premium. I would absolutely recommend Furnituno.",
+    rating: "5.0",
+    initials: "SW",
+  },
+  {
+    id: 5,
+    name: "Daniel Parker",
+    role: "Interior Designer",
+    quote:
+      "Beautiful proportions, timeless finishes, and an incredible attention to detail. Exactly what modern interiors need.",
+    rating: "5.0",
+    initials: "DP",
+  },
+  {
+    id: 6,
+    name: "Olivia Martin",
+    role: "Homeowner",
+    quote:
+      "The collection strikes the perfect balance between comfort and contemporary design. Absolutely love it.",
+    rating: "5.0",
+    initials: "OM",
+  },
+  {
+    id: 7,
+    name: "James Wilson",
+    role: "Design Consultant",
+    quote:
+      "A refreshing furniture experience with thoughtful designs and quality that speaks for itself.",
+    rating: "5.0",
+    initials: "JW",
+  },
+  {
+    id: 8,
+    name: "Isabella Brown",
+    role: "Residential Client",
+    quote:
+      "Our home feels more inviting and beautifully put together. The furniture makes such a difference.",
+    rating: "5.0",
+    initials: "IB",
+  },
+];
 
-const visibleTestimonials = Array.from(
-  { length: Math.min(2, TESTIMONIALS.length) },
-  (_, index) =>
-    TESTIMONIALS[(activeTestimonial + index) % TESTIMONIALS.length]
-);
+const firstColumn = testimonials.filter((_, i) => i % 2 === 0);
+const secondColumn = testimonials.filter((_, i) => i % 2 !== 0);
 
-
-
-    
-
-
-
-return (
-  <Reveal className="bp-container space-y-20 py-12 md:py-20">
-
-    {/* TESTIMONIALS */}
-    <section className="space-y-8">
-
-      {/* Header */}
-      <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-
-        <div className="space-y-3">
-          <p className="eyebrow font-label text-[12px] font-medium uppercase tracking-[0.18em] text-[#A56247]">
-            Testimonials
-          </p>
-
-          <h2 className="max-w-[550px] font-heading text-[34px] font-normal leading-[1.15] tracking-[-0.035em] text-[#29231F] md:text-[46px]">
-            Stories from the people who
-            <span className="text-[#A56247]"> love good design.</span>
-          </h2>
-
-          <p className="max-w-[440px] text-[14px] leading-[1.7] text-[#777069]">
-            Discover what our clients have to say about their experience
-            with Furnituno.
-          </p>
+function TestimonialCard({
+  testimonial,
+}: {
+  testimonial: Testimonial;
+}) {
+  return (
+    <div className="group rounded-[20px] bg-[#F0F0F0] p-[5px] transition-colors duration-300 hover:bg-[#E8E3DC]">
+      {/* Main quote card */}
+      <div className="relative flex min-h-[218px] flex-col justify-between rounded-[16px] border border-black/[0.06] bg-white p-5 shadow-[0_3px_12px_rgba(0,0,0,0.07)] transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-[0_12px_28px_rgba(0,0,0,0.09)]">
+        <div className="flex items-center gap-1 text-[12px] font-medium text-[#393939]">
+          <span>{testimonial.rating}</span>
+          <span className="text-[#E5A72F]">★</span>
+          <span>Rating</span>
         </div>
 
-        {/* Slider Controls */}
-        <div className="flex items-center gap-3">
+        <p className="my-7 text-[15px] font-medium leading-[1.65] tracking-[-0.35px] text-[#222222]">
+          "{testimonial.quote}"
+        </p>
 
-          <span className="mr-2 font-label text-[12px] tracking-wide text-[#827970]">
-            {String(activeTestimonial + 1).padStart(2, "0")} /{" "}
-            {String(TESTIMONIALS.length).padStart(2, "0")}
+        <span className="text-[11px] font-medium uppercase tracking-[0.13em] text-[#A09A93]">
+          Verified experience
+        </span>
+      </div>
+
+      {/* Customer information */}
+      <div className="flex items-center gap-3 px-3 py-3">
+        <div className="flex size-[42px] shrink-0 items-center justify-center rounded-full border border-black/5 bg-[#D8D1C8] text-[12px] font-semibold text-[#39332D]">
+          {testimonial.initials}
+        </div>
+
+        <div className="min-w-0">
+          <h4 className="truncate text-[13px] font-semibold text-[#252525]">
+            {testimonial.name}
+          </h4>
+          <p className="mt-0.5 truncate text-[12px] text-[#777777]">
+            {testimonial.role}
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function MarqueeColumn({
+  items,
+  direction = "up",
+  duration = 30,
+}: {
+  items: Testimonial[];
+  direction?: "up" | "down";
+  duration?: number;
+}) {
+  const controls = useAnimationControls();
+  const shouldReduceMotion = useReducedMotion();
+
+  const play = useCallback(() => {
+    if (shouldReduceMotion) return;
+
+    controls.start({
+      y: direction === "up" ? ["0%", "-50%"] : ["-50%", "0%"],
+      transition: {
+        duration,
+        ease: "linear",
+        repeat: Infinity,
+        repeatType: "loop",
+      },
+    });
+  }, [controls, direction, duration, shouldReduceMotion]);
+
+  useEffect(() => {
+    if (shouldReduceMotion) return;
+
+    controls.set({
+      y: direction === "up" ? "0%" : "-50%",
+    });
+
+    play();
+
+    return () => controls.stop();
+  }, [controls, direction, play, shouldReduceMotion]);
+
+  const contentGroups = shouldReduceMotion
+    ? [items]
+    : [items, items];
+
+  return (
+    <div
+      className="relative h-full min-h-0 overflow-hidden"
+      onMouseEnter={() => controls.stop()}
+      onMouseLeave={play}
+      onFocusCapture={() => controls.stop()}
+      onBlurCapture={play}
+    >
+      <motion.div
+        animate={controls}
+        className="flex flex-col"
+      >
+        {contentGroups.map((group, groupIndex) => (
+          <div
+            key={groupIndex}
+            className="flex flex-col gap-4 pb-4"
+          >
+            {group.map((item, index) => (
+              <TestimonialCard
+                key={`${item.id}-${groupIndex}-${index}`}
+                testimonial={item}
+              />
+            ))}
+          </div>
+        ))}
+      </motion.div>
+    </div>
+  );
+}
+
+export function Testimonials() {
+  return (
+    <section
+      id="testimonials"
+      className="relative overflow-hidden bg-white py-20 md:py-28"
+    >
+      <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-12 px-5 md:px-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 xl:px-16">
+
+        {/* LEFT CONTENT */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          className="flex flex-col items-start"
+        >
+          <span className="mb-7 inline-flex items-center rounded-full border border-black/[0.06] bg-[#F5F5F3] px-4 py-2 font-body text-[12px] font-medium text-[#454545]">
+            Testimonials
           </span>
 
-          <button
-            type="button"
-            onClick={previousTestimonials}
-            aria-label="Previous testimonials"
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-[#DAD3CB] text-[#29231F] transition-all duration-300 hover:border-[#A56247] hover:bg-[#A56247] hover:text-white"
+          <h2 className="max-w-[520px] font-heading text-[40px] font-semibold leading-[1.08] tracking-[-2px] text-[#171717] sm:text-[48px] lg:text-[54px]">
+            Trusted by industry experts worldwide.
+          </h2>
+
+          <p className="mt-5 max-w-[420px] font-body text-[15px] leading-[1.8] text-[#888888] md:text-[16px]">
+            <span className="font-medium text-[#242424]">
+              Our clients' stories
+            </span>{" "}
+            highlight the passion, craftsmanship, and creativity behind every
+            piece we create.
+          </p>
+
+          <a
+            href="/contact"
+            className="group mt-7 inline-flex items-center gap-3 rounded-full bg-[#171717] px-7 py-3.5 font-body text-[13px] font-semibold text-white transition-all duration-300 hover:bg-[#8B6549] hover:shadow-lg"
           >
-            <span className="text-xl">←</span>
-          </button>
+            Contact Us
+            <span className="transition-transform duration-300 group-hover:translate-x-1">
+              →
+            </span>
+          </a>
 
-          <button
-            type="button"
-            onClick={nextTestimonials}
-            aria-label="Next testimonials"
-            className="flex h-11 w-11 items-center justify-center rounded-full bg-[#A56247] text-white transition-all duration-300 hover:bg-[#874E39]"
-          >
-            <span className="text-xl">→</span>
-          </button>
+          {/* Trust / categories */}
+          <div className="mt-20 w-full">
+            <p className="mb-5 font-body text-[13px] text-[#999999]">
+              Designed for timeless spaces:
+            </p>
 
-        </div>
+            <div className="flex flex-wrap items-center gap-x-7 gap-y-4">
+              {["RESIDENTIAL", "HOSPITALITY", "INTERIORS"].map((label) => (
+                <span
+                  key={label}
+                  className="font-heading text-[12px] font-bold tracking-[0.12em] text-[#444444]"
+                >
+                  {label}
+                </span>
+              ))}
+            </div>
+          </div>
+        </motion.div>
+
+        {/* RIGHT TESTIMONIAL MARQUEE */}
+        <motion.div
+          initial={{ opacity: 0, y: 35 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{
+            duration: 0.9,
+            delay: 0.15,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+          className="relative h-[600px] min-h-0 w-full"
+        >
+          {/* Top fade */}
+          <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-24 bg-gradient-to-b from-white via-white/75 to-transparent" />
+
+          {/* Bottom fade */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-24 bg-gradient-to-t from-white via-white/75 to-transparent" />
+
+          {/* Two vertical marquee columns */}
+          <div className="grid h-full grid-cols-2 gap-3 overflow-hidden sm:gap-4">
+
+            <MarqueeColumn
+              items={firstColumn}
+              direction="up"
+              duration={32}
+            />
+
+            <MarqueeColumn
+              items={secondColumn}
+              direction="down"
+              duration={38}
+            />
+
+          </div>
+        </motion.div>
       </div>
-
-      {/* Testimonial Slider */}
-      <div className="overflow-hidden">
-
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeTestimonial}
-            initial={{ opacity: 0, x: 24 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -24 }}
-            transition={{
-              duration: 0.4,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className="grid grid-cols-1 gap-5 md:grid-cols-2"
-          >
-
-            {visibleTestimonials.map((t, index) => (
-              <article
-                key={`${activeTestimonial}-${t.author}`}
-                className="flex min-h-[290px] flex-col justify-between rounded-[20px] bg-[#F3F0EB] p-7 md:p-9"
-              >
-
-                {/* Rating */}
-                <div className="flex items-center justify-between">
-
-                  <div className="flex items-center gap-1 text-[#A56247]">
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <StarIcon
-                        key={i}
-                        className="h-[15px] w-[15px]"
-                      />
-                    ))}
-                  </div>
-
-                  <span className="font-heading text-[46px] leading-none text-[#D5C8B9]">
-                    “
-                  </span>
-
-                </div>
-
-                {/* Review */}
-                <p className="py-6 font-body text-[19px] leading-[1.55] tracking-[-0.015em] text-[#29231F] md:text-[21px]">
-                  {t.quote}
-                </p>
-
-                {/* Customer Details */}
-                <div className="flex items-center gap-3 border-t border-[#DED8D0] pt-5">
-
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#DDD1C3] font-heading text-[15px] text-[#71533F]">
-                    {t.author
-                      .split(" ")
-                      .map((part) => part[0])
-                      .slice(0, 2)
-                      .join("")
-                      .toUpperCase()}
-                  </div>
-
-                  <div>
-                    <p className="text-[14px] font-medium text-[#29231F]">
-                      {t.author}
-                    </p>
-
-                    <p className="mt-0.5 font-label text-[12px] text-[#827970]">
-                      {t.role}
-                    </p>
-                  </div>
-
-                  <div className="ml-auto font-label text-[11px] uppercase tracking-[0.12em] text-[#A56247]">
-                    Client
-                  </div>
-
-                </div>
-
-              </article>
-            ))}
-
-          </motion.div>
-        </AnimatePresence>
-
-      </div>
-
-      {/* Slider Indicators */}
-      <div className="flex items-center justify-center gap-2 pt-1">
-        {TESTIMONIALS.map((_, index) => (
-          <button
-            key={index}
-            type="button"
-            onClick={() => setActiveTestimonial(index)}
-            aria-label={`Go to testimonial ${index + 1}`}
-            aria-current={activeTestimonial === index ? "true" : undefined}
-            className={`h-[5px] rounded-full transition-all duration-300 ${
-              activeTestimonial === index
-                ? "w-8 bg-[#A56247]"
-                : "w-[5px] bg-[#D5CCC2] hover:bg-[#A56247]"
-            }`}
-          />
-        ))}
-      </div>
-
     </section>
-
-
-    {/* FREQUENT QUESTIONS */}
-    <section className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-16">
-
-      {/* Left Content */}
-      <div className="space-y-5 lg:col-span-5">
-
-        <p className="eyebrow font-label text-[12px] font-medium uppercase tracking-[0.18em] text-[#A56247]">
-          Need to know more?
-        </p>
-
-        <h2 className="max-w-[420px] font-heading text-[34px] font-normal leading-[1.15] tracking-[-0.035em] text-[#29231F] md:text-[44px]">
-          A few things you might be
-          <span className="text-[#A56247]"> wondering.</span>
-        </h2>
-
-        <p className="max-w-[360px] text-[14px] leading-[1.8] text-[#777069]">
-          Furnituno: Bringing the world's finest designs to your doorstep.
-          Find answers to common questions about our furniture and services.
-        </p>
-
-        <div className="pt-2">
-          <Link
-            href="/contacts"
-            className="brand-button group inline-flex h-12 items-center gap-3 rounded-full px-7 text-[14px] font-medium"
-          >
-            <span>Still have questions?</span>
-            <ArrowUpRightIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
-          </Link>
-        </div>
-
-      </div>
-
-      {/* Right FAQ */}
-      <div className="lg:col-span-7">
-        <FaqAccordion items={FAQS} />
-      </div>
-
-    </section>
-
-  </Reveal>
-);
+  );
 }
+
+export default Testimonials;

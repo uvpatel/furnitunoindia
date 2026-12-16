@@ -121,3 +121,14 @@ export interface InquiryOrder {
   deliveryMethod: string;
   items: BagItem[];
 }
+
+export interface HeroSlide {
+  id: string;
+  image: string;
+  alt: string;
+  title: string;
+  subtitle?: string;
+  objectPosition?: string;
+  captionTone?: "dark" | "light";
+  hasArchitecturalLightWall?: boolean;
+}

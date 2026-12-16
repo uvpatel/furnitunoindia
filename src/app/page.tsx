@@ -22,6 +22,8 @@ import { FaqAccordion } from "@/components/sites/furnituno/home/faq-accordion";
 import { SiteHeader } from "@/components/sites/furnituno/header";
 import Testimonial from "@/components/home/Testimonial";
 import { RoomHotspotsSection } from "@/components/sites/furnituno/home/room-hotspots";
+import { OurProjectsPresence } from "@/components/home/projects";
+import OurProjectShowcase from "@/components/home/OurProjectShowcase";
 
 export default function HomePage() {
   const featuredProducts = PRODUCTS.filter((p) => p.featuredHome).slice(0, 8);
@@ -33,9 +35,10 @@ export default function HomePage() {
   return (
     <div>
       {/* 1. Hero Section */}
-       <SiteHeader variant="standard" />
+      
 
       <HeroSection />
+
 
       {/* 2. Signature Collection 8-Card Product Grid */}
       <Reveal className="bp-container pt-16 md:pt-24 pb-10">
@@ -276,7 +279,6 @@ export default function HomePage() {
                   <h3 className="font-heading text-[18px] font-normal text-[#151311] brand-link-group">
                     {cat.name}
                   </h3>
-                  <span className="font-label text-[13px] text-[#6f6962] brand-link-group">{cat.tagline}</span>
                 </div>
               </Link>
             </StaggerItem>
@@ -286,46 +288,14 @@ export default function HomePage() {
 
       {/* 8. Client Testimonials + Frequent Questions */}
       <Testimonial />
+      
 
       {/* 9. Recent Works (Projects) */}
-      <Reveal className="bp-container py-12 md:py-20">
-        <div className="flex items-end justify-between gap-4 mb-8">
-          <div>
-            <p className="eyebrow font-label text-[13px] text-[#6f6962] mb-1">recent works</p>
-            <h2 className="font-heading text-[30px] md:text-[36px] font-normal tracking-[-0.02em] text-[#151311]">
-              Our Projects
-            </h2>
-          </div>
-          <Link
-            href="/our-projects"
-            className="brand-button inline-flex h-10 items-center rounded-full px-5 text-[14px] font-medium shrink-0"
-          >
-            View all
-          </Link>
-        </div>
+      <OurProjectsPresence homeProjects={homeProjects} />
+        
+     
+      <OurProjectShowcase />
 
-        <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {homeProjects.map((proj) => (
-            <StaggerItem key={proj.slug}>
-              <Link href="/our-projects" className="group block">
-                <div className="overflow-hidden rounded-[18px] bg-[#f4f2ef] aspect-[4/3]">
-                  <img
-                    src={proj.image}
-                    alt={proj.title}
-                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-                  />
-                </div>
-                <div className="mt-3 flex items-baseline justify-between gap-2">
-                  <h3 className="font-heading text-[19px] font-normal text-[#151311] brand-link-group">
-                    {proj.title}
-                  </h3>
-                  <span className="font-label text-[13px] text-[#6f6962] brand-link-group">{proj.location}</span>
-                </div>
-              </Link>
-            </StaggerItem>
-          ))}
-        </StaggerContainer>
-      </Reveal>
 
       {/* 10. Our Blog Preview */}
       <Reveal className="bp-container py-12 md:py-16">

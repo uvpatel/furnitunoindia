@@ -75,12 +75,9 @@ export function CatalogBrowser({
                     />
                   </div>
                   <div className="mt-3.5 space-y-1">
-                    <div className="flex items-center justify-between">
-                      <h2 className="font-heading text-[22px] font-normal text-[#151311] brand-link-group">
-                        {cat.name}
-                      </h2>
-                      <span className="font-label text-[13px] text-[#6f6962]">{cat.tagline}</span>
-                    </div>
+                    <h2 className="font-heading text-[22px] font-normal text-[#151311] brand-link-group">
+                      {cat.name}
+                    </h2>
                     <p className="text-[14px] leading-[1.55] text-[#6f6962] line-clamp-2">
                       {cat.description}
                     </p>

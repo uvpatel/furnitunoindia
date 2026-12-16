@@ -2,6 +2,7 @@ import type {
   BlogArticle,
   CategoryMeta,
   FaqItem,
+  HeroSlide,
   ProductItem,
   ProjectItem,
   RoomHotspot,
@@ -51,6 +52,45 @@ export const HERO_ASSETS = {
   maker3: "/sites/beetlepro/images/tLmsJYvqOLVkPtfBb9aHRAny-d14784326a.jpg",
   showroom: "/sites/beetlepro/images/2BEYZsxf7LWAI5oqRvISbyvR-aed607ffb3.jpg",
 };
+
+export const HERO_SLIDES: HeroSlide[] = [
+  {
+    id: "modern-family-house",
+    image: "/images/hero/slide-3-trend.webp",
+    alt: "Curved white architectural living room featuring cream and deep teal sculptural sofas around an olive tree and minimalist coffee tables",
+    title: "Modern Family House",
+    objectPosition: "50% 56%",
+    captionTone: "dark",
+    hasArchitecturalLightWall: true,
+  },
+  {
+    id: "bubble-sanctuary",
+    image: "/images/hero/slide-2-bedroom.jpg",
+    alt: "Sunlit architectural bedroom with tufted cream bouclé bed and travertine side bench",
+    title: "Bubble Sanctuary",
+    subtitle: "Bedroom Suite",
+    objectPosition: "50% 62%",
+    captionTone: "dark",
+  },
+  {
+    id: "cavalli-pavilion",
+    image: "/images/hero/slide-1-living.jpg",
+    alt: "Indoor-outdoor architectural pavilion with modular patterned and solid lounge seating",
+    title: "Cavalli Pavilion",
+    subtitle: "Modular Living",
+    objectPosition: "50% 55%",
+    captionTone: "light",
+  },
+  {
+    id: "atelier-gathering",
+    image: "/images/hero/slide-4-lounge.jpg",
+    alt: "Classic paneled dining room with solid timber table, sculptural leather chairs, and pendant lights",
+    title: "Atelier Gathering",
+    subtitle: "Dining & Sideboard",
+    objectPosition: "50% 54%",
+    captionTone: "light",
+  },
+];
 
 const IMG = {
   sofaStudio: "/sites/beetlepro/images/RbE1IQKrJL4DIDx98CJnRi8e-01732ab6e9.webp",

@@ -8,20 +8,21 @@ import { FadeIn } from "@/components/animations/fade-in";
 import { LoadingSpinner } from "@/components/animations/loading-spinner";
 import { AnimatePresence, motion } from "motion/react";
 import { DURATION, EASE_OUT } from "@/components/animations/motion-tokens";
-import { ArrowRightIcon } from "./icons";
 import {
-  IconBrandInstagram,
-  IconBrandFacebook,
-  IconBrandPinterest,
-  IconBrandYoutube,
-} from "@tabler/icons-react";
+  ArrowRightIcon,
+  FacebookIcon,
+  InstagramIcon,
+  PinterestIcon,
+  YouTubeIcon,
+  type IconProps,
+} from "@/components/icons";
 
 // Furnituno SVG Logo
 
 function FurnitunoLogo() {
   return (
     <svg
-      viewBox="230 420 1500 160"
+      viewBox="248 438 1504 126"
       xmlns="http://www.w3.org/2000/svg"
       role="img"
       aria-label="Furnituno"
@@ -29,7 +30,7 @@ function FurnitunoLogo() {
       fill="none"
       preserveAspectRatio="xMinYMid meet"
     >
-      <g fill="#2F4F4F">
+      <g fill="#FFFFFF">
         <path d="M308.4 497.8h-7c-7.4 0-13.4-6-13.4-13.4s6-13.4 13.4-13.4h93.9v-31.5h-100.4c-20.1 0-37.2 13.2-42.9 31.5-1.3 4.2-2 8.7-2 13.4s.7 9.2 2 13.4c5.3 16.8 20.2 29.4 38.3 31.3v.2c-.1 0-18.2 31.4-18.2 31.4h42.1l18.1-31.4h63.1v-31.5h-86.9Z" />
 
         <path d="M687.8 497.8h7c7.4 0 13.4-6 13.4-13.4s-6-13.4-13.4-13.4h-93.9v-31.5h100.4c20.1 0 37.2 13.2 42.9 31.5 1.3 4.2 2 8.7 2 13.4s-.7 9.2-2 13.4c-5.3 16.8-20.2 29.4-38.3 31.3v.2c.1 0 18.2 31.4 18.2 31.4h-42.1l-18.1-31.4h-63.1v-31.5h86.9Z" />
@@ -53,11 +54,11 @@ function FurnitunoLogo() {
 }
 
 
-const SOCIAL_ICONS: Record<string, React.ElementType> = {
-  Instagram: IconBrandInstagram,
-  Facebook: IconBrandFacebook,
-  Pinterest: IconBrandPinterest,
-  YouTube: IconBrandYoutube,
+const SOCIAL_ICONS: Record<string, React.ComponentType<IconProps>> = {
+  Instagram: InstagramIcon,
+  Facebook: FacebookIcon,
+  Pinterest: PinterestIcon,
+  YouTube: YouTubeIcon,
 };
 
 export function SiteFooter() {
@@ -127,8 +128,7 @@ export function SiteFooter() {
                         className="group flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-white/75 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#939E80] hover:bg-[#A56247] hover:text-white hover:shadow-[0_6px_20px_rgba(165,98,71,0.25)] active:scale-95"
                       >
                         <SocialIcon
-                          size={19}
-                          stroke={1.7}
+                          size={18}
                           className="transition-transform duration-300 group-hover:scale-110"
                         />
                       </a>

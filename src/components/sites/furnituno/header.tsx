@@ -22,7 +22,6 @@ import {
   HeartIcon,
   MenuIcon,
   SearchIcon,
-  UserIcon,
 } from "./icons";
 
 type SiteHeaderProps = {
@@ -578,19 +577,6 @@ export function SiteHeader({
                 )}
               </AnimatePresence>
             </button>
-
-            {/* Account / Orders */}
-            <Link
-              href="/orders"
-              aria-label="Your inquiries and orders"
-              className={`hidden h-8 w-8 items-center justify-center no-underline transition-transform duration-150 active:scale-95 sm:inline-flex ${
-                pathname === "/orders"
-                  ? "text-[var(--color-brand-terracotta)]"
-                  : "text-[var(--color-text-primary)]"
-              }`}
-            >
-              <UserIcon className="h-[18px] w-[18px]" />
-            </Link>
 
             {/* Mobile Menu Toggle */}
             <button

@@ -2,13 +2,11 @@
 
 import React, { useEffect, useId, useRef } from "react";
 import Link from "next/link";
-import { BRAND, HERO_ASSETS, SERVICES } from "@/lib/furnituno-data";
 import type { ProjectItem } from "@/types/furnituno";
-import { ArrowUpRightIcon, CloseIcon, ServiceGlyph } from "./icons";
+import { ArrowUpRightIcon, CloseIcon } from "./icons";
 
 export type ActiveModal =
   | { kind: "project"; project: ProjectItem }
-  | { kind: "philosophy" }
   | null;
 
 interface ProjectDetailDialogProps {
@@ -17,8 +15,7 @@ interface ProjectDetailDialogProps {
 }
 
 /**
- * Accessible native <dialog> presenting completed project specifications,
- * curated materials, and studio philosophy using Furnituno's design tokens.
+ * Accessible native <dialog> presenting a selected project's specifications and materials.
  */
 export function ProjectDetailDialog({
   active,
@@ -225,116 +222,6 @@ export function ProjectDetailDialog({
               >
                 Back to Projects
               </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {active?.kind === "philosophy" && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 p-6 sm:p-8 overflow-y-auto max-h-[85dvh]">
-          <div className="lg:col-span-7 flex flex-col justify-between gap-6">
-            <div className="space-y-3">
-              <div className="flex items-center justify-between gap-4">
-                <p className="eyebrow font-label text-[12px] uppercase tracking-[0.14em] text-[var(--color-brand-terracotta)]">
-                  Design Philosophy
-                </p>
-                <button
-                  type="button"
-                  autoFocus
-                  aria-label="Close philosophy details"
-                  onClick={() => dialogRef.current?.close()}
-                  className="lg:hidden flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#f4f2ef] text-[#151311] active:scale-95 cursor-pointer"
-                >
-                  <CloseIcon className="w-3 h-3" />
-                </button>
-              </div>
-              <h2
-                id={titleId}
-                className="font-heading text-[30px] sm:text-[36px] font-normal leading-[1.12] tracking-[-0.025em] text-[#151311]"
-              >
-                Spaces that feel like you.
-              </h2>
-              <p className="text-[14.5px] leading-[1.65] text-[#6f6962]">
-                Rooted in {BRAND.parentBrand}&apos;s craftsmanship heritage since {BRAND.parentFounded}, Furnituno pairs made-to-order Indian joinery with curated international sourcing and seamless turnkey execution.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {SERVICES.map((svc) => (
-                <div
-                  key={svc.id}
-                  className="rounded-[16px] bg-[#f4f2ef] p-4 space-y-2"
-                >
-                  <div className="flex items-center gap-2.5">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-white text-[var(--color-brand-terracotta)]">
-                      <ServiceGlyph type={svc.icon} className="w-4 h-4" />
-                    </span>
-                    <p className="font-heading text-[12.5px] font-medium tracking-[0.01em] text-[#151311]">
-                      {svc.title}
-                    </p>
-                  </div>
-                  <p className="text-[12.5px] leading-[1.55] text-[#6f6962] line-clamp-3">
-                    {svc.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3">
-              <Link
-                href="/about-us"
-                onClick={() => dialogRef.current?.close()}
-                className="brand-button group inline-flex h-11 items-center gap-2 rounded-full px-6 text-[13.5px] font-medium"
-              >
-                <span>Our Studio Story</span>
-                <ArrowUpRightIcon className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </Link>
-              <Link
-                href="/contacts"
-                onClick={() => dialogRef.current?.close()}
-                className="brand-button-secondary inline-flex h-11 items-center rounded-full px-5 text-[13.5px] font-medium"
-              >
-                Book a Consultation
-              </Link>
-            </div>
-          </div>
-
-          <div className="lg:col-span-5 flex flex-col justify-between gap-4">
-            <div className="hidden lg:flex items-center justify-between">
-              <span className="font-label text-[12px] text-[#6f6962]">
-                {BRAND.address}
-              </span>
-              <button
-                type="button"
-                aria-label="Close philosophy details"
-                onClick={() => dialogRef.current?.close()}
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#f4f2ef] text-[#151311] transition-colors duration-150 hover:bg-[#ece6de] active:scale-95 cursor-pointer"
-              >
-                <CloseIcon className="w-3 h-3" />
-              </button>
-            </div>
-
-            <div className="relative flex-1 min-h-[240px] overflow-hidden rounded-[18px] bg-[#ece6de]">
-              <img
-                src={HERO_ASSETS.storyHands}
-                alt="Furnituno bespoke furniture craftsmanship"
-                className="h-full w-full object-cover"
-              />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#151311]/75 via-transparent to-transparent" />
-              <div className="absolute bottom-4 left-4 right-4 grid grid-cols-3 gap-2 rounded-[12px] bg-white/94 p-3 text-[#151311] backdrop-blur-sm">
-                <div>
-                  <p className="font-heading text-[16px] font-normal">1981</p>
-                  <p className="font-label text-[10.5px] text-[#6f6962]">Legacy</p>
-                </div>
-                <div>
-                  <p className="font-heading text-[16px] font-normal">5 Nations</p>
-                  <p className="font-label text-[10.5px] text-[#6f6962]">Sourcing</p>
-                </div>
-                <div>
-                  <p className="font-heading text-[16px] font-normal">Turnkey</p>
-                  <p className="font-label text-[10.5px] text-[#6f6962]">Execution</p>
-                </div>
-              </div>
             </div>
           </div>
         </div>
