@@ -427,52 +427,7 @@ export function ProjectsShowcase() {
         {/* =====================================================
             CLOSING STUDIO CONSULTATION BANNER
         ===================================================== */}
-        <Reveal y={18} className="mt-16 md:mt-24">
-          <div className="group relative overflow-hidden rounded-[24px] border border-black/[0.07] bg-[#f4f2ef] p-7 sm:p-10 lg:p-12">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-16 -top-16 size-64 rounded-full border border-[#d5ccc2]/65 transition-transform duration-700 ease-out group-hover:scale-105"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-6 -top-6 size-44 rounded-full border border-[#d5ccc2]/65 transition-transform duration-700 ease-out group-hover:scale-110"
-            />
-
-            <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
-              <div className="max-w-[58ch] space-y-2.5">
-                <p className="eyebrow font-label text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--color-brand-terracotta)]">
-                  Start a Project
-                </p>
-                <h2 className="font-heading text-[28px] md:text-[34px] font-normal leading-[1.15] tracking-[-0.02em] text-[#151311]">
-                  Designing a home, villa, or studio space?
-                </h2>
-                <p className="font-body text-[15px] leading-[1.65] text-[#6f6962]">
-                  From bespoke furniture pieces to complete turnkey interiors,
-                  our studio in Anand collaborates with homeowners and
-                  architects across India.
-                </p>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3 shrink-0">
-                <Link
-                  href="/contacts"
-                  className="brand-button group/cta inline-flex h-11 items-center gap-2 rounded-full px-6 text-[14px] font-medium no-underline"
-                >
-                  <span>Discuss Your Project</span>
-                  <ArrowRightIcon className="size-4 transition-transform duration-200 group-hover/cta:translate-x-0.5" />
-                </Link>
-
-                <Link
-                  href="/collections"
-                  className="inline-flex h-11 items-center gap-2 rounded-full border border-black/12 bg-white px-5 text-[14px] font-medium text-[#151311] no-underline transition-colors duration-200 hover:border-[var(--color-brand-terracotta)]/45 hover:bg-white/90"
-                >
-                  <span>Browse Collections</span>
-                  <ArrowUpRightIcon className="size-3.5 text-[#6f6962]" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </Reveal>
+       
       </div>
 
       <ProjectDetailDialog

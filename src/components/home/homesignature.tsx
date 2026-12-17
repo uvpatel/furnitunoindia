@@ -3,18 +3,12 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Caveat, Inter_Tight } from "next/font/google";
+import { Caveat } from "next/font/google";
 import { ArrowUpRight, Pause, Play } from "lucide-react";
 import { useReducedMotion } from "motion/react";
 
 import { PRODUCTS } from "@/lib/furnituno-data";
 import type { ProductItem } from "@/types/furnituno";
-
-const interTight = Inter_Tight({
-  subsets: ["latin"],
-  weight: ["700"],
-  display: "swap",
-});
 
 const caveat = Caveat({
   subsets: ["latin"],
@@ -56,7 +50,7 @@ interface CurveProfile {
 const DESKTOP_PROFILE: CurveProfile = {
   refWidth: 1440,
   centerX: 720,
-  halfSpan: 706,
+  halfSpan: 630,
   cyBase: 632,
 };
 
@@ -169,7 +163,7 @@ function SignatureCardTile({
       aria-label={`${item.product.name} — ${item.product.category}`}
       className="group absolute left-0 top-0 block select-none focus:outline-none"
     >
-      <div className="relative h-full w-full overflow-hidden bg-[#DCE5CE] transition-colors">
+      <div className="relative h-full w-full overflow-hidden bg-[#F4EEEA] transition-colors">
         <Image
           src={item.image}
           alt={item.product.name}
@@ -181,7 +175,7 @@ function SignatureCardTile({
           className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.05] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         />
 
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#081C13]/55 via-transparent to-transparent opacity-70 transition-opacity duration-300 group-hover:opacity-90" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#2E1A12]/55 via-transparent to-transparent opacity-70 transition-opacity duration-300 group-hover:opacity-90" />
 
         {/* Frosted round indicator at bottom-left + hover piece title */}
         <div
@@ -193,7 +187,7 @@ function SignatureCardTile({
           }}
         >
           <span
-            className="inline-flex shrink-0 items-center justify-center rounded-full border border-white/40 bg-white/25 text-white backdrop-blur-md transition-transform duration-300 group-hover:scale-105 group-hover:border-[#08482D] group-hover:bg-[#08482D]"
+            className="inline-flex shrink-0 items-center justify-center rounded-full border border-white/40 bg-white/25 text-white backdrop-blur-md transition-transform duration-300 group-hover:scale-105 group-hover:border-[#A56247] group-hover:bg-[#A56247]"
             style={{
               width: isMobile ? "24px" : "calc(var(--u) * 32)",
               height: isMobile ? "24px" : "calc(var(--u) * 32)",
@@ -757,7 +751,7 @@ export default function Homesignature() {
     <section
       ref={sectionRef}
       aria-labelledby="signature-collection-heading"
-      className="relative w-full overflow-hidden bg-[#F5F8EF]"
+      className="relative w-full overflow-hidden bg-white"
       style={{ containerType: "inline-size" }}
     >
       {/* DESKTOP STAGE (> 820px): 1440 x 985 frame units */}
@@ -784,7 +778,7 @@ export default function Homesignature() {
           {/* 2-line blurred rise headline */}
           <h2
             id="signature-collection-heading"
-            className={`${interTight.className} absolute inset-x-0 text-center font-bold text-[#101410]`}
+            className="font-heading absolute inset-x-0 text-center font-bold text-[#151311]"
             style={{
               top: "calc(var(--u) * 121)",
               fontSize: "calc(var(--u) * 88)",
@@ -800,7 +794,7 @@ export default function Homesignature() {
             </span>
             <span
               ref={headlineLine2Ref}
-              className="block"
+              className="block text-[#A56247]"
               style={{ letterSpacing: "-0.022em" }}
             >
               Signature Collection
@@ -814,7 +808,7 @@ export default function Homesignature() {
           >
             <p
               ref={sublineRef}
-              className="text-center font-normal text-[#5E5E61]"
+              className="text-center font-normal text-[#6F6962]"
               style={{
                 maxWidth: "calc(var(--u) * 690)",
                 fontSize: "calc(var(--u) * 20.8)",
@@ -847,14 +841,14 @@ export default function Homesignature() {
             <path
               data-draw-stroke
               d="M15.5 5.5C12.4 13.8 9.2 22.1 6.4 30.2"
-              stroke="#08482D"
+              stroke="#A56247"
               strokeWidth="3.2"
               strokeLinecap="round"
             />
             <path
               data-draw-stroke
               d="M27.8 6.4C24.5 14.6 21.4 22.8 18.6 30.8"
-              stroke="#08482D"
+              stroke="#A56247"
               strokeWidth="3.2"
               strokeLinecap="round"
             />
@@ -864,7 +858,7 @@ export default function Homesignature() {
           <div
             ref={noteRightRef}
             aria-hidden="true"
-            className={`${caveat.className} pointer-events-none absolute text-center font-semibold text-[#08482D]`}
+            className={`${caveat.className} pointer-events-none absolute text-center font-semibold text-[#A56247]`}
             style={{
               left: "calc(var(--u) * 1205)",
               top: "calc(var(--u) * 255)",
@@ -895,14 +889,14 @@ export default function Homesignature() {
             <path
               data-draw-stroke
               d="M92 6C110 38 118 74 96 108C79 133 48 142 18 144"
-              stroke="#08482D"
+              stroke="#A56247"
               strokeWidth="2.8"
               strokeLinecap="round"
             />
             <path
               data-draw-stroke
               d="M32 132L14 144.5L31 157"
-              stroke="#08482D"
+              stroke="#A56247"
               strokeWidth="2.8"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -946,6 +940,9 @@ export default function Homesignature() {
             </div>
           </div>
 
+          <div className="pointer-events-none absolute inset-y-0 left-0 z-20 w-[calc(var(--u)*112)] bg-gradient-to-r from-white via-white/75 to-transparent" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 z-20 w-[calc(var(--u)*112)] bg-gradient-to-l from-white via-white/75 to-transparent" />
+
           {/* Bottom-left Caveat note + small arrow to CTA */}
           
 
@@ -964,13 +961,13 @@ export default function Homesignature() {
         <div className="mx-auto flex max-w-xl flex-col items-center px-5 text-center">
           <div
             ref={mobileBadgeRef}
-            className="inline-flex h-9 items-center justify-center rounded-full bg-[#DAE7C7] px-4 text-[13.5px] font-medium tracking-[-0.01em] text-[#08482D]"
+            className="inline-flex h-9 items-center justify-center rounded-full border border-[#A56247]/20 bg-[#FAF3F0] px-4 text-[13.5px] font-medium tracking-[-0.01em] text-[#8F5039]"
           >
             Signature Collection · Curated Craft
           </div>
 
           <h2
-            className={`${interTight.className} mt-5 font-bold text-[#101410]`}
+            className="font-heading mt-5 font-bold text-[#151311]"
             style={{
               fontSize: "clamp(38px, 10vw, 56px)",
               lineHeight: 1.03,
@@ -984,7 +981,7 @@ export default function Homesignature() {
             </span>
             <span
               ref={mobileHeadline2Ref}
-              className="block tracking-[-0.022em]"
+              className="block tracking-[-0.022em] text-[#A56247]"
             >
               Signature Collection
             </span>
@@ -992,7 +989,7 @@ export default function Homesignature() {
 
           <p
             ref={mobileSublineRef}
-            className="mt-4 max-w-[36ch] text-[15px] leading-[1.6] text-[#5E5E61]"
+            className="mt-4 max-w-[36ch] text-[15px] leading-[1.6] text-[#6F6962]"
           >
             Discover a carefully curated selection of exquisite furniture that
             blends masterful Indian craftsmanship with globally inspired designs.
@@ -1033,7 +1030,7 @@ export default function Homesignature() {
             <div
               ref={mobileNoteRef}
               aria-hidden="true"
-              className={`${caveat.className} pointer-events-none absolute -left-24 top-3 font-semibold text-[#08482D]`}
+              className={`${caveat.className} pointer-events-none absolute -left-24 top-3 font-semibold text-[#A56247]`}
               style={{
                 fontSize: "19px",
                 transform: "rotate(20deg)",
@@ -1052,14 +1049,14 @@ export default function Homesignature() {
               <path
                 data-draw-stroke
                 d="M4 18C16 21 28 17 39 9"
-                stroke="#08482D"
+                stroke="#A56247"
                 strokeWidth="2.2"
                 strokeLinecap="round"
               />
               <path
                 data-draw-stroke
                 d="M31 7.5L40.5 8.5L37 17"
-                stroke="#08482D"
+                stroke="#A56247"
                 strokeWidth="2.2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -1068,11 +1065,11 @@ export default function Homesignature() {
 
             <div
               ref={mobileCtaRef}
-              className="flex h-[64px] w-[174px] items-center justify-center rounded-full border border-dashed border-[#08482D]/45"
+              className="flex h-[64px] w-[174px] items-center justify-center rounded-full border border-dashed border-[#A56247]/45"
             >
               <Link
                 href="/collections"
-                className="inline-flex h-[50px] w-[158px] items-center justify-center rounded-full bg-[#08482D] text-[15px] font-medium text-white transition-all duration-200 hover:bg-[#0B5B3A] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#08482D]"
+                className="inline-flex h-[50px] w-[158px] items-center justify-center rounded-full bg-[#A56247] text-[15px] font-medium text-white transition-all duration-200 hover:bg-[#8F5039] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A56247]"
               >
                 Discover More
               </Link>
@@ -1084,7 +1081,7 @@ export default function Homesignature() {
               type="button"
               onClick={() => setIsPaused((prev) => !prev)}
               aria-label={isPaused ? "Play carousel" : "Pause carousel"}
-              className="mt-4 inline-flex h-8 items-center gap-1.5 rounded-full border border-[#08482D]/20 bg-[#DAE7C7]/75 px-3.5 text-[12px] font-medium text-[#08482D] transition-colors hover:bg-[#DAE7C7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#08482D]"
+              className="mt-4 inline-flex h-8 items-center gap-1.5 rounded-full border border-[#A56247]/25 bg-[#FAF3F0] px-3.5 text-[12px] font-medium text-[#8F5039] transition-colors hover:bg-[#F3E5DE] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A56247]"
             >
               {isPaused ? (
                 <>

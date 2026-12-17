@@ -26,7 +26,7 @@ import Testimonial from "@/components/home/Testimonial";
 
 import { OurProjectsPresence } from "@/components/home/projects";
 import OurProjectShowcase from "@/components/home/OurProjectShowcase";
-import { RoomHotspotsSection } from "@/components/sites/furnituno/home/room-hotspots";
+
 import RoomHotspotsSectionHero from "@/components/home/hotspot";
 import Homesignature from "@/components/home/homesignature";
 
@@ -172,7 +172,7 @@ export default function HomePage() {
       <FreshPicksCarousel items={freshPicks} />
 
       {/* 6. Featured Project — Interactive Room Scene */}
-      <RoomHotspotsSection />
+      
 
 <RoomHotspotsSectionHero />
 

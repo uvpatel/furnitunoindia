@@ -43,7 +43,7 @@ export const HERO_ASSETS = {
   promoDining: "/sites/beetlepro/images/pCsPtjey54WCexRjteTVxoZT-4312c17dc7.jpg",
   atelierLeft: "/sites/beetlepro/images/2oerIqAJZTw2nFu7DZ4ZO3nD-b95d19a6be.jpg",
   atelierRight: "/sites/beetlepro/images/YbUoxqyfee86Bdez8x9XJQwq-9ad2d161fe.jpg",
-  livingScene: "/sites/beetlepro/images/ejBTa1nrwlRZNlot9APQJopb-a85083bf5f.jpg",
+  livingScene: "/images/hero/room-hotspots-living.png",
   modalImage: "/sites/beetlepro/images/I32qw5iOXfBm3zBdQ8gH651x-c1323520b8.jpg",
   workshopHero: "/sites/beetlepro/images/asV8uM18vWuJXVp2TJxDHdTZ-2c797d9c36.jpg",
   storyHands: "/sites/beetlepro/images/FvLsDgErmbPz2Xr7YJP0Nc2H-bf07ee7082.jpg",

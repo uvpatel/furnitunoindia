@@ -45,9 +45,9 @@ interface ResolvedHotspot extends HotspotSpec {
   product: ProductItem;
 }
 
-const ROOM_IMAGE_SRC = "/images/hero/hotspot.png";
-const ROOM_IMAGE_WIDTH = 1678;
-const ROOM_IMAGE_HEIGHT = 937;
+const ROOM_IMAGE_SRC = "/images/hero/room-hotspots-living.png";
+const ROOM_IMAGE_WIDTH = 1376;
+const ROOM_IMAGE_HEIGHT = 768;
 
 const HOTSPOT_SPECS: readonly HotspotSpec[] = [
   {
@@ -77,15 +77,7 @@ const HOTSPOT_SPECS: readonly HotspotSpec[] = [
     yPct: 69,
     cardSide: "top",
   },
-  {
-    id: "hotspot-curved-upholstered-bed",
-    number: "04",
-    productSlug: "suite",
-    descriptor: "Curved Upholstered Bed",
-    xPct: 86,
-    yPct: 58,
-    cardSide: "left",
-  },
+  
 ];
 
 const CARD_POSITION_CLASSES: Record<CardSide, string> = {
@@ -261,11 +253,11 @@ export default function RoomHotspotsSectionHero() {
         <div
           role="group"
           aria-label="Interactive living room showcase. Select or hover a marker to preview furniture pieces."
-          className="relative w-full aspect-[1678/937] overflow-hidden rounded-[20px] border border-[#151311]/10 bg-[#f4f2ef]"
+          className="relative w-full aspect-[1376/768] overflow-hidden rounded-[20px] border border-[#151311]/10 bg-[#f4f2ef]"
         >
           <Image
             src={ROOM_IMAGE_SRC}
-            alt="Warm contemporary living space featuring a dark teal modular sofa, rust-orange sculptural ottoman, wooden leather lounge chair, and curved upholstered bed"
+            alt="Warm contemporary living room featuring a dark teal sofa, rust-orange ottoman, wooden lounge chair, and coffee table"
             width={ROOM_IMAGE_WIDTH}
             height={ROOM_IMAGE_HEIGHT}
             quality={80}

@@ -16,7 +16,7 @@ export interface EditorialHeroProps {
 
 export function EditorialHero({
   slides,
-  intervalMs = 1500,
+  intervalMs = 1000,
 }: EditorialHeroProps) {
   const reduceMotion = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
