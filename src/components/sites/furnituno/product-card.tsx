@@ -4,7 +4,9 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import type { ProductItem } from "@/types/furnituno";
+import { IMAGE_SIZES } from "@/lib/assets/images";
 import { DURATION, EASE_OUT, SPRING_TACTILE } from "@/components/animations/motion-tokens";
+import { OptimizedImage } from "@/components/ui/optimized-image";
 import { useStore } from "./store-provider";
 import { HeartIcon } from "./icons";
 
@@ -18,6 +20,7 @@ export function ProductCard({
   const { isWishlisted, toggleWishlist, addToBag } = useStore();
   const reduceMotion = useReducedMotion();
   const [addedFlash, setAddedFlash] = useState(false);
+  const [hoverIntent, setHoverIntent] = useState(false);
   const saved = isWishlisted(product.slug);
 
   const handleQuickAdd = () => {
@@ -37,29 +40,40 @@ export function ProductCard({
   const hasDistinctHover = Boolean(product.hoverImage && product.hoverImage !== product.studioImage);
 
   return (
-    <div className="group flex h-full flex-col">
+    <div
+      className="group flex h-full flex-col"
+      onMouseEnter={() => {
+        if (hasDistinctHover && !hoverIntent) setHoverIntent(true);
+      }}
+      onFocusCapture={() => {
+        if (hasDistinctHover && !hoverIntent) setHoverIntent(true);
+      }}
+    >
       <div className="relative aspect-[4/5] w-full shrink-0 overflow-hidden rounded-[16px] bg-[#f4f2ef] transition-shadow duration-300 group-hover:shadow-[0_12px_28px_rgba(21,19,17,0.06)]">
         <Link
           href={`/products/${product.slug}`}
           className="relative flex h-full w-full items-center justify-center"
           aria-label={product.name}
         >
-          <img
+          <OptimizedImage
             src={product.studioImage}
             alt={product.name}
-            loading="lazy"
-            decoding="async"
-            className={`h-full w-full ${studioFitClass} mix-blend-multiply transition-[opacity,transform] duration-500 ease-out group-hover:scale-[1.04] ${
+            fill
+            preset="product"
+            sizes={IMAGE_SIZES.cardGrid4}
+            className={`${studioFitClass} mix-blend-multiply transition-[opacity,transform] duration-500 ease-out group-hover:scale-[1.04] ${
               hasDistinctHover ? "group-hover:opacity-0" : ""
             }`}
           />
-          {hasDistinctHover && (
-            <img
+          {hasDistinctHover && hoverIntent && (
+            <OptimizedImage
               src={product.hoverImage}
               alt={`${product.name} alternate view`}
-              loading="lazy"
-              decoding="async"
-              className={`absolute inset-0 h-full w-full ${hoverFitClass} mix-blend-multiply opacity-0 transition-[opacity,transform] duration-500 ease-out group-hover:scale-[1.04] group-hover:opacity-100`}
+              fill
+              preset="product"
+              loading="eager"
+              sizes={IMAGE_SIZES.cardGrid4}
+              className={`${hoverFitClass} mix-blend-multiply opacity-0 transition-[opacity,transform] duration-500 ease-out group-hover:scale-[1.04] group-hover:opacity-100`}
             />
           )}
         </Link>

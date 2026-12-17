@@ -360,9 +360,9 @@ export function TestimonialEditorialSection({
                     src={activeStory.image.src}
                     alt={activeStory.image.alt}
                     fill
+                    quality={80}
                     sizes="(max-width: 1023px) 100vw, 40vw"
                     className="object-cover"
-                    priority={activeIndex === 0}
                   />
                 </motion.div>
               </AnimatePresence>
@@ -492,6 +492,7 @@ export function TestimonialEditorialSection({
                         src={story.image.src}
                         alt=""
                         fill
+                        quality={65}
                         sizes="44px"
                         className="object-cover transition-transform duration-300 group-hover:scale-105"
                       />

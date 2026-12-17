@@ -10,6 +10,7 @@ import {
 import { ArrowUpRightIcon, QuoteIcon, ServiceGlyph, StarIcon } from "@/components/sites/furnituno/icons";
 import { Reveal } from "@/components/animations/reveal";
 import { ImageReveal } from "@/components/animations/image-reveal";
+import { IMAGE_SIZES } from "@/lib/assets/images";
 import { StaggerContainer } from "@/components/animations/stagger-container";
 import { StaggerItem } from "@/components/animations/stagger-item";
 import Testimonials from "@/components/home/Testimonial";
@@ -46,8 +47,9 @@ export default function AboutUsPage() {
           src={HERO_ASSETS.workshopHero}
           alt="Furnituno workshop and artisans"
           immediate
-          containerClassName="rounded-[22px]"
-          className="w-full h-[320px] sm:h-[460px] lg:h-[540px] object-cover"
+          sizes={IMAGE_SIZES.fullContainer}
+          containerClassName="h-[320px] sm:h-[460px] lg:h-[540px] rounded-[22px]"
+          className="object-cover"
         />
       </div>
 
@@ -57,8 +59,9 @@ export default function AboutUsPage() {
           <ImageReveal
             src={HERO_ASSETS.storyHands}
             alt="Artisanal tailoring and furniture craft"
-            containerClassName="rounded-[22px]"
-            className="w-full h-[360px] lg:h-[440px] object-cover"
+            sizes={IMAGE_SIZES.halfSplit}
+            containerClassName="h-[360px] lg:h-[440px] rounded-[22px]"
+            className="object-cover"
           />
         </div>
 

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
@@ -9,6 +9,8 @@ import {
   getDefaultCategoryForPath,
   type FurnitureCategory,
 } from "@/lib/category-data";
+import { preloadCategoryPreviewImage } from "@/lib/assets/categories";
+import { IMAGE_QUALITY, isOptimizedImageCached } from "@/lib/assets/images";
 import { DURATION, EASE_OUT } from "@/components/animations/motion-tokens";
 import { ArrowRightIcon } from "@/components/sites/furnituno/icons";
 import { CategoryColumn } from "./category-column";
@@ -24,19 +26,64 @@ export function CategoryMenu({ open, pathname, onClose }: CategoryMenuProps) {
   const reduceMotion = useReducedMotion();
   const defaultCategory = getDefaultCategoryForPath(pathname);
 
-  const [hoveredCategory, setHoveredCategory] =
+  const [highlightedCategory, setHighlightedCategory] =
+    useState<FurnitureCategory | null>(null);
+  const [previewCategory, setPreviewCategory] =
     useState<FurnitureCategory | null>(null);
   const [prevOpen, setPrevOpen] = useState(open);
+  const intentTimerRef = useRef<number | null>(null);
 
   // Restore default preview whenever the menu opens or closes.
   if (prevOpen !== open) {
     setPrevOpen(open);
     if (!open) {
-      setHoveredCategory(null);
+      setHighlightedCategory(null);
+      setPreviewCategory(null);
     }
   }
 
-  const activeCategory = hoveredCategory ?? defaultCategory;
+  useEffect(() => {
+    if (!open && intentTimerRef.current !== null) {
+      window.clearTimeout(intentTimerRef.current);
+      intentTimerRef.current = null;
+    }
+    return () => {
+      if (intentTimerRef.current !== null) {
+        window.clearTimeout(intentTimerRef.current);
+      }
+    };
+  }, [open]);
+
+  const handleActivateCategory = (category: FurnitureCategory) => {
+    setHighlightedCategory(category);
+    if (intentTimerRef.current !== null) {
+      window.clearTimeout(intentTimerRef.current);
+    }
+
+    // Cached images swap immediately; uncached images wait 40ms to skip rapid cursor sweeps.
+    if (isOptimizedImageCached(category.image, 828, IMAGE_QUALITY.product)) {
+      setPreviewCategory(category);
+      return;
+    }
+
+    intentTimerRef.current = window.setTimeout(() => {
+      preloadCategoryPreviewImage(category);
+      setPreviewCategory(category);
+      intentTimerRef.current = null;
+    }, 40);
+  };
+
+  const handleResetMenuPreview = () => {
+    if (intentTimerRef.current !== null) {
+      window.clearTimeout(intentTimerRef.current);
+      intentTimerRef.current = null;
+    }
+    setHighlightedCategory(null);
+    setPreviewCategory(null);
+  };
+
+  const activeHighlight = highlightedCategory ?? defaultCategory;
+  const activePreview = previewCategory ?? defaultCategory;
 
   return (
     <AnimatePresence>
@@ -65,16 +112,16 @@ export function CategoryMenu({ open, pathname, onClose }: CategoryMenuProps) {
           className="absolute left-1/2 top-[calc(100%-18px)] z-50 w-[min(1120px,calc(100vw-2rem))] -translate-x-1/2 pt-6"
         >
           <div
-            onMouseLeave={() => setHoveredCategory(null)}
+            onMouseLeave={handleResetMenuPreview}
             className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_288px] gap-6 rounded-[20px] border border-black/10 bg-white p-6 shadow-[0_24px_64px_rgba(21,19,17,0.12)] xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_360px] xl:gap-8 xl:p-8"
           >
             {CATEGORY_MENU_COLUMNS.map((group) => (
               <CategoryColumn
                 key={group.label}
                 group={group}
-                activeSlug={activeCategory.slug}
+                activeSlug={activeHighlight.slug}
                 pathname={pathname}
-                onActivateCategory={setHoveredCategory}
+                onActivateCategory={handleActivateCategory}
                 onSelectCategory={onClose}
               />
             ))}
@@ -86,7 +133,7 @@ export function CategoryMenu({ open, pathname, onClose }: CategoryMenuProps) {
                 </p>
 
                 <CategoryPreview
-                  category={activeCategory}
+                  category={activePreview}
                   initialSlug={defaultCategory.slug}
                   onNavigate={onClose}
                 />

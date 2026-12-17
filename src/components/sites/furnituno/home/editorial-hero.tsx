@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
 import type { HeroSlide } from "@/types/furnituno";
 import { EASE_OUT } from "@/components/animations/motion-tokens";
+import { IMAGE_QUALITY, IMAGE_SIZES, preloadOptimizedImage } from "@/lib/assets/images";
 
 export interface EditorialHeroProps {
   slides: HeroSlide[];
@@ -19,12 +20,17 @@ export function EditorialHero({
 }: EditorialHeroProps) {
   const reduceMotion = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
+  const [visitedIndices, setVisitedIndices] = useState<number[]>([0]);
   const [isPageVisible, setIsPageVisible] = useState(true);
   const [isPaused, setIsPaused] = useState(false);
 
   const slideCount = slides.length;
   const safeIndex = slideCount > 0 ? activeIndex % slideCount : 0;
   const currentSlide = slides[safeIndex];
+
+  if (!visitedIndices.includes(safeIndex)) {
+    setVisitedIndices((prev) => [...prev, safeIndex]);
+  }
 
   // Pause autoplay when browser tab/page is hidden
   useEffect(() => {
@@ -38,13 +44,18 @@ export function EditorialHero({
     };
   }, []);
 
-  // Preload the next slide image to prevent blank frames during crossfades
+  // Preload only the next slide's optimized variant after mount to avoid raw JPEG downloads
   useEffect(() => {
     if (slideCount <= 1) return;
     const nextSlide = slides[(safeIndex + 1) % slideCount];
     if (!nextSlide) return;
-    const preloader = new window.Image();
-    preloader.src = nextSlide.image;
+    const timer = window.setTimeout(() => {
+      preloadOptimizedImage(nextSlide.image, {
+        width: 1920,
+        quality: IMAGE_QUALITY.hero,
+      });
+    }, 350);
+    return () => window.clearTimeout(timer);
   }, [safeIndex, slideCount, slides]);
 
   // Automatic crossfade slider
@@ -87,9 +98,12 @@ export function EditorialHero({
 
       {/* Main Cinematic Hero Stage — preserves full 3:2 framing without cropping */}
       <div className="relative aspect-[3/2] w-full bg-[#f4f2ef]">
-        {/* Stacked pre-decoded slides for zero-flicker crossfade */}
+        {/* Render active slide + already-viewed slides so offscreen slides don't compete with LCP */}
         {slides.map((slide, idx) => {
           const isActive = idx === safeIndex;
+          const isMounted = idx === 0 || visitedIndices.includes(idx);
+          if (!isMounted) return null;
+
           return (
             <motion.div
               key={slide.id}
@@ -108,9 +122,11 @@ export function EditorialHero({
                 src={slide.image}
                 alt={slide.alt}
                 fill
-                priority={idx === 0}
-                loading={idx <= 1 ? "eager" : "lazy"}
-                sizes="100vw"
+                preload={idx === 0}
+                fetchPriority={idx === 0 ? "high" : "low"}
+                loading={idx === 0 ? "eager" : "lazy"}
+                quality={IMAGE_QUALITY.hero}
+                sizes={IMAGE_SIZES.hero}
                 className="object-contain object-center select-none"
               />
             </motion.div>

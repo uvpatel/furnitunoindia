@@ -175,7 +175,8 @@ function SignatureCardTile({
           alt={item.product.name}
           fill
           sizes={isMobile ? "140px" : "220px"}
-          loading="eager"
+          quality={80}
+          loading="lazy"
           draggable={false}
           className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.05] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         />

@@ -3,7 +3,6 @@
 
 import React, { useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import {
   AnimatePresence,
@@ -12,11 +11,15 @@ import {
 } from "motion/react";
 
 import { BRAND, PRODUCTS } from "@/lib/furnituno-data";
+import { getDefaultCategoryForPath } from "@/lib/category-data";
+import { preloadCategoryPreviewImage } from "@/lib/assets/categories";
 import { DURATION, EASE_OUT } from "@/components/animations/motion-tokens";
 import {
   CategoryMenu,
   MobileCategoryMenu,
 } from "@/components/navigation/category-menu";
+import { BrandWordmark } from "@/components/ui/brand-wordmark";
+import { OptimizedImage } from "@/components/ui/optimized-image";
 import { useStore } from "./store-provider";
 
 import {
@@ -204,12 +207,8 @@ export function SiteHeader({
                 : "col-start-1 row-start-1 justify-self-start"
             }`}
           >
-            <Image
-              src="/images/logo.png"
-              alt="Furnituno Logo"
-              width={250}
-              height={20}
-              priority
+            <BrandWordmark
+              decorative
               className={`block h-auto ${
                 variant === "centered"
                   ? "w-[152px] sm:w-[190px] md:w-[204px] lg:w-[228px] xl:w-[250px]"
@@ -235,14 +234,26 @@ export function SiteHeader({
                   : pathname.startsWith(item.href);
 
               if (item.href === "/collections") {
+                const warmDefaultPreview = () => {
+                  preloadCategoryPreviewImage(
+                    getDefaultCategoryForPath(pathname)
+                  );
+                };
+
                 return (
                   <div
                     key={item.href}
                     ref={megaMenuRef}
                     className="flex h-full items-center"
-                    onMouseEnter={() => setMegaOpen(true)}
+                    onMouseEnter={() => {
+                      warmDefaultPreview();
+                      setMegaOpen(true);
+                    }}
                     onMouseLeave={() => setMegaOpen(false)}
-                    onFocus={() => setMegaOpen(true)}
+                    onFocus={() => {
+                      warmDefaultPreview();
+                      setMegaOpen(true);
+                    }}
                     onBlur={(event) => {
                       if (
                         !(event.relatedTarget instanceof Node) ||
@@ -362,11 +373,13 @@ export function SiteHeader({
                           className="group flex items-center justify-between gap-3 rounded-xl p-2 no-underline transition-colors hover:bg-[#f4f2ef]"
                         >
                           <div className="flex min-w-0 items-center gap-3">
-                            <Image
+                            <OptimizedImage
                               src={product.studioImage}
                               alt={product.name}
                               width={44}
                               height={44}
+                              preset="micro"
+                              sizes="44px"
                               className={`h-11 w-11 shrink-0 rounded-lg bg-[#f4f2ef] ${
                                 product.studioFit === "cover"
                                   ? "object-cover"

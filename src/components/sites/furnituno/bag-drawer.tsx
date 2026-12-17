@@ -4,6 +4,7 @@ import React, { useEffect } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { DURATION, EASE_DRAWER, EASE_OUT } from "@/components/animations/motion-tokens";
+import { OptimizedImage } from "@/components/ui/optimized-image";
 import { useStore } from "./store-provider";
 import { ArrowRightIcon, CloseIcon } from "./icons";
 
@@ -103,12 +104,15 @@ export function BagDrawer() {
                         <Link
                           href={`/products/${item.slug}`}
                           onClick={() => setBagOpen(false)}
-                          className="w-20 h-20 rounded-xl bg-white overflow-hidden shrink-0"
+                          className="relative w-20 h-20 rounded-xl bg-white overflow-hidden shrink-0"
                         >
-                          <img
+                          <OptimizedImage
                             src={item.image}
                             alt={item.name}
-                            className="w-full h-full object-contain p-2"
+                            fill
+                            preset="thumbnail"
+                            sizes="80px"
+                            className="object-contain p-2"
                           />
                         </Link>
                         <div className="flex-1 min-w-0 flex flex-col justify-between">

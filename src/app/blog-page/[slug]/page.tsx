@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BLOG_ARTICLES, getArticleBySlug } from "@/lib/furnituno-data";
 import { ImageReveal } from "@/components/animations/image-reveal";
+import { OptimizedImage } from "@/components/ui/optimized-image";
+import { IMAGE_SIZES } from "@/lib/assets/images";
 import { StaggerContainer } from "@/components/animations/stagger-container";
 import { StaggerItem } from "@/components/animations/stagger-item";
 
@@ -55,8 +57,9 @@ export default async function BlogArticlePage({
         src={article.image}
         alt={article.title}
         immediate
-        containerClassName="max-w-[1000px] mx-auto rounded-[22px]"
-        className="w-full h-[300px] sm:h-[460px] object-cover"
+        sizes="(max-width: 1024px) calc(100vw - 40px), 1000px"
+        containerClassName="max-w-[1000px] mx-auto h-[300px] sm:h-[460px] rounded-[22px]"
+        className="object-cover"
       />
 
       <div className="max-w-[680px] mx-auto space-y-6">
@@ -89,11 +92,14 @@ export default async function BlogArticlePage({
           {keepReading.map((art) => (
             <StaggerItem key={art.slug}>
               <Link href={`/blog-page/${art.slug}`} className="group block">
-                <div className="overflow-hidden rounded-[16px] bg-[#f4f2ef] aspect-[4/3]">
-                  <img
+                <div className="relative overflow-hidden rounded-[16px] bg-[#f4f2ef] aspect-[4/3]">
+                  <OptimizedImage
                     src={art.image}
                     alt={art.title}
-                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                    fill
+                    preset="editorial"
+                    sizes={IMAGE_SIZES.cardGrid3}
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                   />
                 </div>
                 <p className="font-label mt-3 text-[13px] text-[#6f6962]">

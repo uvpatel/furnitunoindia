@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { BrandWordmark } from "@/components/ui/brand-wordmark";
 import { EASE_OUT } from "./motion-tokens";
 
 const INTRO_KEY = "furnituno_intro_seen_v1";
@@ -64,12 +64,8 @@ export function InitialLoader() {
             transition={{ duration: 0.35, ease: EASE_OUT }}
             className="flex flex-col items-center gap-5 px-6"
           >
-            <Image
-              src="/images/logo.png"
-              alt="Furnituno"
-              width={184}
-              height={15}
-              priority
+            <BrandWordmark
+              decorative
               className="block h-auto w-[184px]"
             />
 

@@ -119,6 +119,7 @@ export default function CraftsmanshipSection() {
                     src={section.image}
                     alt={section.imageAlt}
                     fill
+                    quality={80}
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.055]"
                   />

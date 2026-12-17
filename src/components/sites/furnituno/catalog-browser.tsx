@@ -4,7 +4,9 @@ import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { CATEGORIES, PRODUCTS } from "@/lib/furnituno-data";
+import { IMAGE_SIZES } from "@/lib/assets/images";
 import { DURATION, EASE_OUT, VIEWPORT_ONCE } from "@/components/animations/motion-tokens";
+import { OptimizedImage } from "@/components/ui/optimized-image";
 import { ProductCard } from "./product-card";
 import { ArrowUpRightIcon, SearchIcon } from "./icons";
 
@@ -67,11 +69,14 @@ export function CatalogBrowser({
                 }}
               >
                 <Link href={cat.route} className="group block">
-                  <div className="overflow-hidden rounded-[20px] bg-[#f4f2ef] aspect-[4/3]">
-                    <img
+                  <div className="relative overflow-hidden rounded-[20px] bg-[#f4f2ef] aspect-[4/3]">
+                    <OptimizedImage
                       src={cat.image}
                       alt={cat.name}
-                      className="h-full w-full object-contain object-center p-5 transition-transform duration-600 ease-out group-hover:scale-[1.04]"
+                      fill
+                      preset="product"
+                      sizes={IMAGE_SIZES.cardGrid3}
+                      className="object-contain object-center p-5 transition-transform duration-600 ease-out group-hover:scale-[1.04]"
                     />
                   </div>
                   <div className="mt-3.5 space-y-1">

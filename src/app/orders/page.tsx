@@ -44,7 +44,8 @@ export default function OrdersPage() {
                 <span className="font-label text-[13px] text-[#6f6962]">{ord.createdAt}</span>
               </div>
               <p className="text-[14px] text-[#6f6962]">
-                {ord.customerName} · {ord.email} · {ord.city} ({ord.deliveryMethod})
+                {ord.customerName} · {ord.email}
+                {ord.projectName ? ` · ${ord.projectName}` : ""} · {ord.city} ({ord.deliveryMethod})
               </p>
               <div className="flex flex-wrap gap-2 pt-1">
                 {ord.items.map((item) => (

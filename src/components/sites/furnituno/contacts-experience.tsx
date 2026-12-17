@@ -213,7 +213,9 @@ export function ContactsExperience() {
                   src={HERO_ASSETS.showroom}
                   alt="Explore the Furnituno India furniture showroom"
                   fill
-                  priority
+                  preload
+                  fetchPriority="high"
+                  quality={85}
                   sizes="(min-width: 1024px) 50vw, 100vw"
                   className="object-cover object-center transition-transform duration-[1100ms] ease-out group-hover:scale-[1.025]"
                 />
@@ -368,7 +370,7 @@ export function ContactsExperience() {
                       </div>
                     </a>
 
-                    <CopyButton value={BRAND.email} label="email address" />
+                  
                   </div>
 
                   {/* PHONE */}
@@ -392,7 +394,7 @@ export function ContactsExperience() {
                       </div>
                     </a>
 
-                    <CopyButton value={BRAND.phone} label="phone number" />
+                   
                   </div>
 
                   {/* LOCATION */}
@@ -414,35 +416,7 @@ export function ContactsExperience() {
                 </div>
 
                 {/* Social Channels */}
-                <div className="mt-2 flex flex-wrap items-center justify-between gap-3 border-t border-black/10 pt-5">
-                  <span className="font-label text-[12px] font-medium uppercase tracking-[0.1em] text-[#6f6962]">
-                    Follow Studio
-                  </span>
-
-                  <div className="flex items-center gap-2">
-                    {BRAND.socials.map((social) => {
-                      const SocialIcon = SOCIAL_ICONS[social.name];
-                      if (!SocialIcon) return null;
-
-                      return (
-                        <motion.a
-                          key={social.name}
-                          href={social.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`Visit our ${social.name} page`}
-                          title={social.name}
-                          whileHover={reduceMotion ? undefined : { y: -2 }}
-                          whileTap={reduceMotion ? undefined : { scale: 0.94 }}
-                          transition={SPRING_TACTILE}
-                          className="flex size-9 items-center justify-center rounded-full border border-black/10 bg-white text-[#151311]/75 transition-colors duration-200 hover:border-[var(--color-brand-terracotta)] hover:bg-[var(--color-brand-terracotta)] hover:text-white"
-                        >
-                          <SocialIcon size={16} />
-                        </motion.a>
-                      );
-                    })}
-                  </div>
-                </div>
+                
               </div>
             </Reveal>
 

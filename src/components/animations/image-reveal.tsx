@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
+import { IMAGE_QUALITY, IMAGE_SIZES } from "@/lib/assets/images";
 import { cn } from "@/lib/utils";
 import { EASE_OUT, VIEWPORT_ONCE } from "./motion-tokens";
 
@@ -10,6 +12,7 @@ interface ImageRevealProps {
   alt: string;
   className?: string;
   containerClassName?: string;
+  sizes?: string;
   immediate?: boolean;
 }
 
@@ -22,6 +25,7 @@ export function ImageReveal({
   alt,
   className,
   containerClassName,
+  sizes = IMAGE_SIZES.fullContainer,
   immediate = false,
 }: ImageRevealProps) {
   const reduceMotion = useReducedMotion();
@@ -59,13 +63,19 @@ export function ImageReveal({
           Image unavailable
         </div>
       ) : (
-        <img
+        <Image
           src={src}
           alt={alt}
+          fill
+          sizes={sizes}
+          quality={IMAGE_QUALITY.editorial}
+          preload={immediate}
+          fetchPriority={immediate ? "high" : undefined}
+          loading={immediate ? "eager" : "lazy"}
           onLoad={() => setLoaded(true)}
           onError={() => setFailed(true)}
           className={cn(
-            "transition-opacity duration-300",
+            "object-cover transition-opacity duration-300",
             loaded ? "opacity-100" : "opacity-0",
             className
           )}

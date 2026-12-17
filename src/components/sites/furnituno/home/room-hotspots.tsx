@@ -21,6 +21,8 @@ import {
   PRODUCTS,
   ROOM_HOTSPOTS,
 } from "@/lib/furnituno-data";
+import { IMAGE_SIZES } from "@/lib/assets/images";
+import { OptimizedImage } from "@/components/ui/optimized-image";
 
 import {
   DURATION,
@@ -246,15 +248,16 @@ export function RoomHotspotsSection() {
       <div
         role="group"
         aria-label="Interactive living room. Select a hotspot to explore furniture."
-        className="relative overflow-hidden rounded-[20px] bg-[#f4f2ef]"
+        className="relative h-[360px] overflow-hidden rounded-[20px] bg-[#f4f2ef] sm:h-[520px] lg:h-[680px]"
       >
-        <img
+        <OptimizedImage
           src={HERO_ASSETS.livingScene}
           alt="Warm contemporary living room featuring curated furniture"
-          loading="lazy"
-          decoding="async"
+          fill
+          preset="editorial"
+          sizes={IMAGE_SIZES.fullContainer}
           draggable={false}
-          className="h-[360px] w-full select-none object-cover object-center sm:h-[520px] lg:h-[680px]"
+          className="select-none object-cover object-center"
         />
 
         {/* ------------------------------------
@@ -384,13 +387,16 @@ export function RoomHotspotsSection() {
                         >
                           {/* PRODUCT IMAGE */}
 
-                          <img
-                            src={product.studioImage}
-                            alt={product.name}
-                            loading="lazy"
-                            decoding="async"
-                            className="h-12 w-12 shrink-0 rounded-lg bg-[#f4f2ef] object-contain p-1"
-                          />
+                          <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-[#f4f2ef]">
+                            <OptimizedImage
+                              src={product.studioImage}
+                              alt={product.name}
+                              fill
+                              preset="micro"
+                              sizes="48px"
+                              className="object-contain p-1"
+                            />
+                          </div>
 
                           {/* PRODUCT DETAILS */}
 
@@ -454,12 +460,16 @@ export function RoomHotspotsSection() {
               href={`/products/${active.product.slug}`}
               className="flex items-center gap-3 rounded-[14px] bg-[#f4f2ef] p-2.5"
             >
-              <img
-                src={active.product.studioImage}
-                alt={active.product.name}
-                decoding="async"
-                className="h-14 w-14 shrink-0 rounded-[10px] bg-white object-contain p-1.5"
-              />
+              <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-[10px] bg-white">
+                <OptimizedImage
+                  src={active.product.studioImage}
+                  alt={active.product.name}
+                  fill
+                  preset="micro"
+                  sizes="56px"
+                  className="object-contain p-1.5"
+                />
+              </div>
 
               <div className="min-w-0 flex-1">
                 <p className="font-heading truncate text-[14px] font-medium text-[#151311]">
@@ -571,13 +581,14 @@ export function RoomHotspotsSection() {
                 >
                   {/* PRODUCT IMAGE */}
 
-                  <div className="h-[62px] w-[62px] shrink-0 overflow-hidden rounded-[10px] bg-[#f4f2ef]">
-                    <img
+                  <div className="relative h-[62px] w-[62px] shrink-0 overflow-hidden rounded-[10px] bg-[#f4f2ef]">
+                    <OptimizedImage
                       src={product.studioImage}
                       alt={product.name}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-contain p-1.5 transition-transform duration-300 group-hover:scale-105"
+                      fill
+                      preset="thumbnail"
+                      sizes="62px"
+                      className="object-contain p-1.5 transition-transform duration-300 group-hover:scale-105"
                     />
                   </div>
 

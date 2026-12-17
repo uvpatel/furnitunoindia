@@ -3,6 +3,8 @@
 import React, { useRef, useState } from "react";
 import Link from "next/link";
 import type { ProductItem } from "@/types/furnituno";
+import { IMAGE_SIZES } from "@/lib/assets/images";
+import { OptimizedImage } from "@/components/ui/optimized-image";
 import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon } from "../icons";
 
 export function FreshPicksCarousel({ items }: { items: ProductItem[] }) {
@@ -54,11 +56,14 @@ export function FreshPicksCarousel({ items }: { items: ProductItem[] }) {
             href={`/products/${item.slug}`}
             className="group snap-start shrink-0 w-[78%] sm:w-[46%] lg:w-[calc(25%-15px)] flex flex-col"
           >
-            <div className="aspect-[4/5] w-full overflow-hidden rounded-[16px] bg-[#f4f2ef]">
-              <img
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[16px] bg-[#f4f2ef]">
+              <OptimizedImage
                 src={item.hoverImage}
                 alt={item.name}
-                className={`h-full w-full transition-transform duration-600 ease-out group-hover:scale-[1.04] ${
+                fill
+                preset="product"
+                sizes={IMAGE_SIZES.carouselCard}
+                className={`transition-transform duration-600 ease-out group-hover:scale-[1.04] ${
                   item.hoverFit === "contain"
                     ? "object-contain object-center p-5 sm:p-6"
                     : "object-cover object-center"

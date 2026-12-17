@@ -333,7 +333,8 @@ export default function OurProjectShowcase() {
                 alt={project.title}
                 fill
                 sizes="(max-width: 767px) 280px, 320px"
-                loading="eager"
+                quality={80}
+                loading="lazy"
                 draggable={false}
                 className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
               />

@@ -1,24 +1,61 @@
-
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   output: "standalone",
 
   images: {
+    formats: ["image/avif", "image/webp"],
+    qualities: [65, 70, 75, 80, 85],
+    minimumCacheTTL: 2678400, // 31 days for optimized image variants
+    maximumDiskCacheSize: 500_000_000, // 500 MB LRU disk cache
+    maximumResponseBody: 15_000_000, // 15 MB source guard
+    localPatterns: [
+      {
+        pathname: "/images/**",
+        search: "",
+      },
+      {
+        pathname: "/collections/**",
+        search: "",
+      },
+      {
+        pathname: "/sites/**",
+        search: "",
+      },
+    ],
     remotePatterns: [
       {
         protocol: "https",
         hostname: "images.unsplash.com",
-      },
-      {
-        protocol: "https",
-        hostname: "d2ol7oe51mr4n9.cloudfront.net",
-      },
-      {
-        protocol: "https",
-        hostname: "furnitunoindia.com",
+        port: "",
+        pathname: "/photo-**",
       },
     ],
+  },
+
+  async headers() {
+    return [
+      {
+        // Content-hashed static images and fonts in /sites/beetlepro
+        source: "/sites/beetlepro/:folder(images|fonts)/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
+        // Local mutable photography directories: 1-day browser cache, 7-day CDN cache, 30-day SWR
+        source: "/:dir(images|collections)/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=86400, s-maxage=604800, stale-while-revalidate=2592000",
+          },
+        ],
+      },
+    ];
   },
 };
 

@@ -6,6 +6,11 @@ import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
 import type { FurnitureCategory } from "@/lib/category-data";
+import {
+  IMAGE_QUALITY,
+  IMAGE_SIZES,
+  isOptimizedImageCached,
+} from "@/lib/assets/images";
 import { EASE_OUT } from "@/components/animations/motion-tokens";
 import { ArrowRightIcon } from "@/components/sites/furnituno/icons";
 
@@ -29,10 +34,14 @@ export function CategoryPreview({
   const [settledCategory, setSettledCategory] =
     useState<FurnitureCategory>(category);
   const [lastLoadedUrl, setLastLoadedUrl] = useState<string | null>(null);
+  const [failedUrl, setFailedUrl] = useState<string | null>(null);
 
   const isActiveImageReady =
-    loadedPreviewUrls.has(category.image) || lastLoadedUrl === category.image;
+    loadedPreviewUrls.has(category.image) ||
+    isOptimizedImageCached(category.image, 828, IMAGE_QUALITY.product) ||
+    lastLoadedUrl === category.image;
 
+  const isFailed = failedUrl === category.image;
   const isInitial = category.slug === initialSlug;
 
   const handleImageLoad = (url: string) => {
@@ -53,61 +62,72 @@ export function CategoryPreview({
         }`}
       >
         {/* Base settled image prevents blank stone flashes while a new category image decodes */}
-        {settledCategory.image !== category.image && (
+        {settledCategory.image !== category.image && !isFailed && (
           <Image
             src={settledCategory.image}
             alt=""
             aria-hidden="true"
             fill
-            sizes="(min-width: 1280px) 380px, (min-width: 1024px) 320px, 92vw"
+            loading="eager"
+            quality={IMAGE_QUALITY.product}
+            sizes={IMAGE_SIZES.megaMenuPreview}
             className="object-cover"
           />
         )}
 
-        <AnimatePresence initial={false}>
-          <motion.div
-            key={category.slug}
-            initial={
-              reduceMotion
-                ? { opacity: 0 }
-                : { opacity: 0, scale: 1.03 }
-            }
-            animate={
-              isActiveImageReady
-                ? reduceMotion
-                  ? { opacity: 1 }
-                  : { opacity: 1, scale: 1 }
-                : { opacity: 0 }
-            }
-            exit={{
-              opacity: 0,
-              transition: {
-                duration: reduceMotion ? 0.12 : 0.3,
-                ease: EASE_OUT,
-              },
-            }}
-            transition={{
-              duration: reduceMotion ? 0.15 : 0.42,
-              ease: EASE_OUT,
-            }}
-            onAnimationComplete={() => {
-              if (isActiveImageReady) {
-                setSettledCategory(category);
+        {isFailed ? (
+          <div className="flex h-full w-full items-center justify-center bg-[#f4f2ef] text-[13px] text-[#6f6962]">
+            Preview unavailable
+          </div>
+        ) : (
+          <AnimatePresence initial={false}>
+            <motion.div
+              key={category.slug}
+              initial={
+                reduceMotion
+                  ? { opacity: 0 }
+                  : { opacity: 0, scale: 1.03 }
               }
-            }}
-            className="absolute inset-0 z-10 will-change-transform"
-          >
-            <Image
-              src={category.image}
-              alt={category.alt}
-              fill
-              priority={isInitial}
-              sizes="(min-width: 1280px) 380px, (min-width: 1024px) 320px, 92vw"
-              onLoad={() => handleImageLoad(category.image)}
-              className="object-cover transition-transform duration-500 ease-[var(--ease-out)] group-hover/preview:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover/preview:scale-100"
-            />
-          </motion.div>
-        </AnimatePresence>
+              animate={
+                isActiveImageReady
+                  ? reduceMotion
+                    ? { opacity: 1 }
+                    : { opacity: 1, scale: 1 }
+                  : { opacity: 0 }
+              }
+              exit={{
+                opacity: 0,
+                transition: {
+                  duration: reduceMotion ? 0.12 : 0.3,
+                  ease: EASE_OUT,
+                },
+              }}
+              transition={{
+                duration: reduceMotion ? 0.15 : 0.42,
+                ease: EASE_OUT,
+              }}
+              onAnimationComplete={() => {
+                if (isActiveImageReady) {
+                  setSettledCategory(category);
+                }
+              }}
+              className="absolute inset-0 z-10 will-change-transform"
+            >
+              <Image
+                src={category.image}
+                alt={category.alt}
+                fill
+                loading="eager"
+                fetchPriority={isInitial ? "auto" : "low"}
+                quality={IMAGE_QUALITY.product}
+                sizes={IMAGE_SIZES.megaMenuPreview}
+                onLoad={() => handleImageLoad(category.image)}
+                onError={() => setFailedUrl(category.image)}
+                className="object-cover transition-transform duration-500 ease-[var(--ease-out)] group-hover/preview:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover/preview:scale-100"
+              />
+            </motion.div>
+          </AnimatePresence>
+        )}
 
         {/* Subtle editorial gradient overlay for legible category caption */}
         <div

@@ -6,6 +6,7 @@ import { BRAND, PRODUCTS } from "@/lib/furnituno-data";
 import { DURATION, EASE_OUT } from "@/components/animations/motion-tokens";
 import { useStore } from "@/components/sites/furnituno/store-provider";
 import { ProductCard } from "@/components/sites/furnituno/product-card";
+import { OptimizedImage } from "@/components/ui/optimized-image";
 import { ArrowUpRightIcon } from "@/components/sites/furnituno/icons";
 
 export default function CartPage() {
@@ -44,12 +45,15 @@ export default function CartPage() {
                 >
                   <Link
                     href={`/products/${item.slug}`}
-                    className="w-24 h-24 rounded-xl bg-white overflow-hidden shrink-0"
+                    className="relative w-24 h-24 rounded-xl bg-white overflow-hidden shrink-0"
                   >
-                    <img
+                    <OptimizedImage
                       src={item.image}
                       alt={item.name}
-                      className="w-full h-full object-contain p-2"
+                      fill
+                      preset="thumbnail"
+                      sizes="96px"
+                      className="object-contain p-2"
                     />
                   </Link>
                   <div className="flex-1 min-w-0 space-y-1">

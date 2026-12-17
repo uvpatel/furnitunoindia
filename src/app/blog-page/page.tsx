@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BLOG_ARTICLES } from "@/lib/furnituno-data";
+import { IMAGE_SIZES } from "@/lib/assets/images";
 import { ArrowUpRightIcon } from "@/components/sites/furnituno/icons";
+import { OptimizedImage } from "@/components/ui/optimized-image";
 import { StaggerContainer } from "@/components/animations/stagger-container";
 import { StaggerItem } from "@/components/animations/stagger-item";
 import { Reveal } from "@/components/animations/reveal";
@@ -38,11 +40,15 @@ export default function BlogPage() {
           href={`/blog-page/${featured.slug}`}
           className="group grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center border-b border-black/10 pb-14"
         >
-          <div className="lg:col-span-6 overflow-hidden rounded-[20px] bg-[#f4f2ef] aspect-[4/3]">
-            <img
+          <div className="relative lg:col-span-6 overflow-hidden rounded-[20px] bg-[#f4f2ef] aspect-[4/3]">
+            <OptimizedImage
               src={featured.image}
               alt={featured.title}
-              className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+              fill
+              isLcp
+              preset="editorial"
+              sizes={IMAGE_SIZES.halfSplit}
+              className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
             />
           </div>
           <div className="lg:col-span-6 space-y-4">
@@ -73,11 +79,14 @@ export default function BlogPage() {
           {rest.map((art) => (
             <StaggerItem key={art.slug}>
               <Link href={`/blog-page/${art.slug}`} className="group block">
-                <div className="overflow-hidden rounded-[16px] bg-[#f4f2ef] aspect-[4/3]">
-                  <img
+                <div className="relative overflow-hidden rounded-[16px] bg-[#f4f2ef] aspect-[4/3]">
+                  <OptimizedImage
                     src={art.image}
                     alt={art.title}
-                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                    fill
+                    preset="editorial"
+                    sizes={IMAGE_SIZES.cardGrid3}
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                   />
                 </div>
                 <p className="font-label mt-4 text-[13px] text-[#6f6962]">

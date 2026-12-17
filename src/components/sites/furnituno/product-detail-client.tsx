@@ -5,12 +5,14 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { ProductItem } from "@/types/furnituno";
+import { IMAGE_SIZES } from "@/lib/assets/images";
 import {
   DURATION,
   EASE_OUT,
   SPRING_TACTILE,
   VIEWPORT_ONCE,
 } from "@/components/animations/motion-tokens";
+import { OptimizedImage } from "@/components/ui/optimized-image";
 import { useStore } from "./store-provider";
 import { ProductCard } from "./product-card";
 import {
@@ -32,7 +34,7 @@ export function ProductDetailClient({
   nextProduct?: ProductItem;
 }) {
   const router = useRouter();
-  const { addToBag, toggleWishlist, isWishlisted } = useStore();
+  const { addToBag, setBagOpen, toggleWishlist, isWishlisted } = useStore();
   const reduceMotion = useReducedMotion();
   const [slideIdx, setSlideIdx] = useState(0);
   const [zoomed, setZoomed] = useState(false);
@@ -60,6 +62,7 @@ export function ProductDetailClient({
 
   const handleRequestQuote = () => {
     addToBag(product, selectedFinish, qty);
+    setBagOpen(false);
     router.push("/checkout");
   };
 
@@ -98,14 +101,19 @@ export function ProductDetailClient({
                 }
                 exit={reduceMotion ? { opacity: 0 } : { opacity: 0 }}
                 transition={{ duration: DURATION.ui, ease: EASE_OUT }}
-                className={`block h-full w-full ${
+                className={`relative block h-full w-full ${
                   zoomed ? "cursor-zoom-out" : "cursor-zoom-in"
                 }`}
               >
-                <img
+                <OptimizedImage
                   src={slides[slideIdx]}
                   alt={`${product.name} view ${slideIdx + 1}`}
-                  className={`h-full w-full ${
+                  fill
+                  isLcp={slideIdx === 0}
+                  loading="eager"
+                  preset="hero"
+                  sizes="(max-width: 1023px) calc(100vw - 40px), 58vw"
+                  className={`${
                     product.galleryFits?.[slideIdx] === "cover"
                       ? "object-cover object-center"
                       : "object-contain object-center p-6 sm:p-10"
@@ -166,16 +174,19 @@ export function ProductDetailClient({
                   setZoomed(false);
                   setSlideIdx(idx);
                 }}
-                className={`aspect-square overflow-hidden rounded-[12px] bg-[#f4f2ef] p-1.5 cursor-pointer transition-[opacity,transform,box-shadow] duration-200 active:scale-95 ${
+                className={`relative aspect-square overflow-hidden rounded-[12px] bg-[#f4f2ef] p-1.5 cursor-pointer transition-[opacity,transform,box-shadow] duration-200 active:scale-95 ${
                   idx === slideIdx
                     ? "ring-2 ring-[var(--color-brand-terracotta)]"
                     : "opacity-75 hover:opacity-100"
                 }`}
               >
-                <img
+                <OptimizedImage
                   src={src}
                   alt={`${product.name} thumbnail ${idx + 1}`}
-                  className={`h-full w-full rounded-[8px] ${
+                  fill
+                  preset="thumbnail"
+                  sizes={IMAGE_SIZES.thumbnail}
+                  className={`rounded-[8px] ${
                     product.galleryFits?.[idx] === "cover"
                       ? "object-cover object-center"
                       : "object-contain object-center p-1"

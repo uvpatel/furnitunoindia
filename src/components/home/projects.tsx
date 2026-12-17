@@ -138,8 +138,8 @@ export default function OurProjects({ homeProjects }: OurProjectsProps) {
                   src={proj.image}
                   alt={proj.title}
                   fill
+                  quality={80}
                   sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
-                  priority={index < 3}
                   className="h-full w-full object-cover transition-transform duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none md:group-hover:scale-[1.04] motion-reduce:md:group-hover:scale-100"
                 />
               </div>

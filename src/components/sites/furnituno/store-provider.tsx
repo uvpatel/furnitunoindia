@@ -17,7 +17,9 @@ interface StoreContextValue {
   updateBagQty: (slug: string, finish: string, delta: number) => void;
   removeFromBag: (slug: string, finish: string) => void;
   clearBag: () => void;
-  submitInquiryOrder: (details: Omit<InquiryOrder, "id" | "createdAt" | "items">) => InquiryOrder;
+  submitInquiryOrder: (
+    details: Omit<InquiryOrder, "id" | "createdAt" | "items"> & { id?: string; createdAt?: string }
+  ) => InquiryOrder;
 }
 
 const StoreContext = createContext<StoreContextValue | null>(null);
@@ -148,15 +150,23 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const clearBag = useCallback(() => setBag([]), []);
 
   const submitInquiryOrder = useCallback(
-    (details: Omit<InquiryOrder, "id" | "createdAt" | "items">) => {
+    (
+      details: Omit<InquiryOrder, "id" | "createdAt" | "items"> & {
+        id?: string;
+        createdAt?: string;
+      }
+    ) => {
+      const { id, createdAt, ...rest } = details;
       const order: InquiryOrder = {
-        ...details,
-        id: `FRN-${Math.floor(100000 + Math.random() * 900000)}`,
-        createdAt: new Date().toLocaleDateString("en-IN", {
-          day: "numeric",
-          month: "short",
-          year: "numeric",
-        }),
+        ...rest,
+        id: id || `FRN-${Math.floor(100000 + Math.random() * 900000)}`,
+        createdAt:
+          createdAt ||
+          new Date().toLocaleDateString("en-IN", {
+            day: "numeric",
+            month: "short",
+            year: "numeric",
+          }),
         items: bag,
       };
       setOrders((prev) => [order, ...prev]);

@@ -109,6 +109,7 @@ export interface BagItem {
   finish: string;
   image: string;
   quantity: number;
+  unitPrice?: number | null;
 }
 
 export interface InquiryOrder {
@@ -117,6 +118,7 @@ export interface InquiryOrder {
   customerName: string;
   email: string;
   phone: string;
+  projectName?: string;
   city: string;
   deliveryMethod: string;
   items: BagItem[];

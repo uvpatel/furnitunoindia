@@ -12,6 +12,8 @@ import {
 import { ArrowUpRightIcon, QuoteIcon, ServiceGlyph, StarIcon } from "@/components/sites/furnituno/icons";
 import { ProductCard } from "@/components/sites/furnituno/product-card";
 import { Reveal } from "@/components/sites/furnituno/reveal";
+import { OptimizedImage } from "@/components/ui/optimized-image";
+import { IMAGE_SIZES } from "@/lib/assets/images";
 import { StaggerContainer } from "@/components/animations/stagger-container";
 import { StaggerItem } from "@/components/animations/stagger-item";
 import { ImageReveal } from "@/components/animations/image-reveal";
@@ -54,8 +56,9 @@ export default function HomePage() {
             <ImageReveal
               src={HERO_ASSETS.aboutRoom}
               alt="Warm tailored living interior by Furnituno"
-              containerClassName="rounded-[20px]"
-              className="w-full h-[320px] sm:h-[410px] object-cover"
+              sizes={IMAGE_SIZES.halfSplit}
+              containerClassName="h-[320px] sm:h-[410px] rounded-[20px]"
+              className="object-cover"
             />
           </div>
 
@@ -110,10 +113,13 @@ export default function HomePage() {
             href="/sofa"
             className="group relative overflow-hidden rounded-[20px] bg-[#2e2824] min-h-[268px] p-8 md:p-10 flex flex-col justify-between"
           >
-            <img
+            <OptimizedImage
               src={HERO_ASSETS.promoSofas}
               alt="Living — Elegant Comfort"
-              className="absolute inset-0 h-full w-full object-cover opacity-65 transition-transform duration-700 group-hover:scale-[1.03]"
+              fill
+              preset="editorial"
+              sizes={IMAGE_SIZES.halfSplit}
+              className="object-cover opacity-65 transition-transform duration-700 group-hover:scale-[1.03]"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-[#151311]/85 via-[#151311]/55 to-transparent" />
             <div className="relative z-10 max-w-[320px] space-y-2.5">
@@ -134,10 +140,13 @@ export default function HomePage() {
             href="/dining"
             className="group relative overflow-hidden rounded-[20px] bg-[#2e2824] min-h-[268px] p-8 md:p-10 flex flex-col justify-between"
           >
-            <img
+            <OptimizedImage
               src={HERO_ASSETS.promoDining}
               alt="Dining — Sophisticated Gatherings"
-              className="absolute inset-0 h-full w-full object-cover opacity-65 transition-transform duration-700 group-hover:scale-[1.03]"
+              fill
+              preset="editorial"
+              sizes={IMAGE_SIZES.halfSplit}
+              className="object-cover opacity-65 transition-transform duration-700 group-hover:scale-[1.03]"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-[#151311]/85 via-[#151311]/55 to-transparent" />
             <div className="relative z-10 max-w-[340px] space-y-2.5">
@@ -193,10 +202,13 @@ export default function HomePage() {
                 className="group overflow-hidden rounded-[20px] bg-[#f4f2ef] p-3 flex flex-col"
               >
                 <div className="relative overflow-hidden rounded-[14px] bg-white aspect-[4/3]">
-                  <img
+                  <OptimizedImage
                     src={cat.image}
                     alt={cat.name}
-                    className="h-full w-full object-contain object-center p-4 transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                    fill
+                    preset="product"
+                    sizes={IMAGE_SIZES.cardGrid3}
+                    className="object-contain object-center p-4 transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                   />
                   <span className="absolute top-3 right-3 w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#151311] shadow-sm transition-all duration-250 group-hover:scale-105 group-hover:text-[var(--color-brand-sage)]">
                     <ArrowUpRightIcon className="w-4 h-4" />
@@ -240,11 +252,14 @@ export default function HomePage() {
           {homeArticles.map((art) => (
             <StaggerItem key={art.slug}>
               <Link href={`/blog-page/${art.slug}`} className="group block">
-                <div className="overflow-hidden rounded-[16px] bg-[#f4f2ef] aspect-[4/3]">
-                  <img
+                <div className="relative overflow-hidden rounded-[16px] bg-[#f4f2ef] aspect-[4/3]">
+                  <OptimizedImage
                     src={art.image}
                     alt={art.title}
-                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                    fill
+                    preset="editorial"
+                    sizes={IMAGE_SIZES.cardGrid3}
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                   />
                 </div>
                 <p className="font-label mt-4 text-[13px] text-[#6f6962]">

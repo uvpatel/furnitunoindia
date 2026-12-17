@@ -268,6 +268,7 @@ export default function RoomHotspotsSectionHero() {
             alt="Warm contemporary living space featuring a dark teal modular sofa, rust-orange sculptural ottoman, wooden leather lounge chair, and curved upholstered bed"
             width={ROOM_IMAGE_WIDTH}
             height={ROOM_IMAGE_HEIGHT}
+            quality={80}
             sizes="(max-width: 768px) calc(100vw - 40px), (max-width: 1200px) calc(100vw - 80px), 1280px"
             draggable={false}
             className="h-full w-full select-none object-cover"
@@ -399,6 +400,7 @@ export default function RoomHotspotsSectionHero() {
                               src={item.product.studioImage}
                               alt={item.product.name}
                               fill
+                              quality={70}
                               sizes="56px"
                               className="object-contain p-1.5 transition-transform duration-300 group-hover/preview:scale-105"
                             />
@@ -553,6 +555,7 @@ export default function RoomHotspotsSectionHero() {
                       src={item.product.studioImage}
                       alt={`${item.product.name} — ${item.descriptor}`}
                       fill
+                      quality={75}
                       sizes="(max-width: 768px) 224px, (max-width: 1024px) 44vw, 280px"
                       className="object-contain p-3 transition-transform duration-300 ease-out group-hover:scale-[1.04]"
                     />

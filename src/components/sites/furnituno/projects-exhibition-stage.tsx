@@ -195,7 +195,7 @@ export function ProjectsExhibitionStage({
         >
           <motion.div
             style={reduceMotion ? undefined : { rotateX, rotateY }}
-            className="group relative h-[360px] sm:h-[460px] lg:h-[540px] w-full overflow-hidden rounded-[26px] bg-[#ece6de] ring-1 ring-black/[0.06] shadow-[0_24px_64px_rgba(21,19,17,0.09)] will-change-transform"
+            className="group relative h-[360px] sm:h-[460px] lg:h-full lg:min-h-[540px] w-full overflow-hidden rounded-[26px] bg-[#ece6de] ring-1 ring-black/[0.06] shadow-[0_24px_64px_rgba(21,19,17,0.09)] will-change-transform"
           >
             <AnimatePresence mode="wait" initial={false}>
               <motion.button
@@ -256,7 +256,9 @@ export function ProjectsExhibitionStage({
                     src={activeProject.image}
                     alt={`${activeProject.title} — ${activeProject.location}`}
                     fill
-                    priority
+                    preload={activeIndex === 0}
+                    fetchPriority={activeIndex === 0 ? "high" : undefined}
+                    quality={85}
                     sizes="(max-width: 1023px) 100vw, 62vw"
                     className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                   />
@@ -486,7 +488,7 @@ export function ProjectsExhibitionStage({
               onPointerCancel={handleRibbonPointerEnd}
               role="region"
               aria-label="Project exhibition reel"
-              className="bp-scrollbar-none flex items-end gap-4 sm:gap-5 overflow-x-auto pb-4 pt-3 px-1 cursor-grab select-none data-[dragging=true]:cursor-grabbing touch-pan-y"
+              className="bp-scrollbar-none flex items-end gap-4 sm:gap-5 overflow-x-auto pb-6 pt-5 px-2 cursor-grab select-none data-[dragging=true]:cursor-grabbing touch-pan-y"
             >
               {projects.map((proj, idx) => {
                 const isActive = idx === safeIndex;
@@ -563,7 +565,7 @@ export function ProjectsExhibitionStage({
                       >
                         {String(idx + 1).padStart(2, "0")}
                       </span>
-                      <span className="font-label text-[10.5px] font-medium uppercase tracking-[0.1em] text-white/80">
+                      <span className="font-label rounded-full bg-[#151311]/45 px-2.5 py-0.5 text-[10.5px] font-medium uppercase tracking-[0.08em] text-white/95 backdrop-blur-xs">
                         {proj.category}
                       </span>
                     </div>
