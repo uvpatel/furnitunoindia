@@ -198,12 +198,7 @@ export function ProjectsShowcase() {
             className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-12"
           >
             <StaggerItem distance={14} className="space-y-3 lg:max-w-[560px]">
-              <div className="inline-flex items-center gap-2.5">
-                <span className="h-px w-7 bg-[var(--color-brand-terracotta)]" />
-                <p className="eyebrow font-label text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-brand-terracotta)]">
-                  Portfolio · Est. 1981
-                </p>
-              </div>
+              
 
               <div className="overflow-hidden">
                 <motion.h1

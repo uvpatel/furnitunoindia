@@ -141,15 +141,7 @@ export function ContactsExperience() {
             delayChildren={0.02}
             className="space-y-6 lg:col-span-6"
           >
-            <StaggerItem distance={12}>
-              <div className="inline-flex items-center gap-2.5">
-                <span className="h-px w-7 bg-[var(--color-brand-terracotta)]" />
-                <p className="eyebrow font-label text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-brand-terracotta)]">
-                  Contacts
-                </p>
-              </div>
-            </StaggerItem>
-
+           
             <StaggerItem distance={18}>
               <h1 className="font-heading text-[clamp(2.5rem,4vw,3.75rem)] font-medium leading-[1.02] tracking-[-0.035em] text-[#151311] text-balance">
                 Let&apos;s create something{" "}
@@ -167,27 +159,7 @@ export function ContactsExperience() {
               </p>
             </StaggerItem>
 
-            <StaggerItem distance={12}>
-              <div className="flex flex-wrap items-center gap-3.5 pt-1">
-                <motion.button
-                  type="button"
-                  onClick={scrollToInquiry}
-                  whileTap={reduceMotion ? undefined : { scale: 0.98 }}
-                  className="brand-button group inline-flex h-11 items-center gap-2 rounded-full px-6 text-[14px] font-medium cursor-pointer"
-                >
-                  <span>Make an inquiry</span>
-                  <ArrowRightIcon className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-                </motion.button>
-
-                <a
-                  href={BRAND.phoneHref}
-                  className="group inline-flex h-11 items-center gap-2 rounded-full border border-black/12 bg-[#f4f2ef]/75 px-5 text-[14px] font-medium text-[#151311] no-underline transition-colors duration-200 hover:border-[var(--color-brand-terracotta)]/45 hover:bg-[#f4f2ef]"
-                >
-                  <PhoneIcon className="size-4 text-[var(--color-brand-terracotta)] transition-transform duration-200 group-hover:scale-105" />
-                  <span>{BRAND.phone}</span>
-                </a>
-              </div>
-            </StaggerItem>
+            
           </StaggerContainer>
 
           {/* Right: Showroom Architectural Frame with Scroll Parallax */}
