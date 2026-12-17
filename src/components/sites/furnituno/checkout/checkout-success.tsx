@@ -17,6 +17,7 @@ export interface CheckoutConfirmationData {
   inquiryReference: string;
   customerEmail: string;
   customerName: string;
+  customerEmailSent?: boolean;
   projectLocation: string;
   projectName?: string;
   coordinationPreference: string;
@@ -55,7 +56,9 @@ export function CheckoutSuccess({
         </motion.div>
 
         <span className="font-label text-[11px] font-medium uppercase tracking-[0.14em] text-[#3e7b57] rounded-full bg-white px-3.5 py-1.5 border border-[#E3DDD2]">
-          Inquiry Sent
+          {confirmation.customerEmailSent === false
+            ? "Inquiry Received"
+            : "Inquiry Sent"}
         </span>
       </div>
 
@@ -64,12 +67,24 @@ export function CheckoutSuccess({
           Your inquiry has been successfully submitted.
         </h2>
         <p className="text-[15px] leading-[1.65] text-[#81766C]">
-          We&apos;ve sent a confirmation email to{" "}
-          <strong className="font-medium text-[#292624]">
-            {confirmation.customerEmail}
-          </strong>
-          . Our team will review your selection and contact you with a
-          personalized quotation.
+          {confirmation.customerEmailSent === false ? (
+            <>
+              Our studio has received your inquiry and will reach out to you at{" "}
+              <strong className="font-medium text-[#292624]">
+                {confirmation.customerEmail}
+              </strong>{" "}
+              with a personalized quotation.
+            </>
+          ) : (
+            <>
+              We&apos;ve sent a confirmation email to{" "}
+              <strong className="font-medium text-[#292624]">
+                {confirmation.customerEmail}
+              </strong>
+              . Our team will review your selection and contact you with a
+              personalized quotation.
+            </>
+          )}
         </p>
       </div>
 
@@ -109,7 +124,9 @@ export function CheckoutSuccess({
             Status
           </p>
           <p className="text-[14px] font-medium text-[#3e7b57]">
-            Confirmation Sent
+            {confirmation.customerEmailSent === false
+              ? "Studio Notified"
+              : "Confirmation Sent"}
           </p>
         </div>
       </div>

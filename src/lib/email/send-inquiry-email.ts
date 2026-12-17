@@ -34,7 +34,8 @@ export interface SendInquiryEmailsInput {
 
 export interface SendInquiryEmailsResult {
   inquiryReference: string;
-  customerEmailId: string;
+  customerEmailId?: string;
+  customerEmailSent: boolean;
   adminEmailId?: string;
   adminNotificationFailed: boolean;
 }
@@ -67,6 +68,18 @@ function isUnverifiedDomainError(error: {
   );
 }
 
+function isResendDomainOrSandboxError(error: EmailDeliveryError): boolean {
+  const msg = error.message.toLowerCase();
+  const isAuthOrValidation =
+    error.statusCode === 403 || error.errorName === "validation_error";
+  if (!isAuthOrValidation) return false;
+  return (
+    (msg.includes("domain") && msg.includes("not verified")) ||
+    msg.includes("testing emails") ||
+    msg.includes("verify a domain")
+  );
+}
+
 async function sendViaResend(params: {
   fromName: string;
   fromEmail: string;
@@ -96,12 +109,11 @@ async function sendViaResend(params: {
 
   if (
     error &&
-    process.env.NODE_ENV === "development" &&
     params.fromEmail.toLowerCase() !== RESEND_DEV_SANDBOX_FROM &&
     isUnverifiedDomainError(error)
   ) {
     console.warn(
-      `[checkout] dev_fallback: "${params.fromEmail}" domain is not verified in Resend. Retrying with ${RESEND_DEV_SANDBOX_FROM} for local development. Verify your domain at https://resend.com/domains for production.`
+      `[checkout] sender_fallback: "${params.fromEmail}" domain is not verified in Resend. Retrying with ${RESEND_DEV_SANDBOX_FROM}. Verify your domain at https://resend.com/domains.`
     );
     const fallbackFrom = `${sanitizeHeaderText(params.fromName)} <${RESEND_DEV_SANDBOX_FROM}>`;
     const fallbackResult = await client.emails.send(
@@ -114,7 +126,7 @@ async function sendViaResend(params: {
         text: params.text,
       },
       params.idempotencyKey
-        ? { idempotencyKey: `${params.idempotencyKey}-dev` }
+        ? { idempotencyKey: `${params.idempotencyKey}-fallback` }
         : undefined
     );
 
@@ -146,12 +158,13 @@ async function sendViaResend(params: {
  * via Resend.
  *
  * Reliability behavior:
- * 1. Customer confirmation is sent first; if Resend rejects it, an error is
- *    thrown and checkout does NOT report success.
+ * 1. Customer confirmation is attempted first; if Resend rejects it solely due
+ *    to unverified sender domain / sandbox recipient restrictions, we continue
+ *    to deliver the Admin Notification so studio leads are not lost.
  * 2. If the customer email succeeds (or was already accepted in an earlier
  *    partial attempt), the admin notification is sent without resending the
- *    customer email. If the admin email fails after one quick retry, the error
- *    is safely logged and surfaced cleanly without duplicating the customer email.
+ *    customer email. If both fail, an error is thrown so checkout never reports
+ *    false success.
  */
 export async function sendInquiryEmails(
   input: SendInquiryEmailsInput
@@ -167,6 +180,7 @@ export async function sendInquiryEmails(
 
   // 1. Customer Confirmation Email (skip if already accepted on an earlier attempt)
   let customerEmailId = input.existingCustomerEmailId;
+  let deferredCustomerError: EmailDeliveryError | undefined;
   if (!customerEmailId) {
     const customerProps = {
       inquiryReference: input.inquiryReference,
@@ -179,17 +193,31 @@ export async function sendInquiryEmails(
     const customerHtml = await render(customerElement);
     const customerText = buildCustomerInquiryText(customerProps);
 
-    const sentCustomer = await sendViaResend({
-      fromName: config.fromName,
-      fromEmail: config.fromEmail,
-      to: customerTo,
-      replyTo: adminTo,
-      subject: CUSTOMER_INQUIRY_SUBJECT,
-      html: customerHtml,
-      text: customerText,
-      idempotencyKey: `customer-${seed}`,
-    });
-    customerEmailId = sentCustomer.id;
+    try {
+      const sentCustomer = await sendViaResend({
+        fromName: config.fromName,
+        fromEmail: config.fromEmail,
+        to: customerTo,
+        replyTo: adminTo,
+        subject: CUSTOMER_INQUIRY_SUBJECT,
+        html: customerHtml,
+        text: customerText,
+        idempotencyKey: `customer-${seed}`,
+      });
+      customerEmailId = sentCustomer.id;
+    } catch (err) {
+      if (
+        err instanceof EmailDeliveryError &&
+        isResendDomainOrSandboxError(err)
+      ) {
+        deferredCustomerError = err;
+        console.warn(
+          `[checkout] customer confirmation skipped ref=${input.inquiryReference} code=${err.errorName ?? "unknown"} status=${err.statusCode ?? "unknown"} — continuing with studio notification.`
+        );
+      } else {
+        throw err;
+      }
+    }
   }
 
   // 2. Admin Notification Email (replyTo customer's email for direct studio response)
@@ -211,6 +239,7 @@ export async function sendInquiryEmails(
 
   let adminEmailId: string | undefined;
   let adminNotificationFailed = false;
+  let lastAdminError: unknown;
 
   for (let attempt = 0; attempt < 2; attempt += 1) {
     try {
@@ -226,20 +255,31 @@ export async function sendInquiryEmails(
       });
       adminEmailId = sentAdmin.id;
       adminNotificationFailed = false;
+      lastAdminError = undefined;
       break;
     } catch (err) {
       adminNotificationFailed = true;
+      lastAdminError = err;
       const errName =
         err instanceof EmailDeliveryError ? err.errorName ?? "unknown" : "unknown";
       console.error(
-        `[checkout] admin notification attempt=${attempt + 1} failed ref=${input.inquiryReference} customerEmailId=${customerEmailId} code=${errName}`
+        `[checkout] admin notification attempt=${attempt + 1} failed ref=${input.inquiryReference} customerEmailId=${customerEmailId ?? "deferred"} code=${errName}`
       );
     }
+  }
+
+  if (!customerEmailId && adminNotificationFailed) {
+    throw (
+      lastAdminError ??
+      deferredCustomerError ??
+      new EmailDeliveryError("Unable to send inquiry emails.")
+    );
   }
 
   return {
     inquiryReference: input.inquiryReference,
     customerEmailId,
+    customerEmailSent: Boolean(customerEmailId),
     adminEmailId,
     adminNotificationFailed,
   };

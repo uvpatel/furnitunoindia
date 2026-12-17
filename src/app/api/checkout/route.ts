@@ -62,7 +62,12 @@ function resolveSiteOrigin(request: NextRequest): string | undefined {
   if (configured) {
     try {
       const parsed = new URL(configured);
-      if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+      const isLocalhost =
+        parsed.hostname === "localhost" || parsed.hostname === "127.0.0.1";
+      if (
+        (parsed.protocol === "https:" || parsed.protocol === "http:") &&
+        !(process.env.NODE_ENV === "production" && isLocalhost)
+      ) {
         return parsed.origin;
       }
     } catch {
@@ -275,9 +280,10 @@ export async function POST(request: NextRequest) {
       totalPieces: resolvedBag.summary.totalPieces,
       customerEmail: customer.email,
       customerName: customer.fullName,
+      customerEmailSent: emailResult.customerEmailSent,
     };
 
-    if (emailResult.adminNotificationFailed) {
+    if (emailResult.adminNotificationFailed && emailResult.customerEmailId) {
       // Customer confirmation was accepted by Resend, but admin notification
       // failed after retry. Preserve partial idempotency state so any retry
       // will NOT resend the customer email, and log non-secret recovery data.
@@ -299,7 +305,7 @@ export async function POST(request: NextRequest) {
     } else {
       completeSubmissionKeys(lockKeys, responsePayload);
       console.info(
-        `[checkout] inquiry accepted ref=${inquiryReference} customerEmailId=${emailResult.customerEmailId} adminEmailId=${emailResult.adminEmailId ?? "none"} items=${resolvedBag.summary.itemCount} pieces=${resolvedBag.summary.totalPieces}`
+        `[checkout] inquiry accepted ref=${inquiryReference} customerEmailId=${emailResult.customerEmailId ?? "deferred"} adminEmailId=${emailResult.adminEmailId ?? "none"} items=${resolvedBag.summary.itemCount} pieces=${resolvedBag.summary.totalPieces}`
       );
     }
 

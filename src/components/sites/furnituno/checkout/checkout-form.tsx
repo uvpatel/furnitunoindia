@@ -182,6 +182,7 @@ export function CheckoutForm() {
         totalPieces?: number;
         customerEmail?: string;
         customerName?: string;
+        customerEmailSent?: boolean;
       } | null;
 
       if (!response.ok || !payload?.ok || !payload.inquiryReference) {
@@ -199,7 +200,9 @@ export function CheckoutForm() {
 
         setSubmitError(
           payload?.error ||
-            "We could not send your inquiry right now. Please try again."
+            (response.status === 503
+              ? "Our inquiry email service is temporarily unavailable. Please contact us directly at info@furnitunoindia.com or +91 94090 40767."
+              : "We could not send your inquiry right now. Please try again.")
         );
         setStatus("error");
         if (response.status === 400 || response.status === 409) {
@@ -231,6 +234,7 @@ export function CheckoutForm() {
         inquiryReference: payload.inquiryReference,
         customerEmail: payload.customerEmail || parsedCustomer.data.email,
         customerName: payload.customerName || parsedCustomer.data.fullName,
+        customerEmailSent: payload.customerEmailSent ?? true,
         projectLocation: parsedCustomer.data.projectLocation,
         projectName: parsedCustomer.data.projectName,
         coordinationPreference: parsedCustomer.data.coordinationPreference,

@@ -229,6 +229,7 @@ export interface CachedInquiryResponse {
   totalPieces: number;
   customerEmail: string;
   customerName: string;
+  customerEmailSent?: boolean;
 }
 
 export interface PartialInquiryState {
