@@ -21,9 +21,12 @@ import { FreshPicksCarousel } from "@/components/sites/furnituno/home/fresh-pick
 import { FaqAccordion } from "@/components/sites/furnituno/home/faq-accordion";
 import { SiteHeader } from "@/components/sites/furnituno/header";
 import Testimonial from "@/components/home/Testimonial";
-import { RoomHotspotsSection } from "@/components/sites/furnituno/home/room-hotspots";
+
 import { OurProjectsPresence } from "@/components/home/projects";
 import OurProjectShowcase from "@/components/home/OurProjectShowcase";
+import { RoomHotspotsSection } from "@/components/sites/furnituno/home/room-hotspots";
+import RoomHotspotsSectionHero from "@/components/home/hotspot";
+import Homesignature from "@/components/home/homesignature";
 
 export default function HomePage() {
   const featuredProducts = PRODUCTS.filter((p) => p.featuredHome).slice(0, 8);
@@ -41,32 +44,8 @@ export default function HomePage() {
 
 
       {/* 2. Signature Collection 8-Card Product Grid */}
-      <Reveal className="bp-container pt-16 md:pt-24 pb-10">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-          <div className="space-y-1.5 max-w-[540px]">
-            <h2 className="font-heading text-[30px] md:text-[36px] font-normal tracking-[-0.02em] text-[#151311]">
-              The Furnituno Signature Collection
-            </h2>
-            <p className="text-[15px] text-[#6f6962]">
-              Discover a carefully curated selection of exquisite furniture that blends masterful Indian craftsmanship with globally inspired designs.
-            </p>
-          </div>
-          <Link
-            href="/collections"
-            className="brand-button inline-flex h-11 items-center gap-2 rounded-full px-6 text-[14px] font-medium shrink-0 self-start sm:self-auto"
-          >
-            <span>Discover More</span>
-          </Link>
-        </div>
-
-        <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-9">
-          {featuredProducts.map((product) => (
-            <StaggerItem key={product.slug}>
-              <ProductCard product={product} />
-            </StaggerItem>
-          ))}
-        </StaggerContainer>
-      </Reveal>
+     
+      <Homesignature />
 
       {/* 3. Brand Introduction ("Welcome to Furnituno") + 4 Services Strip */}
       <Reveal className="bp-container py-16 md:py-24">
@@ -116,7 +95,7 @@ export default function HomePage() {
                   {svc.title}
                 </h3>
                 <p className="text-[13px] leading-[1.55] text-[#6f6962]">
-                  {svc.description}
+                  {svc.description} 
                 </p>
               </div>
             </div>
@@ -177,62 +156,7 @@ export default function HomePage() {
         </div>
 
         {/* 3-Panel Visual Brand Statement */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 overflow-hidden rounded-[20px] bg-[#eeeae5]">
-          <div className="lg:col-span-4 h-[260px] lg:h-[380px]">
-            <img
-              src={HERO_ASSETS.atelierLeft}
-              alt="Bespoke living room curation"
-              className="h-full w-full object-cover"
-            />
-          </div>
-
-          <div className="lg:col-span-4 flex flex-col items-center justify-center text-center px-8 py-10 space-y-6">
-            <h2 className="font-heading text-[30px] md:text-[36px] font-normal leading-[1.15] text-[#2e2824]">
-              Luxury Meets Craftsmanship
-            </h2>
-            <div className="w-24 h-px bg-[var(--color-brand-terracotta)]/45" />
-            <div className="grid grid-cols-3 gap-4 w-full max-w-[290px]">
-              <div className="flex flex-col items-center gap-2">
-                <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[var(--color-brand-terracotta)]">
-                  <ServiceGlyph type="bespoke" className="w-4 h-4" />
-                </div>
-                <span className="font-label text-[12px] leading-tight text-[#151311]">
-                  Indian craft
-                </span>
-              </div>
-              <div className="flex flex-col items-center gap-2">
-                <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[var(--color-brand-terracotta)]">
-                  <ServiceGlyph type="sourcing" className="w-4 h-4" />
-                </div>
-                <span className="font-label text-[12px] leading-tight text-[#151311]">
-                  Global sourcing
-                </span>
-              </div>
-              <div className="flex flex-col items-center gap-2">
-                <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[var(--color-brand-terracotta)]">
-                  <ServiceGlyph type="turnkey" className="w-4 h-4" />
-                </div>
-                <span className="font-label text-[12px] leading-tight text-[#151311]">
-                  Turnkey support
-                </span>
-              </div>
-            </div>
-            <Link
-              href="/collections"
-              className="brand-button inline-flex h-11 items-center rounded-full px-6 text-[14px] font-medium"
-            >
-              Explore the collection
-            </Link>
-          </div>
-
-          <div className="lg:col-span-4 h-[260px] lg:h-[380px]">
-            <img
-              src={HERO_ASSETS.atelierRight}
-              alt="Bedroom furniture — Luxury and Relaxation"
-              className="h-full w-full object-cover"
-            />
-          </div>
-        </div>
+      
       </Reveal>
 
       {/* 5. Our Product Range Carousel */}
@@ -240,6 +164,9 @@ export default function HomePage() {
 
       {/* 6. Featured Project — Interactive Room Scene */}
       <RoomHotspotsSection />
+
+<RoomHotspotsSectionHero />
+
 
       {/* 7. Shop by Category / Collection Highlight Cards */}
       <Reveal className="bp-container py-16 md:py-24">

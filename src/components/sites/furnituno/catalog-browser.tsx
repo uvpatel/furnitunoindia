@@ -78,11 +78,9 @@ export function CatalogBrowser({
                     <h2 className="font-heading text-[22px] font-normal text-[#151311] brand-link-group">
                       {cat.name}
                     </h2>
-                    <p className="text-[14px] leading-[1.55] text-[#6f6962] line-clamp-2">
-                      {cat.description}
-                    </p>
+                  
                     <span className="pt-1 inline-flex items-center gap-1.5 text-[13px] font-medium text-[#151311] brand-link-group">
-                      <span>Explore {cat.name}</span>
+                      <span>Explore more </span>
                       <ArrowUpRightIcon className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </span>
                   </div>

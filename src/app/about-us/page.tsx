@@ -13,6 +13,7 @@ import { ImageReveal } from "@/components/animations/image-reveal";
 import { StaggerContainer } from "@/components/animations/stagger-container";
 import { StaggerItem } from "@/components/animations/stagger-item";
 import Testimonials from "@/components/home/Testimonial";
+import CraftsmanshipSection from "@/components/home/Craftsmanship";
 
 export const metadata: Metadata = {
   title: "About Us — Welcome to a World of Luxury | Furnituno India",
@@ -27,7 +28,7 @@ export default function AboutUsPage() {
       <div className="space-y-8">
         <div className="grid grid-cols-1 gap-y-8 lg:grid-cols-12 lg:gap-x-16 items-start">
           <div className="lg:col-span-6">
-            <h1 className="font-heading text-[clamp(2.5rem,4vw,3.75rem)] font-medium leading-[1.02] tracking-[-0.035em] text-[#151311] text-balance">
+            <h1 className="font-heading text-[clamp(2.5rem,4vw,3.75rem)] font-medium leading-[1.02] tracking-[-0.035em] text-black text-balance">
               Welcome to a World of Luxury
             </h1>
           </div>
@@ -51,7 +52,7 @@ export default function AboutUsPage() {
       </div>
 
       {/* Brand Story: From Vision to Perfection */}
-      <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center ">
         <div className="lg:col-span-6">
           <ImageReveal
             src={HERO_ASSETS.storyHands}
@@ -63,7 +64,7 @@ export default function AboutUsPage() {
 
         <div className="lg:col-span-6 space-y-5">
           <p className="eyebrow font-label text-[13px] text-[#6f6962]">Our story</p>
-          <h2 className="font-heading text-[32px] md:text-[40px] font-normal leading-[1.12] tracking-[-0.02em] text-[#151311]">
+          <h2 className="font-heading text-[32px] md:text-[40px] font-normal leading-[1.12] tracking-[-0.02em] text-[#A56247]">
             From Vision to Perfection
           </h2>
           <div className="space-y-4 text-[15px] leading-[1.65] text-[#6f6962]">
@@ -83,53 +84,29 @@ export default function AboutUsPage() {
       {/* Key Legacy Stats */}
       <Reveal className="grid grid-cols-2 lg:grid-cols-4 gap-8 border-t border-b border-black/10 py-10">
         <div>
-          <p className="font-heading text-[36px] md:text-[42px] font-normal text-[#151311]">1981</p>
+          <p className="font-heading text-[36px] md:text-[42px] font-normal text-[#A56247]">1981</p>
           <p className="text-[14px] text-[#6f6962]">Maruti Furniture heritage</p>
         </div>
         <div>
-          <p className="font-heading text-[36px] md:text-[42px] font-normal text-[#151311]">2020</p>
+          <p className="font-heading text-[36px] md:text-[42px] font-normal text-[#A56247]">2020</p>
           <p className="text-[14px] text-[#6f6962]">Furnituno founded by ID Harsh Kharadi</p>
         </div>
         <div>
-          <p className="font-heading text-[36px] md:text-[42px] font-normal text-[#151311]">15+ yrs</p>
+          <p className="font-heading text-[36px] md:text-[42px] font-normal text-[#A56247]">15+ yrs</p>
           <p className="text-[14px] text-[#6f6962]">Bespoke design &amp; manufacturing</p>
         </div>
         <div>
-          <p className="font-heading text-[36px] md:text-[42px] font-normal text-[#151311]">5 Countries</p>
+          <p className="font-heading text-[36px] md:text-[42px] font-normal text-[#A56247]">5 Countries</p>
           <p className="text-[14px] text-[#6f6962]">Italy, Turkey, Bali, Vietnam &amp; China</p>
         </div>
       </Reveal>
 
       {/* International Sourcing & Indian Craftsmanship */}
-      <Reveal className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <div className="rounded-[20px] bg-[#f4f2ef] p-8 md:p-10 space-y-4">
-          <h2 className="font-heading text-[28px] font-normal text-[#151311]">
-            International Sourcing
-          </h2>
-          <p className="text-[15px] leading-[1.65] text-[#6f6962]">
-            At Furnituno, our international presence enables us to bring the finest furniture from across the world directly to your home. We collaborate with top manufacturers from regions renowned for their craftsmanship, including Italy, Bali, Vietnam, Turkey, and China. Whether it’s a part-load or full container load, we handle every aspect of the import process to ensure seamless delivery.
-          </p>
-          <p className="text-[15px] leading-[1.65] text-[#6f6962]">
-            In addition to our curated selections, we offer custom-made furniture sourced from global manufacturers and crafted directly in their factories. These bespoke pieces are crafted to your unique specifications, blending international elegance with personalized designs. Through our network of trusted global manufacturers, we bring you furniture that reflects the latest international trends while meeting your individual style preferences.
-          </p>
-        </div>
-
-        <div className="rounded-[20px] bg-[#f4f2ef] p-8 md:p-10 space-y-4">
-          <h2 className="font-heading text-[28px] font-normal text-[#151311]">
-            Rooted in Indian Craftsmanship
-          </h2>
-          <p className="text-[15px] leading-[1.65] text-[#6f6962]">
-            Every piece is a tribute to India’s rich heritage of craftsmanship. Our artisans blend age-old techniques with contemporary design sensibilities, bringing to life furniture that is both timeless and distinct. From intricate detailing to flawless finishes, each creation showcases the precision and pride of skilled Indian hands.
-          </p>
-          <p className="text-[15px] leading-[1.65] text-[#6f6962]">
-            With a focus on quality materials, sustainable practices, and artistic integrity, our Indian-made pieces not only elevate living spaces but also honor the deep-rooted traditions of design and craftsmanship that define our culture.
-          </p>
-        </div>
-      </Reveal>
-
+     
+       <CraftsmanshipSection />
       {/* Testimonials */}
      
- <Testimonials />
+
       {/* Why Choose Furnituno? */}
       <div className="space-y-8">
         <div>
@@ -151,9 +128,9 @@ export default function AboutUsPage() {
                   className="w-5 h-5"
                 />
               </div>
-              <h3 className="font-heading text-[17px] font-normal text-[#151311]">
+              <h2 className="font-heading text-[20px] font-bold text-[#151311]">
                 {b.title}
-              </h3>
+              </h2>
               <p className="text-[13px] leading-[1.6] text-[#6f6962]">
                 {b.description}
               </p>
@@ -161,22 +138,6 @@ export default function AboutUsPage() {
           ))}
         </StaggerContainer>
       </div>
-
-      {/* Partnering with Global Icons */}
-      <div className="border-t border-b border-black/10 py-10 space-y-5">
-        <p className="eyebrow font-label text-[13px] text-[#6f6962]">Partnering with Global Icons</p>
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          {ABOUT_PARTNERS.map((partner) => (
-            <span
-              key={partner}
-              className="font-heading text-[16px] md:text-[18px] text-[#151311]/75"
-            >
-              {partner}
-            </span>
-          ))}
-        </div>
-      </div>
-
 
 
     

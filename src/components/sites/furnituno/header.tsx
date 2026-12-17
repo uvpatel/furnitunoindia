@@ -11,8 +11,12 @@ import {
   useReducedMotion,
 } from "motion/react";
 
-import { BRAND, CATEGORIES, PRODUCTS } from "@/lib/furnituno-data";
+import { BRAND, PRODUCTS } from "@/lib/furnituno-data";
 import { DURATION, EASE_OUT } from "@/components/animations/motion-tokens";
+import {
+  CategoryMenu,
+  MobileCategoryMenu,
+} from "@/components/navigation/category-menu";
 import { useStore } from "./store-provider";
 
 import {
@@ -37,51 +41,6 @@ const NAV_LINKS = [
   { label: "Contacts", href: "/contacts" },
 ];
 
-const CATEGORY_MENU_GROUPS = [
-  {
-    label: "Lounge & Living",
-    categories: [
-      { slug: "sofa", label: "Sofas" },
-      { slug: "consoles", label: "Console" },
-      { slug: "loungers", label: "Lounger" },
-      { slug: "puffy", label: "Ottoman & Puffy" },
-      { slug: "recliners", label: "Recliners" },
-      { slug: "book-shelves", label: "Book Shelves" },
-    ],
-  },
-  {
-    label: "Tables & Chairs",
-    categories: [
-      { slug: "armchairs", label: "Armchair" },
-      { slug: "dining", label: "Dining" },
-      { slug: "chairs", label: "Chair" },
-      { slug: "bar-chair", label: "Bar Chair" },
-      { slug: "coffee-tables", label: "Coffee Table" },
-      { slug: "rocking-chairs", label: "Rocking Chair" },
-    ],
-  },
-  {
-    label: "Bedroom Furniture",
-    categories: [
-      { slug: "beds", label: "Bed" },
-      { slug: "kids", label: "Kids" },
-      { slug: "sofa-cum-bed", label: "Sofa Cum Bed" },
-      { slug: "bench", label: "Bench" },
-      { slug: "lamps", label: "Lamps" },
-    ],
-  },
-] as const;
-
-function getCategoryRoute(slug: string) {
-  const category = CATEGORIES.find((item) => item.slug === slug);
-
-  if (!category) {
-    throw new Error(`Navbar category "${slug}" is missing from CATEGORIES.`);
-  }
-
-  return category.route;
-}
-
 export function SiteHeader({
   variant = "centered",
 }: SiteHeaderProps) {
@@ -95,6 +54,7 @@ export function SiteHeader({
   const [searchFocused, setSearchFocused] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileCollectionsOpen, setMobileCollectionsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [prevPathname, setPrevPathname] = useState(pathname);
 
@@ -105,6 +65,7 @@ export function SiteHeader({
   if (prevPathname !== pathname) {
     setPrevPathname(pathname);
     setMobileMenuOpen(false);
+    setMobileCollectionsOpen(false);
     setMegaOpen(false);
     setSearchFocused(false);
   }
@@ -220,14 +181,14 @@ export function SiteHeader({
   return (
     <>
       <header
-        className={`sticky top-0 z-40 w-full border-b backdrop-blur-md transition-[background-color,border-color,box-shadow] duration-250 ${
+        className={`sticky top-0 z-100 w-full border-b backdrop-blur-md transition-[background-color,border-color,box-shadow] duration-250 ${
           scrolled
             ? "border-black/8 bg-white/95 shadow-[0_8px_28px_rgba(21,19,17,0.05)]"
             : "border-transparent bg-white/90"
         }`}
       >
         <div
-          className={`bp-container grid items-center gap-4 ${
+          className={`bp-container relative grid items-center gap-4 ${
             variant === "centered"
               ? "h-[76px] grid-cols-[1fr_auto_1fr] lg:h-[112px] lg:grid-rows-[64px_48px]"
               : "h-[76px] grid-cols-[1fr_auto_1fr]"
@@ -261,7 +222,7 @@ export function SiteHeader({
           <nav
             aria-label="Main navigation"
             onMouseLeave={() => setMegaOpen(false)}
-            className={`hidden items-center justify-center gap-2 lg:flex ${
+            className={`hidden self-stretch items-center justify-center gap-2 lg:flex ${
               variant === "centered"
                 ? "col-span-3 col-start-1 row-start-2"
                 : "col-start-2 row-start-1"
@@ -278,8 +239,9 @@ export function SiteHeader({
                   <div
                     key={item.href}
                     ref={megaMenuRef}
-                    className="relative"
+                    className="flex h-full items-center"
                     onMouseEnter={() => setMegaOpen(true)}
+                    onMouseLeave={() => setMegaOpen(false)}
                     onFocus={() => setMegaOpen(true)}
                     onBlur={(event) => {
                       if (
@@ -302,69 +264,11 @@ export function SiteHeader({
                       {item.label}
                     </Link>
 
-                    {/* Collections Mega Menu */}
-                    <AnimatePresence>
-                      {megaOpen && (
-                        <motion.div
-                          initial={
-                            reduceMotion
-                              ? { opacity: 0 }
-                              : { opacity: 0, y: -6, scale: 0.985 }
-                          }
-                          animate={
-                            reduceMotion
-                              ? { opacity: 1 }
-                              : { opacity: 1, y: 0, scale: 1 }
-                          }
-                          exit={
-                            reduceMotion
-                              ? { opacity: 0 }
-                              : { opacity: 0, y: -4, scale: 0.985 }
-                          }
-                          transition={{
-                            duration: DURATION.fast,
-                            ease: EASE_OUT,
-                          }}
-                          style={{ transformOrigin: "top center" }}
-                          className="absolute left-1/2 top-full z-50 w-[min(960px,calc(100vw-2rem))] -translate-x-1/2 pt-4"
-                        >
-                          <div className="grid grid-cols-3 gap-8 rounded-[20px] border border-black/10 bg-white p-8 shadow-[0_24px_64px_rgba(21,19,17,0.12)]">
-                            {CATEGORY_MENU_GROUPS.map((group) => (
-                              <div key={group.label}>
-                                <p className="mb-4 font-heading text-[22px] font-medium tracking-[-0.02em] text-[var(--color-text-primary)]">
-                                  {group.label}
-                                </p>
-
-                                <ul className="space-y-1">
-                                  {group.categories.map((category) => {
-                                    const route = getCategoryRoute(
-                                      category.slug
-                                    );
-                                    const isCurrent = pathname === route;
-
-                                    return (
-                                      <li key={category.slug}>
-                                        <Link
-                                          href={route}
-                                          onClick={() => setMegaOpen(false)}
-                                          className={`inline-flex min-h-9 items-center text-[17px] leading-6 no-underline transition-colors ${
-                                            isCurrent
-                                              ? activeNavClass
-                                              : inactiveNavClass
-                                          }`}
-                                        >
-                                          {category.label}
-                                        </Link>
-                                      </li>
-                                    );
-                                  })}
-                                </ul>
-                              </div>
-                            ))}
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
+                    <CategoryMenu
+                      open={megaOpen}
+                      pathname={pathname}
+                      onClose={() => setMegaOpen(false)}
+                    />
                   </div>
                 );
               }
@@ -649,6 +553,70 @@ export function SiteHeader({
                   pathname === item.href ||
                   (item.href !== "/" &&
                     pathname.startsWith(item.href));
+
+                if (item.href === "/collections") {
+                  return (
+                    <div key={item.href}>
+                      <button
+                        type="button"
+                        aria-expanded={mobileCollectionsOpen}
+                        onClick={() =>
+                          setMobileCollectionsOpen((open) => !open)
+                        }
+                        className={`group flex w-full cursor-pointer items-center justify-between py-4 text-left font-body text-[20px] ${
+                          isActive || mobileCollectionsOpen
+                            ? activeNavClass
+                            : inactiveNavClass
+                        }`}
+                      >
+                        <span>{item.label}</span>
+
+                        <span
+                          aria-hidden="true"
+                          className={`inline-flex h-6 w-6 items-center justify-center text-[18px] leading-none transition-transform duration-200 ${
+                            mobileCollectionsOpen ? "rotate-45" : "rotate-0"
+                          }`}
+                        >
+                          +
+                        </span>
+                      </button>
+
+                      <AnimatePresence initial={false}>
+                        {mobileCollectionsOpen && (
+                          <motion.div
+                            initial={
+                              reduceMotion
+                                ? { opacity: 0 }
+                                : { opacity: 0, y: -6 }
+                            }
+                            animate={
+                              reduceMotion
+                                ? { opacity: 1 }
+                                : { opacity: 1, y: 0 }
+                            }
+                            exit={
+                              reduceMotion
+                                ? { opacity: 0 }
+                                : { opacity: 0, y: -4 }
+                            }
+                            transition={{
+                              duration: DURATION.ui,
+                              ease: EASE_OUT,
+                            }}
+                          >
+                            <MobileCategoryMenu
+                              pathname={pathname}
+                              onNavigate={() => {
+                                setMobileCollectionsOpen(false);
+                                setMobileMenuOpen(false);
+                              }}
+                            />
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  );
+                }
 
                 return (
                   <Link

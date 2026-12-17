@@ -109,7 +109,7 @@ export function ProductDetailClient({
                     product.galleryFits?.[slideIdx] === "cover"
                       ? "object-cover object-center"
                       : "object-contain object-center p-6 sm:p-10"
-                  }`}
+                  } mix-blend-multiply`}
                 />
               </motion.button>
             </AnimatePresence>
@@ -179,7 +179,7 @@ export function ProductDetailClient({
                     product.galleryFits?.[idx] === "cover"
                       ? "object-cover object-center"
                       : "object-contain object-center p-1"
-                  }`}
+                  } mix-blend-multiply`}
                 />
               </button>
             ))}

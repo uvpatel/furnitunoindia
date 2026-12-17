@@ -49,7 +49,7 @@ export function ProductCard({
             alt={product.name}
             loading="lazy"
             decoding="async"
-            className={`h-full w-full ${studioFitClass} transition-[opacity,transform] duration-500 ease-out group-hover:scale-[1.04] ${
+            className={`h-full w-full ${studioFitClass} mix-blend-multiply transition-[opacity,transform] duration-500 ease-out group-hover:scale-[1.04] ${
               hasDistinctHover ? "group-hover:opacity-0" : ""
             }`}
           />
@@ -59,7 +59,7 @@ export function ProductCard({
               alt={`${product.name} alternate view`}
               loading="lazy"
               decoding="async"
-              className={`absolute inset-0 h-full w-full ${hoverFitClass} opacity-0 transition-[opacity,transform] duration-500 ease-out group-hover:scale-[1.04] group-hover:opacity-100`}
+              className={`absolute inset-0 h-full w-full ${hoverFitClass} mix-blend-multiply opacity-0 transition-[opacity,transform] duration-500 ease-out group-hover:scale-[1.04] group-hover:opacity-100`}
             />
           )}
         </Link>

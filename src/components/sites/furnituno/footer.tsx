@@ -98,19 +98,6 @@ export function SiteFooter() {
 
                
 
-                <div className="space-y-1 pt-1 text-[14px] text-white/80">
-                  <p>
-                    <a href={BRAND.phoneHref} className="brand-link">
-                      {BRAND.phone}
-                    </a>
-                  </p>
-                  <p>
-                    <a href={BRAND.emailHref} className="brand-link">
-                      {BRAND.email}
-                    </a>
-                  </p>
-                  <p className="text-white/65">{BRAND.address}</p>
-                </div>
 
                 <div className="flex items-center gap-3 pt-2">
                   {BRAND.socials.map((social) => {

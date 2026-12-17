@@ -1,0 +1,1105 @@
+"use client";
+
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { Caveat, Inter_Tight } from "next/font/google";
+import { ArrowUpRight, Pause, Play } from "lucide-react";
+import { useReducedMotion } from "motion/react";
+
+import { PRODUCTS } from "@/lib/furnituno-data";
+import type { ProductItem } from "@/types/furnituno";
+
+const interTight = Inter_Tight({
+  subsets: ["latin"],
+  weight: ["700"],
+  display: "swap",
+});
+
+const caveat = Caveat({
+  subsets: ["latin"],
+  weight: ["600"],
+  display: "swap",
+});
+
+const SIGNATURE_SLUGS = [
+  "the-57-sofa",
+  "arya",
+  "rico-divan",
+  "ray",
+  "eden-rock",
+  "tami",
+  "nara",
+  "baxter-greta-chair",
+  "albero",
+  "baxter-so-soft",
+] as const;
+
+const CARD_PITCH = 196;
+const AUTO_SCROLL_SPEED_U = 50; // frame units per second (right -> left)
+const MOMENTUM_DECAY_PER_SEC = 0.05; // ~95% decay per second
+const DRAG_THRESHOLD_PX = 6;
+const CORNER_RADIUS_U = 15;
+
+interface SignatureCardData {
+  product: ProductItem;
+  image: string;
+}
+
+interface CurveProfile {
+  refWidth: number;
+  centerX: number;
+  halfSpan: number;
+  cyBase: number;
+}
+
+const DESKTOP_PROFILE: CurveProfile = {
+  refWidth: 1440,
+  centerX: 720,
+  halfSpan: 706,
+  cyBase: 632,
+};
+
+const MOBILE_PROFILE: CurveProfile = {
+  refWidth: 640,
+  centerX: 320,
+  halfSpan: 314,
+  cyBase: 125 / 0.61,
+};
+
+function wrapSigned(value: number, period: number): number {
+  const mod = ((value % period) + period) % period;
+  return mod > period / 2 ? mod - period : mod;
+}
+
+function buildRoundedQuadPath(
+  w: number,
+  hL: number,
+  hR: number,
+  maxH: number,
+  radiusPx: number
+): string {
+  const p0 = { x: 0, y: (maxH - hL) / 2 };
+  const p1 = { x: w, y: (maxH - hR) / 2 };
+  const p2 = { x: w, y: (maxH + hR) / 2 };
+  const p3 = { x: 0, y: (maxH + hL) / 2 };
+  const pts = [p0, p1, p2, p3];
+  const r = Math.min(radiusPx, w * 0.25, hL * 0.25, hR * 0.25);
+
+  const segments: string[] = [];
+  for (let i = 0; i < 4; i++) {
+    const prev = pts[(i + 3) % 4];
+    const curr = pts[i];
+    const next = pts[(i + 1) % 4];
+
+    const vInX = prev.x - curr.x;
+    const vInY = prev.y - curr.y;
+    const lenIn = Math.hypot(vInX, vInY) || 1;
+
+    const vOutX = next.x - curr.x;
+    const vOutY = next.y - curr.y;
+    const lenOut = Math.hypot(vOutX, vOutY) || 1;
+
+    const sx = curr.x + (vInX / lenIn) * r;
+    const sy = curr.y + (vInY / lenIn) * r;
+    const ex = curr.x + (vOutX / lenOut) * r;
+    const ey = curr.y + (vOutY / lenOut) * r;
+
+    segments.push(
+      `${i === 0 ? "M" : "L"} ${sx.toFixed(2)} ${sy.toFixed(2)} Q ${curr.x.toFixed(2)} ${curr.y.toFixed(2)} ${ex.toFixed(2)} ${ey.toFixed(2)}`
+    );
+  }
+  segments.push("Z");
+  return segments.join(" ");
+}
+
+function getBestCoverImage(product: ProductItem): string {
+  const coverIdx = product.galleryFits?.findIndex((fit) => fit === "cover") ?? -1;
+  if (coverIdx >= 0 && product.gallery?.[coverIdx]) {
+    return product.gallery[coverIdx];
+  }
+  return product.hoverImage || product.studioImage || product.image;
+}
+
+function selectSignatureCards(): SignatureCardData[] {
+  const bySlug = new Map(PRODUCTS.map((p) => [p.slug, p]));
+  const picked: ProductItem[] = [];
+
+  for (const slug of SIGNATURE_SLUGS) {
+    const found = bySlug.get(slug);
+    if (found) picked.push(found);
+  }
+
+  if (picked.length < 10) {
+    for (const product of PRODUCTS) {
+      if (picked.length >= 10) break;
+      if (!picked.some((item) => item.slug === product.slug)) {
+        picked.push(product);
+      }
+    }
+  }
+
+  return picked.slice(0, 10).map((product) => ({
+    product,
+    image: getBestCoverImage(product),
+  }));
+}
+
+function SignatureCardTile({
+  item,
+  isMobile,
+  cardRef,
+  shouldSuppressClick,
+}: {
+  item: SignatureCardData;
+  isMobile: boolean;
+  cardRef: React.Ref<HTMLAnchorElement>;
+  shouldSuppressClick: () => boolean;
+}) {
+  return (
+    <Link
+      ref={cardRef}
+      href={`/products/${item.product.slug}`}
+      onClick={(event) => {
+        if (shouldSuppressClick()) {
+          event.preventDefault();
+        }
+      }}
+      draggable={false}
+      aria-label={`${item.product.name} — ${item.product.category}`}
+      className="group absolute left-0 top-0 block select-none focus:outline-none"
+    >
+      <div className="relative h-full w-full overflow-hidden bg-[#DCE5CE] transition-colors">
+        <Image
+          src={item.image}
+          alt={item.product.name}
+          fill
+          sizes={isMobile ? "140px" : "220px"}
+          loading="eager"
+          draggable={false}
+          className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.05] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+        />
+
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#081C13]/55 via-transparent to-transparent opacity-70 transition-opacity duration-300 group-hover:opacity-90" />
+
+        {/* Frosted round indicator at bottom-left + hover piece title */}
+        <div
+          className="pointer-events-none absolute flex items-center gap-2"
+          style={{
+            bottom: isMobile ? "10px" : "calc(var(--u) * 14)",
+            left: isMobile ? "10px" : "calc(var(--u) * 14)",
+            right: isMobile ? "10px" : "calc(var(--u) * 14)",
+          }}
+        >
+          <span
+            className="inline-flex shrink-0 items-center justify-center rounded-full border border-white/40 bg-white/25 text-white backdrop-blur-md transition-transform duration-300 group-hover:scale-105 group-hover:border-[#08482D] group-hover:bg-[#08482D]"
+            style={{
+              width: isMobile ? "24px" : "calc(var(--u) * 32)",
+              height: isMobile ? "24px" : "calc(var(--u) * 32)",
+            }}
+          >
+            <ArrowUpRight
+              className={
+                isMobile
+                  ? "h-3 w-3"
+                  : "h-[calc(var(--u)*15)] w-[calc(var(--u)*15)]"
+              }
+              strokeWidth={2}
+            />
+          </span>
+
+          <span
+            className="truncate rounded-full bg-white/20 px-2.5 py-0.5 font-medium text-white opacity-0 backdrop-blur-md transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
+            style={{
+              fontSize: isMobile ? "10px" : "calc(var(--u) * 12)",
+            }}
+          >
+            {item.product.name}
+          </span>
+        </div>
+
+        {/* Accessible inner focus indicator (not clipped by outer path) */}
+        <span className="pointer-events-none absolute inset-0 rounded-[15px] ring-2 ring-inset ring-white/0 transition-all group-focus-visible:ring-white/95" />
+      </div>
+    </Link>
+  );
+}
+export default function Homesignature() {
+  const cards = useMemo(() => selectSignatureCards(), []);
+
+  const sectionRef = useRef<HTMLElement>(null);
+  const desktopStageRef = useRef<HTMLDivElement>(null);
+  const mobileStageRef = useRef<HTMLDivElement>(null);
+  const desktopBandRef = useRef<HTMLDivElement>(null);
+  const mobileBandRef = useRef<HTMLDivElement>(null);
+  const desktopCardRefs = useRef<(HTMLAnchorElement | null)[]>([]);
+  const mobileCardRefs = useRef<(HTMLAnchorElement | null)[]>([]);
+
+  const badgeRef = useRef<HTMLDivElement>(null);
+  const headlineLine1Ref = useRef<HTMLSpanElement>(null);
+  const headlineLine2Ref = useRef<HTMLSpanElement>(null);
+  const sublineRef = useRef<HTMLParagraphElement>(null);
+  const cardRowDesktopWrapRef = useRef<HTMLDivElement>(null);
+  const ctaWrapDesktopRef = useRef<HTMLDivElement>(null);
+  const doodleSlashRef = useRef<SVGSVGElement>(null);
+  const noteRightRef = useRef<HTMLDivElement>(null);
+  const arrowRightRef = useRef<SVGSVGElement>(null);
+  const noteBottomRef = useRef<HTMLDivElement>(null);
+  const arrowBottomRef = useRef<SVGSVGElement>(null);
+
+  const mobileBadgeRef = useRef<HTMLDivElement>(null);
+  const mobileHeadline1Ref = useRef<HTMLSpanElement>(null);
+  const mobileHeadline2Ref = useRef<HTMLSpanElement>(null);
+  const mobileSublineRef = useRef<HTMLParagraphElement>(null);
+  const mobileCtaRef = useRef<HTMLDivElement>(null);
+  const mobileNoteRef = useRef<HTMLDivElement>(null);
+  const mobileArrowRef = useRef<SVGSVGElement>(null);
+
+  const [isPaused, setIsPaused] = useState(false);
+  const prefersReducedMotion = Boolean(useReducedMotion());
+  const isPausedRef = useRef(false);
+  const suppressClickRef = useRef(false);
+
+  useEffect(() => {
+    isPausedRef.current = isPaused;
+  }, [isPaused]);
+
+  // One-time choreographed Web Animations entrance on scroll into view
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isMobileViewport = window.matchMedia("(max-width: 820px)").matches;
+    const activeSvgs = isMobileViewport
+      ? [mobileArrowRef.current]
+      : [doodleSlashRef.current, arrowRightRef.current, arrowBottomRef.current];
+    const strokePaths = activeSvgs.flatMap((svg) =>
+      svg ? Array.from(svg.querySelectorAll<SVGGeometryElement>("[data-draw-stroke]")) : []
+    );
+
+    if (reduced) {
+      strokePaths.forEach((path) => {
+        path.style.strokeDasharray = "";
+        path.style.strokeDashoffset = "0";
+      });
+      return;
+    }
+
+    const hideInitially = (el: Element | null) => {
+      if (el instanceof HTMLElement) {
+        el.style.opacity = "0";
+      }
+    };
+
+    const entranceTargets = isMobileViewport
+      ? [
+          mobileBadgeRef.current,
+          mobileHeadline1Ref.current,
+          mobileHeadline2Ref.current,
+          mobileSublineRef.current,
+          mobileBandRef.current,
+          mobileCtaRef.current,
+          mobileNoteRef.current,
+        ]
+      : [
+          badgeRef.current,
+          headlineLine1Ref.current,
+          headlineLine2Ref.current,
+          sublineRef.current,
+          cardRowDesktopWrapRef.current,
+          ctaWrapDesktopRef.current,
+          noteRightRef.current,
+          noteBottomRef.current,
+        ];
+
+    entranceTargets.forEach(hideInitially);
+
+    strokePaths.forEach((path) => {
+      const length = path.getTotalLength();
+      path.style.strokeDasharray = `${length}`;
+      path.style.strokeDashoffset = `${length}`;
+    });
+
+    const runAnimation = (
+      el: Element | null,
+      keyframes: Keyframe[],
+      options: KeyframeAnimationOptions
+    ) => {
+      if (!el) return;
+      el.animate(keyframes, { fill: "both", ...options });
+    };
+
+    const playEntrance = () => {
+      const easeOut = "cubic-bezier(0.22, 1, 0.36, 1)";
+      const easePop = "cubic-bezier(0.34, 1.42, 0.64, 1)";
+
+      if (isMobileViewport) {
+        runAnimation(
+          mobileBadgeRef.current,
+          [
+            { opacity: 0, transform: "scale(0.86) translateY(8px)" },
+            { opacity: 1, transform: "scale(1) translateY(0)" },
+          ],
+          { duration: 480, delay: 40, easing: easePop }
+        );
+        runAnimation(
+          mobileHeadline1Ref.current,
+          [
+            { opacity: 0, transform: "translateY(24px)", filter: "blur(10px)" },
+            { opacity: 1, transform: "translateY(0)", filter: "blur(0px)" },
+          ],
+          { duration: 680, delay: 110, easing: easeOut }
+        );
+        runAnimation(
+          mobileHeadline2Ref.current,
+          [
+            { opacity: 0, transform: "translateY(26px)", filter: "blur(10px)" },
+            { opacity: 1, transform: "translateY(0)", filter: "blur(0px)" },
+          ],
+          { duration: 680, delay: 200, easing: easeOut }
+        );
+        runAnimation(
+          mobileSublineRef.current,
+          [
+            { opacity: 0, transform: "translateY(16px)", filter: "blur(6px)" },
+            { opacity: 1, transform: "translateY(0)", filter: "blur(0px)" },
+          ],
+          { duration: 600, delay: 290, easing: easeOut }
+        );
+        runAnimation(
+          mobileBandRef.current,
+          [
+            { opacity: 0, transform: "translateY(32px)" },
+            { opacity: 1, transform: "translateY(0)" },
+          ],
+          { duration: 720, delay: 360, easing: easeOut }
+        );
+        runAnimation(
+          mobileCtaRef.current,
+          [
+            { opacity: 0, transform: "scale(0.88)" },
+            { opacity: 1, transform: "scale(1)" },
+          ],
+          { duration: 520, delay: 460, easing: easePop }
+        );
+        runAnimation(
+          mobileNoteRef.current,
+          [{ opacity: 0 }, { opacity: 1 }],
+          { duration: 480, delay: 580, easing: easeOut }
+        );
+        if (mobileArrowRef.current) {
+          mobileArrowRef.current
+            .querySelectorAll<SVGGeometryElement>("[data-draw-stroke]")
+            .forEach((path, idx) => {
+              const len = path.getTotalLength();
+              path.animate(
+                [{ strokeDashoffset: len }, { strokeDashoffset: 0 }],
+                {
+                  duration: 420,
+                  delay: 540 + idx * 140,
+                  easing: easeOut,
+                  fill: "both",
+                }
+              );
+            });
+        }
+        return;
+      }
+
+      // Desktop choreographed Web Animations sequence
+      runAnimation(
+        badgeRef.current,
+        [
+          { opacity: 0, transform: "scale(0.84) translateY(8px)" },
+          { opacity: 1, transform: "scale(1) translateY(0)" },
+        ],
+        { duration: 500, delay: 50, easing: easePop }
+      );
+
+      runAnimation(
+        headlineLine1Ref.current,
+        [
+          { opacity: 0, transform: "translateY(28px)", filter: "blur(12px)" },
+          { opacity: 1, transform: "translateY(0)", filter: "blur(0px)" },
+        ],
+        { duration: 720, delay: 130, easing: easeOut }
+      );
+
+      runAnimation(
+        headlineLine2Ref.current,
+        [
+          { opacity: 0, transform: "translateY(30px)", filter: "blur(12px)" },
+          { opacity: 1, transform: "translateY(0)", filter: "blur(0px)" },
+        ],
+        { duration: 720, delay: 220, easing: easeOut }
+      );
+
+      runAnimation(
+        sublineRef.current,
+        [
+          { opacity: 0, transform: "translateY(18px)", filter: "blur(7px)" },
+          { opacity: 1, transform: "translateY(0)", filter: "blur(0px)" },
+        ],
+        { duration: 640, delay: 320, easing: easeOut }
+      );
+
+      runAnimation(
+        cardRowDesktopWrapRef.current,
+        [
+          { opacity: 0, transform: "translateY(42px)" },
+          { opacity: 1, transform: "translateY(0)" },
+        ],
+        { duration: 780, delay: 400, easing: easeOut }
+      );
+
+      runAnimation(
+        ctaWrapDesktopRef.current,
+        [
+          { opacity: 0, transform: "scale(0.86)" },
+          { opacity: 1, transform: "scale(1)" },
+        ],
+        { duration: 540, delay: 510, easing: easePop }
+      );
+
+      const drawGroup = (svg: SVGSVGElement | null, baseDelay: number, stepDelay: number) => {
+        if (!svg) return;
+        svg
+          .querySelectorAll<SVGGeometryElement>("[data-draw-stroke]")
+          .forEach((path, idx) => {
+            const len = path.getTotalLength();
+            path.animate(
+              [{ strokeDashoffset: len }, { strokeDashoffset: 0 }],
+              {
+                duration: idx === 0 ? 520 : 280,
+                delay: baseDelay + idx * stepDelay,
+                easing: easeOut,
+                fill: "both",
+              }
+            );
+          });
+      };
+
+      drawGroup(doodleSlashRef.current, 580, 120);
+      drawGroup(arrowRightRef.current, 660, 260);
+      drawGroup(arrowBottomRef.current, 720, 180);
+
+      runAnimation(
+        noteRightRef.current,
+        [
+          { opacity: 0, transform: "rotate(16deg) translateY(8px)" },
+          { opacity: 1, transform: "rotate(16deg) translateY(0)" },
+        ],
+        { duration: 520, delay: 620, easing: easeOut }
+      );
+
+      runAnimation(
+        noteBottomRef.current,
+        [
+          { opacity: 0, transform: "rotate(24deg) translateY(8px)" },
+          { opacity: 1, transform: "rotate(24deg) translateY(0)" },
+        ],
+        { duration: 520, delay: 680, easing: easeOut }
+      );
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          playEntrance();
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
+  // Curved cylinder carousel loop + Web Animations clock + 1:1 drag & momentum
+  useEffect(() => {
+    const mobileQuery = window.matchMedia("(max-width: 820px)");
+    const reducedQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    // Long-running Web Animations clock for time-based carousel scroll
+    const clockAnim = document.documentElement.animate(
+      [{ opacity: 1 }, { opacity: 1 }],
+      { duration: 1e9, iterations: Infinity }
+    );
+
+    const getClockMs = () => {
+      const t = clockAnim.currentTime;
+      return typeof t === "number" ? t : performance.now();
+    };
+
+    let lastClockMs = getClockMs();
+    let scrollU = 0;
+    let momentumU = 0;
+    let rafId = 0;
+
+    let pointerDown = false;
+    let dragging = false;
+    let activePointerId: number | null = null;
+    let dragStartX = 0;
+    let dragStartScrollU = 0;
+    let lastPointerX = 0;
+    let lastPointerMs = 0;
+    let velocityU = 0;
+
+    const totalLoop = cards.length * CARD_PITCH;
+
+    const getActiveSurface = () => {
+      const isMobile = mobileQuery.matches;
+      return {
+        isMobile,
+        profile: isMobile ? MOBILE_PROFILE : DESKTOP_PROFILE,
+        stageEl: isMobile ? mobileStageRef.current : desktopStageRef.current,
+        bandEl: isMobile ? mobileBandRef.current : desktopBandRef.current,
+        cardEls: isMobile ? mobileCardRefs.current : desktopCardRefs.current,
+      };
+    };
+
+    const getUPx = (stageEl: HTMLElement | null, refWidth: number) => {
+      if (!stageEl) return 1;
+      const w = stageEl.clientWidth;
+      return w > 0 ? w / refWidth : 1;
+    };
+
+    const renderCarousel = () => {
+      const { profile, stageEl, cardEls, isMobile } = getActiveSurface();
+      if (!stageEl) return;
+
+      const uPx = getUPx(stageEl, profile.refWidth);
+      const { centerX, halfSpan } = profile;
+      const cyBase = isMobile ? (stageEl.clientHeight / 2) / uPx : profile.cyBase;
+      const cornerPx = CORNER_RADIUS_U * uPx;
+
+      for (let i = 0; i < cards.length; i++) {
+        const cardEl = cardEls[i];
+        if (!cardEl) continue;
+
+        const t = wrapSigned(i * CARD_PITCH - scrollU, totalLoop);
+        const x = centerX + t * (1 + 0.083 * Math.pow(t / halfSpan, 2));
+        const d = Math.abs(x - centerX) / halfSpan;
+        const wU = 170 + 48 * d * d;
+
+        const xL = x - wU / 2;
+        const xR = x + wU / 2;
+        const qL = Math.abs(xL - centerX) / halfSpan;
+        const qR = Math.abs(xR - centerX) / halfSpan;
+
+        const hLU = 280 + 92 * Math.pow(qL, 2.6);
+        const hRU = 280 + 92 * Math.pow(qR, 2.6);
+        const cyU = cyBase - 12 * d * d;
+
+        const wPx = wU * uPx;
+        const hLPx = hLU * uPx;
+        const hRPx = hRU * uPx;
+        const maxHPx = Math.max(hLPx, hRPx);
+        const leftPx = x * uPx - wPx / 2;
+        const topPx = cyU * uPx - maxHPx / 2;
+
+        const offscreen = x + wU < -120 || x - wU > profile.refWidth + 120;
+        cardEl.style.visibility = offscreen ? "hidden" : "visible";
+        cardEl.style.width = `${wPx.toFixed(2)}px`;
+        cardEl.style.height = `${maxHPx.toFixed(2)}px`;
+        cardEl.style.transform = `translate3d(${leftPx.toFixed(2)}px, ${topPx.toFixed(2)}px, 0)`;
+        cardEl.style.zIndex = `${Math.round(50 - d * 20)}`;
+
+        const clipTarget = cardEl.firstElementChild as HTMLElement | null;
+        const pathStr = `path('${buildRoundedQuadPath(wPx, hLPx, hRPx, maxHPx, cornerPx)}')`;
+        if (clipTarget) {
+          clipTarget.style.clipPath = pathStr;
+        }
+      }
+    };
+
+    const onPointerDown = (event: PointerEvent) => {
+      if (event.pointerType === "mouse" && event.button !== 0) return;
+      const { bandEl } = getActiveSurface();
+      if (!bandEl) return;
+
+      pointerDown = true;
+      dragging = false;
+      activePointerId = event.pointerId;
+      dragStartX = event.clientX;
+      dragStartScrollU = scrollU;
+      lastPointerX = event.clientX;
+      lastPointerMs = getClockMs();
+      velocityU = 0;
+      momentumU = 0;
+      suppressClickRef.current = false;
+    };
+
+    const onPointerMove = (event: PointerEvent) => {
+      if (!pointerDown) return;
+      const { bandEl, stageEl, profile } = getActiveSurface();
+      const uPx = getUPx(stageEl, profile.refWidth);
+
+      const deltaPx = event.clientX - dragStartX;
+      if (!dragging && Math.abs(deltaPx) > DRAG_THRESHOLD_PX) {
+        dragging = true;
+        suppressClickRef.current = true;
+        if (bandEl) {
+          bandEl.dataset.dragging = "true";
+          if (activePointerId !== null && !bandEl.hasPointerCapture(activePointerId)) {
+            bandEl.setPointerCapture(activePointerId);
+          }
+        }
+      }
+
+      if (!dragging) return;
+
+      const nowMs = getClockMs();
+      const dtSec = (nowMs - lastPointerMs) / 1000;
+      if (dtSec > 0.001) {
+        const instantVel = -((event.clientX - lastPointerX) / uPx) / dtSec;
+        velocityU = velocityU * 0.35 + instantVel * 0.65;
+      }
+
+      lastPointerX = event.clientX;
+      lastPointerMs = nowMs;
+      scrollU = dragStartScrollU - deltaPx / uPx;
+      renderCarousel();
+    };
+
+    const finishDrag = (event: PointerEvent) => {
+      if (!pointerDown) return;
+      const { bandEl } = getActiveSurface();
+
+      pointerDown = false;
+      if (dragging) {
+        momentumU = Math.max(-2400, Math.min(2400, velocityU));
+        window.setTimeout(() => {
+          suppressClickRef.current = false;
+        }, 0);
+      }
+
+      dragging = false;
+      activePointerId = null;
+      if (bandEl) {
+        delete bandEl.dataset.dragging;
+        if (bandEl.hasPointerCapture(event.pointerId)) {
+          bandEl.releasePointerCapture(event.pointerId);
+        }
+      }
+    };
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      scrollU += event.key === "ArrowRight" ? CARD_PITCH : -CARD_PITCH;
+      renderCarousel();
+    };
+
+    const attachBandListeners = (bandEl: HTMLDivElement | null) => {
+      if (!bandEl) return () => {};
+      bandEl.addEventListener("pointerdown", onPointerDown);
+      bandEl.addEventListener("pointermove", onPointerMove);
+      bandEl.addEventListener("pointerup", finishDrag);
+      bandEl.addEventListener("pointercancel", finishDrag);
+      bandEl.addEventListener("keydown", onKeyDown);
+      return () => {
+        bandEl.removeEventListener("pointerdown", onPointerDown);
+        bandEl.removeEventListener("pointermove", onPointerMove);
+        bandEl.removeEventListener("pointerup", finishDrag);
+        bandEl.removeEventListener("pointercancel", finishDrag);
+        bandEl.removeEventListener("keydown", onKeyDown);
+      };
+    };
+
+    const detachDesktop = attachBandListeners(desktopBandRef.current);
+    const detachMobile = attachBandListeners(mobileBandRef.current);
+
+    const resizeObserver = new ResizeObserver(() => renderCarousel());
+    if (desktopStageRef.current) resizeObserver.observe(desktopStageRef.current);
+    if (mobileStageRef.current) resizeObserver.observe(mobileStageRef.current);
+
+    const tick = () => {
+      const nowMs = getClockMs();
+      const dt = Math.min(Math.max((nowMs - lastClockMs) / 1000, 0), 0.05);
+      lastClockMs = nowMs;
+
+      if (!dragging) {
+        const shouldAutoScroll = !isPausedRef.current && !reducedQuery.matches;
+        if (shouldAutoScroll) {
+          scrollU += AUTO_SCROLL_SPEED_U * dt;
+        }
+        if (Math.abs(momentumU) > 0.5) {
+          scrollU += momentumU * dt;
+          momentumU *= Math.pow(MOMENTUM_DECAY_PER_SEC, dt);
+        } else {
+          momentumU = 0;
+        }
+      }
+
+      renderCarousel();
+      rafId = requestAnimationFrame(tick);
+    };
+
+    renderCarousel();
+    rafId = requestAnimationFrame(tick);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      clockAnim.cancel();
+      resizeObserver.disconnect();
+      detachDesktop();
+      detachMobile();
+    };
+  }, [cards.length]);
+
+  const shouldSuppressClick = () => suppressClickRef.current;
+
+  return (
+    <section
+      ref={sectionRef}
+      aria-labelledby="signature-collection-heading"
+      className="relative w-full overflow-hidden bg-[#F5F8EF]"
+      style={{ containerType: "inline-size" }}
+    >
+      {/* DESKTOP STAGE (> 820px): 1440 x 985 frame units */}
+      <div className="hidden min-[821px]:block">
+        <div
+          ref={desktopStageRef}
+          className="relative mx-auto overflow-hidden"
+          style={
+            {
+              "--u": "min(calc(100cqw / 1440), 1px)",
+              width: "calc(var(--u) * 1440)",
+              height: "calc(var(--u) * 985)",
+            } as React.CSSProperties
+          }
+        >
+          {/* Mint badge */}
+          <div
+            className="absolute inset-x-0 flex justify-center"
+            style={{ top: "calc(var(--u) * 60)" }}
+          >
+           
+          </div>
+
+          {/* 2-line blurred rise headline */}
+          <h2
+            id="signature-collection-heading"
+            className={`${interTight.className} absolute inset-x-0 text-center font-bold text-[#101410]`}
+            style={{
+              top: "calc(var(--u) * 121)",
+              fontSize: "calc(var(--u) * 88)",
+              lineHeight: "calc(var(--u) * 92)",
+            }}
+          >
+            <span
+              ref={headlineLine1Ref}
+              className="block"
+              style={{ letterSpacing: "-0.035em" }}
+            >
+              The Furnituno
+            </span>
+            <span
+              ref={headlineLine2Ref}
+              className="block"
+              style={{ letterSpacing: "-0.022em" }}
+            >
+              Signature Collection
+            </span>
+          </h2>
+
+          {/* 3-line subline */}
+          <div
+            className="absolute inset-x-0 flex justify-center"
+            style={{ top: "calc(var(--u) * 339)" }}
+          >
+            <p
+              ref={sublineRef}
+              className="text-center font-normal text-[#5E5E61]"
+              style={{
+                maxWidth: "calc(var(--u) * 690)",
+                fontSize: "calc(var(--u) * 20.8)",
+                lineHeight: "calc(var(--u) * 32)",
+                letterSpacing: "-0.01em",
+              }}
+            >
+              Discover a carefully curated selection of exquisite furniture that
+              <br />
+              blends masterful Indian craftsmanship with globally inspired
+              <br />
+              designs—tailored for homes, hotels, and signature spaces.
+            </p>
+          </div>
+
+          {/* Left "//" self-drawing doodle */}
+          <svg
+            ref={doodleSlashRef}
+            aria-hidden="true"
+            viewBox="0 0 36 36"
+            fill="none"
+            className="pointer-events-none absolute"
+            style={{
+              left: "calc(var(--u) * 263)",
+              top: "calc(var(--u) * 322)",
+              width: "calc(var(--u) * 36)",
+              height: "calc(var(--u) * 36)",
+            }}
+          >
+            <path
+              data-draw-stroke
+              d="M15.5 5.5C12.4 13.8 9.2 22.1 6.4 30.2"
+              stroke="#08482D"
+              strokeWidth="3.2"
+              strokeLinecap="round"
+            />
+            <path
+              data-draw-stroke
+              d="M27.8 6.4C24.5 14.6 21.4 22.8 18.6 30.8"
+              stroke="#08482D"
+              strokeWidth="3.2"
+              strokeLinecap="round"
+            />
+          </svg>
+
+          {/* Right handwritten Caveat note */}
+          <div
+            ref={noteRightRef}
+            aria-hidden="true"
+            className={`${caveat.className} pointer-events-none absolute text-center font-semibold text-[#08482D]`}
+            style={{
+              left: "calc(var(--u) * 1205)",
+              top: "calc(var(--u) * 255)",
+              fontSize: "calc(var(--u) * 26)",
+              lineHeight: 1.05,
+              transform: "rotate(16deg)",
+            }}
+          >
+            Crafted
+            <br />
+            to order
+          </div>
+
+          {/* Long curving hand-drawn arrow starting strictly below the note */}
+          <svg
+            ref={arrowRightRef}
+            aria-hidden="true"
+            viewBox="0 0 130 165"
+            fill="none"
+            className="pointer-events-none absolute"
+            style={{
+              left: "calc(var(--u) * 1168)",
+              top: "calc(var(--u) * 324)",
+              width: "calc(var(--u) * 126)",
+              height: "calc(var(--u) * 160)",
+            }}
+          >
+            <path
+              data-draw-stroke
+              d="M92 6C110 38 118 74 96 108C79 133 48 142 18 144"
+              stroke="#08482D"
+              strokeWidth="2.8"
+              strokeLinecap="round"
+            />
+            <path
+              data-draw-stroke
+              d="M32 132L14 144.5L31 157"
+              stroke="#08482D"
+              strokeWidth="2.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+
+          {/* Curved Cylinder Video/Product Carousel */}
+          <div
+            ref={cardRowDesktopWrapRef}
+            className="absolute inset-0"
+          >
+            <div
+              ref={desktopBandRef}
+              tabIndex={0}
+              role="region"
+              aria-roledescription="carousel"
+              aria-label="Furnituno Signature Collection curved showcase. Drag horizontally or use left and right arrow keys."
+              className="absolute inset-x-0 cursor-grab touch-pan-y select-none focus-visible:outline-none data-[dragging=true]:cursor-grabbing"
+              style={{
+                top: "calc(var(--u) * 432)",
+                height: "calc(var(--u) * 400)",
+              }}
+            >
+              {/* Offset wrapper so cards share stage coordinates */}
+              <div
+                className="relative h-full w-full"
+                style={{ transform: "translateY(calc(var(--u) * -432))" }}
+              >
+                {cards.map((item, idx) => (
+                  <SignatureCardTile
+                    key={`d-${item.product.slug}`}
+                    item={item}
+                    isMobile={false}
+                    cardRef={(element) => {
+                      desktopCardRefs.current[idx] = element;
+                    }}
+                    shouldSuppressClick={shouldSuppressClick}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom-left Caveat note + small arrow to CTA */}
+          
+
+         
+
+          {/* Bottom CTA pill inside dashed forest-green ring */}
+         
+
+          {/* Accessible Pause / Play button (WCAG 2.2.2) */}
+          
+        </div>
+      </div>
+
+      {/* MOBILE & COMPACT STAGE (<= 820px) */}
+      <div className="block min-[821px]:hidden py-12">
+        <div className="mx-auto flex max-w-xl flex-col items-center px-5 text-center">
+          <div
+            ref={mobileBadgeRef}
+            className="inline-flex h-9 items-center justify-center rounded-full bg-[#DAE7C7] px-4 text-[13.5px] font-medium tracking-[-0.01em] text-[#08482D]"
+          >
+            Signature Collection · Curated Craft
+          </div>
+
+          <h2
+            className={`${interTight.className} mt-5 font-bold text-[#101410]`}
+            style={{
+              fontSize: "clamp(38px, 10vw, 56px)",
+              lineHeight: 1.03,
+            }}
+          >
+            <span
+              ref={mobileHeadline1Ref}
+              className="block tracking-[-0.035em]"
+            >
+              The Furnituno
+            </span>
+            <span
+              ref={mobileHeadline2Ref}
+              className="block tracking-[-0.022em]"
+            >
+              Signature Collection
+            </span>
+          </h2>
+
+          <p
+            ref={mobileSublineRef}
+            className="mt-4 max-w-[36ch] text-[15px] leading-[1.6] text-[#5E5E61]"
+          >
+            Discover a carefully curated selection of exquisite furniture that
+            blends masterful Indian craftsmanship with globally inspired designs.
+          </p>
+        </div>
+
+        {/* 640-unit scaled curved carousel in a 250px-tall band */}
+        <div
+          ref={mobileStageRef}
+          className="relative mt-7 w-full overflow-hidden"
+          style={{ height: "250px" }}
+        >
+          <div
+            ref={mobileBandRef}
+            tabIndex={0}
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Furnituno Signature Collection curved showcase. Swipe horizontally to browse."
+            className="relative h-full w-full cursor-grab touch-pan-y select-none focus-visible:outline-none data-[dragging=true]:cursor-grabbing"
+          >
+            {cards.map((item, idx) => (
+              <SignatureCardTile
+                key={`m-${item.product.slug}`}
+                item={item}
+                isMobile
+                cardRef={(element) => {
+                  mobileCardRefs.current[idx] = element;
+                }}
+                shouldSuppressClick={shouldSuppressClick}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* Bottom CTA + Handwritten Note + Pause toggle */}
+        <div className="relative mt-7 flex flex-col items-center px-5">
+          <div className="relative flex items-center justify-center">
+            <div
+              ref={mobileNoteRef}
+              aria-hidden="true"
+              className={`${caveat.className} pointer-events-none absolute -left-24 top-3 font-semibold text-[#08482D]`}
+              style={{
+                fontSize: "19px",
+                transform: "rotate(20deg)",
+              }}
+            >
+              Bespoke
+            </div>
+
+            <svg
+              ref={mobileArrowRef}
+              aria-hidden="true"
+              viewBox="0 0 46 28"
+              fill="none"
+              className="pointer-events-none absolute -left-9 top-4 h-6 w-10"
+            >
+              <path
+                data-draw-stroke
+                d="M4 18C16 21 28 17 39 9"
+                stroke="#08482D"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+              />
+              <path
+                data-draw-stroke
+                d="M31 7.5L40.5 8.5L37 17"
+                stroke="#08482D"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+
+            <div
+              ref={mobileCtaRef}
+              className="flex h-[64px] w-[174px] items-center justify-center rounded-full border border-dashed border-[#08482D]/45"
+            >
+              <Link
+                href="/collections"
+                className="inline-flex h-[50px] w-[158px] items-center justify-center rounded-full bg-[#08482D] text-[15px] font-medium text-white transition-all duration-200 hover:bg-[#0B5B3A] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#08482D]"
+              >
+                Discover More
+              </Link>
+            </div>
+          </div>
+
+          {!prefersReducedMotion && (
+            <button
+              type="button"
+              onClick={() => setIsPaused((prev) => !prev)}
+              aria-label={isPaused ? "Play carousel" : "Pause carousel"}
+              className="mt-4 inline-flex h-8 items-center gap-1.5 rounded-full border border-[#08482D]/20 bg-[#DAE7C7]/75 px-3.5 text-[12px] font-medium text-[#08482D] transition-colors hover:bg-[#DAE7C7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#08482D]"
+            >
+              {isPaused ? (
+                <>
+                  <Play className="h-3 w-3 fill-current" />
+                  <span>Play</span>
+                </>
+              ) : (
+                <>
+                  <Pause className="h-3 w-3 fill-current" />
+                  <span>Pause</span>
+                </>
+              )}
+            </button>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}

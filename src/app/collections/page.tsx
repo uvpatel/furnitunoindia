@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { CatalogBrowser } from "@/components/sites/furnituno/catalog-browser";
+import { StaggerContainer } from "@/components/animations/stagger-container";
+import { StaggerItem } from "@/components/animations/stagger-item";
 
 export const metadata: Metadata = {
   title: "Collections — Our Product Range | Furnituno India",
@@ -17,23 +19,40 @@ export default async function CollectionsPage({
 
   return (
     <div className="bp-container py-12 md:py-16">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-black/10 pb-8 mb-10">
-        <div>
-          <p className="eyebrow font-label text-[13px] text-[#6f6962] mb-2">Collections</p>
-          <h1 className="font-heading text-[40px] md:text-[52px] font-normal leading-[1.08] tracking-[-0.025em] text-[#151311]">
-            Our Product Range
-          </h1>
-        </div>
-        <p className="text-[15px] leading-[1.6] text-[#6f6962] max-w-[380px]">
-          Explore our thoughtfully curated collection of bespoke furniture and home décor.
-        </p>
-      </div>
+      
 
-      <CatalogBrowser
+        <StaggerContainer
+          immediate
+          staggerStep={0.08}
+          className="grid grid-cols-1 items-start gap-y-8 lg:grid-cols-12 lg:gap-x-16"
+        >
+          <StaggerItem className="space-y-4 lg:col-span-6">
+            <h1 className="font-heading text-[clamp(2.5rem,4vw,3.75rem)] font-medium leading-[1.02] tracking-[-0.035em] text-[#151311] text-balance">
+              Our Product Range
+            </h1>
+          </StaggerItem>
+
+          <StaggerItem className="max-w-[54ch] text-pretty lg:col-span-6 lg:pt-8">
+            <p className="font-body text-[16px] leading-[1.7] text-[#6f6962]">
+             Explore our thoughtfully curated collection of bespoke furniture and home décor.
+            </p>
+          </StaggerItem>
+        </StaggerContainer>
+      
+
+
+      
+
+
+<div className="mt-12">
+<CatalogBrowser
         initialCategory={sp.category ?? "all"}
         initialQuery={sp.q ?? ""}
         showCategoryGrid={!hasFilter}
+        
       />
+</div>
+      
     </div>
   );
 }

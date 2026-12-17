@@ -1,7 +1,6 @@
 "use client";
 
-import React, { useCallback, useMemo, useState } from "react";
-import Image from "next/image";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   AnimatePresence,
@@ -11,17 +10,23 @@ import {
 } from "motion/react";
 
 import { DURATION, EASE_OUT } from "@/components/animations/motion-tokens";
+import { Reveal } from "@/components/animations/reveal";
+import { StaggerContainer } from "@/components/animations/stagger-container";
+import { StaggerItem } from "@/components/animations/stagger-item";
 import { PROJECTS } from "@/lib/furnituno-data";
 import { cn } from "@/lib/utils";
 import type { ProjectCategory, ProjectItem } from "@/types/furnituno";
-import { ArrowUpRightIcon } from "./icons";
+import { ArrowRightIcon, ArrowUpRightIcon } from "./icons";
 import {
   ProjectDetailDialog,
   type ActiveModal,
 } from "./project-detail-dialog";
-import { useProjectSpringField } from "./use-project-spring-field";
+import { ProjectsCuratorialIndex } from "./projects-curatorial-index";
+import { ProjectsExhibitionStage } from "./projects-exhibition-stage";
+import { ProjectsMonographStream } from "./projects-monograph-stream";
 
 type FilterOption = "All" | ProjectCategory;
+type GalleryViewMode = "exhibition" | "index";
 
 const FILTER_OPTIONS: FilterOption[] = [
   "All",
@@ -31,7 +36,7 @@ const FILTER_OPTIONS: FilterOption[] = [
   "Custom",
 ];
 
-// Curated 10 slugs arranged into a four-row bento grid.
+// Curated architectural ordering so flagship commissions lead the exhibition.
 const CURATED_ORDER = [
   "kavisha-panorama",
   "courtyard-villa",
@@ -43,235 +48,116 @@ const CURATED_ORDER = [
   "the-open-shut-house",
   "vinyas-exhibition-2025",
   "tc-boutique",
+  "adx-villa",
+  "aarambh",
 ] as const;
-
-const EXTRA_SLUGS = ["adx-villa", "aarambh"] as const;
 
 const FOLIO_EASE_OUT = [0.16, 1, 0.3, 1] as const;
 
-interface ProjectBentoCardProps {
-  project: ProjectItem;
-  index: number;
-  featured?: boolean;
-  cardRef: (el: HTMLButtonElement | null) => void;
-  onPointerEnter: () => void;
-  onPointerLeave: () => void;
-  onPointerDown: (e: React.PointerEvent<HTMLButtonElement>) => void;
-  onSelect: (project: ProjectItem) => void;
-}
-
-function ProjectBentoCard({
-  project,
-  index,
-  featured = false,
-  cardRef,
-  onPointerEnter,
-  onPointerLeave,
-  onPointerDown,
-  onSelect,
-}: ProjectBentoCardProps) {
-  return (
-    <button
-      ref={cardRef}
-      type="button"
-      onPointerEnter={onPointerEnter}
-      onPointerLeave={onPointerLeave}
-      onPointerDown={onPointerDown}
-      onClick={() => onSelect(project)}
-      className={cn(
-        "project-bento-card group relative h-full w-full overflow-hidden rounded-[20px] bg-[#f4f2ef] text-left cursor-pointer select-none will-change-transform data-[dragging=true]:cursor-grabbing focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-terracotta)] focus-visible:ring-offset-2 focus-visible:ring-offset-white"
-      )}
-    >
-      <Image
-        src={project.image}
-        alt={`${project.title} — ${project.location}`}
-        fill
-        draggable={false}
-        sizes={
-          featured
-            ? "(max-width: 1023px) 100vw, 58vw"
-            : "(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 40vw"
-        }
-        priority={index < 2}
-        className="project-card-media pointer-events-none absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.035] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-      />
-
-      {/* Specular sheen swept by 3D tilt */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[5] opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-data-[dragging=true]:opacity-100 motion-reduce:hidden"
-        style={{
-          background:
-            "linear-gradient(115deg, rgba(255,255,255,0) 24%, rgba(255,255,255,0.24) 48%, rgba(255,255,255,0) 72%)",
-          mixBlendMode: "soft-light",
-          transform: "translateX(var(--gx, 0px)) scale(1.25)",
-        }}
-      />
-
-      {/* Directional scrim for crisp white typography */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#151311]/85 via-[#151311]/25 to-[#151311]/10 transition-opacity duration-300 group-hover:opacity-95" />
-
-      {/* Top row: category pill + open indicator */}
-      <div className="pointer-events-none absolute top-4 inset-x-4 z-10 flex items-center justify-between gap-2">
-        <span className="font-label inline-flex items-center rounded-full bg-white/95 px-3.5 py-1 text-[12px] font-medium text-[#151311] ring-1 ring-black/5">
-          {project.category}
-        </span>
-
-        <span
-          aria-hidden="true"
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-[#151311] shadow-sm transition-all duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-105 group-hover:bg-[var(--color-brand-terracotta)] group-hover:text-white"
-        >
-          <ArrowUpRightIcon className="h-3.5 w-3.5 transition-transform duration-250 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-        </span>
-      </div>
-
-      {/* Bottom editorial metadata */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 p-5 sm:p-6">
-        <p className="font-label text-[12.5px] font-medium text-white/80">
-          {project.location}
-        </p>
-        <h2
-          className={cn(
-            "mt-1 font-heading font-normal leading-[1.16] tracking-[-0.02em] text-white",
-            featured ? "text-[24px] sm:text-[28px]" : "text-[22px] sm:text-[24px]"
-          )}
-        >
-          {project.title}
-        </h2>
-        <p className="font-body mt-1.5 text-[14px] leading-[1.5] text-white/85 line-clamp-1">
-          {project.tagline}
-        </p>
-      </div>
-    </button>
-  );
-}
-
-function getFilteredSpanClass(index: number, total: number): string {
-  if (total === 1) return "md:col-span-2 lg:col-span-12";
-  if (total === 2) return index === 0 ? "lg:col-span-7" : "lg:col-span-5";
-  if (total === 3) return "lg:col-span-4";
-  if (total === 4) {
-    return index === 0 || index === 3 ? "lg:col-span-7" : "lg:col-span-5";
-  }
-  if (total === 5) {
-    return index < 2
-      ? index === 0
-        ? "lg:col-span-7"
-        : "lg:col-span-5"
-      : "lg:col-span-4";
-  }
-  if (total === 6) {
-    const rowPattern = [
-      "lg:col-span-7",
-      "lg:col-span-5",
-      "lg:col-span-5",
-      "lg:col-span-7",
-      "lg:col-span-6",
-      "lg:col-span-6",
-    ];
-    return rowPattern[index] ?? "lg:col-span-4";
-  }
-  return "lg:col-span-4";
-}
-
-function getAllGridSlotClass(index: number): string {
-  if (index === 0) return "md:col-span-2 lg:col-span-7 h-[320px] sm:h-[380px]";
-  if (index === 1) return "lg:col-span-5 h-[320px] sm:h-[380px]";
-  if (index >= 2 && index <= 7) return "lg:col-span-4 h-[290px] sm:h-[320px]";
-  return "lg:col-span-6 h-[290px] sm:h-[330px]";
-}
-
 export function ProjectsShowcase() {
   const [activeFilter, setActiveFilter] = useState<FilterOption>("All");
-  const [showAllProjects, setShowAllProjects] = useState(false);
+  const [viewMode, setViewMode] = useState<GalleryViewMode>("exhibition");
+  const [activeIndex, setActiveIndex] = useState(0);
   const [activeModal, setActiveModal] = useState<ActiveModal>(null);
   const reduceMotion = useReducedMotion();
 
-  const projectBySlug = useMemo(() => {
+  const orderedProjects = useMemo(() => {
     const map = new Map<string, ProjectItem>();
     for (const p of PROJECTS) {
       map.set(p.slug, p);
     }
-    return map;
+    const ordered: ProjectItem[] = [];
+    for (const slug of CURATED_ORDER) {
+      const match = map.get(slug);
+      if (match) {
+        ordered.push(match);
+        map.delete(slug);
+      }
+    }
+    for (const remaining of map.values()) {
+      ordered.push(remaining);
+    }
+    return ordered;
   }, []);
 
   const counts = useMemo(() => {
     const result: Record<FilterOption, number> = {
-      All: PROJECTS.length,
+      All: orderedProjects.length,
       Residential: 0,
       Commercial: 0,
       Studio: 0,
       Custom: 0,
     };
-    for (const p of PROJECTS) {
+    for (const p of orderedProjects) {
       result[p.category] += 1;
     }
     return result;
-  }, []);
-
-  const filteredProjects = useMemo(() => {
-    if (activeFilter === "All") return PROJECTS;
-    return PROJECTS.filter((p) => p.category === activeFilter);
-  }, [activeFilter]);
-
-  const curated = useMemo(
-    () =>
-      CURATED_ORDER.map((slug) => projectBySlug.get(slug)).filter(
-        (p): p is ProjectItem => Boolean(p)
-      ),
-    [projectBySlug]
-  );
-
-  const extraProjects = useMemo(
-    () =>
-      EXTRA_SLUGS.map((slug) => projectBySlug.get(slug)).filter(
-        (p): p is ProjectItem => Boolean(p)
-      ),
-    [projectBySlug]
-  );
+  }, [orderedProjects]);
 
   const visibleProjects = useMemo(() => {
-    if (activeFilter === "All") {
-      return showAllProjects ? [...curated, ...extraProjects] : curated;
+    if (activeFilter === "All") return orderedProjects;
+    return orderedProjects.filter((p) => p.category === activeFilter);
+  }, [activeFilter, orderedProjects]);
+
+  const handleFilterChange = useCallback((option: FilterOption) => {
+    setActiveFilter(option);
+    setActiveIndex(0);
+  }, []);
+
+  // Keyboard ArrowLeft / ArrowRight navigation in Exhibition mode when modal is closed
+  useEffect(() => {
+    if (
+      activeModal !== null ||
+      viewMode !== "exhibition" ||
+      visibleProjects.length <= 1
+    ) {
+      return;
     }
-    return filteredProjects;
-  }, [activeFilter, showAllProjects, curated, extraProjects, filteredProjects]);
 
-  const visibleSlugs = useMemo(
-    () => visibleProjects.map((p) => p.slug),
-    [visibleProjects]
-  );
+    const onKeyDown = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
 
-  const filterSignature = `${activeFilter}:${showAllProjects ? "all" : "curated"}`;
+      if (event.key === "ArrowLeft") {
+        setActiveIndex(
+          (prev) => (prev - 1 + visibleProjects.length) % visibleProjects.length
+        );
+      } else if (event.key === "ArrowRight") {
+        setActiveIndex((prev) => (prev + 1) % visibleProjects.length);
+      }
+    };
 
-  const {
-    gridRef,
-    registerCard,
-    handleCardPointerEnter,
-    handleCardPointerLeave,
-    handleCardPointerDown,
-    shouldSuppressClick,
-    getCardRect,
-  } = useProjectSpringField({
-    slugs: visibleSlugs,
-    filterSignature,
-    reduceMotion,
-    paused: activeModal !== null,
-  });
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [activeModal, viewMode, visibleProjects.length]);
 
-  const handleSelectProject = useCallback(
-    (project: ProjectItem) => {
-      if (shouldSuppressClick(project.slug)) return;
-      const originRect = getCardRect(project.slug);
+  const handleInspectProject = useCallback(
+    (project: ProjectItem, originRect: DOMRect | null) => {
+      const idx = visibleProjects.findIndex((p) => p.slug === project.slug);
+      if (idx !== -1) {
+        setActiveIndex(idx);
+      }
       setActiveModal({ kind: "project", project, originRect });
     },
-    [shouldSuppressClick, getCardRect]
+    [visibleProjects]
   );
 
   const handleNavigateModal = useCallback(
     (direction: "prev" | "next") => {
       setActiveModal((current) => {
-        if (!current || current.kind !== "project" || visibleProjects.length === 0) {
+        if (
+          !current ||
+          current.kind !== "project" ||
+          visibleProjects.length === 0
+        ) {
           return current;
         }
         const currentIndex = visibleProjects.findIndex(
@@ -282,6 +168,7 @@ export function ProjectsShowcase() {
         const nextIndex =
           (safeIndex + delta + visibleProjects.length) % visibleProjects.length;
         const nextProject = visibleProjects[nextIndex];
+        setActiveIndex(nextIndex);
         return {
           kind: "project",
           project: nextProject,
@@ -292,69 +179,94 @@ export function ProjectsShowcase() {
     [visibleProjects]
   );
 
+  const activeProject =
+    visibleProjects[
+      Math.min(activeIndex, Math.max(0, visibleProjects.length - 1))
+    ];
+
   return (
     <div className="bg-white">
-      <div className="bp-container py-12 md:py-16 space-y-10 md:space-y-12">
-        {/* Editorial Header matching About Us page scale and hierarchy */}
-        <header className="grid grid-cols-1 items-end gap-y-6 border-b border-black/10 pb-8 md:pb-10 lg:grid-cols-12 lg:gap-x-16">
-          <div className="space-y-2 lg:col-span-6">
-            <div className="overflow-hidden">
-              <motion.p
-                initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: "100%" }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: reduceMotion ? 0.16 : 0.65,
-                  ease: FOLIO_EASE_OUT,
-                }}
-                className="eyebrow font-label text-[13px] text-[#6f6962]"
-              >
-                Portfolio
-              </motion.p>
-            </div>
-            <div className="overflow-hidden">
-              <motion.h1
-                initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: "100%" }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: reduceMotion ? 0.18 : 0.78,
-                  delay: reduceMotion ? 0 : 0.06,
-                  ease: FOLIO_EASE_OUT,
-                }}
-                className="font-heading text-[clamp(2.5rem,4vw,3.75rem)] font-medium leading-[1.02] tracking-[-0.035em] text-[#151311] text-balance"
-              >
-                Our Projects
-              </motion.h1>
-            </div>
-          </div>
+      <div className="bp-container pt-10 pb-16 md:pt-14 md:pb-24">
+        {/* =====================================================
+            EDITORIAL HEADER (ASYMMETRICAL FLEX — ZERO GRID)
+        ===================================================== */}
+        <header className="space-y-6 pb-8 md:pb-10">
+          <StaggerContainer
+            immediate
+            staggerStep={0.07}
+            delayChildren={0.02}
+            className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-12"
+          >
+            <StaggerItem distance={14} className="space-y-3 lg:max-w-[560px]">
+              <div className="inline-flex items-center gap-2.5">
+                <span className="h-px w-7 bg-[var(--color-brand-terracotta)]" />
+                <p className="eyebrow font-label text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--color-brand-terracotta)]">
+                  Portfolio · Est. 1981
+                </p>
+              </div>
 
+              <div className="overflow-hidden">
+                <motion.h1
+                  initial={
+                    reduceMotion ? { opacity: 0 } : { opacity: 0, y: "100%" }
+                  }
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: reduceMotion ? 0.18 : 0.78,
+                    delay: reduceMotion ? 0 : 0.06,
+                    ease: FOLIO_EASE_OUT,
+                  }}
+                  className="font-heading text-[clamp(2.5rem,4.2vw,4rem)] font-medium leading-[1.02] tracking-[-0.035em] text-[#151311] text-balance"
+                >
+                  Our Projects
+                </motion.h1>
+              </div>
+            </StaggerItem>
+
+            <StaggerItem
+              distance={14}
+              className="flex flex-col gap-2 max-w-[52ch] text-pretty"
+            >
+              <p className="font-body text-[16px] leading-[1.7] text-[#6f6962]">
+                Thoughtfully designed residential, commercial, and studio spaces
+                crafted across Ahmedabad and Anand—each delivered with tailored
+                joinery, upholstery, and turnkey precision.
+              </p>
+              <p className="font-label text-[12px] font-medium uppercase tracking-[0.1em] text-[#151311]/70">
+                {orderedProjects.length} Completed Commissions · Interactive
+                Spatial Gallery
+              </p>
+            </StaggerItem>
+          </StaggerContainer>
+
+          {/* Animated Hairline Rule */}
           <motion.div
-            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={reduceMotion ? { opacity: 0 } : { scaleX: 0, opacity: 0 }}
+            animate={
+              reduceMotion ? { opacity: 1 } : { scaleX: 1, opacity: 1 }
+            }
             transition={{
-              duration: reduceMotion ? 0.18 : 0.72,
-              delay: reduceMotion ? 0 : 0.14,
+              duration: reduceMotion ? 0.15 : 0.7,
+              delay: reduceMotion ? 0 : 0.16,
               ease: FOLIO_EASE_OUT,
             }}
-            className="max-w-[54ch] text-pretty lg:col-span-6"
-          >
-            <p className="font-body text-[16px] leading-[1.7] text-[#6f6962]">
-              Thoughtfully designed residential, commercial, and studio spaces
-              crafted across Ahmedabad and Anand—each delivered with tailored
-              joinery, upholstery, and turnkey precision.
-            </p>
-          </motion.div>
+            style={{ transformOrigin: "left center" }}
+            className="h-px w-full bg-black/10"
+          />
         </header>
 
-        {/* Quiet Editorial Filter Bar */}
+        {/* =====================================================
+            CURATORIAL FILTER + GALLERY MODE SWITCHER
+        ===================================================== */}
         <motion.div
           initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{
-            duration: reduceMotion ? 0.16 : 0.6,
+            duration: reduceMotion ? 0.16 : 0.55,
             delay: reduceMotion ? 0 : 0.18,
             ease: FOLIO_EASE_OUT,
           }}
-          className="flex flex-wrap items-center justify-between gap-4"
+          className="mb-8 flex flex-col gap-4 md:mb-10 lg:flex-row lg:items-center lg:justify-between"
         >
           <LayoutGroup id="projects-filter-bar">
             <div
@@ -365,11 +277,12 @@ export function ProjectsShowcase() {
               {FILTER_OPTIONS.map((option) => {
                 const isSelected = activeFilter === option;
                 return (
-                  <button
+                  <motion.button
                     key={option}
                     type="button"
                     aria-pressed={isSelected}
-                    onClick={() => setActiveFilter(option)}
+                    whileTap={reduceMotion ? undefined : { scale: 0.97 }}
+                    onClick={() => handleFilterChange(option)}
                     className={cn(
                       "font-body relative inline-flex h-10 items-center gap-2 rounded-full px-4.5 text-[14px] font-medium transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-terracotta)] focus-visible:ring-offset-2",
                       isSelected
@@ -398,134 +311,173 @@ export function ProjectsShowcase() {
                     >
                       {counts[option]}
                     </span>
-                  </button>
+                  </motion.button>
                 );
               })}
             </div>
           </LayoutGroup>
 
-          {activeFilter === "All" && extraProjects.length > 0 && (
-            <motion.button
-              type="button"
-              whileTap={reduceMotion ? undefined : { scale: 0.97 }}
-              onClick={() => setShowAllProjects((prev) => !prev)}
-              className="font-body inline-flex h-10 items-center gap-2 rounded-full border border-black/12 bg-white px-4.5 text-[14px] font-medium text-[#151311] transition-colors duration-200 hover:bg-[#f4f2ef] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-terracotta)] focus-visible:ring-offset-2"
-            >
-              {showAllProjects
-                ? "Show curated 10"
-                : `View all ${PROJECTS.length} works`}
-            </motion.button>
-          )}
+          <div className="flex flex-wrap items-center justify-between gap-3 sm:justify-start lg:justify-end">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={`${activeFilter}-${visibleProjects.length}`}
+                initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
+                transition={{ duration: DURATION.fast, ease: EASE_OUT }}
+                className="font-label text-[12px] font-medium tabular-nums text-[#6f6962]"
+              >
+                {visibleProjects.length}{" "}
+                {visibleProjects.length === 1 ? "commission" : "commissions"}
+              </motion.span>
+            </AnimatePresence>
+
+            {/* Non-Grid View Mode Switcher */}
+            <LayoutGroup id="projects-view-switcher">
+              <div
+                role="group"
+                aria-label="Gallery presentation mode"
+                className="inline-flex items-center rounded-full bg-[#f4f2ef] p-1"
+              >
+                {(
+                  [
+                    { id: "exhibition", label: "Exhibition" },
+                    { id: "index", label: "Index" },
+                  ] as const
+                ).map((mode) => {
+                  const isModeActive = viewMode === mode.id;
+                  return (
+                    <button
+                      key={mode.id}
+                      type="button"
+                      aria-pressed={isModeActive}
+                      onClick={() => setViewMode(mode.id)}
+                      className={cn(
+                        "font-label relative inline-flex h-8 items-center rounded-full px-3.5 text-[12px] font-medium transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-terracotta)]",
+                        isModeActive
+                          ? "text-[#151311]"
+                          : "text-[#6f6962] hover:text-[#151311]"
+                      )}
+                    >
+                      {isModeActive && (
+                        <motion.span
+                          layoutId="projects-view-active-pill"
+                          aria-hidden="true"
+                          transition={
+                            reduceMotion
+                              ? { duration: 0.12 }
+                              : { type: "spring", stiffness: 420, damping: 32 }
+                          }
+                          className="absolute inset-0 rounded-full bg-white shadow-xs"
+                        />
+                      )}
+                      <span className="relative z-10">{mode.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </LayoutGroup>
+          </div>
         </motion.div>
 
-        {/* Bento Portfolio Grid with 3D Perspective Stage & Spring Layout Morph */}
-        <LayoutGroup id="projects-bento-grid">
-          <div
-            ref={gridRef}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5"
-            style={reduceMotion ? undefined : { perspective: "1900px" }}
-          >
-            <AnimatePresence mode="popLayout" initial={false}>
-              {visibleProjects.map((proj, idx) => {
-                const slotClass =
-                  activeFilter === "All"
-                    ? getAllGridSlotClass(idx)
-                    : `${getFilteredSpanClass(idx, visibleProjects.length)} h-[290px] sm:h-[340px]`;
-                const isFeatured =
-                  activeFilter === "All"
-                    ? idx === 0
-                    : idx === 0 && visibleProjects.length <= 2;
-
-                return (
-                  <motion.div
-                    key={proj.slug}
-                    layout={reduceMotion ? false : "position"}
-                    initial={false}
-                    animate={{ opacity: 1, scale: 1, y: 0 }}
-                    exit={
-                      reduceMotion
-                        ? { opacity: 0, transition: { duration: 0.12 } }
-                        : {
-                            opacity: 0,
-                            scale: 0.92,
-                            y: 20,
-                            transition: {
-                              duration: DURATION.fast,
-                              ease: EASE_OUT,
-                            },
-                          }
-                    }
-                    transition={
-                      reduceMotion
-                        ? { duration: 0.15 }
-                        : {
-                            layout: {
-                              type: "spring",
-                              stiffness: 240,
-                              damping: 26,
-                              mass: 0.9,
-                            },
-                            opacity: { duration: 0.24, ease: FOLIO_EASE_OUT },
-                          }
-                    }
-                    className={cn("relative", slotClass)}
-                  >
-                    <ProjectBentoCard
-                      project={proj}
-                      index={idx}
-                      featured={isFeatured}
-                      cardRef={registerCard(proj.slug)}
-                      onPointerEnter={() => handleCardPointerEnter(proj.slug)}
-                      onPointerLeave={() => handleCardPointerLeave(proj.slug)}
-                      onPointerDown={(e) => handleCardPointerDown(proj.slug, e)}
-                      onSelect={handleSelectProject}
-                    />
-                  </motion.div>
-                );
-              })}
-            </AnimatePresence>
-          </div>
-        </LayoutGroup>
-
-        {/* Studio Consultation Banner matching About Us container & typography */}
-        <motion.section
-          aria-labelledby="projects-cta-heading"
-          initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.18 }}
-          transition={{
-            duration: reduceMotion ? 0.18 : 0.68,
-            ease: FOLIO_EASE_OUT,
-          }}
-          className="rounded-[20px] bg-[#f4f2ef] p-8 md:p-12"
-        >
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div className="max-w-[56ch] space-y-2.5">
-              <p className="eyebrow font-label text-[13px] text-[#6f6962]">
-                Bespoke &amp; Turnkey
-              </p>
-              <h2
-                id="projects-cta-heading"
-                className="font-heading text-[32px] md:text-[38px] font-normal leading-[1.12] tracking-[-0.02em] text-[#151311]"
-              >
-                Planning a residential or studio project?
-              </h2>
-              <p className="font-body text-[15px] leading-[1.65] text-[#6f6962]">
-                Collaborate with our design studio for custom Indian
-                craftsmanship, curated global sourcing, and complete turnkey
-                execution.
-              </p>
-            </div>
-
-            <Link
-              href="/contacts"
-              className="brand-button group inline-flex h-11 w-fit shrink-0 items-center gap-2 rounded-full px-6 font-body text-[14px] font-medium"
+        {/* =====================================================
+            NON-GRID GALLERY EXPERIENCES
+        ===================================================== */}
+        <AnimatePresence mode="wait" initial={false}>
+          {viewMode === "exhibition" ? (
+            <motion.div
+              key={`exhibition-${activeFilter}`}
+              initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={
+                reduceMotion
+                  ? { opacity: 0 }
+                  : { opacity: 0, y: -8, transition: { duration: 0.18 } }
+              }
+              transition={{ duration: 0.4, ease: FOLIO_EASE_OUT }}
             >
-              <span>Discuss your space</span>
-              <ArrowUpRightIcon className="h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </Link>
+              <ProjectsExhibitionStage
+                projects={visibleProjects}
+                activeIndex={activeIndex}
+                onChangeIndex={setActiveIndex}
+                onInspectProject={handleInspectProject}
+              />
+
+              <ProjectsMonographStream
+                projects={visibleProjects}
+                activeSlug={activeProject?.slug}
+                onInspectProject={handleInspectProject}
+              />
+            </motion.div>
+          ) : (
+            <motion.div
+              key={`index-${activeFilter}`}
+              initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={
+                reduceMotion
+                  ? { opacity: 0 }
+                  : { opacity: 0, y: -8, transition: { duration: 0.18 } }
+              }
+              transition={{ duration: 0.36, ease: FOLIO_EASE_OUT }}
+            >
+              <ProjectsCuratorialIndex
+                projects={visibleProjects}
+                onInspectProject={handleInspectProject}
+              />
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* =====================================================
+            CLOSING STUDIO CONSULTATION BANNER
+        ===================================================== */}
+        <Reveal y={18} className="mt-16 md:mt-24">
+          <div className="group relative overflow-hidden rounded-[24px] border border-black/[0.07] bg-[#f4f2ef] p-7 sm:p-10 lg:p-12">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-16 -top-16 size-64 rounded-full border border-[#d5ccc2]/65 transition-transform duration-700 ease-out group-hover:scale-105"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-6 -top-6 size-44 rounded-full border border-[#d5ccc2]/65 transition-transform duration-700 ease-out group-hover:scale-110"
+            />
+
+            <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
+              <div className="max-w-[58ch] space-y-2.5">
+                <p className="eyebrow font-label text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--color-brand-terracotta)]">
+                  Start a Project
+                </p>
+                <h2 className="font-heading text-[28px] md:text-[34px] font-normal leading-[1.15] tracking-[-0.02em] text-[#151311]">
+                  Designing a home, villa, or studio space?
+                </h2>
+                <p className="font-body text-[15px] leading-[1.65] text-[#6f6962]">
+                  From bespoke furniture pieces to complete turnkey interiors,
+                  our studio in Anand collaborates with homeowners and
+                  architects across India.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3 shrink-0">
+                <Link
+                  href="/contacts"
+                  className="brand-button group/cta inline-flex h-11 items-center gap-2 rounded-full px-6 text-[14px] font-medium no-underline"
+                >
+                  <span>Discuss Your Project</span>
+                  <ArrowRightIcon className="size-4 transition-transform duration-200 group-hover/cta:translate-x-0.5" />
+                </Link>
+
+                <Link
+                  href="/collections"
+                  className="inline-flex h-11 items-center gap-2 rounded-full border border-black/12 bg-white px-5 text-[14px] font-medium text-[#151311] no-underline transition-colors duration-200 hover:border-[var(--color-brand-terracotta)]/45 hover:bg-white/90"
+                >
+                  <span>Browse Collections</span>
+                  <ArrowUpRightIcon className="size-3.5 text-[#6f6962]" />
+                </Link>
+              </div>
+            </div>
           </div>
-        </motion.section>
+        </Reveal>
       </div>
 
       <ProjectDetailDialog

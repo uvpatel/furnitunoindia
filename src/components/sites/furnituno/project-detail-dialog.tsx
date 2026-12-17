@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { ProjectItem } from "@/types/furnituno";
-import { ArrowUpRightIcon, CloseIcon } from "./icons";
+import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon, CloseIcon } from "./icons";
 
 export type ActiveModal =
   | { kind: "project"; project: ProjectItem; originRect?: DOMRect | null }
@@ -306,15 +306,43 @@ export function ProjectDetailDialog({
                           {active.project.scope}
                         </p>
                       </div>
-                      <button
-                        type="button"
-                        autoFocus
-                        aria-label="Close project details"
-                        onClick={onClose}
-                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#f4f2ef] text-[#151311] transition-colors duration-150 hover:bg-[#ece6de] active:scale-95 cursor-pointer"
-                      >
-                        <CloseIcon className="w-3 h-3" />
-                      </button>
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        {onNavigate && (
+                          <>
+                            <button
+                              type="button"
+                              aria-label="Previous project"
+                              onClick={() => {
+                                setNavDirection(-1);
+                                onNavigate("prev");
+                              }}
+                              className="flex h-9 w-9 items-center justify-center rounded-full bg-[#f4f2ef] text-[#151311] transition-colors duration-150 hover:bg-[#ece6de] active:scale-95 cursor-pointer"
+                            >
+                              <ArrowLeftIcon className="w-3.5 h-3.5" />
+                            </button>
+                            <button
+                              type="button"
+                              aria-label="Next project"
+                              onClick={() => {
+                                setNavDirection(1);
+                                onNavigate("next");
+                              }}
+                              className="flex h-9 w-9 items-center justify-center rounded-full bg-[#f4f2ef] text-[#151311] transition-colors duration-150 hover:bg-[#ece6de] active:scale-95 cursor-pointer"
+                            >
+                              <ArrowRightIcon className="w-3.5 h-3.5" />
+                            </button>
+                          </>
+                        )}
+                        <button
+                          type="button"
+                          autoFocus
+                          aria-label="Close project details"
+                          onClick={onClose}
+                          className="flex h-9 w-9 items-center justify-center rounded-full bg-[#f4f2ef] text-[#151311] transition-colors duration-150 hover:bg-[#ece6de] active:scale-95 cursor-pointer"
+                        >
+                          <CloseIcon className="w-3 h-3" />
+                        </button>
+                      </div>
                     </motion.div>
 
                     {/* Location & Timeline metadata */}

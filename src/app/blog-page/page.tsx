@@ -18,15 +18,18 @@ export default function BlogPage() {
   return (
     <div className="bp-container py-12 md:py-16 space-y-16">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-black/10 pb-8">
-        <div>
-          <p className="eyebrow font-label text-[13px] text-[#6f6962] mb-2">Journal</p>
-          <h1 className="font-heading text-[40px] md:text-[52px] font-normal leading-[1.08] tracking-[-0.025em] text-[#151311]">
-            Blog Page
-          </h1>
+        <div>       
+          <StaggerItem className="space-y-4 lg:col-span-6">
+            <h1 className="font-heading text-[clamp(2.5rem,4vw,3.75rem)] font-medium leading-[1.02] tracking-[-0.035em] text-[#151311] text-balance">
+             Blog Page
+            </h1>
+          </StaggerItem>      
         </div>
-        <p className="text-[15px] leading-[1.6] text-[#6f6962] max-w-[380px]">
-          Notes on interiors, bespoke craftsmanship, upholstery choices, and timeless design from Furnituno.
-        </p>
+        <StaggerItem className="max-w-[54ch] text-pretty lg:col-span-6 lg:pt-8">
+            <p className="font-body text-[16px] leading-[1.7] text-[#6f6962]">
+              Notes on interiors, bespoke craftsmanship, upholstery choices, and timeless design from Furnituno.
+            </p>
+          </StaggerItem>
       </div>
 
       {/* Featured Article */}
