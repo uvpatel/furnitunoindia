@@ -60,18 +60,9 @@ export function ProjectHero({ project, heroLightboxIndex }: ProjectHeroProps) {
               )}
             </motion.div>
 
-            <motion.h1
-              initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: reduceMotion ? 0.18 : 0.65,
-                delay: reduceMotion ? 0 : 0.05,
-                ease: FOLIO_EASE_OUT,
-              }}
-              className="font-heading text-[clamp(2.25rem,4.4vw,4rem)] font-medium leading-[1.04] tracking-[-0.03em] text-[#151311] text-balance"
-            >
+            <h1 className="font-heading text-[clamp(2.25rem,4.4vw,4rem)] font-medium leading-[1.04] tracking-[-0.03em] text-[#151311] text-balance">
               {project.title}
-            </motion.h1>
+            </h1>
 
             <motion.p
               initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 14 }}
@@ -110,18 +101,7 @@ export function ProjectHero({ project, heroLightboxIndex }: ProjectHeroProps) {
             </motion.div>
           </div>
 
-          <motion.div
-            initial={
-              reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.98 }
-            }
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{
-              duration: reduceMotion ? 0.2 : 0.65,
-              delay: reduceMotion ? 0 : 0.08,
-              ease: FOLIO_EASE_OUT,
-            }}
-            className="lg:col-span-6"
-          >
+          <div className="lg:col-span-6">
             <button
               type="button"
               onClick={() => openLightbox(heroLightboxIndex)}
@@ -135,16 +115,14 @@ export function ProjectHero({ project, heroLightboxIndex }: ProjectHeroProps) {
                 preload
                 fetchPriority="high"
                 quality={IMAGE_QUALITY.hero}
-                placeholder="blur"
-                blurDataURL={project.heroImage.blurDataURL}
-                sizes="(max-width: 1023px) calc(100vw - 40px), 540px"
+                sizes="(max-width: 639px) calc(100vw - 40px), 540px"
                 className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none md:group-hover:scale-[1.03]"
               />
               <span className="font-label pointer-events-none absolute bottom-4 right-4 rounded-full bg-[#151311]/70 px-3.5 py-1.5 text-[11.5px] font-medium text-white opacity-0 transition-opacity duration-300 md:group-hover:opacity-100">
                 Click to expand
               </span>
             </button>
-          </motion.div>
+          </div>
         </div>
       </header>
     );
@@ -187,18 +165,9 @@ export function ProjectHero({ project, heroLightboxIndex }: ProjectHeroProps) {
               )}
             </motion.div>
 
-            <motion.h1
-              initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: reduceMotion ? 0.18 : 0.68,
-                delay: reduceMotion ? 0 : 0.05,
-                ease: FOLIO_EASE_OUT,
-              }}
-              className="font-heading text-[clamp(2.25rem,4.6vw,4.25rem)] font-medium leading-[1.03] tracking-[-0.035em] text-[#151311] text-balance"
-            >
+            <h1 className="font-heading text-[clamp(2.25rem,4.6vw,4.25rem)] font-medium leading-[1.03] tracking-[-0.035em] text-[#151311] text-balance">
               {project.title}
-            </motion.h1>
+            </h1>
           </div>
 
           <motion.div
@@ -227,15 +196,7 @@ export function ProjectHero({ project, heroLightboxIndex }: ProjectHeroProps) {
       </div>
 
       {/* Wide Hero Architectural Plate */}
-      <motion.div
-        initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{
-          duration: reduceMotion ? 0.2 : 0.68,
-          delay: reduceMotion ? 0 : 0.12,
-          ease: FOLIO_EASE_OUT,
-        }}
-      >
+      <div>
         <button
           type="button"
           onClick={() => openLightbox(heroLightboxIndex)}
@@ -249,9 +210,7 @@ export function ProjectHero({ project, heroLightboxIndex }: ProjectHeroProps) {
             preload
             fetchPriority="high"
             quality={IMAGE_QUALITY.hero}
-            placeholder="blur"
-            blurDataURL={project.heroImage.blurDataURL}
-            sizes="(max-width: 768px) calc(100vw - 40px), (max-width: 1200px) calc(100vw - 80px), 1280px"
+            sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1199px) calc(100vw - 80px), (max-width: 1439px) calc(100vw - 160px), 1280px"
             className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none md:group-hover:scale-[1.025]"
           />
 
@@ -259,7 +218,7 @@ export function ProjectHero({ project, heroLightboxIndex }: ProjectHeroProps) {
             Click to view full screen
           </span>
         </button>
-      </motion.div>
+      </div>
     </header>
   );
 }

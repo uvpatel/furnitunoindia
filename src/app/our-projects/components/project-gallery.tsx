@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
 
@@ -13,6 +14,8 @@ import { cn } from "@/lib/utils";
 import { useProjectLightbox } from "./project-lightbox-context";
 
 const FOLIO_EASE_OUT = [0.16, 1, 0.3, 1] as const;
+const INITIAL_VISIBLE_ROWS = 4;
+const ROWS_PER_BATCH = 4;
 
 interface GalleryTileProps {
   entry: GalleryImageEntry;
@@ -51,13 +54,12 @@ function GalleryTile({
         )}
       >
         <Image
-          src={entry.image.src}
+          src={entry.image.thumbnailSrc}
           alt={entry.image.alt}
           fill
           loading="lazy"
-          quality={IMAGE_QUALITY.editorial}
-          placeholder="blur"
-          blurDataURL={entry.image.blurDataURL}
+          decoding="async"
+          quality={IMAGE_QUALITY.thumbnail}
           sizes={sizes}
           className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none md:group-hover:scale-[1.035] motion-reduce:md:group-hover:scale-100"
         />
@@ -87,8 +89,35 @@ interface ProjectGalleryProps {
 
 export function ProjectGallery({ rows, totalCount }: ProjectGalleryProps) {
   const { openLightbox } = useProjectLightbox();
+  const [visibleRowCount, setVisibleRowCount] = useState(() =>
+    Math.min(INITIAL_VISIBLE_ROWS, rows.length)
+  );
+  const sentinelRef = useRef<HTMLDivElement>(null);
+  const effectiveVisibleCount = Math.min(visibleRowCount, rows.length);
+
+  useEffect(() => {
+    if (effectiveVisibleCount >= rows.length) return;
+    const sentinel = sentinelRef.current;
+    if (!sentinel || typeof IntersectionObserver === "undefined") return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setVisibleRowCount((prev) =>
+            Math.min(prev + ROWS_PER_BATCH, rows.length)
+          );
+        }
+      },
+      { rootMargin: "800px 0px" }
+    );
+
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, [effectiveVisibleCount, rows.length]);
 
   if (rows.length === 0) return null;
+
+  const visibleRows = rows.slice(0, effectiveVisibleCount);
 
   return (
     <section
@@ -114,7 +143,7 @@ export function ProjectGallery({ rows, totalCount }: ProjectGalleryProps) {
       </div>
 
       <div className="space-y-6 md:space-y-8">
-        {rows.map((row, rowIdx) => {
+        {visibleRows.map((row, rowIdx) => {
           if (row.kind === "full-landscape") {
             const [item] = row.items;
             const isPortraitSingle = item.image.orientation === "portrait";
@@ -134,8 +163,8 @@ export function ProjectGallery({ rows, totalCount }: ProjectGalleryProps) {
                   }
                   sizes={
                     isPortraitSingle
-                      ? "(max-width: 768px) calc(100vw - 40px), 680px"
-                      : "(max-width: 768px) calc(100vw - 40px), (max-width: 1200px) calc(100vw - 80px), 1280px"
+                      ? "(max-width: 767px) calc(100vw - 40px), 680px"
+                      : "(max-width: 767px) calc(100vw - 40px), (max-width: 1199px) calc(100vw - 80px), (max-width: 1439px) calc(100vw - 160px), 1280px"
                   }
                   onOpen={openLightbox}
                 />
@@ -154,7 +183,7 @@ export function ProjectGallery({ rows, totalCount }: ProjectGalleryProps) {
                     key={item.image.src}
                     entry={item}
                     aspectClassName="aspect-[3/2]"
-                    sizes="(max-width: 767px) calc(100vw - 40px), 50vw"
+                    sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1199px) calc(50vw - 56px), (max-width: 1439px) calc(50vw - 96px), 624px"
                     onOpen={openLightbox}
                   />
                 ))}
@@ -173,7 +202,7 @@ export function ProjectGallery({ rows, totalCount }: ProjectGalleryProps) {
                     key={item.image.src}
                     entry={item}
                     aspectClassName="aspect-[3/4]"
-                    sizes="(max-width: 639px) calc(100vw - 40px), 50vw"
+                    sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 1199px) calc(50vw - 56px), (max-width: 1439px) calc(50vw - 96px), 624px"
                     onOpen={openLightbox}
                   />
                 ))}
@@ -192,7 +221,7 @@ export function ProjectGallery({ rows, totalCount }: ProjectGalleryProps) {
                     key={item.image.src}
                     entry={item}
                     aspectClassName="aspect-[3/4]"
-                    sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) 50vw, 33vw"
+                    sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 56px), (max-width: 1439px) calc(33.33vw - 75px), 405px"
                     onOpen={openLightbox}
                   />
                 ))}
@@ -223,8 +252,8 @@ export function ProjectGallery({ rows, totalCount }: ProjectGalleryProps) {
                   }
                   sizes={
                     isLandscapeFirst
-                      ? "(max-width: 1023px) calc(100vw - 40px), 58vw"
-                      : "(max-width: 1023px) calc(100vw - 40px), 42vw"
+                      ? "(max-width: 1023px) calc(100vw - 40px), (max-width: 1439px) 52vw, 734px"
+                      : "(max-width: 1023px) calc(100vw - 40px), (max-width: 1439px) 37vw, 514px"
                   }
                   onOpen={openLightbox}
                 />
@@ -244,8 +273,8 @@ export function ProjectGallery({ rows, totalCount }: ProjectGalleryProps) {
                   }
                   sizes={
                     isLandscapeFirst
-                      ? "(max-width: 1023px) calc(100vw - 40px), 42vw"
-                      : "(max-width: 1023px) calc(100vw - 40px), 58vw"
+                      ? "(max-width: 1023px) calc(100vw - 40px), (max-width: 1439px) 37vw, 514px"
+                      : "(max-width: 1023px) calc(100vw - 40px), (max-width: 1439px) 52vw, 734px"
                   }
                   onOpen={openLightbox}
                 />
@@ -254,6 +283,10 @@ export function ProjectGallery({ rows, totalCount }: ProjectGalleryProps) {
           );
         })}
       </div>
+
+      {effectiveVisibleCount < rows.length && (
+        <div ref={sentinelRef} aria-hidden="true" className="h-4 w-full" />
+      )}
     </section>
   );
 }

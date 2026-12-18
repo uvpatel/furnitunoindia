@@ -19,18 +19,9 @@ export function ProjectsHero({ totalProjects }: ProjectsHeroProps) {
         
 
           <div className="overflow-hidden">
-            <motion.h1
-              initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: "100%" }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: reduceMotion ? 0.18 : 0.72,
-                delay: reduceMotion ? 0 : 0.05,
-                ease: FOLIO_EASE_OUT,
-              }}
-              className="font-heading text-[clamp(2.35rem,4.6vw,4.25rem)] font-medium leading-[1.03] tracking-[-0.035em] text-[#151311] text-balance"
-            >
+            <h1 className="font-heading text-[clamp(2.35rem,4.6vw,4.25rem)] font-medium leading-[1.03] tracking-[-0.035em] text-[#151311] text-balance">
               Spaces Designed to Inspire.
-            </motion.h1>
+            </h1>
           </div>
         </div>
 

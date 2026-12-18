@@ -183,7 +183,7 @@ export const CATEGORIES: CategoryMeta[] = [
     tagline: "Elegant Comfort",
     description:
       "From sleek straight designs to spacious modular arrangements, our bespoke sofas are crafted for luxury and comfort.",
-    image: "/collections/2-1024x683.png",
+    image: "/collections/sofa-category.webp",
     group: "Lounge & Living",
     featuredOnHome: true,
   },
@@ -249,7 +249,7 @@ export const CATEGORIES: CategoryMeta[] = [
     tagline: "Refined Dining Seating",
     description:
       "Designed for comfort, our dining chairs perfectly complement any table, offering a refined touch to your dining experience.",
-    image: "/collections/Monologue-London-2022-House-of-Finn-Juhl-46-Armstol-Light-Oak-Cognac-Leather-v13.0000-1024x683.png",
+    image: "/collections/chairs-category.webp",
     group: "Tables & Chairs",
   },
   {
@@ -418,7 +418,7 @@ export const PROJECTS: ProjectItem[] = PORTFOLIO_PROJECTS.map((project) => ({
   scope: project.shortDescription,
   category: project.category,
   tagline: project.title,
-  image: project.heroImage.src,
+  image: project.thumbnailImage.src,
   featuredOnHome: project.featured,
 }));
 

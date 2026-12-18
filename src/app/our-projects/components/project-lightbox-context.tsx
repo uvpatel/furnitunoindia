@@ -7,8 +7,13 @@ import React, {
   useState,
   type ReactNode,
 } from "react";
+import dynamic from "next/dynamic";
 import type { ProjectImageAsset } from "@/lib/projects/types";
-import { GalleryLightbox } from "./gallery-lightbox";
+
+const GalleryLightbox = dynamic(
+  () => import("./gallery-lightbox").then((m) => m.GalleryLightbox),
+  { ssr: false }
+);
 
 interface LightboxContextValue {
   openLightbox: (index: number) => void;
@@ -39,11 +44,13 @@ export function ProjectLightboxProvider({
   children,
 }: ProjectLightboxProviderProps) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [hasOpened, setHasOpened] = useState(false);
 
   const openLightbox = useCallback(
     (index: number) => {
       if (images.length === 0) return;
       const clamped = Math.max(0, Math.min(index, images.length - 1));
+      setHasOpened(true);
       setActiveIndex(clamped);
     },
     [images.length]
@@ -58,13 +65,15 @@ export function ProjectLightboxProvider({
       value={{ openLightbox, totalImages: images.length }}
     >
       {children}
-      <GalleryLightbox
-        projectTitle={projectTitle}
-        images={images}
-        activeIndex={activeIndex}
-        onChangeIndex={setActiveIndex}
-        onClose={closeLightbox}
-      />
+      {hasOpened && (
+        <GalleryLightbox
+          projectTitle={projectTitle}
+          images={images}
+          activeIndex={activeIndex}
+          onChangeIndex={setActiveIndex}
+          onClose={closeLightbox}
+        />
+      )}
     </LightboxContext.Provider>
   );
 }

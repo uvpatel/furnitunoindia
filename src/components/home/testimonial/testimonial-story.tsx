@@ -492,7 +492,7 @@ export function TestimonialEditorialSection({
                         src={story.image.src}
                         alt=""
                         fill
-                        quality={65}
+                        quality={70}
                         sizes="44px"
                         className="object-cover transition-transform duration-300 group-hover:scale-105"
                       />

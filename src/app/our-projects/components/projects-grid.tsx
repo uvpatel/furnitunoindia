@@ -70,7 +70,8 @@ export function ProjectsGrid({ projects, categories }: ProjectsGridProps) {
               key={project.slug}
               project={project}
               index={index}
-              priority={index < 2}
+              isLcp={index === 0}
+              eager={index === 1}
             />
           ))}
         </motion.div>

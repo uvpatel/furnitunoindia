@@ -8,14 +8,12 @@ type ImagePlaceholderProps = {
 
 export function ImagePlaceholder({
   className,
-  shimmer = false,
 }: ImagePlaceholderProps) {
   return (
     <div
       aria-hidden="true"
       className={cn(
-        "pointer-events-none absolute inset-0",
-        shimmer ? "brand-skeleton" : "bg-[#f4f2ef]",
+        "pointer-events-none absolute inset-0 bg-[#f4f2ef]",
         className
       )}
     />

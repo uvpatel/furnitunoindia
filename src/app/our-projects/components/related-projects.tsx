@@ -49,13 +49,11 @@ export function RelatedProjects({ projects }: RelatedProjectsProps) {
             >
               <div className="relative aspect-[4/3] overflow-hidden rounded-[18px] bg-[#f4f2ef] ring-1 ring-black/[0.06]">
                 <Image
-                  src={rel.heroImage.src}
+                  src={rel.thumbnailImage.src}
                   alt={rel.heroImage.alt}
                   fill
                   loading="lazy"
-                  quality={IMAGE_QUALITY.editorial}
-                  placeholder="blur"
-                  blurDataURL={rel.heroImage.blurDataURL}
+                  quality={IMAGE_QUALITY.thumbnail}
                   sizes={IMAGE_SIZES.cardGrid3}
                   className="object-cover transition-transform duration-600 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none md:group-hover:scale-[1.04]"
                 />

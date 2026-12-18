@@ -76,7 +76,7 @@ export function CatalogBrowser({
                       fill
                       preset="product"
                       sizes={IMAGE_SIZES.cardGrid3}
-                      className="object-contain object-center p-5 transition-transform duration-600 ease-out group-hover:scale-[1.04]"
+                      className="object-contain object-center p-5 mix-blend-multiply transition-transform duration-600 ease-out group-hover:scale-[1.04]"
                     />
                   </div>
                   <div className="mt-3.5 space-y-1">

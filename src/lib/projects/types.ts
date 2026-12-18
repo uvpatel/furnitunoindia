@@ -10,12 +10,15 @@ export type ImageOrientation = "landscape" | "portrait";
 
 export interface ProjectImageAsset {
   src: string;
+  thumbnailSrc: string;
   alt: string;
   width: number;
   height: number;
+  thumbnailWidth: number;
+  thumbnailHeight: number;
   aspectRatio: string;
   orientation: ImageOrientation;
-  blurDataURL: string;
+  sourceHash?: string;
   caption?: string;
 }
 

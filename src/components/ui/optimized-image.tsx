@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import Image, { type ImageProps } from "next/image";
 import { IMAGE_QUALITY, type ImageQualityPreset } from "@/lib/assets/images";
 import { cn } from "@/lib/utils";
-import { ImagePlaceholder } from "./image-placeholder";
 
 export interface OptimizedImageProps
   extends Omit<ImageProps, "quality" | "priority"> {
@@ -19,7 +18,7 @@ export interface OptimizedImageProps
 
 /**
  * Standardized Next.js Image wrapper with quality presets, non-deprecated LCP
- * preload/fetchPriority handling, and optional lightweight loading/error fallback.
+ * preload/fetchPriority handling, and lightweight static background placeholder.
  */
 export function OptimizedImage({
   preset = "product",
@@ -38,7 +37,7 @@ export function OptimizedImage({
   onError,
   ...rest
 }: OptimizedImageProps) {
-  const [loaded, setLoaded] = useState(false);
+  void shimmerPlaceholder;
   const [failed, setFailed] = useState(false);
 
   const resolvedQuality = quality ?? IMAGE_QUALITY[preset];
@@ -66,14 +65,10 @@ export function OptimizedImage({
   return (
     <span
       className={cn(
-        "relative block h-full w-full overflow-hidden",
+        "relative block h-full w-full overflow-hidden bg-[#f4f2ef]",
         wrapperClassName
       )}
     >
-      {!loaded && !failed && (
-        <ImagePlaceholder shimmer={shimmerPlaceholder} />
-      )}
-
       {failed ? (
         <span className="flex h-full w-full items-center justify-center bg-[#f4f2ef] text-[13px] text-[#6f6962]">
           {fallbackText}
@@ -85,19 +80,12 @@ export function OptimizedImage({
           preload={resolvedPreload}
           loading={resolvedLoading}
           fetchPriority={resolvedFetchPriority}
-          onLoad={(event) => {
-            setLoaded(true);
-            onLoad?.(event);
-          }}
+          onLoad={onLoad}
           onError={(event) => {
             setFailed(true);
             onError?.(event);
           }}
-          className={cn(
-            "transition-opacity duration-300 motion-reduce:transition-none",
-            loaded ? "opacity-100" : "opacity-0",
-            className
-          )}
+          className={className}
           {...rest}
         />
       )}

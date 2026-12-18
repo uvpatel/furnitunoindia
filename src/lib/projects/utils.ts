@@ -15,13 +15,16 @@ export function getProjectLightboxData(project: PortfolioProject): {
   heroLightboxIndex: number;
 } {
   const heroFilename = project.heroImage.src.split("/").pop();
-  const matchingGalleryIdx = project.galleryImages.findIndex(
-    (img) =>
+  const matchingGalleryIdx = project.galleryImages.findIndex((img) => {
+    if (img.src.split("/").pop() === heroFilename) return false;
+    if (img.sourceHash && project.heroImage.sourceHash) {
+      return img.sourceHash === project.heroImage.sourceHash;
+    }
+    return (
       img.width === project.heroImage.width &&
-      img.height === project.heroImage.height &&
-      img.blurDataURL === project.heroImage.blurDataURL &&
-      img.src.split("/").pop() !== heroFilename
-  );
+      img.height === project.heroImage.height
+    );
+  });
 
   // Build deduplicated lightbox list starting with gallery images or hero
   if (matchingGalleryIdx !== -1) {

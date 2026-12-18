@@ -244,7 +244,7 @@ export function Testimonials() {
 
           <a
             href="/contact"
-            className="group mt-7 inline-flex items-center gap-3 rounded-full bg-[#171717] px-7 py-3.5 font-body text-[13px] font-semibold text-white transition-all duration-300 hover:bg-[#8B6549] hover:shadow-lg"
+            className="group mt-7 inline-flex items-center gap-3 rounded-full bg-[#A56247] px-7 py-3.5 font-body text-[13px] font-semibold text-white transition-all duration-300 hover:bg-[#A56250] hover:shadow-lg"
           >
             Contact Us
             <span className="transition-transform duration-300 group-hover:translate-x-1">

@@ -18,6 +18,19 @@ function withAlt(
   };
 }
 
+function withThumbAlt(
+  asset: Omit<ProjectImageAsset, "alt">,
+  alt: string
+): ProjectImageAsset {
+  return {
+    ...asset,
+    src: asset.thumbnailSrc,
+    width: asset.thumbnailWidth,
+    height: asset.thumbnailHeight,
+    alt,
+  };
+}
+
 function buildGallery(
   slug: keyof typeof PROJECT_IMAGES_MANIFEST,
   title: string,
@@ -57,7 +70,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       PROJECT_IMAGES_MANIFEST["the-courtyard-villa"].hero,
       "The Courtyard Villa in Ahmedabad — bespoke solid teak bedroom with botanical mural and sage pendant lamps"
     ),
-    thumbnailImage: withAlt(
+    thumbnailImage: withThumbAlt(
       PROJECT_IMAGES_MANIFEST["the-courtyard-villa"].hero,
       "The Courtyard Villa — Ahmedabad"
     ),
@@ -95,7 +108,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       PROJECT_IMAGES_MANIFEST["top-urban-design-projects"].hero,
       "Top Urban Design Projects in Ahmedabad — double-height concrete living room with tan leather sofa and suspended wooden swing"
     ),
-    thumbnailImage: withAlt(
+    thumbnailImage: withThumbAlt(
       PROJECT_IMAGES_MANIFEST["top-urban-design-projects"].hero,
       "Top Urban Design Projects — Ahmedabad"
     ),
@@ -133,7 +146,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       PROJECT_IMAGES_MANIFEST["adx-villa"].hero,
       "ADX Villa in VVN, Anand — wood-paneled living room with tailored sectional and sculpted teak armchairs"
     ),
-    thumbnailImage: withAlt(
+    thumbnailImage: withThumbAlt(
       PROJECT_IMAGES_MANIFEST["adx-villa"].hero,
       "ADX Villa — VVN, Anand"
     ),
@@ -167,7 +180,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       PROJECT_IMAGES_MANIFEST["hedonfit-studio"].hero,
       "Hedonfit Studio in Bopal - Ambli, Ahmedabad — emerald tufted sofa and dark wood paneled consultation suite"
     ),
-    thumbnailImage: withAlt(
+    thumbnailImage: withThumbAlt(
       PROJECT_IMAGES_MANIFEST["hedonfit-studio"].hero,
       "Hedonfit Studio — Bopal - Ambli, Ahmedabad"
     ),
@@ -203,11 +216,11 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     tags: ["Modular Bouclé", "Curved Teak Shelving", "Terracotta Jaali"],
     heroImage: withAlt(
       PROJECT_IMAGES_MANIFEST["applewoods-villa"].hero,
-      "Applewoods Villa in Shela, Ahmedabad — contemporary living room with modular bouclé sofa and curved teak shelving"
+      "Applewoods Villa — cream upholstered armchairs beside tall windows in a marble-floored living space"
     ),
-    thumbnailImage: withAlt(
+    thumbnailImage: withThumbAlt(
       PROJECT_IMAGES_MANIFEST["applewoods-villa"].hero,
-      "Applewoods Villa — Shela, Ahmedabad"
+      "Applewoods Villa — cream armchairs in a bright residence"
     ),
     galleryImages: buildGallery(
       "applewoods-villa",
@@ -241,11 +254,11 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     tags: ["Teak & Cane Chairs", "Fluted Display Counter", "Brass Globe Lighting"],
     heroImage: withAlt(
       PROJECT_IMAGES_MANIFEST["tamanna-boutique"].hero,
-      "Tamanna Boutique — woven-cane teak armchairs, fluted consultation table, and illuminated garment shelving"
+      "Tamanna Boutique in Applewoods Villa — colorful garments on timber shelving around a fluted blue counter and cane chairs"
     ),
-    thumbnailImage: withAlt(
+    thumbnailImage: withThumbAlt(
       PROJECT_IMAGES_MANIFEST["tamanna-boutique"].hero,
-      "Tamanna Boutique — Applewoods Villa"
+      "Tamanna Boutique — textile showroom with timber shelves, a blue counter, and cane chairs"
     ),
     galleryImages: buildGallery(
       "tamanna-boutique",
@@ -281,7 +294,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       PROJECT_IMAGES_MANIFEST["the-open-shut-house"].hero,
       "The Open-Shut House on A. V. Road, Anand — sunlit living space with deep teal sofas and operable timber louvres"
     ),
-    thumbnailImage: withAlt(
+    thumbnailImage: withThumbAlt(
       PROJECT_IMAGES_MANIFEST["the-open-shut-house"].hero,
       "The Open-Shut House — A. V. Road, Anand"
     ),
@@ -319,7 +332,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       PROJECT_IMAGES_MANIFEST["kj-residency"].hero,
       "KJ Residency in Paldi, Ahmedabad — curved ivory sofa, navy barrel chairs, and timber-framed lounge"
     ),
-    thumbnailImage: withAlt(
+    thumbnailImage: withThumbAlt(
       PROJECT_IMAGES_MANIFEST["kj-residency"].hero,
       "KJ Residency — Paldi, Ahmedabad"
     ),
@@ -358,7 +371,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       PROJECT_IMAGES_MANIFEST["vinyas-exhibition-2025"].hero,
       "Vinyas Exhibition 2025 in Anand — terracotta pavilion featuring woven-cane lounge chairs and bamboo pendant lighting"
     ),
-    thumbnailImage: withAlt(
+    thumbnailImage: withThumbAlt(
       PROJECT_IMAGES_MANIFEST["vinyas-exhibition-2025"].hero,
       "Vinyas Exhibition 2025 — Anand"
     ),
@@ -394,11 +407,11 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     tags: ["Marble Dining Suite", "Ochre Fluted Chairs", "Arched Display Niche"],
     heroImage: withAlt(
       PROJECT_IMAGES_MANIFEST["aarambh"].hero,
-      "Aarambh in Anand — marble dining suite with ochre fluted armchairs and illuminated arched display niches"
+      "Aarambh in Anand — warm neutral living room with bespoke sofas, patterned wall art, and a timber ceiling"
     ),
-    thumbnailImage: withAlt(
+    thumbnailImage: withThumbAlt(
       PROJECT_IMAGES_MANIFEST["aarambh"].hero,
-      "Aarambh — Anand"
+      "Aarambh — neutral sofa lounge with a timber ceiling"
     ),
     galleryImages: buildGallery("aarambh", "Aarambh", "Anand"),
     specifications: [
