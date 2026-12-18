@@ -11,9 +11,8 @@ import { DURATION, EASE_OUT } from "@/components/animations/motion-tokens";
 import { BrandWordmark } from "@/components/ui/brand-wordmark";
 import {
   ArrowRightIcon,
-  FacebookIcon,
   InstagramIcon,
-  PinterestIcon,
+  WhatsAppIcon,
   YouTubeIcon,
   type IconProps,
 } from "@/components/icons";
@@ -21,9 +20,8 @@ import {
 
 const SOCIAL_ICONS: Record<string, React.ComponentType<IconProps>> = {
   Instagram: InstagramIcon,
-  Facebook: FacebookIcon,
-  Pinterest: PinterestIcon,
   YouTube: YouTubeIcon,
+  WhatsApp: WhatsAppIcon,
 };
 
 export function SiteFooter() {
@@ -78,7 +76,11 @@ export function SiteFooter() {
                         href={social.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label={`Visit our ${social.name} page`}
+                        aria-label={
+                          social.name === "WhatsApp"
+                            ? "Chat with us on WhatsApp"
+                            : `Visit our ${social.name} page`
+                        }
                         title={social.name}
                         className="group flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-white/75 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#939E80] hover:bg-[#A56247] hover:text-white hover:shadow-[0_6px_20px_rgba(165,98,71,0.25)] active:scale-95"
                       >

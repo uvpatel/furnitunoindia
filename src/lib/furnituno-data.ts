@@ -29,10 +29,12 @@ export const BRAND = {
   catalogueUrl: "https://furnitunoindia.com/",
   copyright: "© 2026. All Rights Reserved.",
   socials: [
-    { name: "Instagram", href: "https://instagram.com" },
-    { name: "Facebook", href: "https://facebook.com" },
-    { name: "Pinterest", href: "https://pinterest.com" },
-    { name: "YouTube", href: "https://youtube.com" },
+    { name: "Instagram", href: "https://www.instagram.com/furnitunoindia" },
+    { name: "YouTube", href: "https://www.youtube.com/@furnitunoindia" },
+    {
+      name: "WhatsApp",
+      href: "https://api.whatsapp.com/send?phone=919409040767",
+    },
   ],
 };
 
