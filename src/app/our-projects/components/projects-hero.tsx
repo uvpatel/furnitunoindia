@@ -15,17 +15,8 @@ export function ProjectsHero({ totalProjects }: ProjectsHeroProps) {
     <header className="space-y-8 pb-8 md:pb-12">
       <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-14">
         <div className="space-y-3.5 lg:max-w-[680px]">
-          <motion.p
-            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: reduceMotion ? 0.16 : 0.45,
-              ease: FOLIO_EASE_OUT,
-            }}
-            className="eyebrow font-label text-[12px] font-medium uppercase tracking-[0.16em] text-[var(--color-brand-terracotta)]"
-          >
-            OUR WORK
-          </motion.p>
+         
+        
 
           <div className="overflow-hidden">
             <motion.h1
