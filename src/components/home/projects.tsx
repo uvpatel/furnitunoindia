@@ -132,7 +132,7 @@ export default function OurProjects({ homeProjects }: OurProjectsProps) {
             exitScale={0.97}
             exitDuration={0.4}
           >
-            <Link href="/our-projects" className="group block">
+            <Link href={`/our-projects/${proj.slug}`} className="group block">
               <div className="relative overflow-hidden rounded-[18px] bg-[#f4f2ef] aspect-[4/3]">
                 <Image
                   src={proj.image}

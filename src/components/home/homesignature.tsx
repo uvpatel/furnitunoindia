@@ -7,7 +7,8 @@ import { Caveat } from "next/font/google";
 import { ArrowUpRight, Pause, Play } from "lucide-react";
 import { useReducedMotion } from "motion/react";
 
-import { PRODUCTS } from "@/lib/furnituno-data";
+import { PRODUCTS, PROJECTS } from "@/lib/furnituno-data";
+import { PROJECT_IMAGE_OVERRIDES } from "@/lib/furnituno-project-images";
 import type { ProductItem } from "@/types/furnituno";
 
 const caveat = Caveat({
@@ -36,8 +37,11 @@ const DRAG_THRESHOLD_PX = 6;
 const CORNER_RADIUS_U = 15;
 
 interface SignatureCardData {
-  product: ProductItem;
+  id: string;
+  title: string;
   image: string;
+  href: string;
+  ariaLabel: string;
 }
 
 interface CurveProfile {
@@ -133,10 +137,24 @@ function selectSignatureCards(): SignatureCardData[] {
     }
   }
 
-  return picked.slice(0, 10).map((product) => ({
-    product,
+  const productCards = picked.slice(0, 10).map((product) => ({
+    id: `product-${product.slug}`,
+    title: product.name,
     image: getBestCoverImage(product),
+    href: `/products/${product.slug}`,
+    ariaLabel: `${product.name} — ${product.category}`,
   }));
+  const projectCards = PROJECTS.filter((project) => project.featuredOnHome).map(
+    (project) => ({
+      id: `project-${project.slug}`,
+      title: project.title,
+      image: PROJECT_IMAGE_OVERRIDES[project.slug] ?? project.image,
+      href: `/our-projects/${project.slug}`,
+      ariaLabel: `View project: ${project.title}`,
+    })
+  );
+
+  return [...productCards, ...projectCards];
 }
 
 function SignatureCardTile({
@@ -153,20 +171,20 @@ function SignatureCardTile({
   return (
     <Link
       ref={cardRef}
-      href={`/products/${item.product.slug}`}
+      href={item.href}
       onClick={(event) => {
         if (shouldSuppressClick()) {
           event.preventDefault();
         }
       }}
       draggable={false}
-      aria-label={`${item.product.name} — ${item.product.category}`}
+      aria-label={item.ariaLabel}
       className="group absolute left-0 top-0 block select-none focus:outline-none"
     >
       <div className="relative h-full w-full overflow-hidden bg-[#F4EEEA] transition-colors">
         <Image
           src={item.image}
-          alt={item.product.name}
+          alt={item.title}
           fill
           sizes={isMobile ? "140px" : "220px"}
           quality={80}
@@ -209,7 +227,7 @@ function SignatureCardTile({
               fontSize: isMobile ? "10px" : "calc(var(--u) * 12)",
             }}
           >
-            {item.product.name}
+            {item.title}
           </span>
         </div>
 
@@ -881,7 +899,7 @@ export default function Homesignature() {
             className="pointer-events-none absolute"
             style={{
               left: "calc(var(--u) * 1168)",
-              top: "calc(var(--u) * 324)",
+              top: "calc(var(--u) * 312)",
               width: "calc(var(--u) * 126)",
               height: "calc(var(--u) * 160)",
             }}
@@ -927,7 +945,7 @@ export default function Homesignature() {
               >
                 {cards.map((item, idx) => (
                   <SignatureCardTile
-                    key={`d-${item.product.slug}`}
+                    key={`d-${item.id}`}
                     item={item}
                     isMobile={false}
                     cardRef={(element) => {
@@ -940,8 +958,8 @@ export default function Homesignature() {
             </div>
           </div>
 
-          <div className="pointer-events-none absolute inset-y-0 left-0 z-20 w-[calc(var(--u)*112)] bg-gradient-to-r from-white via-white/75 to-transparent" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 z-20 w-[calc(var(--u)*112)] bg-gradient-to-l from-white via-white/75 to-transparent" />
+          <div className="pointer-events-none absolute inset-y-0 left-0 z-20 w-[calc(var(--u)*80)] bg-gradient-to-r from-white via-white/55 to-transparent" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 z-20 w-[calc(var(--u)*80)] bg-gradient-to-l from-white via-white/55 to-transparent" />
 
           {/* Bottom-left Caveat note + small arrow to CTA */}
           
@@ -1012,7 +1030,7 @@ export default function Homesignature() {
           >
             {cards.map((item, idx) => (
               <SignatureCardTile
-                key={`m-${item.product.slug}`}
+                key={`m-${item.id}`}
                 item={item}
                 isMobile
                 cardRef={(element) => {

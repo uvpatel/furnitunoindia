@@ -114,6 +114,12 @@
   }
 }
 
+h1,
+h2,
+h3 {
+  font-weight: 700;
+}
+
 .eyebrow {
   font-family: var(--font-label);
 }
@@ -322,6 +328,23 @@ dialog.project-dialog::backdrop {
     background-color: rgba(21, 19, 17, 0);
     backdrop-filter: blur(0px);
   }
+}
+
+/* Immersive full-viewport gallery lightbox */
+dialog.lightbox-dialog:modal {
+  overscroll-behavior: contain;
+  margin: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+}
+
+dialog.lightbox-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(17, 15, 13, 0.94);
+  backdrop-filter: blur(8px);
 }
 
 @media (hover: hover) and (pointer: fine) {

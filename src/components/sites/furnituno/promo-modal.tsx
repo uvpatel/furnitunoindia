@@ -48,7 +48,7 @@ export function PromoModal() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: DURATION.ui, ease: EASE_OUT }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-6 bg-[#151311]/60 backdrop-blur-[3px]"
+          className="fixed inset-0 z-[300] flex items-center justify-center p-6 bg-[#151311]/60 backdrop-blur-[3px]"
           onClick={() => setPromoOpen(false)}
         >
           <motion.div

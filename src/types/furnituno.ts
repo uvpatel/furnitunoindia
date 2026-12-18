@@ -45,7 +45,11 @@ export interface ProductItem {
   freshPick?: boolean;
 }
 
-export type ProjectCategory = "Residential" | "Commercial" | "Studio" | "Custom";
+export type ProjectCategory =
+  | "Residential"
+  | "Commercial"
+  | "Hospitality"
+  | "Exhibition & Events";
 
 export interface ProjectItem {
   slug: string;

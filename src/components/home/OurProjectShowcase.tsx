@@ -318,7 +318,7 @@ export default function OurProjectShowcase() {
             ref={(element) => {
               cardRefs.current[index] = element;
             }}
-            href="/our-projects"
+            href={`/our-projects/${project.slug}`}
             onClick={(event) => {
               if (suppressClickRef.current) {
                 event.preventDefault();

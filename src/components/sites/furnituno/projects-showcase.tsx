@@ -14,6 +14,7 @@ import { Reveal } from "@/components/animations/reveal";
 import { StaggerContainer } from "@/components/animations/stagger-container";
 import { StaggerItem } from "@/components/animations/stagger-item";
 import { PROJECTS } from "@/lib/furnituno-data";
+import { PROJECT_IMAGE_OVERRIDES } from "@/lib/furnituno-project-images";
 import { cn } from "@/lib/utils";
 import type { ProjectCategory, ProjectItem } from "@/types/furnituno";
 import { ArrowRightIcon, ArrowUpRightIcon } from "./icons";
@@ -28,8 +29,8 @@ const FILTER_OPTIONS: FilterOption[] = [
   "All",
   "Residential",
   "Commercial",
-  "Studio",
-  "Custom",
+  "Hospitality",
+  "Exhibition & Events",
 ];
 
 // Curated architectural ordering so flagship commissions lead the exhibition.
@@ -47,23 +48,6 @@ const CURATED_ORDER = [
   "adx-villa",
   "aarambh",
 ] as const;
-
-const PROJECT_IMAGE_OVERRIDES: Record<string, string> = {
-  "kavisha-panorama": "/sites/furnituno/projects/kavisha-panorama.jpg",
-  "courtyard-villa": "/sites/furnituno/projects/courtyard-villa.jpg",
-  "k-j-residency": "/sites/furnituno/projects/k-j-residency.jpg",
-  "applewoods-villa": "/sites/furnituno/projects/applewoods-villa.jpg",
-  "hedonfit-studio": "/sites/furnituno/projects/hedonfit-studio.jpg",
-  "top-urban-design-projects":
-    "/sites/furnituno/projects/top-urban-design-projects.jpg",
-  "the-open-shut-house":
-    "/sites/furnituno/projects/the-open-shut-house.jpg",
-  "vinyas-exhibition-2025":
-    "/sites/furnituno/projects/vinyas-exhibition-2025.jpg",
-  "tc-boutique": "/sites/furnituno/projects/tc-boutique.jpg",
-  "adx-villa": "/sites/furnituno/projects/adx-villa.jpg",
-  aarambh: "/sites/furnituno/projects/aarambh.jpg",
-};
 
 const FOLIO_EASE_OUT = [0.16, 1, 0.3, 1] as const;
 
@@ -100,8 +84,8 @@ export function ProjectsShowcase() {
       All: orderedProjects.length,
       Residential: 0,
       Commercial: 0,
-      Studio: 0,
-      Custom: 0,
+      Hospitality: 0,
+      "Exhibition & Events": 0,
     };
     for (const p of orderedProjects) {
       result[p.category] += 1;
