@@ -107,7 +107,6 @@ export function GalleryLightbox({
   const dialogRef = useRef<HTMLDialogElement>(null);
   const thumbStripRef = useRef<HTMLDivElement>(null);
   const thumbRefs = useRef<Array<HTMLButtonElement | null>>([]);
-  const imageBoxRef = useRef<HTMLDivElement>(null);
   const pointerStartRef = useRef<{ x: number; y: number } | null>(null);
   const swipedRef = useRef(false);
   const titleId = useId();
@@ -266,30 +265,7 @@ export function GalleryLightbox({
       return;
     }
 
-    const box = imageBoxRef.current?.getBoundingClientRect();
-    if (!box || !currentImage?.width || !currentImage?.height) {
-      if (e.target === e.currentTarget) {
-        onClose();
-      }
-      return;
-    }
-
-    const imgAspect = currentImage.width / currentImage.height;
-    const boxAspect = box.width / box.height;
-    const renderedWidth =
-      imgAspect > boxAspect ? box.width : box.height * imgAspect;
-    const renderedHeight =
-      imgAspect > boxAspect ? box.width / imgAspect : box.height;
-    const renderedLeft = box.left + (box.width - renderedWidth) / 2;
-    const renderedTop = box.top + (box.height - renderedHeight) / 2;
-
-    const insidePhoto =
-      e.clientX >= renderedLeft &&
-      e.clientX <= renderedLeft + renderedWidth &&
-      e.clientY >= renderedTop &&
-      e.clientY <= renderedTop + renderedHeight;
-
-    if (!insidePhoto) {
+    if (e.target === e.currentTarget) {
       onClose();
     }
   };
@@ -313,13 +289,7 @@ export function GalleryLightbox({
             onPointerDown={handleStagePointerDown}
             onPointerUp={handleStagePointerUp}
             onClick={handleStageClick}
-            className="absolute inset-0 z-0 flex h-full min-h-0 min-w-0 w-full items-center justify-center overflow-hidden p-2 sm:p-4"
-            style={{
-              paddingTop: "max(0.5rem, env(safe-area-inset-top))",
-              paddingRight: "max(0.5rem, env(safe-area-inset-right))",
-              paddingBottom: "max(0.5rem, env(safe-area-inset-bottom))",
-              paddingLeft: "max(0.5rem, env(safe-area-inset-left))",
-            }}
+            className="absolute inset-0 z-0 flex h-full min-h-0 min-w-0 w-full items-center justify-center overflow-hidden p-0"
           >
             <AnimatePresence mode="wait" initial={false}>
               <motion.figure
@@ -345,10 +315,7 @@ export function GalleryLightbox({
                 }}
                 className="relative flex h-full min-h-0 min-w-0 w-full items-center justify-center"
               >
-                <div
-                  ref={imageBoxRef}
-                  className="relative h-full min-h-0 min-w-0 w-full"
-                >
+                <div className="relative h-full min-h-0 min-w-0 w-full">
                   <Image
                     src={currentImage.src}
                     alt={currentImage.alt}
