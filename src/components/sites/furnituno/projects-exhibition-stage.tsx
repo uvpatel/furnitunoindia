@@ -23,32 +23,10 @@ interface RibbonPlateDimensions {
   heightClass: string;
 }
 
-function getRibbonPlateDimensions(index: number): RibbonPlateDimensions {
-  // Varied architectural proportions so the horizontal ribbon reads as a curated print tray, never a uniform grid.
-  const pattern = index % 4;
-  if (pattern === 0) {
-    return {
-      widthClass: "w-[220px] sm:w-[256px]",
-      heightClass: "h-[250px] sm:h-[288px]",
-    };
-  }
-  if (pattern === 1) {
-    return {
-      widthClass: "w-[260px] sm:w-[310px]",
-      heightClass: "h-[205px] sm:h-[236px]",
-    };
-  }
-  if (pattern === 2) {
-    return {
-      widthClass: "w-[215px] sm:w-[244px]",
-      heightClass: "h-[270px] sm:h-[312px]",
-    };
-  }
-  return {
-    widthClass: "w-[248px] sm:w-[288px]",
-    heightClass: "h-[225px] sm:h-[256px]",
-  };
-}
+const RIBBON_PLATE_DIMENSIONS: RibbonPlateDimensions = {
+  widthClass: "w-[248px] sm:w-[288px]",
+  heightClass: "h-[225px] sm:h-[256px]",
+};
 
 interface ProjectsExhibitionStageProps {
   projects: ProjectItem[];
@@ -492,7 +470,7 @@ export function ProjectsExhibitionStage({
             >
               {projects.map((proj, idx) => {
                 const isActive = idx === safeIndex;
-                const { widthClass, heightClass } = getRibbonPlateDimensions(idx);
+                const { widthClass, heightClass } = RIBBON_PLATE_DIMENSIONS;
 
                 return (
                   <motion.button
@@ -515,7 +493,7 @@ export function ProjectsExhibitionStage({
                         ? { opacity: isActive ? 1 : 0.72 }
                         : {
                             y: isActive ? -8 : 0,
-                            scale: isActive ? 1 : 0.965,
+                            scale: 1,
                             opacity: isActive ? 1 : 0.68,
                           }
                     }
