@@ -126,7 +126,6 @@ export function ProjectsCuratorialIndex({
         <div className="flex items-center gap-8 shrink-0">
           <span className="w-36">Location</span>
           <span className="w-28">Discipline</span>
-          <span className="w-24">Timeline</span>
           <span className="w-10 text-right">View</span>
         </div>
       </div>
@@ -198,10 +197,6 @@ export function ProjectsCuratorialIndex({
 
                 <span className="font-label inline-flex items-center rounded-full bg-[#f4f2ef] px-3 py-1 text-[11.5px] font-medium text-[#151311] md:w-28 md:justify-center">
                   {project.category}
-                </span>
-
-                <span className="font-label hidden sm:inline-block text-[12.5px] text-[#6f6962] md:w-24">
-                  {project.timeline ?? "Turnkey"}
                 </span>
 
                 <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-black/10 bg-white text-[#151311] transition-all duration-200 group-hover:border-[var(--color-brand-terracotta)] group-hover:bg-[var(--color-brand-terracotta)] group-hover:text-white">

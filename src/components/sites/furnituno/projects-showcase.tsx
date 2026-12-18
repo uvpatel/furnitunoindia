@@ -17,10 +17,6 @@ import { PROJECTS } from "@/lib/furnituno-data";
 import { cn } from "@/lib/utils";
 import type { ProjectCategory, ProjectItem } from "@/types/furnituno";
 import { ArrowRightIcon, ArrowUpRightIcon } from "./icons";
-import {
-  ProjectDetailDialog,
-  type ActiveModal,
-} from "./project-detail-dialog";
 import { ProjectsCuratorialIndex } from "./projects-curatorial-index";
 import { ProjectsExhibitionStage } from "./projects-exhibition-stage";
 import { ProjectsMonographStream } from "./projects-monograph-stream";
@@ -52,13 +48,29 @@ const CURATED_ORDER = [
   "aarambh",
 ] as const;
 
+const PROJECT_IMAGE_OVERRIDES: Record<string, string> = {
+  "kavisha-panorama": "/sites/furnituno/projects/kavisha-panorama.jpg",
+  "courtyard-villa": "/sites/furnituno/projects/courtyard-villa.jpg",
+  "k-j-residency": "/sites/furnituno/projects/k-j-residency.jpg",
+  "applewoods-villa": "/sites/furnituno/projects/applewoods-villa.jpg",
+  "hedonfit-studio": "/sites/furnituno/projects/hedonfit-studio.jpg",
+  "top-urban-design-projects":
+    "/sites/furnituno/projects/top-urban-design-projects.jpg",
+  "the-open-shut-house":
+    "/sites/furnituno/projects/the-open-shut-house.jpg",
+  "vinyas-exhibition-2025":
+    "/sites/furnituno/projects/vinyas-exhibition-2025.jpg",
+  "tc-boutique": "/sites/furnituno/projects/tc-boutique.jpg",
+  "adx-villa": "/sites/furnituno/projects/adx-villa.jpg",
+  aarambh: "/sites/furnituno/projects/aarambh.jpg",
+};
+
 const FOLIO_EASE_OUT = [0.16, 1, 0.3, 1] as const;
 
 export function ProjectsShowcase() {
   const [activeFilter, setActiveFilter] = useState<FilterOption>("All");
   const [viewMode, setViewMode] = useState<GalleryViewMode>("exhibition");
   const [activeIndex, setActiveIndex] = useState(0);
-  const [activeModal, setActiveModal] = useState<ActiveModal>(null);
   const reduceMotion = useReducedMotion();
 
   const orderedProjects = useMemo(() => {
@@ -77,7 +89,10 @@ export function ProjectsShowcase() {
     for (const remaining of map.values()) {
       ordered.push(remaining);
     }
-    return ordered;
+    return ordered.map((project) => ({
+      ...project,
+      image: PROJECT_IMAGE_OVERRIDES[project.slug] ?? project.image,
+    }));
   }, []);
 
   const counts = useMemo(() => {
@@ -104,10 +119,9 @@ export function ProjectsShowcase() {
     setActiveIndex(0);
   }, []);
 
-  // Keyboard ArrowLeft / ArrowRight navigation in Exhibition mode when modal is closed
+  // Keyboard ArrowLeft / ArrowRight navigation in Exhibition mode
   useEffect(() => {
     if (
-      activeModal !== null ||
       viewMode !== "exhibition" ||
       visibleProjects.length <= 1
     ) {
@@ -137,44 +151,15 @@ export function ProjectsShowcase() {
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [activeModal, viewMode, visibleProjects.length]);
+  }, [viewMode, visibleProjects.length]);
 
   const handleInspectProject = useCallback(
-    (project: ProjectItem, originRect: DOMRect | null) => {
+    (project: ProjectItem) => {
       const idx = visibleProjects.findIndex((p) => p.slug === project.slug);
       if (idx !== -1) {
         setActiveIndex(idx);
+        setViewMode("exhibition");
       }
-      setActiveModal({ kind: "project", project, originRect });
-    },
-    [visibleProjects]
-  );
-
-  const handleNavigateModal = useCallback(
-    (direction: "prev" | "next") => {
-      setActiveModal((current) => {
-        if (
-          !current ||
-          current.kind !== "project" ||
-          visibleProjects.length === 0
-        ) {
-          return current;
-        }
-        const currentIndex = visibleProjects.findIndex(
-          (p) => p.slug === current.project.slug
-        );
-        const safeIndex = currentIndex === -1 ? 0 : currentIndex;
-        const delta = direction === "next" ? 1 : -1;
-        const nextIndex =
-          (safeIndex + delta + visibleProjects.length) % visibleProjects.length;
-        const nextProject = visibleProjects[nextIndex];
-        setActiveIndex(nextIndex);
-        return {
-          kind: "project",
-          project: nextProject,
-          originRect: null,
-        };
-      });
     },
     [visibleProjects]
   );
@@ -430,11 +415,6 @@ export function ProjectsShowcase() {
        
       </div>
 
-      <ProjectDetailDialog
-        active={activeModal}
-        onClose={() => setActiveModal(null)}
-        onNavigate={handleNavigateModal}
-      />
     </div>
   );
 }
