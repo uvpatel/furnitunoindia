@@ -4,13 +4,9 @@ import React, { useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   ArrowRightIcon,
-  BespokeIcon,
   CheckIcon,
   CloseIcon,
-  InteriorIcon,
   PaperclipIcon,
-  SourcingIcon,
-  TurnkeyIcon,
   UploadIcon,
 } from "@/components/icons";
 import {
@@ -45,33 +41,6 @@ const MODE_OPTIONS: ReadonlyArray<{
   { id: "project", label: "Project Brief", eyebrow: "01" },
   { id: "visit", label: "Studio Visit", eyebrow: "02" },
 ];
-
-const SERVICE_OPTIONS = [
-  {
-    value: "Bespoke Furniture & Design Studio",
-    shortLabel: "Bespoke Furniture",
-    hint: "Made-to-order pieces crafted to your space",
-    Icon: BespokeIcon,
-  },
-  {
-    value: "International Sourcing",
-    shortLabel: "International Sourcing",
-    hint: "Curated imports from Italy, Turkey, Bali & more",
-    Icon: SourcingIcon,
-  },
-  {
-    value: "Interior Design & Styling Services",
-    shortLabel: "Interior & Styling",
-    hint: "Cohesive spatial styling and material curation",
-    Icon: InteriorIcon,
-  },
-  {
-    value: "Turnkey Solutions & Co-ordination",
-    shortLabel: "Turnkey Solutions",
-    hint: "End-to-end execution from concept to handover",
-    Icon: TurnkeyIcon,
-  },
-] as const;
 
 const BUDGET_PRESETS = [
   "Below ₹5L",
@@ -117,7 +86,6 @@ export function ContactInquiryForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
-  const [service, setService] = useState<string>(SERVICE_OPTIONS[0].value);
   const [budget, setBudget] = useState("");
   const [timeframe, setTimeframe] = useState("");
   const [visitDate, setVisitDate] = useState("");
@@ -319,24 +287,9 @@ export function ContactInquiryForm() {
               reaching out.
             </h3>
             <p className="font-body text-[15px] leading-[1.68] text-[#6f6962] dark:text-[#a89f95]">
-              {mode === "visit" ? (
-                <>
-                  We have noted your studio visit request for{" "}
-                  <strong className="font-medium text-[#151311] dark:text-[#f4efe8]">
-                    {service}
-                  </strong>
-                  . Our Anand atelier team will confirm your appointment shortly.
-                </>
-              ) : (
-                <>
-                  We have received your project brief for{" "}
-                  <strong className="font-medium text-[#151311] dark:text-[#f4efe8]">
-                    {service}
-                  </strong>
-                  . Our studio team will connect within 24 hours with tailored
-                  guidance.
-                </>
-              )}
+              {mode === "visit"
+                ? "We have noted your studio visit request. Our Anand atelier team will confirm your appointment shortly."
+                : "We have received your project brief. Our studio team will connect within 24 hours with tailored guidance."}
             </p>
           </div>
 
@@ -435,76 +388,7 @@ export function ContactInquiryForm() {
             onSubmit={handleSubmit}
             className="space-y-7"
           >
-            {/* Step 1: Service Selector with Shuttle Highlight */}
-            <motion.div variants={itemVariants} className="space-y-3">
-              <div className="flex items-center justify-between gap-2">
-                <span
-                  id="inq-service-label"
-                  className="font-label text-[11.5px] font-medium uppercase tracking-[0.14em] text-[#151311] dark:text-[#f4efe8]"
-                >
-                  Service &amp; Space Type
-                </span>
-                <span className="font-label text-[11px] uppercase tracking-[0.12em] text-[#6f6962] dark:text-[#a89f95]">
-                  Select one
-                </span>
-              </div>
-
-              <div
-                role="radiogroup"
-                aria-labelledby="inq-service-label"
-                className="grid grid-cols-1 sm:grid-cols-2 gap-3"
-              >
-                {SERVICE_OPTIONS.map((option) => {
-                  const isSelected = service === option.value;
-                  const Icon = option.Icon;
-
-                  return (
-                    <button
-                      key={option.value}
-                      type="button"
-                      role="radio"
-                      aria-checked={isSelected}
-                      onClick={() => setService(option.value)}
-                      className={`group relative flex items-start gap-3.5 rounded-[16px] p-4 text-left transition-colors duration-200 cursor-pointer border ${
-                        isSelected
-                          ? "border-transparent text-[#151311] dark:text-[#f4efe8]"
-                          : "border-black/[0.08] dark:border-white/10 bg-white/60 dark:bg-[#24201c]/65 text-[#151311] dark:text-[#f4efe8] hover:bg-white dark:hover:bg-[#24201c] hover:border-black/15 dark:hover:border-white/20"
-                      }`}
-                    >
-                      {isSelected && (
-                        <motion.span
-                          layoutId="contact-service-shuttle"
-                          transition={shuttleSpring}
-                          aria-hidden="true"
-                          className="absolute inset-0 rounded-[15px] bg-white dark:bg-[#24201c] ring-1 ring-[var(--color-brand-terracotta)]/45 shadow-[0_8px_24px_rgba(21,19,17,0.06)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.35)]"
-                        />
-                      )}
-
-                      <span
-                        className={`relative z-10 flex size-10 shrink-0 items-center justify-center rounded-[12px] transition-colors duration-200 ${
-                          isSelected
-                            ? "bg-[var(--color-brand-terracotta)] text-white"
-                            : "bg-[#f4f2ef] dark:bg-[#1d1a17] text-[var(--color-brand-terracotta)] group-hover:bg-[#ece6de] dark:group-hover:bg-[#2d2823]"
-                        }`}
-                      >
-                        <Icon className="size-[18px]" />
-                      </span>
-
-                      <span className="relative z-10 min-w-0 flex-1 space-y-1">
-                        <span className="block font-heading text-[15px] font-medium leading-[1.25] tracking-[-0.01em] text-[#151311] dark:text-[#f4efe8]">
-                          {option.shortLabel}
-                        </span>
-                        <span className="block font-body text-[12.5px] leading-[1.45] text-[#6f6962] dark:text-[#a89f95]">
-                          {option.hint}
-                        </span>
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </motion.div>
-
-            {/* Step 2: Name + E-Mail + Optional Phone */}
+            {/* Name + E-Mail */}
             <motion.div
               variants={itemVariants}
               className="grid grid-cols-1 sm:grid-cols-2 gap-4"
