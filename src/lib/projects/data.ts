@@ -216,11 +216,11 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     tags: ["Modular Bouclé", "Curved Teak Shelving", "Terracotta Jaali"],
     heroImage: withAlt(
       PROJECT_IMAGES_MANIFEST["applewoods-villa"].hero,
-      "Applewoods Villa — cream upholstered armchairs beside tall windows in a marble-floored living space"
+      "Applewoods Villa in Shela, Ahmedabad — contemporary living room with modular bouclé sofa and curved teak shelving"
     ),
     thumbnailImage: withThumbAlt(
       PROJECT_IMAGES_MANIFEST["applewoods-villa"].hero,
-      "Applewoods Villa — cream armchairs in a bright residence"
+      "Applewoods Villa — Shela, Ahmedabad"
     ),
     galleryImages: buildGallery(
       "applewoods-villa",

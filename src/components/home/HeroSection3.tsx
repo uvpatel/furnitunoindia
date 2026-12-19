@@ -22,9 +22,9 @@ interface HeroSlideConfig {
   drift: { xFrom: string; xTo: string; yFrom: string; yTo: string };
 }
 
-const AUTOPLAY_INTERVAL_MS = 1000;
-const REVEAL_DURATION_S = 0.85;
-const KEN_BURNS_DURATION_S = 2;
+const AUTOPLAY_INTERVAL_MS = 5500;
+const REVEAL_DURATION_S = 1.35;
+const KEN_BURNS_DURATION_S = 7.5;
 
 const EASE_CINEMATIC = [0.76, 0, 0.24, 1] as const;
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
@@ -109,7 +109,7 @@ export default function HeroSection3() {
     return () => document.removeEventListener("visibilitychange", onVis);
   }, []);
 
-  // Auto change every 1 second
+  // Auto-advance slides at a measured pace
   useEffect(() => {
     if (isPaused || slideCount <= 1) return;
     const id = window.setInterval(() => {
@@ -137,9 +137,9 @@ export default function HeroSection3() {
   const textIn = reduceMotion ? { opacity: 0 } : { opacity: 0, y: 10 };
   const textOut = reduceMotion
     ? { opacity: 0 }
-    : { opacity: 0, y: -8, transition: { duration: 0.18 } };
+    : { opacity: 0, y: -8, transition: { duration: 0.25 } };
   const textTransition = (delay = 0) => ({
-    duration: reduceMotion ? 0.12 : 0.38,
+    duration: reduceMotion ? 0.12 : 0.55,
     delay: reduceMotion ? 0 : delay,
     ease: EASE_OUT,
   });
@@ -254,7 +254,7 @@ export default function HeroSection3() {
                 exit={
                   reduceMotion
                     ? { opacity: 0 }
-                    : { opacity: 0, y: "-100%", transition: { duration: 0.18 } }
+                    : { opacity: 0, y: "-100%", transition: { duration: 0.25 } }
                 }
                 transition={textTransition()}
                 style={{ fontFamily: "var(--font-label), sans-serif" }}
@@ -281,7 +281,7 @@ export default function HeroSection3() {
                   initial={reduceMotion ? { opacity: 0 } : { y: "100%" }}
                   animate={{ y: "0%", opacity: 1 }}
                   exit={reduceMotion ? { opacity: 0 } : { y: "-100%" }}
-                  transition={{ duration: reduceMotion ? 0.1 : 0.3, ease: EASE_OUT }}
+                  transition={{ duration: reduceMotion ? 0.1 : 0.45, ease: EASE_OUT }}
                   className="absolute inset-0 block leading-4"
                 >
                   {pad(active + 1)}

@@ -15,6 +15,10 @@ const nextConfig: NextConfig = {
         search: "",
       },
       {
+        pathname: "/home/**",
+        search: "",
+      },
+      {
         pathname: "/collections/**",
         search: "",
       },

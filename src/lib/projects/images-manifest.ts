@@ -501,14 +501,14 @@ export const PROJECT_IMAGES_MANIFEST = {
   "applewoods-villa": {
     "hero": {
       "src": "/images/projects/applewoods-villa/hero.webp",
-      "thumbnailSrc": "/images/projects/applewoods-villa/thumbs/hero.87c2cadd.webp",
-      "width": 1122,
-      "height": 768,
+      "thumbnailSrc": "/images/projects/applewoods-villa/thumbs/hero.f5365a54.webp",
+      "width": 1600,
+      "height": 900,
       "thumbnailWidth": 900,
-      "thumbnailHeight": 616,
-      "aspectRatio": "1122 / 768",
+      "thumbnailHeight": 506,
+      "aspectRatio": "16 / 9",
       "orientation": "landscape",
-      "sourceHash": "982e4180"
+      "sourceHash": "30031de5"
     },
     "gallery": [
       {
