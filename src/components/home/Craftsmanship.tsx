@@ -113,7 +113,7 @@ export default function CraftsmanshipSection() {
               <div className="group relative">
 
                 {/* Image frame */}
-                <div className="relative aspect-[5/4] overflow-hidden rounded-[3px] bg-[#e9e4dc] dark:bg-[#24201c] md:aspect-[1.15/1]">
+                <div className="relative aspect-[5/4] overflow-hidden rounded-md bg-[#e9e4dc] dark:bg-[#24201c] md:aspect-[1.15/1]">
 
                   <Image
                     src={section.image}
