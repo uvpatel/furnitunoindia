@@ -17,15 +17,15 @@ export default function CartPage() {
 
   return (
     <div className="bp-container py-12 md:py-16 space-y-16">
-      <h1 className="font-heading text-[40px] md:text-[52px] font-normal leading-[1.08] tracking-[-0.025em] text-[#151311]">
+      <h1 className="font-heading text-[40px] md:text-[52px] font-normal leading-[1.08] tracking-[-0.025em] text-[#151311] dark:text-[#f4efe8]">
         Your bag
       </h1>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
         <div className="lg:col-span-8 space-y-4">
           {bag.length === 0 ? (
-            <div className="rounded-[20px] bg-[#f4f2ef] py-16 px-6 text-center">
-              <p className="text-[15px] text-[#6f6962]">Your bag is empty.</p>
+            <div className="rounded-[20px] bg-[#f4f2ef] dark:bg-[#1d1a17] py-16 px-6 text-center">
+              <p className="text-[15px] text-[#6f6962] dark:text-[#a89f95]">Your bag is empty.</p>
             </div>
           ) : (
             <AnimatePresence mode="popLayout" initial={false}>
@@ -41,11 +41,11 @@ export default function CartPage() {
                       : { opacity: 0, scale: 0.96, transition: { duration: DURATION.fast } }
                   }
                   transition={{ duration: DURATION.ui, ease: EASE_OUT }}
-                  className="flex items-center gap-5 rounded-[20px] bg-[#f4f2ef] p-4"
+                  className="flex items-center gap-5 rounded-[20px] bg-[#f4f2ef] dark:bg-[#1d1a17] dark:border dark:border-white/[0.08] p-4"
                 >
                   <Link
                     href={`/products/${item.slug}`}
-                    className="relative w-24 h-24 rounded-xl bg-white overflow-hidden shrink-0"
+                    className="relative w-24 h-24 rounded-xl bg-white dark:bg-[#e8e2da] overflow-hidden shrink-0"
                   >
                     <OptimizedImage
                       src={item.image}
@@ -59,19 +59,19 @@ export default function CartPage() {
                   <div className="flex-1 min-w-0 space-y-1">
                     <Link
                       href={`/products/${item.slug}`}
-                      className="font-heading text-[18px] text-[#151311] block truncate brand-link"
+                      className="font-heading text-[18px] text-[#151311] dark:text-[#f4efe8] block truncate brand-link"
                     >
                       {item.name}
                     </Link>
-                    <p className="text-[13px] text-[#6f6962]">
+                    <p className="text-[13px] text-[#6f6962] dark:text-[#a89f95]">
                       {item.category} · {item.finish}
                     </p>
                     <div className="pt-2 flex items-center gap-4">
-                      <div className="inline-flex items-center rounded-full bg-white px-3 h-8 gap-3 text-[13px]">
+                      <div className="inline-flex items-center rounded-full bg-white dark:bg-[#24201c] px-3 h-8 gap-3 text-[13px] text-[#151311] dark:text-[#f4efe8]">
                         <button
                           type="button"
                           onClick={() => updateBagQty(item.slug, item.finish, -1)}
-                          className="text-[#6f6962] brand-link active:scale-90 transition-transform cursor-pointer"
+                          className="text-[#6f6962] dark:text-[#a89f95] brand-link active:scale-90 transition-transform cursor-pointer"
                         >
                           −
                         </button>
@@ -79,7 +79,7 @@ export default function CartPage() {
                         <button
                           type="button"
                           onClick={() => updateBagQty(item.slug, item.finish, 1)}
-                          className="text-[#6f6962] brand-link active:scale-90 transition-transform cursor-pointer"
+                          className="text-[#6f6962] dark:text-[#a89f95] brand-link active:scale-90 transition-transform cursor-pointer"
                         >
                           +
                         </button>
@@ -87,7 +87,7 @@ export default function CartPage() {
                       <button
                         type="button"
                         onClick={() => removeFromBag(item.slug, item.finish)}
-                        className="text-[13px] text-[#6f6962] brand-link cursor-pointer"
+                        className="text-[13px] text-[#6f6962] dark:text-[#a89f95] brand-link cursor-pointer"
                       >
                         Remove
                       </button>
@@ -100,26 +100,26 @@ export default function CartPage() {
 
           <Link
             href="/collections"
-            className="inline-block pt-2 text-[14px] font-medium text-[#151311] brand-link"
+            className="inline-block pt-2 text-[14px] font-medium text-[#151311] dark:text-[#f4efe8] brand-link"
           >
             ← Continue exploring collections
           </Link>
         </div>
 
-        <aside className="lg:col-span-4 rounded-[20px] bg-[#f4f2ef] p-6 space-y-5">
-          <p className="text-[14px] font-medium text-[#151311]">Selection summary</p>
+        <aside className="lg:col-span-4 rounded-[20px] bg-[#f4f2ef] dark:bg-[#1d1a17] dark:border dark:border-white/[0.08] p-6 space-y-5">
+          <p className="text-[14px] font-medium text-[#151311] dark:text-[#f4efe8]">Selection summary</p>
           <div className="space-y-2.5 text-[14px]">
             <div className="flex justify-between">
-              <span className="text-[#6f6962]">Selected pieces</span>
+              <span className="text-[#6f6962] dark:text-[#a89f95]">Selected pieces</span>
               <span className="text-[var(--color-brand-terracotta)] font-medium">{totalCount}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-[#6f6962]">Customization</span>
-              <span className="text-[#151311]">Materials &amp; dimensions</span>
+              <span className="text-[#6f6962] dark:text-[#a89f95]">Customization</span>
+              <span className="text-[#151311] dark:text-[#f4efe8]">Materials &amp; dimensions</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-[#6f6962]">Studio support</span>
-              <span className="text-[#151311]">Pan-India coordination</span>
+              <span className="text-[#6f6962] dark:text-[#a89f95]">Studio support</span>
+              <span className="text-[#151311] dark:text-[#f4efe8]">Pan-India coordination</span>
             </div>
           </div>
 
@@ -131,14 +131,14 @@ export default function CartPage() {
             <ArrowUpRightIcon className="w-3.5 h-3.5" />
           </Link>
 
-          <p className="text-[12px] text-[#6f6962] text-center">
+          <p className="text-[12px] text-[#6f6962] dark:text-[#a89f95] text-center">
             Direct assistance: {BRAND.phone} · {BRAND.email}
           </p>
         </aside>
       </div>
 
-      <div className="border-t border-black/10 pt-12 space-y-7">
-        <h2 className="font-heading text-[28px] font-normal text-[#151311]">
+      <div className="border-t border-black/10 dark:border-white/10 pt-12 space-y-7">
+        <h2 className="font-heading text-[28px] font-normal text-[#151311] dark:text-[#f4efe8]">
           Pairs well with
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-9">

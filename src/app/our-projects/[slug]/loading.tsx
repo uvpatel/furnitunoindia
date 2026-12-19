@@ -13,7 +13,7 @@ export default function ProjectDetailLoading() {
 
       <div
         aria-hidden="true"
-        className="aspect-[16/9] w-full rounded-[22px] bg-[#f4f2ef]"
+        className="aspect-[16/9] w-full rounded-[22px] bg-[#f4f2ef] dark:bg-[#24201c]"
       />
 
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
@@ -29,11 +29,11 @@ export default function ProjectDetailLoading() {
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         <div
           aria-hidden="true"
-          className="aspect-[3/2] w-full rounded-[20px] bg-[#f4f2ef]"
+          className="aspect-[3/2] w-full rounded-[20px] bg-[#f4f2ef] dark:bg-[#24201c]"
         />
         <div
           aria-hidden="true"
-          className="aspect-[3/2] w-full rounded-[20px] bg-[#f4f2ef]"
+          className="aspect-[3/2] w-full rounded-[20px] bg-[#f4f2ef] dark:bg-[#24201c]"
         />
       </div>
     </div>

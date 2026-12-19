@@ -1,9 +1,8 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useRef } from "react";
 import Link from "next/link";
 import {
-  AnimatePresence,
   motion,
   useReducedMotion,
   useScroll,
@@ -13,7 +12,6 @@ import {
 import {
   ArrowRightIcon,
   ArrowUpRightIcon,
-  CheckIcon,
   InstagramIcon,
   MailIcon,
   MapPinIcon,
@@ -29,11 +27,7 @@ import { IMAGE_SIZES } from "@/lib/assets/images";
 import { Reveal } from "@/components/animations/reveal";
 import { StaggerContainer } from "@/components/animations/stagger-container";
 import { StaggerItem } from "@/components/animations/stagger-item";
-import {
-  DURATION,
-  EASE_EDITORIAL,
-  EASE_OUT,
-} from "@/components/animations/motion-tokens";
+import { EASE_EDITORIAL } from "@/components/animations/motion-tokens";
 
 const SOCIAL_ICONS: Record<string, React.ComponentType<IconProps>> = {
   Instagram: InstagramIcon,
@@ -62,70 +56,6 @@ const STUDIO_STEPS = [
   },
 ] as const;
 
-function DarkCopyButton({
-  value,
-  label,
-}: {
-  value: string;
-  label: string;
-}) {
-  const [copied, setCopied] = useState(false);
-  const reduceMotion = useReducedMotion();
-
-  const handleCopy = async (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-
-    try {
-      await navigator.clipboard.writeText(value);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
-    } catch {
-      // Clipboard API unavailable in non-secure contexts
-    }
-  };
-
-  return (
-    <motion.button
-      type="button"
-      onClick={handleCopy}
-      whileTap={reduceMotion ? undefined : { scale: 0.95 }}
-      aria-label={`Copy ${label}`}
-      className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-3 font-label text-[10.5px] font-medium uppercase tracking-[0.1em] transition-colors duration-200 cursor-pointer ${
-        copied
-          ? "border-[#939E80]/60 bg-[#939E80]/20 text-[#dce4ce]"
-          : "border-white/15 bg-white/[0.06] text-white/75 hover:border-white/35 hover:bg-white/[0.12] hover:text-white"
-      }`}
-    >
-      <AnimatePresence mode="wait" initial={false}>
-        {copied ? (
-          <motion.span
-            key="copied"
-            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 3 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -3 }}
-            transition={{ duration: DURATION.fast, ease: EASE_OUT }}
-            className="inline-flex items-center gap-1"
-          >
-            <CheckIcon className="size-3" />
-            <span>Copied</span>
-          </motion.span>
-        ) : (
-          <motion.span
-            key="copy"
-            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 3 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -3 }}
-            transition={{ duration: DURATION.fast, ease: EASE_OUT }}
-          >
-            Copy
-          </motion.span>
-        )}
-      </AnimatePresence>
-    </motion.button>
-  );
-}
-
 export function ContactsExperience() {
   const reduceMotion = useReducedMotion();
   const studioCardRef = useRef<HTMLDivElement>(null);
@@ -147,7 +77,7 @@ export function ContactsExperience() {
   };
 
   return (
-    <div className="overflow-x-clip bg-white">
+    <div className="overflow-x-clip bg-white dark:bg-[#151311] transition-colors duration-200">
       <div className="bp-container pt-10 pb-16 md:pt-14 md:pb-24 space-y-12 md:space-y-16">
         {/* =======================================================
             BAND 1: ARCHITECTURAL EDITORIAL OPENER
@@ -165,7 +95,7 @@ export function ContactsExperience() {
               }}
               className="lg:col-span-8"
             >
-              <h1 className="font-heading text-[clamp(2.5rem,5vw,4.5rem)] font-medium leading-[1.03] tracking-[-0.035em] text-[#151311] text-balance">
+              <h1 className="font-heading text-[clamp(2.5rem,5vw,4.5rem)] font-medium leading-[1.03] tracking-[-0.035em] text-[#151311] dark:text-[#f4efe8] text-balance">
                 Good spaces begin with{" "}
                 <span className="text-[var(--color-brand-terracotta)]">
                   good conversations.
@@ -183,7 +113,7 @@ export function ContactsExperience() {
               }}
               className="lg:col-span-4 space-y-5 lg:pb-1"
             >
-              <p className="font-body text-[15.5px] leading-[1.68] text-[#6f6962]">
+              <p className="font-body text-[15.5px] leading-[1.68] text-[#6f6962] dark:text-[#a89f95]">
                 Whether you are furnishing a residence, curating a hospitality
                 project, or commissioning bespoke pieces, our team is ready to
                 collaborate.
@@ -199,7 +129,7 @@ export function ContactsExperience() {
                   <ArrowRightIcon className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
                 </button>
 
-                <span className="font-label text-[11.5px] uppercase tracking-[0.12em] text-[#6f6962]">
+                <span className="font-label text-[11.5px] uppercase tracking-[0.12em] text-[#6f6962] dark:text-[#a89f95]">
                   Replies within 24h
                 </span>
               </div>
@@ -215,7 +145,7 @@ export function ContactsExperience() {
               ease: EASE_EDITORIAL,
             }}
             style={{ transformOrigin: "left center" }}
-            className="h-px w-full bg-black/10"
+            className="h-px w-full bg-black/10 dark:bg-white/10"
           />
         </header>
 
@@ -229,7 +159,7 @@ export function ContactsExperience() {
             <Reveal y={16}>
               <div
                 ref={studioCardRef}
-                className="overflow-hidden rounded-[24px] bg-[#2e2824] p-6 sm:p-8 text-white shadow-[0_24px_64px_rgba(21,19,17,0.12)]"
+                className="overflow-hidden rounded-[24px] bg-[#2e2824] dark:bg-[#1d1a17] dark:border dark:border-white/[0.08] p-6 sm:p-8 text-white shadow-[0_24px_64px_rgba(21,19,17,0.12)] dark:shadow-[0_24px_64px_rgba(0,0,0,0.45)]"
               >
                 {/* Atelier Visual */}
                 <div className="group relative mb-7 aspect-[16/10] overflow-hidden rounded-[16px] bg-[#1f1a17]">
@@ -282,10 +212,10 @@ export function ContactsExperience() {
                 {/* Contact Rows */}
                 <div className="divide-y divide-white/10">
                   {/* Email */}
-                  <div className="flex items-center justify-between gap-3 py-4">
+                  <div className="py-4">
                     <a
                       href={BRAND.emailHref}
-                      className="group flex min-w-0 flex-1 items-center gap-3.5 no-underline"
+                      className="group flex min-w-0 items-center gap-3.5 no-underline"
                     >
                       <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white/10 text-[#939E80] transition-colors duration-250 group-hover:bg-[var(--color-brand-terracotta)] group-hover:text-white">
                         <MailIcon className="size-[17px]" />
@@ -299,14 +229,13 @@ export function ContactsExperience() {
                         </span>
                       </span>
                     </a>
-                    <DarkCopyButton value={BRAND.email} label="email address" />
                   </div>
 
                   {/* Phone */}
-                  <div className="flex items-center justify-between gap-3 py-4">
+                  <div className="py-4">
                     <a
                       href={BRAND.phoneHref}
-                      className="group flex min-w-0 flex-1 items-center gap-3.5 no-underline"
+                      className="group flex min-w-0 items-center gap-3.5 no-underline"
                     >
                       <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white/10 text-[#939E80] transition-colors duration-250 group-hover:bg-[var(--color-brand-terracotta)] group-hover:text-white">
                         <PhoneIcon className="size-[17px]" />
@@ -320,7 +249,6 @@ export function ContactsExperience() {
                         </span>
                       </span>
                     </a>
-                    <DarkCopyButton value={BRAND.phone} label="phone number" />
                   </div>
 
                   {/* Location */}
@@ -390,8 +318,8 @@ export function ContactsExperience() {
             className="scroll-mt-28 lg:col-span-7"
           >
             <Reveal y={16} delay={60}>
-              <div className="rounded-[24px] border border-black/[0.07] bg-[#f4f2ef] p-6 sm:p-9 lg:p-10">
-                <div className="mb-7 flex items-start justify-between gap-5 border-b border-black/10 pb-6">
+              <div className="rounded-[24px] border border-black/[0.07] dark:border-white/[0.08] bg-[#f4f2ef] dark:bg-[#1d1a17] p-6 sm:p-9 lg:p-10">
+                <div className="mb-7 flex items-start justify-between gap-5 border-b border-black/10 dark:border-white/10 pb-6">
                   <div className="space-y-2">
                     <p className="font-label text-[11.5px] font-medium uppercase tracking-[0.16em] text-[var(--color-brand-terracotta)]">
                       Your Project Starts Here
@@ -399,18 +327,18 @@ export function ContactsExperience() {
 
                     <h2
                       id="inquiry-heading"
-                      className="font-heading text-[28px] md:text-[34px] font-normal leading-[1.12] tracking-[-0.025em] text-[#151311]"
+                      className="font-heading text-[28px] md:text-[34px] font-normal leading-[1.12] tracking-[-0.025em] text-[#151311] dark:text-[#f4efe8]"
                     >
                       Share your brief or schedule a visit.
                     </h2>
 
-                    <p className="max-w-[52ch] font-body text-[15px] leading-[1.65] text-[#6f6962]">
+                    <p className="max-w-[52ch] font-body text-[15px] leading-[1.65] text-[#6f6962] dark:text-[#a89f95]">
                       Choose your consultation mode below and tell us a little
                       about your space.
                     </p>
                   </div>
 
-                  <span className="hidden font-heading text-[32px] font-normal tracking-[-0.02em] text-[#151311]/20 sm:block">
+                  <span className="hidden font-heading text-[32px] font-normal tracking-[-0.02em] text-[#151311]/20 dark:text-[#f4efe8]/20 sm:block">
                     02
                   </span>
                 </div>
@@ -431,19 +359,19 @@ export function ContactsExperience() {
           {/* Left: 3-Step Studio Rhythm */}
           <Reveal
             y={16}
-            className="lg:col-span-7 rounded-[24px] border border-black/[0.07] bg-[#f4f2ef]/70 p-6 sm:p-8 lg:p-9"
+            className="lg:col-span-7 rounded-[24px] border border-black/[0.07] dark:border-white/[0.08] bg-[#f4f2ef]/70 dark:bg-[#1d1a17] p-6 sm:p-8 lg:p-9"
           >
-            <div className="mb-6 flex flex-wrap items-end justify-between gap-3 border-b border-black/10 pb-5">
+            <div className="mb-6 flex flex-wrap items-end justify-between gap-3 border-b border-black/10 dark:border-white/10 pb-5">
               <div className="space-y-1.5">
                 <p className="font-label text-[11.5px] font-medium uppercase tracking-[0.16em] text-[var(--color-brand-terracotta)]">
                   How We Work
                 </p>
-                <h2 className="font-heading text-[24px] sm:text-[28px] font-normal leading-[1.18] tracking-[-0.02em] text-[#151311]">
+                <h2 className="font-heading text-[24px] sm:text-[28px] font-normal leading-[1.18] tracking-[-0.02em] text-[#151311] dark:text-[#f4efe8]">
                   From conversation to craft.
                 </h2>
               </div>
 
-              <span className="font-heading text-[26px] font-normal text-[#151311]/20">
+              <span className="font-heading text-[26px] font-normal text-[#151311]/20 dark:text-[#f4efe8]/20">
                 03
               </span>
             </div>
@@ -452,15 +380,15 @@ export function ContactsExperience() {
               {STUDIO_STEPS.map((step) => (
                 <StaggerItem
                   key={step.number}
-                  className="space-y-2.5 border-t border-black/10 pt-4 sm:border-t-0 sm:pt-0 sm:border-l sm:pl-5 first:border-t-0 first:pt-0 sm:first:border-l-0 sm:first:pl-0"
+                  className="space-y-2.5 border-t border-black/10 dark:border-white/10 pt-4 sm:border-t-0 sm:pt-0 sm:border-l sm:pl-5 first:border-t-0 first:pt-0 sm:first:border-l-0 sm:first:pl-0"
                 >
                   <span className="inline-block font-label text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--color-brand-terracotta)]">
                     Step {step.number}
                   </span>
-                  <h3 className="font-heading text-[18px] font-medium leading-[1.25] tracking-[-0.015em] text-[#151311]">
+                  <h3 className="font-heading text-[18px] font-medium leading-[1.25] tracking-[-0.015em] text-[#151311] dark:text-[#f4efe8]">
                     {step.title}
                   </h3>
-                  <p className="font-body text-[13.5px] leading-[1.6] text-[#6f6962]">
+                  <p className="font-body text-[13.5px] leading-[1.6] text-[#6f6962] dark:text-[#a89f95]">
                     {step.description}
                   </p>
                 </StaggerItem>
@@ -472,15 +400,15 @@ export function ContactsExperience() {
           <Reveal
             y={16}
             delay={80}
-            className="lg:col-span-5 group relative overflow-hidden rounded-[24px] border border-black/[0.07] bg-[#ece6de]/70 p-6 sm:p-8 lg:p-9 flex flex-col justify-between transition-shadow duration-300 hover:shadow-[0_14px_36px_rgba(21,19,17,0.06)]"
+            className="lg:col-span-5 group relative overflow-hidden rounded-[24px] border border-black/[0.07] dark:border-white/[0.08] bg-[#ece6de]/70 dark:bg-[#24201c] p-6 sm:p-8 lg:p-9 flex flex-col justify-between transition-shadow duration-300 hover:shadow-[0_14px_36px_rgba(21,19,17,0.06)] dark:hover:shadow-[0_14px_36px_rgba(0,0,0,0.45)]"
           >
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -right-12 -top-12 size-44 rounded-full border border-black/10 transition-transform duration-700 ease-out group-hover:scale-105"
+              className="pointer-events-none absolute -right-12 -top-12 size-44 rounded-full border border-black/10 dark:border-white/10 transition-transform duration-700 ease-out group-hover:scale-105"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -right-5 -top-5 size-28 rounded-full border border-black/10 transition-transform duration-700 ease-out group-hover:scale-110"
+              className="pointer-events-none absolute -right-5 -top-5 size-28 rounded-full border border-black/10 dark:border-white/10 transition-transform duration-700 ease-out group-hover:scale-110"
             />
 
             <div className="relative space-y-3">
@@ -488,11 +416,11 @@ export function ContactsExperience() {
                 Helpful Information
               </p>
 
-              <h2 className="font-heading text-[26px] sm:text-[30px] font-normal leading-[1.15] tracking-[-0.02em] text-[#151311]">
+              <h2 className="font-heading text-[26px] sm:text-[30px] font-normal leading-[1.15] tracking-[-0.02em] text-[#151311] dark:text-[#f4efe8]">
                 Have a few questions?
               </h2>
 
-              <p className="max-w-[40ch] font-body text-[14.5px] leading-[1.65] text-[#6f6962]">
+              <p className="max-w-[40ch] font-body text-[14.5px] leading-[1.65] text-[#6f6962] dark:text-[#a89f95]">
                 Explore answers on bespoke customization, international sourcing
                 from Italy, Turkey, and Bali, and pan-India delivery.
               </p>
@@ -501,7 +429,7 @@ export function ContactsExperience() {
             <div className="relative mt-6 flex flex-wrap items-center gap-6 pt-2">
               <Link
                 href="/faq"
-                className="group/link inline-flex items-center gap-2 border-b border-[#151311] pb-1 font-body text-[14px] font-medium text-[#151311] no-underline transition-colors hover:border-[var(--color-brand-terracotta)] hover:text-[var(--color-brand-terracotta)]"
+                className="group/link inline-flex items-center gap-2 border-b border-[#151311] dark:border-[#f4efe8] pb-1 font-body text-[14px] font-medium text-[#151311] dark:text-[#f4efe8] no-underline transition-colors hover:border-[var(--color-brand-terracotta)] hover:text-[var(--color-brand-terracotta)]"
               >
                 <span>Explore FAQs</span>
                 <ArrowUpRightIcon className="size-4 transition-transform duration-200 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />
@@ -509,7 +437,7 @@ export function ContactsExperience() {
 
               <Link
                 href="/our-projects"
-                className="group/link inline-flex items-center gap-2 border-b border-black/25 pb-1 font-body text-[14px] font-medium text-[#6f6962] no-underline transition-colors hover:border-[var(--color-brand-terracotta)] hover:text-[var(--color-brand-terracotta)]"
+                className="group/link inline-flex items-center gap-2 border-b border-black/25 dark:border-white/25 pb-1 font-body text-[14px] font-medium text-[#6f6962] dark:text-[#a89f95] no-underline transition-colors hover:border-[var(--color-brand-terracotta)] hover:text-[var(--color-brand-terracotta)]"
               >
                 <span>Selected Works</span>
                 <ArrowUpRightIcon className="size-4 transition-transform duration-200 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />

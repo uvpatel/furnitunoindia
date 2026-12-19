@@ -2,14 +2,18 @@
 
 import React, { useRef, useState } from "react";
 import Link from "next/link";
-import type { ProductItem } from "@/types/furnituno";
+import type { CategoryMeta } from "@/types/furnituno";
 import { IMAGE_SIZES } from "@/lib/assets/images";
 import { OptimizedImage } from "@/components/ui/optimized-image";
 import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon } from "../icons";
 
-export function FreshPicksCarousel({ items }: { items: ProductItem[] }) {
+export function FreshPicksCarousel({
+  categories,
+}: {
+  categories: CategoryMeta[];
+}) {
   const trackRef = useRef<HTMLDivElement>(null);
-  const [progress, setProgress] = useState(0.35);
+  const [progress, setProgress] = useState(0.25);
 
   const handleScroll = () => {
     const el = trackRef.current;
@@ -32,7 +36,7 @@ export function FreshPicksCarousel({ items }: { items: ProductItem[] }) {
     <section className="bp-container py-16 md:py-24">
       <div className="flex items-end justify-between gap-4 mb-8">
         <div>
-          <h2 className="font-heading text-[30px] md:text-[36px] font-normal tracking-[-0.02em] text-[#151311]">
+          <h2 className="font-heading text-[30px] md:text-[36px] font-normal tracking-[-0.02em] text-[#151311] dark:text-[#f4efe8]">
             Our Product Range
           </h2>
         </div>
@@ -50,28 +54,30 @@ export function FreshPicksCarousel({ items }: { items: ProductItem[] }) {
         onScroll={handleScroll}
         className="bp-scrollbar-none flex gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-2"
       >
-        {items.map((item) => (
+        {categories.map((cat) => (
           <Link
-            key={item.slug}
-            href={`/products/${item.slug}`}
+            key={cat.slug}
+            href={cat.route}
             className="group snap-start shrink-0 w-[78%] sm:w-[46%] lg:w-[calc(25%-15px)] flex flex-col"
           >
-            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[16px] bg-[#f4f2ef]">
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[16px] bg-[#f4f2ef] dark:bg-[#e8e2da]">
               <OptimizedImage
-                src={item.hoverImage}
-                alt={item.name}
+                src={cat.image}
+                alt={cat.name}
                 fill
                 preset="product"
                 sizes={IMAGE_SIZES.carouselCard}
-                className="object-cover object-center transition-transform duration-600 ease-out group-hover:scale-[1.04]"
+                className="object-contain object-center p-5 mix-blend-multiply transition-transform duration-600 ease-out group-hover:scale-[1.04]"
               />
             </div>
             <div className="mt-3 flex items-baseline justify-between gap-2">
-              <span className="font-label text-[13px] text-[#6f6962] brand-link-group">{item.category}</span>
-              <span className="font-label text-[13px] font-medium text-[var(--color-brand-terracotta)]">Bespoke</span>
+              <span className="font-label text-[13px] text-[#6f6962] dark:text-[#a89f95] brand-link-group">
+                {cat.group}
+              </span>
+             
             </div>
-            <h3 className="mt-0.5 font-heading text-[15px] font-medium text-[#151311] brand-link-group">
-              {item.name}
+            <h3 className="mt-0.5 font-heading text-[15px] font-medium text-[#151311] dark:text-[#f4efe8] brand-link-group">
+              {cat.name}
             </h3>
           </Link>
         ))}
@@ -79,7 +85,7 @@ export function FreshPicksCarousel({ items }: { items: ProductItem[] }) {
 
       {/* Progress bar + Prev/Next */}
       <div className="mt-8 flex items-center justify-between gap-6">
-        <div className="relative h-[2px] flex-1 bg-black/10 overflow-hidden rounded-full">
+        <div className="relative h-[2px] flex-1 bg-black/10 dark:bg-white/12 overflow-hidden rounded-full">
           <div
             className="h-full w-full origin-left bg-[var(--color-brand-terracotta)] transition-transform duration-300 ease-out"
             style={{ transform: `scaleX(${progress})` }}

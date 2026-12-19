@@ -6,17 +6,15 @@ import {
   HERO_ASSETS,
   PRODUCTS,
   PROJECTS,
-  SERVICES,
   TESTIMONIALS,
 } from "@/lib/furnituno-data";
-import { ArrowUpRightIcon, QuoteIcon, ServiceGlyph, StarIcon } from "@/components/sites/furnituno/icons";
+import { ArrowUpRightIcon, QuoteIcon, StarIcon } from "@/components/sites/furnituno/icons";
 import { ProductCard } from "@/components/sites/furnituno/product-card";
 import { Reveal } from "@/components/sites/furnituno/reveal";
 import { OptimizedImage } from "@/components/ui/optimized-image";
 import { IMAGE_SIZES } from "@/lib/assets/images";
 import { StaggerContainer } from "@/components/animations/stagger-container";
 import { StaggerItem } from "@/components/animations/stagger-item";
-import { ImageReveal } from "@/components/animations/image-reveal";
 import { HeroSection } from "@/components/sites/furnituno/home/hero-section";
 import { FreshPicksCarousel } from "@/components/sites/furnituno/home/fresh-picks-carousel";
 
@@ -30,12 +28,10 @@ import OurProjectShowcase from "@/components/home/OurProjectShowcase";
 import RoomHotspotsSectionHero from "@/components/home/hotspot";
 import Homesignature from "@/components/home/homesignature";
 import HeroSection2 from "@/components/home/HeroSection";
+import WelcomeIntroduction from "@/components/home/WelcomeIntroduction";
+import HeroSection3 from "@/components/home/HeroSection3";
 
 export default function HomePage() {
-  const featuredProducts = PRODUCTS.filter((p) => p.featuredHome).slice(0, 8);
-  const freshPicks = PRODUCTS.filter((p) => p.freshPick);
-  const homeCategories = CATEGORIES.filter((c) => c.featuredOnHome).slice(0, 6);
-  const homeProjects = PROJECTS.filter((p) => p.featuredOnHome).slice(0, 6);
   const homeArticles = BLOG_ARTICLES.slice(0, 3);
 
   return (
@@ -46,67 +42,15 @@ export default function HomePage() {
       <HeroSection />
 
     <HeroSection2 />
+    <HeroSection3 />
+
 
       {/* 2. Signature Collection 8-Card Product Grid */}
      
       <Homesignature />
 
       {/* 3. Brand Introduction ("Welcome to Furnituno") + 4 Services Strip */}
-      <Reveal className="bp-container py-16 md:py-24">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          <div className="lg:col-span-6">
-            <ImageReveal
-              src={HERO_ASSETS.aboutRoom}
-              alt="Warm tailored living interior by Furnituno"
-              sizes={IMAGE_SIZES.halfSplit}
-              containerClassName="h-[320px] sm:h-[410px] rounded-[20px]"
-              className="object-cover"
-            />
-          </div>
-
-          <div className="lg:col-span-6 space-y-5">
-            <p className="eyebrow font-label text-[13px] tracking-[0.02em] text-[#6f6962]">who we are</p>
-            <h2 className="font-heading text-[36px] md:text-[48px] font-normal leading-[1.1] tracking-[-0.025em] text-[#151311]">
-              Welcome to Furnituno
-            </h2>
-            <div className="space-y-4 text-[15px] leading-[1.65] text-[#6f6962]">
-              <p>
-                We specialize in blending bespoke Indian artistry with world-class designs, offering tailored solutions for homes, hotels, and commercial spaces. Our commitment to quality is matched only by our passion for creating pieces that elevate every space they enter. From exclusive international sourcing to state-of-the-art manufacturing, every Furnituno creation is a statement of refined taste and timeless style.
-              </p>
-              <p>
-                Discover the perfect balance of design and function — Welcome to Furnituno, where your dream interiors take shape.
-              </p>
-            </div>
-            <div className="pt-2">
-              <Link
-                href="/about-us"
-                className="brand-button inline-flex h-11 items-center rounded-full px-6 text-[14px] font-medium"
-              >
-                Discover More
-              </Link>
-            </div>
-          </div>
-        </div>
-
-        {/* 4 Services Overview Row */}
-        <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
-          {SERVICES.map((svc) => (
-            <div key={svc.id} className="flex items-start gap-3.5">
-              <div className="w-11 h-11 rounded-[12px] bg-[#f4f2ef] flex items-center justify-center text-[var(--color-brand-terracotta)] shrink-0">
-                <ServiceGlyph type={svc.icon} className="w-5 h-5" />
-              </div>
-              <div className="space-y-1">
-                <h3 className="font-heading text-[13px] font-medium tracking-[0.02em] text-[#151311]">
-                  {svc.title}
-                </h3>
-                <p className="text-[13px] leading-[1.55] text-[#6f6962]">
-                  {svc.description} 
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </Reveal>
+      <WelcomeIntroduction />
 
       {/* 4. Dual Promo Cards + 3-Panel Brand Statement Banner */}
       <Reveal className="bp-container space-y-6">
@@ -171,7 +115,7 @@ export default function HomePage() {
       </Reveal>
 
       {/* 5. Our Product Range Carousel */}
-      <FreshPicksCarousel items={freshPicks} />
+      <FreshPicksCarousel categories={CATEGORIES} />
 
       {/* 6. Featured Project — Interactive Room Scene */}
       
@@ -193,7 +137,7 @@ export default function HomePage() {
       {/* 10. Our Blog Preview */}
       <Reveal className="bp-container py-12 md:py-16">
         <div className="flex items-end justify-between gap-4 mb-8">
-          <h2 className="font-heading text-[30px] md:text-[36px] font-normal tracking-[-0.02em] text-[#151311]">
+          <h2 className="font-heading text-[30px] md:text-[36px] font-normal tracking-[-0.02em] text-[#151311] dark:text-[#f4efe8]">
             Our Blog
           </h2>
           <Link
@@ -208,7 +152,7 @@ export default function HomePage() {
           {homeArticles.map((art) => (
             <StaggerItem key={art.slug}>
               <Link href={`/blog-page/${art.slug}`} className="group block">
-                <div className="relative overflow-hidden rounded-[16px] bg-[#f4f2ef] aspect-[4/3]">
+                <div className="relative overflow-hidden rounded-[16px] bg-[#f4f2ef] dark:bg-[#24201c] aspect-[4/3]">
                   <OptimizedImage
                     src={art.image}
                     alt={art.title}
@@ -218,13 +162,13 @@ export default function HomePage() {
                     className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                   />
                 </div>
-                <p className="font-label mt-4 text-[13px] text-[#6f6962]">
+                <p className="font-label mt-4 text-[13px] text-[#6f6962] dark:text-[#a89f95]">
                   {art.category} · {art.date}
                 </p>
-                <h3 className="mt-1.5 font-heading text-[22px] font-normal leading-[1.25] text-[#151311] brand-link-group">
+                <h3 className="mt-1.5 font-heading text-[22px] font-normal leading-[1.25] text-[#151311] dark:text-[#f4efe8] brand-link-group">
                   {art.title}
                 </h3>
-                <p className="mt-2 text-[14px] leading-[1.6] text-[#6f6962]">{art.excerpt}</p>
+                <p className="mt-2 text-[14px] leading-[1.6] text-[#6f6962] dark:text-[#a89f95]">{art.excerpt}</p>
               </Link>
             </StaggerItem>
           ))}

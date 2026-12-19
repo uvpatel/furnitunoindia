@@ -32,3 +32,4 @@ export { FacebookIcon } from "./FacebookIcon";
 export { PinterestIcon } from "./PinterestIcon";
 export { YouTubeIcon } from "./YouTubeIcon";
 export { WhatsAppIcon } from "./WhatsAppIcon";
+export { SunIcon, MoonIcon } from "./ThemeIcons";

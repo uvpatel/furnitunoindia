@@ -15,22 +15,22 @@ export default function WishlistPage() {
   return (
     <div className="bp-container py-12 md:py-16 space-y-16">
       <div className="space-y-2">
-        <h1 className="font-heading text-[40px] md:text-[52px] font-normal leading-[1.08] tracking-[-0.025em] text-[#151311]">
+        <h1 className="font-heading text-[40px] md:text-[52px] font-normal leading-[1.08] tracking-[-0.025em] text-[#151311] dark:text-[#f4efe8]">
           Your wishlist
         </h1>
-        <p className="text-[15px] text-[#6f6962]">
+        <p className="text-[15px] text-[#6f6962] dark:text-[#a89f95]">
           Pieces you’ve saved for your space. They stay here on this device.
         </p>
       </div>
 
       {savedProducts.length === 0 ? (
-        <div className="rounded-[20px] bg-[#f4f2ef] py-16 px-6 text-center space-y-2">
-          <p className="text-[15px] text-[#6f6962]">
+        <div className="rounded-[20px] bg-[#f4f2ef] dark:bg-[#1d1a17] py-16 px-6 text-center space-y-2">
+          <p className="text-[15px] text-[#6f6962] dark:text-[#a89f95]">
             Nothing saved yet — tap the heart on any piece to keep it here.
           </p>
           <Link
             href="/collections"
-            className="inline-block text-[14px] font-medium text-[#151311] underline underline-offset-4 brand-link"
+            className="inline-block text-[14px] font-medium text-[#151311] dark:text-[#f4efe8] underline underline-offset-4 brand-link"
           >
             Browse collections
           </Link>
@@ -45,8 +45,8 @@ export default function WishlistPage() {
         </StaggerContainer>
       )}
 
-      <div className="border-t border-black/10 pt-12 space-y-7">
-        <h2 className="font-heading text-[28px] font-normal text-[#151311]">
+      <div className="border-t border-black/10 dark:border-white/10 pt-12 space-y-7">
+        <h2 className="font-heading text-[28px] font-normal text-[#151311] dark:text-[#f4efe8]">
           More to consider
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-9">

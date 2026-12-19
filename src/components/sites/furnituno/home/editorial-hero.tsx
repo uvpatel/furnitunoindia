@@ -81,23 +81,23 @@ export function EditorialHero({
       aria-label="Featured Interiors"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className="relative w-full overflow-hidden bg-[#f4f2ef]"
+      className="relative w-full overflow-hidden bg-[#f4f2ef] dark:bg-[#1d1a17]"
     >
       {/* Mobile Editorial Top Strip (recomposed cleanly above image on narrow screens) */}
-      <div className="flex items-center justify-between bg-white px-5 py-3.5 sm:hidden">
+      <div className="flex items-center justify-between bg-white dark:bg-[#151311] px-5 py-3.5 sm:hidden">
         <div className="flex items-center gap-2.5">
           <span
             aria-hidden="true"
-            className="h-1.5 w-1.5 rounded-full bg-[#151311] shrink-0"
+            className="h-1.5 w-1.5 rounded-full bg-[#151311] dark:bg-[#f4efe8] shrink-0"
           />
-          <h1 className="font-label text-[11.5px] font-medium uppercase tracking-[0.16em] text-[#151311]">
+          <h1 className="font-label text-[11.5px] font-medium uppercase tracking-[0.16em] text-[#151311] dark:text-[#f4efe8]">
             Bespoke Design Studio
           </h1>
         </div>
       </div>
 
       {/* Main Cinematic Hero Stage — preserves full 3:2 framing without cropping */}
-      <div className="relative aspect-[3/2] w-full bg-[#f4f2ef]">
+      <div className="relative aspect-[3/2] w-full bg-[#f4f2ef] dark:bg-[#1d1a17]">
         {/* Render active slide + already-viewed slides so offscreen slides don't compete with LCP */}
         {slides.map((slide, idx) => {
           const isActive = idx === safeIndex;
@@ -140,16 +140,16 @@ export function EditorialHero({
           transition={{ duration: reduceMotion ? 0.15 : 0.55, ease: EASE_OUT }}
           className={`pointer-events-none absolute inset-y-0 left-0 z-20 hidden sm:flex sm:w-[190px] md:w-[216px] lg:w-[20%] flex-col justify-start px-6 pt-7 md:px-8 md:pt-9 transition-colors duration-700 ${
             currentSlide.hasArchitecturalLightWall
-              ? "bg-gradient-to-r from-white/55 via-white/15 to-transparent"
-              : "bg-gradient-to-r from-white/85 via-white/45 to-transparent"
+              ? "bg-gradient-to-r from-white/55 via-white/15 to-transparent dark:from-[#151311]/70 dark:via-[#151311]/25 dark:to-transparent"
+              : "bg-gradient-to-r from-white/85 via-white/45 to-transparent dark:from-[#151311]/85 dark:via-[#151311]/45 dark:to-transparent"
           }`}
         >
           <div className="flex items-start gap-2.5">
             <span
               aria-hidden="true"
-              className="mt-[6px] h-[5px] w-[5px] rounded-full bg-[#151311] shrink-0"
+              className="mt-[6px] h-[5px] w-[5px] rounded-full bg-[#151311] dark:bg-[#f4efe8] shrink-0"
             />
-            <h1 className="font-label text-[12px] md:text-[13px] lg:text-[14px] font-medium uppercase leading-[1.45] tracking-[0.16em] text-[#151311]">
+            <h1 className="font-label text-[12px] md:text-[13px] lg:text-[14px] font-medium uppercase leading-[1.45] tracking-[0.16em] text-[#151311] dark:text-[#f4efe8]">
               Bespoke Design
               <br />
               Studio

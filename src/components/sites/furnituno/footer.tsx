@@ -46,7 +46,7 @@ export function SiteFooter() {
   return (
     <footer className="mt-20">
       <FadeIn y={16} className="bp-hero-shell">
-        <div className="rounded-t-[24px] bg-[#2e2824] px-6 py-12 text-white md:px-14 md:py-16">
+        <div className="rounded-t-[24px] bg-[#2e2824] dark:bg-[#1d1a17] dark:border-t dark:border-x dark:border-white/[0.08] px-6 py-12 text-white md:px-14 md:py-16">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
             {/* Left: Brand, Contact & Newsletter */}
             <div className="flex flex-col justify-between gap-8 lg:col-span-5">

@@ -55,7 +55,7 @@ export function InitialLoader() {
           initial={{ opacity: 1 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0, transition: { duration: 0.32, ease: EASE_OUT } }}
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-white pointer-events-none"
+          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-white dark:bg-[#151311] pointer-events-none"
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.97 }}
@@ -69,7 +69,7 @@ export function InitialLoader() {
               className="block h-auto w-[184px]"
             />
 
-            <div className="h-[2px] w-40 overflow-hidden rounded-full bg-[#f4f2ef]">
+            <div className="h-[2px] w-40 overflow-hidden rounded-full bg-[#f4f2ef] dark:bg-[#24201c]">
               <motion.div
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: 1 }}

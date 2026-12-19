@@ -29,11 +29,11 @@ export default function AboutUsPage() {
       <div className="space-y-8">
         <div className="grid grid-cols-1 gap-y-8 lg:grid-cols-12 lg:gap-x-16 items-start">
           <div className="lg:col-span-6">
-            <h1 className="font-heading text-[clamp(2.5rem,4vw,3.75rem)] font-medium leading-[1.02] tracking-[-0.035em] text-black text-balance">
+            <h1 className="font-heading text-[clamp(2.5rem,4vw,3.75rem)] font-medium leading-[1.02] tracking-[-0.035em] text-black dark:text-[#f4efe8] text-balance">
               Welcome to a World of Luxury
             </h1>
           </div>
-          <div className="max-w-[58ch] space-y-5 text-pretty text-[16px] leading-[1.7] text-[#6f6962] lg:col-span-6">
+          <div className="max-w-[58ch] space-y-5 text-pretty text-[16px] leading-[1.7] text-[#6f6962] dark:text-[#a89f95] lg:col-span-6">
             <p>
               The story of Furnituno began with a vision to redefine how Indian homes experience luxury. Inspired by global design trends and driven by a passion for interiors, ID Harsh Kharadi embarked on a journey to bring world‑class furniture to Indian spaces. Rooted in Anand, Gujarat, this mission bridges international elegance with the rich tradition of Indian craftsmanship.
             </p>
@@ -66,11 +66,11 @@ export default function AboutUsPage() {
         </div>
 
         <div className="lg:col-span-6 space-y-5">
-          <p className="eyebrow font-label text-[13px] text-[#6f6962]">Our story</p>
+          <p className="eyebrow font-label text-[13px] text-[#6f6962] dark:text-[#a89f95]">Our story</p>
           <h2 className="font-heading text-[32px] md:text-[40px] font-normal leading-[1.12] tracking-[-0.02em] text-[#A56247]">
             From Vision to Perfection
           </h2>
-          <div className="space-y-4 text-[15px] leading-[1.65] text-[#6f6962]">
+          <div className="space-y-4 text-[15px] leading-[1.65] text-[#6f6962] dark:text-[#a89f95]">
             <p>
               Transforming Indian living spaces with luxurious furniture, blending international elegance and bespoke Indian designs. At Furnituno, we are committed to redefining the way homes in India are furnished, offering a seamless fusion of global sophistication and personalized Indian aesthetics. Founded in 2020 by the innovative and charismatic ID Harsh Kharadi, Furnituno is the vision of a leader who lives and breathes quality, comfort, and design.
             </p>
@@ -85,22 +85,22 @@ export default function AboutUsPage() {
       </Reveal>
 
       {/* Key Legacy Stats */}
-      <Reveal className="grid grid-cols-2 lg:grid-cols-4 gap-8 border-t border-b border-black/10 py-10">
+      <Reveal className="grid grid-cols-2 lg:grid-cols-4 gap-8 border-t border-b border-black/10 dark:border-white/10 py-10">
         <div>
           <p className="font-heading text-[36px] md:text-[42px] font-normal text-[#A56247]">1981</p>
-          <p className="text-[14px] text-[#6f6962]">Maruti Furniture heritage</p>
+          <p className="text-[14px] text-[#6f6962] dark:text-[#a89f95]">Maruti Furniture heritage</p>
         </div>
         <div>
           <p className="font-heading text-[36px] md:text-[42px] font-normal text-[#A56247]">2020</p>
-          <p className="text-[14px] text-[#6f6962]">Furnituno founded by ID Harsh Kharadi</p>
+          <p className="text-[14px] text-[#6f6962] dark:text-[#a89f95]">Furnituno founded by ID Harsh Kharadi</p>
         </div>
         <div>
           <p className="font-heading text-[36px] md:text-[42px] font-normal text-[#A56247]">15+ yrs</p>
-          <p className="text-[14px] text-[#6f6962]">Bespoke design &amp; manufacturing</p>
+          <p className="text-[14px] text-[#6f6962] dark:text-[#a89f95]">Bespoke design &amp; manufacturing</p>
         </div>
         <div>
           <p className="font-heading text-[36px] md:text-[42px] font-normal text-[#A56247]">5 Countries</p>
-          <p className="text-[14px] text-[#6f6962]">Italy, Turkey, Bali, Vietnam &amp; China</p>
+          <p className="text-[14px] text-[#6f6962] dark:text-[#a89f95]">Italy, Turkey, Bali, Vietnam &amp; China</p>
         </div>
       </Reveal>
 
@@ -113,8 +113,8 @@ export default function AboutUsPage() {
       {/* Why Choose Furnituno? */}
       <div className="space-y-8">
         <div>
-          <p className="eyebrow font-label text-[13px] text-[#6f6962] mb-1.5">Why Us</p>
-          <h2 className="font-heading text-[32px] md:text-[38px] font-normal text-[#151311]">
+          <p className="eyebrow font-label text-[13px] text-[#6f6962] dark:text-[#a89f95] mb-1.5">Why Us</p>
+          <h2 className="font-heading text-[32px] md:text-[38px] font-normal text-[#151311] dark:text-[#f4efe8]">
             Why Choose Furnituno?
           </h2>
         </div>
@@ -123,18 +123,18 @@ export default function AboutUsPage() {
           {WHY_US_BENEFITS.map((b, i) => (
             <StaggerItem
               key={b.title}
-              className="rounded-[18px] bg-[#f4f2ef] p-6 space-y-3"
+              className="rounded-[18px] bg-[#f4f2ef] dark:bg-[#1d1a17] dark:border dark:border-white/[0.08] p-6 space-y-3"
             >
-              <div className="w-10 h-10 rounded-[10px] bg-white flex items-center justify-center text-[var(--color-brand-terracotta)]">
+              <div className="w-10 h-10 rounded-[10px] bg-white dark:bg-[#24201c] flex items-center justify-center text-[var(--color-brand-terracotta)]">
                 <ServiceGlyph
                   type={i % 2 === 0 ? "bespoke" : "sourcing"}
                   className="w-5 h-5"
                 />
               </div>
-              <h2 className="font-heading text-[20px] font-bold text-[#151311]">
+              <h2 className="font-heading text-[20px] font-bold text-[#151311] dark:text-[#f4efe8]">
                 {b.title}
               </h2>
-              <p className="text-[13px] leading-[1.6] text-[#6f6962]">
+              <p className="text-[13px] leading-[1.6] text-[#6f6962] dark:text-[#a89f95]">
                 {b.description}
               </p>
             </StaggerItem>

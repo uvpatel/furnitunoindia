@@ -17,7 +17,7 @@ export function RelatedProjects({ projects }: RelatedProjectsProps) {
       aria-labelledby="related-projects-heading"
       className="bp-container py-12 md:py-16"
     >
-      <div className="border-t border-black/10 pt-12 md:pt-16 space-y-8">
+      <div className="border-t border-black/10 dark:border-white/10 pt-12 md:pt-16 space-y-8">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="eyebrow font-label text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--color-brand-terracotta)]">
@@ -25,7 +25,7 @@ export function RelatedProjects({ projects }: RelatedProjectsProps) {
             </p>
             <h2
               id="related-projects-heading"
-              className="mt-1 font-heading text-[28px] sm:text-[34px] font-normal tracking-[-0.02em] text-[#151311]"
+              className="mt-1 font-heading text-[28px] sm:text-[34px] font-normal tracking-[-0.02em] text-[#151311] dark:text-[#f4efe8]"
             >
               Related Projects
             </h2>
@@ -33,7 +33,7 @@ export function RelatedProjects({ projects }: RelatedProjectsProps) {
 
           <Link
             href="/our-projects"
-            className="font-label inline-flex items-center gap-1.5 text-[12.5px] font-medium uppercase tracking-[0.1em] text-[#151311] transition-colors duration-200 hover:text-[var(--color-brand-terracotta)]"
+            className="font-label inline-flex items-center gap-1.5 text-[12.5px] font-medium uppercase tracking-[0.1em] text-[#151311] dark:text-[#f4efe8] transition-colors duration-200 hover:text-[var(--color-brand-terracotta)]"
           >
             <span>View All Projects</span>
             <ArrowUpRightIcon className="h-3.5 w-3.5" />
@@ -47,7 +47,7 @@ export function RelatedProjects({ projects }: RelatedProjectsProps) {
               href={`/our-projects/${rel.slug}`}
               className="group block rounded-[18px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-terracotta)] focus-visible:ring-offset-4"
             >
-              <div className="relative aspect-[4/3] overflow-hidden rounded-[18px] bg-[#f4f2ef] ring-1 ring-black/[0.06]">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-[18px] bg-[#f4f2ef] dark:bg-[#24201c] ring-1 ring-black/[0.06] dark:ring-white/10">
                 <Image
                   src={rel.thumbnailImage.src}
                   alt={rel.heroImage.alt}
@@ -64,13 +64,13 @@ export function RelatedProjects({ projects }: RelatedProjectsProps) {
                   <p className="font-label text-[11.5px] uppercase tracking-[0.1em] text-[var(--color-brand-terracotta)]">
                     {rel.category}
                   </p>
-                  <h3 className="mt-0.5 truncate font-heading text-[20px] font-normal text-[#151311] transition-colors duration-200 group-hover:text-[var(--color-brand-terracotta)]">
+                  <h3 className="mt-0.5 truncate font-heading text-[20px] font-normal text-[#151311] dark:text-[#f4efe8] transition-colors duration-200 group-hover:text-[var(--color-brand-terracotta)]">
                     {rel.title}
                   </h3>
                 </div>
 
                 {rel.location && (
-                  <span className="font-label shrink-0 text-[12px] text-[#6f6962]">
+                  <span className="font-label shrink-0 text-[12px] text-[#6f6962] dark:text-[#a89f95]">
                     {rel.location}
                   </span>
                 )}

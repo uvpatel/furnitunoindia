@@ -20,6 +20,7 @@ import {
 } from "@/components/navigation/category-menu";
 import { BrandWordmark } from "@/components/ui/brand-wordmark";
 import { OptimizedImage } from "@/components/ui/optimized-image";
+import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { useStore } from "./store-provider";
 
 import {
@@ -186,8 +187,8 @@ export function SiteHeader({
       <header
         className={`sticky top-0 z-100 w-full border-b backdrop-blur-md transition-[background-color,border-color,box-shadow] duration-250 ${
           scrolled
-            ? "border-black/8 bg-white/95 shadow-[0_8px_28px_rgba(21,19,17,0.05)]"
-            : "border-transparent bg-white/90"
+            ? "border-black/8 dark:border-white/10 bg-white/95 dark:bg-[#151311]/92 shadow-[0_8px_28px_rgba(21,19,17,0.05)] dark:shadow-[0_8px_28px_rgba(0,0,0,0.45)]"
+            : "border-transparent bg-white/90 dark:bg-[#151311]/88"
         }`}
       >
         <div
@@ -314,9 +315,9 @@ export function SiteHeader({
             >
               <form
                 onSubmit={handleSearchSubmit}
-                className="brand-input flex h-[40px] w-[220px] items-center gap-2 rounded-full bg-[#f4f2ef] px-4 focus-within:bg-white"
+                className="brand-input flex h-[40px] w-[220px] items-center gap-2 rounded-full bg-[#f4f2ef] dark:bg-[#24201c] px-4 focus-within:bg-white dark:focus-within:bg-[#1d1a17]"
               >
-                <SearchIcon className="h-4 w-4 shrink-0 text-[#6f6962]" />
+                <SearchIcon className="h-4 w-4 shrink-0 text-[#6f6962] dark:text-[#a89f95]" />
 
                 <input
                   type="search"
@@ -356,9 +357,9 @@ export function SiteHeader({
                       ease: EASE_OUT,
                     }}
                     style={{ transformOrigin: "top right" }}
-                    className="absolute right-0 top-[48px] z-50 w-[340px] rounded-[20px] border border-black/8 bg-white p-3 shadow-[0_24px_64px_rgba(21,19,17,0.14)]"
+                    className="absolute right-0 top-[48px] z-50 w-[340px] rounded-[20px] border border-black/8 dark:border-white/10 bg-white dark:bg-[#1d1a17] p-3 shadow-[0_24px_64px_rgba(21,19,17,0.14)] dark:shadow-[0_24px_64px_rgba(0,0,0,0.55)]"
                   >
-                    <p className="px-2 pb-2 text-[12px] text-[#6f6962]">
+                    <p className="px-2 pb-2 text-[12px] text-[#6f6962] dark:text-[#a89f95]">
                       {searchResults.length > 0
                         ? `${searchResults.length} matching pieces`
                         : `No pieces matching "${query}"`}
@@ -370,7 +371,7 @@ export function SiteHeader({
                           key={product.slug}
                           href={`/products/${product.slug}`}
                           onClick={() => setSearchFocused(false)}
-                          className="group flex items-center justify-between gap-3 rounded-xl p-2 no-underline transition-colors hover:bg-[#f4f2ef]"
+                          className="group flex items-center justify-between gap-3 rounded-xl p-2 no-underline transition-colors hover:bg-[#f4f2ef] dark:hover:bg-[#24201c]"
                         >
                           <div className="flex min-w-0 items-center gap-3">
                             <OptimizedImage
@@ -380,7 +381,7 @@ export function SiteHeader({
                               height={44}
                               preset="micro"
                               sizes="44px"
-                              className={`h-11 w-11 shrink-0 rounded-lg bg-[#f4f2ef] ${
+                              className={`h-11 w-11 shrink-0 rounded-lg bg-[#f4f2ef] dark:bg-[#e8e2da] ${
                                 product.studioFit === "cover"
                                   ? "object-cover"
                                   : "object-contain p-1"
@@ -407,7 +408,7 @@ export function SiteHeader({
                     <Link
                       href={`/collections?q=${encodeURIComponent(query.trim())}`}
                       onClick={() => setSearchFocused(false)}
-                      className="group mt-2 flex items-center justify-between border-t border-black/8 px-2 pb-1 pt-2.5 text-[13px] font-medium text-[var(--color-text-primary)] no-underline"
+                      className="group mt-2 flex items-center justify-between border-t border-black/8 dark:border-white/10 px-2 pb-1 pt-2.5 text-[13px] font-medium text-[var(--color-text-primary)] no-underline"
                     >
                       <span>
                         See all results for &ldquo;{query.trim()}&rdquo;
@@ -419,6 +420,9 @@ export function SiteHeader({
                 )}
               </AnimatePresence>
             </div>
+
+            {/* Theme Toggle */}
+            <ThemeToggle />
 
             {/* Wishlist */}
             <Link
@@ -502,7 +506,7 @@ export function SiteHeader({
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-navigation"
               onClick={() => setMobileMenuOpen((open) => !open)}
-              className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-[#f4f2ef] text-[var(--color-text-primary)] transition-transform duration-150 active:scale-95 lg:hidden"
+              className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-[#f4f2ef] dark:bg-[#24201c] text-[var(--color-text-primary)] transition-transform duration-150 active:scale-95 lg:hidden"
             >
               {mobileMenuOpen ? (
                 <CloseIcon className="h-3.5 w-3.5" />
@@ -538,12 +542,12 @@ export function SiteHeader({
               duration: DURATION.ui,
               ease: EASE_OUT,
             }}
-            className="fixed inset-x-0 bottom-0 top-[76px] z-40 overflow-y-auto bg-white px-5 py-6 lg:hidden"
+            className="fixed inset-x-0 bottom-0 top-[76px] z-40 overflow-y-auto bg-white dark:bg-[#151311] px-5 py-6 lg:hidden"
           >
             {/* Mobile Search */}
             <form onSubmit={handleSearchSubmit} className="mb-6">
-              <div className="brand-input flex h-11 items-center gap-2 rounded-full bg-[#f4f2ef] px-4 focus-within:bg-white">
-                <SearchIcon className="h-4 w-4 text-[#6f6962]" />
+              <div className="brand-input flex h-11 items-center gap-2 rounded-full bg-[#f4f2ef] dark:bg-[#24201c] px-4 focus-within:bg-white dark:focus-within:bg-[#1d1a17]">
+                <SearchIcon className="h-4 w-4 text-[#6f6962] dark:text-[#a89f95]" />
 
                 <input
                   type="search"
@@ -558,7 +562,7 @@ export function SiteHeader({
 
             {/* Mobile Links */}
             <nav
-              className="flex flex-col divide-y divide-black/8"
+              className="flex flex-col divide-y divide-black/8 dark:divide-white/10"
               aria-label="Mobile navigation"
             >
               {NAV_LINKS.map((item) => {
@@ -657,8 +661,8 @@ export function SiteHeader({
             </nav>
 
             {/* Brand Information */}
-            <div className="mt-6 space-y-2 border-t border-black/10 pt-6 text-[14px] text-[#6f6962]">
-              <p className="font-medium text-[#151311]">
+            <div className="mt-6 space-y-2 border-t border-black/10 dark:border-white/10 pt-6 text-[14px] text-[#6f6962] dark:text-[#a89f95]">
+              <p className="font-medium text-[#151311] dark:text-[#f4efe8]">
                 {BRAND.fullName}
               </p>
 

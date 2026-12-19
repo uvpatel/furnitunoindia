@@ -46,18 +46,18 @@ export function LegalPageHeader({
   activeRoute,
 }: LegalPageHeaderProps) {
   return (
-    <div className="flex flex-col gap-6 border-b border-black/10 pb-8 md:flex-row md:items-end md:justify-between">
+    <div className="flex flex-col gap-6 border-b border-black/10 dark:border-white/10 pb-8 md:flex-row md:items-end md:justify-between">
       <div className="max-w-[660px] space-y-3">
-        <p className="eyebrow font-label text-[13px] text-[#6f6962]">Legal</p>
-        <h1 className="font-heading text-[40px] font-normal leading-[1.08] tracking-[-0.025em] text-[#151311] md:text-[52px]">
+        <p className="eyebrow font-label text-[13px] text-[#6f6962] dark:text-[#a89f95]">Legal</p>
+        <h1 className="font-heading text-[40px] font-normal leading-[1.08] tracking-[-0.025em] text-[#151311] dark:text-[#f4efe8] md:text-[52px]">
           {title}
         </h1>
-        <p className="text-[15px] leading-[1.6] text-[#6f6962]">{subtitle}</p>
+        <p className="text-[15px] leading-[1.6] text-[#6f6962] dark:text-[#a89f95]">{subtitle}</p>
       </div>
 
       <nav
         aria-label="Legal documents"
-        className="inline-flex w-fit shrink-0 items-center gap-1 rounded-full bg-[#f4f2ef] p-1"
+        className="inline-flex w-fit shrink-0 items-center gap-1 rounded-full bg-[#f4f2ef] dark:bg-[#24201c] p-1"
       >
         {LEGAL_DOC_LINKS.map((item) => {
           const isCurrent = item.href === activeRoute;
@@ -69,8 +69,8 @@ export function LegalPageHeader({
               aria-current={isCurrent ? "page" : undefined}
               className={`inline-flex min-h-10 items-center rounded-full px-4 py-2 text-[13px] leading-none whitespace-nowrap no-underline transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-terracotta)] ${
                 isCurrent
-                  ? "bg-white font-medium text-[#151311] shadow-[0_1px_2px_rgba(21,19,17,0.06)]"
-                  : "text-[#6f6962] hover:text-[#151311]"
+                  ? "bg-white dark:bg-[#1d1a17] font-medium text-[#151311] dark:text-[#f4efe8] shadow-[0_1px_2px_rgba(21,19,17,0.06)]"
+                  : "text-[#6f6962] dark:text-[#a89f95] hover:text-[#151311] dark:hover:text-[#f4efe8]"
               }`}
             >
               {item.label}
@@ -105,7 +105,7 @@ function SectionBody({
 }) {
   return (
     <div className="space-y-5">
-      <div className="flex items-center gap-2.5 font-label text-[12px] tracking-[0.12em] uppercase text-[#6f6962] tabular-nums">
+      <div className="flex items-center gap-2.5 font-label text-[12px] tracking-[0.12em] uppercase text-[#6f6962] dark:text-[#a89f95] tabular-nums">
         <span
           className="h-1.5 w-1.5 rounded-full bg-[var(--color-brand-terracotta)]"
           aria-hidden="true"
@@ -116,28 +116,28 @@ function SectionBody({
       </div>
 
       <div className="space-y-3">
-        <h2 className="font-heading text-[26px] sm:text-[30px] font-normal leading-[1.2] tracking-[-0.02em] text-[#151311]">
+        <h2 className="font-heading text-[26px] sm:text-[30px] font-normal leading-[1.2] tracking-[-0.02em] text-[#151311] dark:text-[#f4efe8]">
           {block.title}
         </h2>
-        <p className="max-w-[62ch] text-[15px] sm:text-[15.5px] leading-[1.75] text-[#6f6962]">
+        <p className="max-w-[62ch] text-[15px] sm:text-[15.5px] leading-[1.75] text-[#6f6962] dark:text-[#a89f95]">
           {block.body}
         </p>
       </div>
 
       {block.showContactLinks && (
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-black/8 pt-4 text-[14px] text-[#151311]">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-black/8 dark:border-white/10 pt-4 text-[14px] text-[#151311] dark:text-[#f4efe8]">
           {interactive ? (
             <>
               <a
                 href={BRAND.emailHref}
-                className="inline-flex min-h-10 items-center gap-2 text-[#151311] underline decoration-black/20 underline-offset-4 transition-colors duration-200 hover:text-[var(--color-brand-terracotta)] hover:decoration-[var(--color-brand-terracotta)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-terracotta)]"
+                className="inline-flex min-h-10 items-center gap-2 text-[#151311] dark:text-[#f4efe8] underline decoration-black/20 dark:decoration-white/25 underline-offset-4 transition-colors duration-200 hover:text-[var(--color-brand-terracotta)] hover:decoration-[var(--color-brand-terracotta)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-terracotta)]"
               >
                 <MailIcon className="h-4 w-4 text-[var(--color-brand-terracotta)]" />
                 <span>{BRAND.email}</span>
               </a>
               <a
                 href={BRAND.phoneHref}
-                className="inline-flex min-h-10 items-center gap-2 text-[#151311] underline decoration-black/20 underline-offset-4 transition-colors duration-200 hover:text-[var(--color-brand-terracotta)] hover:decoration-[var(--color-brand-terracotta)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-terracotta)]"
+                className="inline-flex min-h-10 items-center gap-2 text-[#151311] dark:text-[#f4efe8] underline decoration-black/20 dark:decoration-white/25 underline-offset-4 transition-colors duration-200 hover:text-[var(--color-brand-terracotta)] hover:decoration-[var(--color-brand-terracotta)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-terracotta)]"
               >
                 <PhoneIcon className="h-4 w-4 text-[var(--color-brand-terracotta)]" />
                 <span>{BRAND.phone}</span>
@@ -155,8 +155,8 @@ function SectionBody({
               </span>
             </>
           )}
-          <span className="inline-flex min-h-10 items-center gap-2 text-[#6f6962]">
-            <MapPinIcon className="h-4 w-4 text-[#6f6962]" />
+          <span className="inline-flex min-h-10 items-center gap-2 text-[#6f6962] dark:text-[#a89f95]">
+            <MapPinIcon className="h-4 w-4 text-[#6f6962] dark:text-[#a89f95]" />
             <span>{BRAND.address}</span>
           </span>
         </div>
@@ -245,12 +245,12 @@ export function LegalSections({
 
   return (
     <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
-      <aside className="rounded-[18px] bg-[#f4f2ef] p-5 sm:p-6 lg:sticky lg:top-24 lg:col-span-4">
+      <aside className="rounded-[18px] bg-[#f4f2ef] dark:bg-[#1d1a17] dark:border dark:border-white/[0.08] p-5 sm:p-6 lg:sticky lg:top-24 lg:col-span-4">
         <div className="mb-3 flex items-center justify-between px-1">
-          <p className="font-label text-[12px] font-medium uppercase tracking-[0.12em] text-[#6f6962]">
+          <p className="font-label text-[12px] font-medium uppercase tracking-[0.12em] text-[#6f6962] dark:text-[#a89f95]">
             On this page
           </p>
-          <span className="font-label text-[12px] text-[#6f6962] tabular-nums">
+          <span className="font-label text-[12px] text-[#6f6962] dark:text-[#a89f95] tabular-nums">
             {formatIndex(activeIndex)}/{formatIndex(blocks.length - 1)}
           </span>
         </div>
@@ -281,8 +281,8 @@ export function LegalSections({
                   onKeyDown={(event) => handleKeyDown(event, index)}
                   className={`group relative flex min-h-11 w-full cursor-pointer items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left text-[14px] leading-[1.35] transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-terracotta)] ${
                     selected
-                      ? "font-medium text-[#151311]"
-                      : "text-[#6f6962] hover:bg-white/60 hover:text-[#151311]"
+                      ? "font-medium text-[#151311] dark:text-[#f4efe8]"
+                      : "text-[#6f6962] dark:text-[#a89f95] hover:bg-white/60 dark:hover:bg-[#24201c] hover:text-[#151311] dark:hover:text-[#f4efe8]"
                   }`}
                 >
                   {selected && (
@@ -292,7 +292,7 @@ export function LegalSections({
                       transition={
                         reduceMotion ? { duration: 0 } : SPRING_TACTILE
                       }
-                      className="absolute inset-0 rounded-xl bg-white shadow-[0_1px_3px_rgba(21,19,17,0.06)] ring-1 ring-black/[0.05]"
+                      className="absolute inset-0 rounded-xl bg-white dark:bg-[#24201c] shadow-[0_1px_3px_rgba(21,19,17,0.06)] ring-1 ring-black/[0.05] dark:ring-white/10"
                     />
                   )}
 
@@ -301,7 +301,7 @@ export function LegalSections({
                       className={`font-label text-[11px] tabular-nums transition-colors duration-200 ${
                         selected
                           ? "text-[var(--color-brand-terracotta)]"
-                          : "text-[#6f6962]/75 group-hover:text-[#151311]"
+                          : "text-[#6f6962]/75 dark:text-[#a89f95]/75 group-hover:text-[#151311] dark:group-hover:text-[#f4efe8]"
                       }`}
                     >
                       {formatIndex(index)}
@@ -314,7 +314,7 @@ export function LegalSections({
                     className={`relative z-10 h-3.5 w-3.5 shrink-0 transition-[opacity,transform,color] duration-200 ${
                       selected
                         ? "translate-x-0 text-[var(--color-brand-terracotta)] opacity-100"
-                        : "-translate-x-1 text-[#6f6962] opacity-0 group-hover:translate-x-0 group-hover:opacity-60"
+                        : "-translate-x-1 text-[#6f6962] dark:text-[#a89f95] opacity-0 group-hover:translate-x-0 group-hover:opacity-60"
                     }`}
                   />
                 </button>
@@ -324,7 +324,7 @@ export function LegalSections({
         </LayoutGroup>
       </aside>
 
-      <div className="rounded-[18px] border border-black/10 bg-white p-6 sm:p-8 lg:col-span-8 lg:p-10">
+      <div className="rounded-[18px] border border-black/10 dark:border-white/10 bg-white dark:bg-[#1d1a17] p-6 sm:p-8 lg:col-span-8 lg:p-10">
         {/*
           Stack all panels in a 1x1 CSS grid sizer so the panel height always
           matches the tallest section across every breakpoint with zero shift.
@@ -372,7 +372,7 @@ export function LegalSections({
           </div>
         </div>
 
-        <div className="mt-8 flex items-center justify-between gap-4 border-t border-black/8 pt-5">
+        <div className="mt-8 flex items-center justify-between gap-4 border-t border-black/8 dark:border-white/10 pt-5">
           <button
             type="button"
             disabled={!hasPrevious}
@@ -380,7 +380,7 @@ export function LegalSections({
               const prev = blocks[activeIndex - 1];
               if (prev) selectSection(prev.id);
             }}
-            className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full px-3.5 py-2 text-[13px] font-medium text-[#151311] transition-colors duration-200 hover:bg-[#f4f2ef] disabled:pointer-events-none disabled:opacity-35 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-terracotta)]"
+            className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full px-3.5 py-2 text-[13px] font-medium text-[#151311] dark:text-[#f4efe8] transition-colors duration-200 hover:bg-[#f4f2ef] dark:hover:bg-[#24201c] disabled:pointer-events-none disabled:opacity-35 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-terracotta)]"
           >
             <ArrowLeftIcon className="h-3.5 w-3.5" />
             <span>Previous</span>
@@ -393,7 +393,7 @@ export function LegalSections({
               const next = blocks[activeIndex + 1];
               if (next) selectSection(next.id);
             }}
-            className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full px-3.5 py-2 text-[13px] font-medium text-[#151311] transition-colors duration-200 hover:bg-[#f4f2ef] disabled:pointer-events-none disabled:opacity-35 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-terracotta)]"
+            className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full px-3.5 py-2 text-[13px] font-medium text-[#151311] dark:text-[#f4efe8] transition-colors duration-200 hover:bg-[#f4f2ef] dark:hover:bg-[#24201c] disabled:pointer-events-none disabled:opacity-35 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-terracotta)]"
           >
             <span>Next</span>
             <ArrowRightIcon className="h-3.5 w-3.5" />

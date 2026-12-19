@@ -42,7 +42,7 @@ export function ProjectCard({
       {/* Architectural Photo Plate — sized cleanly to natural landscape/portrait orientation */}
       <div
         className={cn(
-          "relative w-full shrink-0 overflow-hidden rounded-[24px] bg-[#ece6de] ring-1 ring-black/[0.06]",
+          "relative w-full shrink-0 overflow-hidden rounded-[24px] bg-[#ece6de] dark:bg-[#24201c] ring-1 ring-black/[0.06] dark:ring-white/10",
           isPortrait
             ? "aspect-[4/5] sm:max-w-[480px] lg:w-[44%] lg:max-w-none"
             : "aspect-[3/2] lg:w-[56%]"
@@ -84,9 +84,9 @@ export function ProjectCard({
       {/* Editorial Margin Notes */}
       <div className="min-w-0 flex-1 space-y-5">
         {/* Index + Location + Optional Year */}
-        <div className="flex items-baseline justify-between gap-4 border-b border-black/10 pb-3">
+        <div className="flex items-baseline justify-between gap-4 border-b border-black/10 dark:border-white/10 pb-3">
           <div className="flex items-baseline gap-3 min-w-0">
-            <span className="font-heading shrink-0 text-[34px] sm:text-[42px] font-normal leading-none tracking-[-0.04em] text-[#151311]/18 tabular-nums">
+            <span className="font-heading shrink-0 text-[34px] sm:text-[42px] font-normal leading-none tracking-[-0.04em] text-[#151311]/18 dark:text-[#f4efe8]/20 tabular-nums">
               {formattedIndex}
             </span>
             {project.location && (
@@ -97,7 +97,7 @@ export function ProjectCard({
           </div>
 
           {project.year && (
-            <span className="font-label shrink-0 text-[12px] text-[#6f6962] tabular-nums">
+            <span className="font-label shrink-0 text-[12px] text-[#6f6962] dark:text-[#a89f95] tabular-nums">
               {project.year}
             </span>
           )}
@@ -105,17 +105,17 @@ export function ProjectCard({
 
         {/* Title & Description */}
         <div className="space-y-2">
-          <h2 className="font-heading text-[28px] sm:text-[34px] font-normal leading-[1.12] tracking-[-0.025em] text-[#151311] transition-colors duration-250 group-hover:text-[var(--color-brand-terracotta)]">
+          <h2 className="font-heading text-[28px] sm:text-[34px] font-normal leading-[1.12] tracking-[-0.025em] text-[#151311] dark:text-[#f4efe8] transition-colors duration-250 group-hover:text-[var(--color-brand-terracotta)]">
             {project.title}
           </h2>
 
           {leadSpec && (
-            <p className="font-body text-[15.5px] sm:text-[16px] leading-[1.55] text-[#151311]/85">
+            <p className="font-body text-[15.5px] sm:text-[16px] leading-[1.55] text-[#151311]/85 dark:text-[#f4efe8]/85">
               {leadSpec}
             </p>
           )}
 
-          <p className="font-body text-[14.5px] leading-[1.65] text-[#6f6962] max-w-[56ch]">
+          <p className="font-body text-[14.5px] leading-[1.65] text-[#6f6962] dark:text-[#a89f95] max-w-[56ch]">
             {project.shortDescription}
           </p>
         </div>
@@ -126,7 +126,7 @@ export function ProjectCard({
             {project.tags.map((tag) => (
               <span
                 key={tag}
-                className="font-label rounded-full bg-[#f4f2ef] px-3.5 py-1.5 text-[12px] text-[#151311]"
+                className="font-label rounded-full bg-[#f4f2ef] dark:bg-[#24201c] px-3.5 py-1.5 text-[12px] text-[#151311] dark:text-[#f4efe8]"
               >
                 {tag}
               </span>
@@ -136,7 +136,7 @@ export function ProjectCard({
 
         {/* Action Pill */}
         <div className="pt-2">
-          <span className="inline-flex items-center gap-2.5 rounded-full border border-black/14 bg-white px-5 py-2.5 font-body text-[13.5px] font-medium text-[#151311] transition-all duration-250 group-hover:border-[var(--color-brand-terracotta)] group-hover:bg-[var(--color-brand-terracotta)] group-hover:text-white">
+          <span className="inline-flex items-center gap-2.5 rounded-full border border-black/14 dark:border-white/15 bg-white dark:bg-[#24201c] px-5 py-2.5 font-body text-[13.5px] font-medium text-[#151311] dark:text-[#f4efe8] transition-all duration-250 group-hover:border-[var(--color-brand-terracotta)] group-hover:bg-[var(--color-brand-terracotta)] group-hover:text-white">
             <span>Explore Project</span>
             <ArrowUpRightIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </span>

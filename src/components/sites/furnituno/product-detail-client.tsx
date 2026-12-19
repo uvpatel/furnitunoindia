@@ -69,7 +69,7 @@ export function ProductDetailClient({
   return (
     <div className="bp-container py-8 md:py-12 space-y-16">
       {/* Breadcrumb */}
-      <nav className="text-[13px] text-[#6f6962] flex items-center gap-2">
+      <nav className="text-[13px] text-[#6f6962] dark:text-[#a89f95] flex items-center gap-2">
         <Link href="/collections" className="brand-link">
           Collections
         </Link>
@@ -86,7 +86,13 @@ export function ProductDetailClient({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
         {/* Left Gallery */}
         <div className="lg:col-span-7 space-y-3.5">
-          <div className="relative overflow-hidden rounded-[20px] bg-[#f4f2ef] aspect-[4/4.3]">
+          <div
+            className={`relative overflow-hidden rounded-[20px] aspect-[4/4.3] ${
+              product.galleryFits?.[slideIdx] === "cover"
+                ? "bg-[#f4f2ef] dark:bg-[#24201c]"
+                : "bg-[#f4f2ef] dark:bg-[#e8e2da]"
+            }`}
+          >
             <AnimatePresence mode="wait">
               <motion.button
                 key={slides[slideIdx]}
@@ -174,7 +180,11 @@ export function ProductDetailClient({
                   setZoomed(false);
                   setSlideIdx(idx);
                 }}
-                className={`relative aspect-square overflow-hidden rounded-[12px] bg-[#f4f2ef] p-1.5 cursor-pointer transition-[opacity,transform,box-shadow] duration-200 active:scale-95 ${
+                className={`relative aspect-square overflow-hidden rounded-[12px] p-1.5 cursor-pointer transition-[opacity,transform,box-shadow] duration-200 active:scale-95 ${
+                  product.galleryFits?.[idx] === "cover"
+                    ? "bg-[#f4f2ef] dark:bg-[#24201c]"
+                    : "bg-[#f4f2ef] dark:bg-[#e8e2da]"
+                } ${
                   idx === slideIdx
                     ? "ring-2 ring-[var(--color-brand-terracotta)]"
                     : "opacity-75 hover:opacity-100"
@@ -200,11 +210,11 @@ export function ProductDetailClient({
         {/* Right Info & Controls */}
         <div className="lg:col-span-5 space-y-6">
           <div className="space-y-2.5">
-            <p className="eyebrow font-label text-[13px] text-[#6f6962]">{product.category}</p>
-            <h1 className="font-heading text-[36px] md:text-[42px] font-normal leading-[1.1] tracking-[-0.02em] text-[#151311]">
+            <p className="eyebrow font-label text-[13px] text-[#6f6962] dark:text-[#a89f95]">{product.category}</p>
+            <h1 className="font-heading text-[36px] md:text-[42px] font-normal leading-[1.1] tracking-[-0.02em] text-[#151311] dark:text-[#f4efe8]">
               {product.name}
             </h1>
-            <p className="text-[15px] leading-[1.6] text-[#6f6962] pt-1">
+            <p className="text-[15px] leading-[1.6] text-[#6f6962] dark:text-[#a89f95] pt-1">
               {product.shortDescription}
             </p>
           </div>
@@ -212,8 +222,8 @@ export function ProductDetailClient({
           {/* Swatch Selector */}
           <div className="space-y-2.5">
             <div className="flex items-center justify-between text-[13px]">
-              <span className="text-[#6f6962]">
-                Finish: <span className="text-[#151311] font-medium">{selectedFinish}</span>
+              <span className="text-[#6f6962] dark:text-[#a89f95]">
+                Finish: <span className="text-[#151311] dark:text-[#f4efe8] font-medium">{selectedFinish}</span>
               </span>
             </div>
             <div className="flex items-center gap-2.5">
@@ -229,8 +239,8 @@ export function ProductDetailClient({
                     onClick={() => setSelectedFinish(sw.name)}
                     className={`w-8 h-8 rounded-full border cursor-pointer transition-transform duration-150 ${
                       active
-                        ? "ring-2 ring-[var(--color-brand-terracotta)] ring-offset-2 scale-105"
-                        : "border-black/15 hover:scale-105"
+                        ? "ring-2 ring-[var(--color-brand-terracotta)] ring-offset-2 ring-offset-white dark:ring-offset-[#151311] scale-105"
+                        : "border-black/15 dark:border-white/25 hover:scale-105"
                     }`}
                     style={{ backgroundColor: sw.color }}
                   />
@@ -242,21 +252,21 @@ export function ProductDetailClient({
           {/* Quantity + Bag CTAs */}
           <div className="space-y-3 pt-1">
             <div className="flex items-center gap-3">
-              <div className="flex items-center justify-between h-12 px-4 rounded-full bg-[#f4f2ef] w-[120px] shrink-0">
+              <div className="flex items-center justify-between h-12 px-4 rounded-full bg-[#f4f2ef] dark:bg-[#24201c] w-[120px] shrink-0">
                 <button
                   type="button"
                   aria-label="Decrease quantity"
                   onClick={() => setQty((q) => Math.max(1, q - 1))}
-                  className="text-[18px] text-[#6f6962] brand-link active:scale-90 transition-transform cursor-pointer"
+                  className="text-[18px] text-[#6f6962] dark:text-[#a89f95] brand-link active:scale-90 transition-transform cursor-pointer"
                 >
                   −
                 </button>
-                <span className="text-[15px] font-medium text-[#151311]">{qty}</span>
+                <span className="text-[15px] font-medium text-[#151311] dark:text-[#f4efe8]">{qty}</span>
                 <button
                   type="button"
                   aria-label="Increase quantity"
                   onClick={() => setQty((q) => q + 1)}
-                  className="text-[18px] text-[#6f6962] brand-link active:scale-90 transition-transform cursor-pointer"
+                  className="text-[18px] text-[#6f6962] dark:text-[#a89f95] brand-link active:scale-90 transition-transform cursor-pointer"
                 >
                   +
                 </button>
@@ -285,7 +295,7 @@ export function ProductDetailClient({
               whileTap={reduceMotion ? undefined : { scale: 0.96 }}
               onClick={() => toggleWishlist(product.slug)}
               className={`inline-flex items-center gap-2 text-[14px] brand-link pt-1 cursor-pointer ${
-                saved ? "font-medium text-[var(--color-brand-terracotta)]" : "text-[#151311]"
+                saved ? "font-medium text-[var(--color-brand-terracotta)]" : "text-[#151311] dark:text-[#f4efe8]"
               }`}
             >
               <motion.span
@@ -305,7 +315,7 @@ export function ProductDetailClient({
           </div>
 
           {/* Guarantees */}
-          <div className="space-y-3 border-t border-black/10 pt-5 text-[14px] text-[#6f6962]">
+          <div className="space-y-3 border-t border-black/10 dark:border-white/10 pt-5 text-[14px] text-[#6f6962] dark:text-[#a89f95]">
             <div className="flex items-center gap-3">
               <ServiceGlyph type="bespoke" className="w-4 h-4 text-[var(--color-brand-terracotta)] shrink-0" />
               <span>Custom materials, finishes, and dimensions tailored to your space</span>
@@ -321,7 +331,7 @@ export function ProductDetailClient({
           </div>
 
           {/* Accordions */}
-          <div className="divide-y divide-black/10 border-t border-b border-black/10">
+          <div className="divide-y divide-black/10 dark:divide-white/10 border-t border-b border-black/10 dark:border-white/10">
             {accordions.map((acc) => {
               const isOpen = openAcc === acc.title;
               return (
@@ -330,12 +340,12 @@ export function ProductDetailClient({
                     type="button"
                     aria-expanded={isOpen}
                     onClick={() => setOpenAcc(isOpen ? "" : acc.title)}
-                    className="flex w-full items-center justify-between text-left text-[15px] font-medium text-[#151311] brand-link cursor-pointer"
+                    className="flex w-full items-center justify-between text-left text-[15px] font-medium text-[#151311] dark:text-[#f4efe8] brand-link cursor-pointer"
                   >
                     <span>{acc.title}</span>
                     <span
                       className={`text-[18px] transition-colors duration-200 ${
-                        isOpen ? "text-[var(--color-brand-terracotta)]" : "text-[#6f6962]"
+                        isOpen ? "text-[var(--color-brand-terracotta)]" : "text-[#6f6962] dark:text-[#a89f95]"
                       }`}
                     >
                       {isOpen ? "−" : "+"}
@@ -360,7 +370,7 @@ export function ProductDetailClient({
                         transition={{ duration: DURATION.fast, ease: EASE_OUT }}
                         className="overflow-hidden"
                       >
-                        <p className="mt-2.5 text-[14px] leading-[1.6] text-[#6f6962]">
+                        <p className="mt-2.5 text-[14px] leading-[1.6] text-[#6f6962] dark:text-[#a89f95]">
                           {acc.body}
                         </p>
                       </motion.div>
@@ -379,43 +389,43 @@ export function ProductDetailClient({
         whileInView={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
         viewport={VIEWPORT_ONCE}
         transition={{ duration: reduceMotion ? 0.18 : 0.48, ease: EASE_OUT }}
-        className="rounded-[24px] bg-[#f4f2ef] p-8 md:p-12 grid grid-cols-1 lg:grid-cols-12 gap-10"
+        className="rounded-[24px] bg-[#f4f2ef] dark:bg-[#1d1a17] dark:border dark:border-white/[0.08] p-8 md:p-12 grid grid-cols-1 lg:grid-cols-12 gap-10"
       >
         <div className="lg:col-span-6 space-y-3">
-          <p className="eyebrow font-label text-[13px] font-medium text-[#151311]">About this piece</p>
-          <p className="text-[15px] leading-[1.7] text-[#6f6962]">{product.about}</p>
+          <p className="eyebrow font-label text-[13px] font-medium text-[#151311] dark:text-[#f4efe8]">About this piece</p>
+          <p className="text-[15px] leading-[1.7] text-[#6f6962] dark:text-[#a89f95]">{product.about}</p>
         </div>
 
         <div className="lg:col-span-6 space-y-3">
-          <p className="eyebrow font-label text-[13px] font-medium text-[#151311]">Specification</p>
-          <dl className="divide-y divide-black/10 text-[14px]">
+          <p className="eyebrow font-label text-[13px] font-medium text-[#151311] dark:text-[#f4efe8]">Specification</p>
+          <dl className="divide-y divide-black/10 dark:divide-white/10 text-[14px]">
             <div className="py-3 grid grid-cols-3 gap-4">
-              <dt className="text-[#6f6962]">Material</dt>
-              <dd className="col-span-2 text-[#151311] font-medium">{product.materials}</dd>
+              <dt className="text-[#6f6962] dark:text-[#a89f95]">Material</dt>
+              <dd className="col-span-2 text-[#151311] dark:text-[#f4efe8] font-medium">{product.materials}</dd>
             </div>
             <div className="py-3 grid grid-cols-3 gap-4">
-              <dt className="text-[#6f6962]">Finish</dt>
-              <dd className="col-span-2 text-[#151311] font-medium">{selectedFinish}</dd>
+              <dt className="text-[#6f6962] dark:text-[#a89f95]">Finish</dt>
+              <dd className="col-span-2 text-[#151311] dark:text-[#f4efe8] font-medium">{selectedFinish}</dd>
             </div>
             <div className="py-3 grid grid-cols-3 gap-4">
-              <dt className="text-[#6f6962]">Category</dt>
-              <dd className="col-span-2 text-[#151311] font-medium">{product.category}</dd>
+              <dt className="text-[#6f6962] dark:text-[#a89f95]">Category</dt>
+              <dd className="col-span-2 text-[#151311] dark:text-[#f4efe8] font-medium">{product.category}</dd>
             </div>
             {product.dimensions && product.dimensions.length > 0 && (
               <div className="py-3 grid grid-cols-3 gap-4">
-                <dt className="text-[#6f6962]">Dimensions</dt>
-                <dd className="col-span-2 text-[#151311] font-medium">
+                <dt className="text-[#6f6962] dark:text-[#a89f95]">Dimensions</dt>
+                <dd className="col-span-2 text-[#151311] dark:text-[#f4efe8] font-medium">
                   {product.dimensions.join(" · ")}
                 </dd>
               </div>
             )}
             <div className="py-3 grid grid-cols-3 gap-4">
-              <dt className="text-[#6f6962]">Customization</dt>
-              <dd className="col-span-2 text-[#151311] font-medium">{product.customization}</dd>
+              <dt className="text-[#6f6962] dark:text-[#a89f95]">Customization</dt>
+              <dd className="col-span-2 text-[#151311] dark:text-[#f4efe8] font-medium">{product.customization}</dd>
             </div>
             <div className="py-3 grid grid-cols-3 gap-4">
-              <dt className="text-[#6f6962]">Studio</dt>
-              <dd className="col-span-2 text-[#151311] font-medium">{product.origin}</dd>
+              <dt className="text-[#6f6962] dark:text-[#a89f95]">Studio</dt>
+              <dd className="col-span-2 text-[#151311] dark:text-[#f4efe8] font-medium">{product.origin}</dd>
             </div>
           </dl>
         </div>
@@ -423,7 +433,7 @@ export function ProductDetailClient({
 
       {/* Related Products */}
       <div className="space-y-7">
-        <h2 className="font-heading text-[30px] font-normal text-[#151311]">
+        <h2 className="font-heading text-[30px] font-normal text-[#151311] dark:text-[#f4efe8]">
           You may also like
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-9">
@@ -446,7 +456,7 @@ export function ProductDetailClient({
       </div>
 
       {/* Prev / Next navigation */}
-      <div className="border-t border-black/10 pt-6 flex items-center justify-between text-[14px] text-[#151311]">
+      <div className="border-t border-black/10 dark:border-white/10 pt-6 flex items-center justify-between text-[14px] text-[#151311] dark:text-[#f4efe8]">
         {prevProduct ? (
           <Link href={`/products/${prevProduct.slug}`} className="brand-link">
             ‹ {prevProduct.name}

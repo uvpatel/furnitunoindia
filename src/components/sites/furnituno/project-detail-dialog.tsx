@@ -170,7 +170,7 @@ export function ProjectDetailDialog({
       aria-labelledby={titleId}
       onCancel={handleNativeCancel}
       onClose={handleNativeClose}
-      className="project-dialog w-full max-w-[920px] overflow-visible bg-transparent p-0 text-[#151311] border-0 shadow-none open:grid"
+      className="project-dialog w-full max-w-[920px] overflow-visible bg-transparent p-0 text-[#151311] dark:text-[var(--bp-ink)] border-0 shadow-none open:grid"
     >
       <AnimatePresence onExitComplete={handleExitComplete}>
         {active?.kind === "project" && (
@@ -211,7 +211,7 @@ export function ProjectDetailDialog({
                     mass: 0.9,
                   }
             }
-            className="w-full overflow-hidden rounded-[24px] border border-black/8 bg-white shadow-[0_2px_6px_rgba(110,80,50,0.05),0_24px_64px_rgba(21,19,17,0.22)]"
+            className="w-full overflow-hidden rounded-[24px] border border-black/8 dark:border-white/10 bg-white dark:bg-[#1d1a17] shadow-[0_2px_6px_rgba(110,80,50,0.05),0_24px_64px_rgba(21,19,17,0.22)]"
           >
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
@@ -237,7 +237,7 @@ export function ProjectDetailDialog({
                 <div
                   onPointerMove={handlePhotoPointerMove}
                   onPointerLeave={handlePhotoPointerLeave}
-                  className="lg:col-span-6 relative min-h-[260px] sm:min-h-[340px] lg:min-h-[520px] bg-[#ece6de] overflow-hidden"
+                  className="lg:col-span-6 relative min-h-[260px] sm:min-h-[340px] lg:min-h-[520px] bg-[#ece6de] dark:bg-[#24201c] overflow-hidden"
                   style={reduceMotion ? undefined : { perspective: "1400px" }}
                 >
                   <div
@@ -302,7 +302,7 @@ export function ProjectDetailDialog({
                         <p className="eyebrow font-label text-[12px] uppercase tracking-[0.12em] text-[var(--color-brand-terracotta)]">
                           Project Brief
                         </p>
-                        <p className="mt-1.5 text-[15px] leading-[1.6] text-[#151311]">
+                        <p className="mt-1.5 text-[15px] leading-[1.6] text-[#151311] dark:text-[#f4efe8]">
                           {active.project.scope}
                         </p>
                       </div>
@@ -316,7 +316,7 @@ export function ProjectDetailDialog({
                                 setNavDirection(-1);
                                 onNavigate("prev");
                               }}
-                              className="flex h-9 w-9 items-center justify-center rounded-full bg-[#f4f2ef] text-[#151311] transition-colors duration-150 hover:bg-[#ece6de] active:scale-95 cursor-pointer"
+                              className="flex h-9 w-9 items-center justify-center rounded-full bg-[#f4f2ef] dark:bg-[#24201c] text-[#151311] dark:text-[#f4efe8] transition-colors duration-150 hover:bg-[#ece6de] dark:hover:bg-[#2d2823] active:scale-95 cursor-pointer"
                             >
                               <ArrowLeftIcon className="w-3.5 h-3.5" />
                             </button>
@@ -327,7 +327,7 @@ export function ProjectDetailDialog({
                                 setNavDirection(1);
                                 onNavigate("next");
                               }}
-                              className="flex h-9 w-9 items-center justify-center rounded-full bg-[#f4f2ef] text-[#151311] transition-colors duration-150 hover:bg-[#ece6de] active:scale-95 cursor-pointer"
+                              className="flex h-9 w-9 items-center justify-center rounded-full bg-[#f4f2ef] dark:bg-[#24201c] text-[#151311] dark:text-[#f4efe8] transition-colors duration-150 hover:bg-[#ece6de] dark:hover:bg-[#2d2823] active:scale-95 cursor-pointer"
                             >
                               <ArrowRightIcon className="w-3.5 h-3.5" />
                             </button>
@@ -338,7 +338,7 @@ export function ProjectDetailDialog({
                           autoFocus
                           aria-label="Close project details"
                           onClick={onClose}
-                          className="flex h-9 w-9 items-center justify-center rounded-full bg-[#f4f2ef] text-[#151311] transition-colors duration-150 hover:bg-[#ece6de] active:scale-95 cursor-pointer"
+                          className="flex h-9 w-9 items-center justify-center rounded-full bg-[#f4f2ef] dark:bg-[#24201c] text-[#151311] dark:text-[#f4efe8] transition-colors duration-150 hover:bg-[#ece6de] dark:hover:bg-[#2d2823] active:scale-95 cursor-pointer"
                         >
                           <CloseIcon className="w-3 h-3" />
                         </button>
@@ -354,21 +354,21 @@ export function ProjectDetailDialog({
                         delay: reduceMotion ? 0 : 0.12,
                         ease: FOLIO_EASE_OUT,
                       }}
-                      className="grid grid-cols-2 gap-3 rounded-[14px] bg-[#f4f2ef] p-4"
+                      className="grid grid-cols-2 gap-3 rounded-[14px] bg-[#f4f2ef] dark:bg-[#24201c] p-4"
                     >
                       <div>
-                        <p className="font-label text-[11.5px] text-[#6f6962]">
+                        <p className="font-label text-[11.5px] text-[#6f6962] dark:text-[#a89f95]">
                           Location
                         </p>
-                        <p className="mt-0.5 text-[13.5px] font-medium text-[#151311]">
+                        <p className="mt-0.5 text-[13.5px] font-medium text-[#151311] dark:text-[#f4efe8]">
                           {active.project.location}
                         </p>
                       </div>
                       <div>
-                        <p className="font-label text-[11.5px] text-[#6f6962]">
+                        <p className="font-label text-[11.5px] text-[#6f6962] dark:text-[#a89f95]">
                           Execution
                         </p>
-                        <p className="mt-0.5 text-[13.5px] font-medium text-[#151311]">
+                        <p className="mt-0.5 text-[13.5px] font-medium text-[#151311] dark:text-[#f4efe8]">
                           {active.project.timeline ?? "Turnkey"}
                         </p>
                       </div>
@@ -387,22 +387,22 @@ export function ProjectDetailDialog({
                           }}
                           className="space-y-2"
                         >
-                          <p className="font-label text-[12px] font-medium text-[#6f6962]">
+                          <p className="font-label text-[12px] font-medium text-[#6f6962] dark:text-[#a89f95]">
                             Scope &amp; Deliverables
                           </p>
-                          <ol className="divide-y divide-black/8 border-y border-black/8">
+                          <ol className="divide-y divide-black/8 dark:divide-white/10 border-y border-black/8 dark:border-white/10">
                             {active.project.deliverables.map((item, idx) => (
                               <li
                                 key={item}
                                 className="flex items-center justify-between gap-4 py-2.5 text-[13.5px]"
                               >
-                                <span className="flex items-center gap-3 text-[#151311]">
+                                <span className="flex items-center gap-3 text-[#151311] dark:text-[#f4efe8]">
                                   <span className="font-label text-[11.5px] tabular-nums text-[var(--color-brand-terracotta)]">
                                     0{idx + 1}
                                   </span>
                                   <span>{item}</span>
                                 </span>
-                                <span className="font-label text-[11.5px] text-[#6f6962]">
+                                <span className="font-label text-[11.5px] text-[#6f6962] dark:text-[#a89f95]">
                                   Completed
                                 </span>
                               </li>
@@ -424,14 +424,14 @@ export function ProjectDetailDialog({
                           }}
                           className="space-y-2.5"
                         >
-                          <p className="font-label text-[12px] font-medium text-[#6f6962]">
+                          <p className="font-label text-[12px] font-medium text-[#6f6962] dark:text-[#a89f95]">
                             Curated Materials &amp; Finishes
                           </p>
                           <div className="flex flex-wrap gap-2">
                             {active.project.materials.map((mat) => (
                               <span
                                 key={mat}
-                                className="font-label rounded-full bg-[#f4f2ef] px-3.5 py-1.5 text-[12.5px] text-[#151311]"
+                                className="font-label rounded-full bg-[#f4f2ef] dark:bg-[#24201c] px-3.5 py-1.5 text-[12.5px] text-[#151311] dark:text-[#f4efe8]"
                               >
                                 {mat}
                               </span>
@@ -450,7 +450,7 @@ export function ProjectDetailDialog({
                       delay: reduceMotion ? 0 : 0.28,
                       ease: FOLIO_EASE_OUT,
                     }}
-                    className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-black/8"
+                    className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-black/8 dark:border-white/10"
                   >
                     <Link
                       href="/contacts"
@@ -463,7 +463,7 @@ export function ProjectDetailDialog({
                     <button
                       type="button"
                       onClick={onClose}
-                      className="inline-flex h-11 items-center rounded-full border border-black/15 bg-white px-5 text-[13.5px] font-medium text-[#151311] transition-colors duration-150 hover:bg-[#f4f2ef] active:scale-[0.97] cursor-pointer"
+                      className="inline-flex h-11 items-center rounded-full border border-black/15 dark:border-white/15 bg-white dark:bg-[#24201c] px-5 text-[13.5px] font-medium text-[#151311] dark:text-[#f4efe8] transition-colors duration-150 hover:bg-[#f4f2ef] dark:hover:bg-[#2d2823] active:scale-[0.97] cursor-pointer"
                     >
                       Back to Projects
                     </button>

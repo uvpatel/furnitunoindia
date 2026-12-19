@@ -279,7 +279,7 @@ export function ContactInquiryForm() {
   };
 
   const inputBaseClass =
-    "brand-input h-12 w-full rounded-[12px] bg-white px-4 font-body text-[14.5px] text-[#151311] placeholder:text-[#6f6962]/70 border border-black/[0.08] hover:border-black/20";
+    "brand-input h-12 w-full rounded-[12px] bg-white dark:bg-[#24201c] px-4 font-body text-[14.5px] text-[#151311] dark:text-[#f4efe8] placeholder:text-[#6f6962]/70 dark:placeholder:text-[#a89f95]/75 border border-black/[0.08] dark:border-white/10 hover:border-black/20 dark:hover:border-white/20";
 
   return (
     <AnimatePresence mode="wait">
@@ -296,7 +296,7 @@ export function ContactInquiryForm() {
           transition={{ duration: DURATION.ui, ease: EASE_OUT }}
           role="status"
           aria-live="polite"
-          className="rounded-[20px] border border-black/8 bg-white p-7 sm:p-9 space-y-6"
+          className="rounded-[20px] border border-black/8 dark:border-white/10 bg-white dark:bg-[#24201c] p-7 sm:p-9 space-y-6"
         >
           <div className="flex items-start justify-between gap-4">
             <motion.div
@@ -308,21 +308,21 @@ export function ContactInquiryForm() {
               <CheckIcon className="size-5" />
             </motion.div>
 
-            <span className="font-label text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--color-brand-terracotta)] rounded-full bg-[#f4f2ef] px-3.5 py-1.5">
+            <span className="font-label text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--color-brand-terracotta)] rounded-full bg-[#f4f2ef] dark:bg-[#1d1a17] px-3.5 py-1.5">
               {mode === "visit" ? "Visit Requested" : "Inquiry Received"}
             </span>
           </div>
 
           <div className="space-y-2.5">
-            <h3 className="font-heading text-[26px] sm:text-[30px] font-normal leading-[1.15] tracking-[-0.025em] text-[#151311]">
+            <h3 className="font-heading text-[26px] sm:text-[30px] font-normal leading-[1.15] tracking-[-0.025em] text-[#151311] dark:text-[#f4efe8]">
               Thank you{name.trim() ? `, ${name.trim().split(" ")[0]}` : ""} for
               reaching out.
             </h3>
-            <p className="font-body text-[15px] leading-[1.68] text-[#6f6962]">
+            <p className="font-body text-[15px] leading-[1.68] text-[#6f6962] dark:text-[#a89f95]">
               {mode === "visit" ? (
                 <>
                   We have noted your studio visit request for{" "}
-                  <strong className="font-medium text-[#151311]">
+                  <strong className="font-medium text-[#151311] dark:text-[#f4efe8]">
                     {service}
                   </strong>
                   . Our Anand atelier team will confirm your appointment shortly.
@@ -330,7 +330,7 @@ export function ContactInquiryForm() {
               ) : (
                 <>
                   We have received your project brief for{" "}
-                  <strong className="font-medium text-[#151311]">
+                  <strong className="font-medium text-[#151311] dark:text-[#f4efe8]">
                     {service}
                   </strong>
                   . Our studio team will connect within 24 hours with tailored
@@ -340,30 +340,30 @@ export function ContactInquiryForm() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 rounded-[16px] bg-[#f4f2ef] border border-black/[0.06] p-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 rounded-[16px] bg-[#f4f2ef] dark:bg-[#1d1a17] border border-black/[0.06] dark:border-white/[0.08] p-4">
             <div>
-              <p className="font-label text-[11px] uppercase tracking-[0.12em] text-[#6f6962]">
+              <p className="font-label text-[11px] uppercase tracking-[0.12em] text-[#6f6962] dark:text-[#a89f95]">
                 Email
               </p>
-              <p className="truncate font-body text-[14px] font-medium text-[#151311] mt-0.5">
+              <p className="truncate font-body text-[14px] font-medium text-[#151311] dark:text-[#f4efe8] mt-0.5">
                 {email}
               </p>
             </div>
             <div>
-              <p className="font-label text-[11px] uppercase tracking-[0.12em] text-[#6f6962]">
+              <p className="font-label text-[11px] uppercase tracking-[0.12em] text-[#6f6962] dark:text-[#a89f95]">
                 {mode === "visit" ? "Preferred Date" : "Budget"}
               </p>
-              <p className="truncate font-body text-[14px] font-medium text-[#151311] mt-0.5">
+              <p className="truncate font-body text-[14px] font-medium text-[#151311] dark:text-[#f4efe8] mt-0.5">
                 {mode === "visit"
                   ? visitDate || "Flexible"
                   : budget.trim() || "To be discussed"}
               </p>
             </div>
             <div>
-              <p className="font-label text-[11px] uppercase tracking-[0.12em] text-[#6f6962]">
+              <p className="font-label text-[11px] uppercase tracking-[0.12em] text-[#6f6962] dark:text-[#a89f95]">
                 {mode === "visit" ? "Session" : "Timeframe"}
               </p>
-              <p className="truncate font-body text-[14px] font-medium text-[#151311] mt-0.5">
+              <p className="truncate font-body text-[14px] font-medium text-[#151311] dark:text-[#f4efe8] mt-0.5">
                 {mode === "visit" ? visitSlot : timeframe.trim() || "Flexible"}
               </p>
             </div>
@@ -391,7 +391,7 @@ export function ContactInquiryForm() {
           <div
             role="tablist"
             aria-label="Inquiry mode"
-            className="inline-flex w-full sm:w-auto rounded-full border border-black/[0.08] bg-white p-1"
+            className="inline-flex w-full sm:w-auto rounded-full border border-black/[0.08] dark:border-white/10 bg-white dark:bg-[#24201c] p-1"
           >
             {MODE_OPTIONS.map((tab) => {
               const active = mode === tab.id;
@@ -403,7 +403,7 @@ export function ContactInquiryForm() {
                   aria-selected={active}
                   onClick={() => setMode(tab.id)}
                   className={`relative flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[13px] font-medium transition-colors duration-200 cursor-pointer ${
-                    active ? "text-white" : "text-[#6f6962] hover:text-[#151311]"
+                    active ? "text-white" : "text-[#6f6962] dark:text-[#a89f95] hover:text-[#151311] dark:hover:text-[#f4efe8]"
                   }`}
                 >
                   {active && (
@@ -411,12 +411,12 @@ export function ContactInquiryForm() {
                       layoutId="contact-intent-shuttle"
                       transition={shuttleSpring}
                       aria-hidden="true"
-                      className="absolute inset-0 rounded-full bg-[#2e2824]"
+                      className="absolute inset-0 rounded-full bg-[#2e2824] dark:bg-[var(--color-brand-terracotta)]"
                     />
                   )}
                   <span
                     className={`relative z-10 font-label text-[10.5px] tracking-[0.12em] ${
-                      active ? "text-[#939E80]" : "text-[#6f6962]/75"
+                      active ? "text-[#939E80] dark:text-white/85" : "text-[#6f6962]/75 dark:text-[#a89f95]/75"
                     }`}
                   >
                     {tab.eyebrow}
@@ -440,11 +440,11 @@ export function ContactInquiryForm() {
               <div className="flex items-center justify-between gap-2">
                 <span
                   id="inq-service-label"
-                  className="font-label text-[11.5px] font-medium uppercase tracking-[0.14em] text-[#151311]"
+                  className="font-label text-[11.5px] font-medium uppercase tracking-[0.14em] text-[#151311] dark:text-[#f4efe8]"
                 >
                   Service &amp; Space Type
                 </span>
-                <span className="font-label text-[11px] uppercase tracking-[0.12em] text-[#6f6962]">
+                <span className="font-label text-[11px] uppercase tracking-[0.12em] text-[#6f6962] dark:text-[#a89f95]">
                   Select one
                 </span>
               </div>
@@ -467,8 +467,8 @@ export function ContactInquiryForm() {
                       onClick={() => setService(option.value)}
                       className={`group relative flex items-start gap-3.5 rounded-[16px] p-4 text-left transition-colors duration-200 cursor-pointer border ${
                         isSelected
-                          ? "border-transparent text-[#151311]"
-                          : "border-black/[0.08] bg-white/60 text-[#151311] hover:bg-white hover:border-black/15"
+                          ? "border-transparent text-[#151311] dark:text-[#f4efe8]"
+                          : "border-black/[0.08] dark:border-white/10 bg-white/60 dark:bg-[#24201c]/65 text-[#151311] dark:text-[#f4efe8] hover:bg-white dark:hover:bg-[#24201c] hover:border-black/15 dark:hover:border-white/20"
                       }`}
                     >
                       {isSelected && (
@@ -476,7 +476,7 @@ export function ContactInquiryForm() {
                           layoutId="contact-service-shuttle"
                           transition={shuttleSpring}
                           aria-hidden="true"
-                          className="absolute inset-0 rounded-[15px] bg-white ring-1 ring-[var(--color-brand-terracotta)]/45 shadow-[0_8px_24px_rgba(21,19,17,0.06)]"
+                          className="absolute inset-0 rounded-[15px] bg-white dark:bg-[#24201c] ring-1 ring-[var(--color-brand-terracotta)]/45 shadow-[0_8px_24px_rgba(21,19,17,0.06)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.35)]"
                         />
                       )}
 
@@ -484,17 +484,17 @@ export function ContactInquiryForm() {
                         className={`relative z-10 flex size-10 shrink-0 items-center justify-center rounded-[12px] transition-colors duration-200 ${
                           isSelected
                             ? "bg-[var(--color-brand-terracotta)] text-white"
-                            : "bg-[#f4f2ef] text-[var(--color-brand-terracotta)] group-hover:bg-[#ece6de]"
+                            : "bg-[#f4f2ef] dark:bg-[#1d1a17] text-[var(--color-brand-terracotta)] group-hover:bg-[#ece6de] dark:group-hover:bg-[#2d2823]"
                         }`}
                       >
                         <Icon className="size-[18px]" />
                       </span>
 
                       <span className="relative z-10 min-w-0 flex-1 space-y-1">
-                        <span className="block font-heading text-[15px] font-medium leading-[1.25] tracking-[-0.01em] text-[#151311]">
+                        <span className="block font-heading text-[15px] font-medium leading-[1.25] tracking-[-0.01em] text-[#151311] dark:text-[#f4efe8]">
                           {option.shortLabel}
                         </span>
-                        <span className="block font-body text-[12.5px] leading-[1.45] text-[#6f6962]">
+                        <span className="block font-body text-[12.5px] leading-[1.45] text-[#6f6962] dark:text-[#a89f95]">
                           {option.hint}
                         </span>
                       </span>
@@ -511,7 +511,7 @@ export function ContactInquiryForm() {
             >
               <div className="space-y-1.5">
                 <label
-                  className="font-label text-[11.5px] font-medium uppercase tracking-[0.12em] text-[#151311] flex items-center justify-between"
+                  className="font-label text-[11.5px] font-medium uppercase tracking-[0.12em] text-[#151311] dark:text-[#f4efe8] flex items-center justify-between"
                   htmlFor="inq-name"
                 >
                   <span>
@@ -572,7 +572,7 @@ export function ContactInquiryForm() {
 
               <div className="space-y-1.5">
                 <label
-                  className="font-label text-[11.5px] font-medium uppercase tracking-[0.12em] text-[#151311] flex items-center justify-between"
+                  className="font-label text-[11.5px] font-medium uppercase tracking-[0.12em] text-[#151311] dark:text-[#f4efe8] flex items-center justify-between"
                   htmlFor="inq-email"
                 >
                   <span>
@@ -647,7 +647,7 @@ export function ContactInquiryForm() {
                 >
                   <div className="space-y-2">
                     <label
-                      className="font-label text-[11.5px] font-medium uppercase tracking-[0.12em] text-[#151311] block"
+                      className="font-label text-[11.5px] font-medium uppercase tracking-[0.12em] text-[#151311] dark:text-[#f4efe8] block"
                       htmlFor="inq-budget"
                     >
                       Project Budget
@@ -671,7 +671,7 @@ export function ContactInquiryForm() {
                             className={`relative rounded-full px-3 py-1 text-[11.5px] font-medium transition-colors duration-150 cursor-pointer border ${
                               active
                                 ? "border-transparent text-white"
-                                : "border-black/[0.08] bg-white/75 text-[#6f6962] hover:bg-white hover:text-[#151311]"
+                                : "border-black/[0.08] dark:border-white/10 bg-white/75 dark:bg-[#24201c] text-[#6f6962] dark:text-[#a89f95] hover:bg-white dark:hover:bg-[#2d2823] hover:text-[#151311] dark:hover:text-[#f4efe8]"
                             }`}
                           >
                             {active && (
@@ -691,7 +691,7 @@ export function ContactInquiryForm() {
 
                   <div className="space-y-2">
                     <label
-                      className="font-label text-[11.5px] font-medium uppercase tracking-[0.12em] text-[#151311] block"
+                      className="font-label text-[11.5px] font-medium uppercase tracking-[0.12em] text-[#151311] dark:text-[#f4efe8] block"
                       htmlFor="inq-timeframe"
                     >
                       Completion Timeframe
@@ -715,7 +715,7 @@ export function ContactInquiryForm() {
                             className={`relative rounded-full px-3 py-1 text-[11.5px] font-medium transition-colors duration-150 cursor-pointer border ${
                               active
                                 ? "border-transparent text-white"
-                                : "border-black/[0.08] bg-white/75 text-[#6f6962] hover:bg-white hover:text-[#151311]"
+                                : "border-black/[0.08] dark:border-white/10 bg-white/75 dark:bg-[#24201c] text-[#6f6962] dark:text-[#a89f95] hover:bg-white dark:hover:bg-[#2d2823] hover:text-[#151311] dark:hover:text-[#f4efe8]"
                             }`}
                           >
                             {active && (
@@ -744,7 +744,7 @@ export function ContactInquiryForm() {
                 >
                   <div className="space-y-1.5">
                     <label
-                      className="font-label text-[11.5px] font-medium uppercase tracking-[0.12em] text-[#151311] block"
+                      className="font-label text-[11.5px] font-medium uppercase tracking-[0.12em] text-[#151311] dark:text-[#f4efe8] block"
                       htmlFor="inq-visit-date"
                     >
                       Preferred Date
@@ -760,7 +760,7 @@ export function ContactInquiryForm() {
 
                   <div className="space-y-1.5">
                     <label
-                      className="font-label text-[11.5px] font-medium uppercase tracking-[0.12em] text-[#151311] block"
+                      className="font-label text-[11.5px] font-medium uppercase tracking-[0.12em] text-[#151311] dark:text-[#f4efe8] block"
                       htmlFor="inq-phone"
                     >
                       Phone / WhatsApp
@@ -777,7 +777,7 @@ export function ContactInquiryForm() {
                   </div>
 
                   <div className="sm:col-span-2 space-y-2">
-                    <span className="font-label text-[11.5px] font-medium uppercase tracking-[0.12em] text-[#151311] block">
+                    <span className="font-label text-[11.5px] font-medium uppercase tracking-[0.12em] text-[#151311] dark:text-[#f4efe8] block">
                       Preferred Studio Window
                     </span>
                     <div className="flex flex-wrap gap-2">
@@ -791,7 +791,7 @@ export function ContactInquiryForm() {
                             className={`relative rounded-full px-3.5 py-1.5 text-[12px] font-medium transition-colors duration-150 cursor-pointer border ${
                               active
                                 ? "border-transparent text-white"
-                                : "border-black/[0.08] bg-white/75 text-[#6f6962] hover:bg-white hover:text-[#151311]"
+                                : "border-black/[0.08] dark:border-white/10 bg-white/75 dark:bg-[#24201c] text-[#6f6962] dark:text-[#a89f95] hover:bg-white dark:hover:bg-[#2d2823] hover:text-[#151311] dark:hover:text-[#f4efe8]"
                             }`}
                           >
                             {active && (
@@ -816,12 +816,12 @@ export function ContactInquiryForm() {
             <motion.div variants={itemVariants} className="space-y-1.5">
               <div className="flex items-center justify-between gap-2">
                 <label
-                  className="font-label text-[11.5px] font-medium uppercase tracking-[0.12em] text-[#151311]"
+                  className="font-label text-[11.5px] font-medium uppercase tracking-[0.12em] text-[#151311] dark:text-[#f4efe8]"
                   htmlFor="inq-notes"
                 >
                   Space &amp; Design Notes
                 </label>
-                <span className="font-label text-[11px] uppercase tracking-[0.1em] text-[#6f6962]">
+                <span className="font-label text-[11px] uppercase tracking-[0.1em] text-[#6f6962] dark:text-[#a89f95]">
                   Optional
                 </span>
               </div>
@@ -835,7 +835,7 @@ export function ContactInquiryForm() {
                     ? "Tell us which collections, finishes, or room dimensions you'd like to explore during your visit."
                     : "Tell us about your room, desired finishes, dimensions, or architectural style."
                 }
-                className="brand-input w-full resize-y rounded-[14px] border border-black/[0.08] bg-white px-4 py-3 font-body text-[14.5px] leading-[1.6] text-[#151311] placeholder:text-[#6f6962]/70 hover:border-black/20"
+                className="brand-input w-full resize-y rounded-[14px] border border-black/[0.08] dark:border-white/10 bg-white dark:bg-[#24201c] px-4 py-3 font-body text-[14.5px] leading-[1.6] text-[#151311] dark:text-[#f4efe8] placeholder:text-[#6f6962]/70 dark:placeholder:text-[#a89f95]/75 hover:border-black/20 dark:hover:border-white/20"
               />
             </motion.div>
 
@@ -843,12 +843,12 @@ export function ContactInquiryForm() {
             <motion.div variants={itemVariants} className="space-y-2">
               <div className="flex items-center justify-between gap-2">
                 <label
-                  className="font-label text-[11.5px] font-medium uppercase tracking-[0.12em] text-[#151311]"
+                  className="font-label text-[11.5px] font-medium uppercase tracking-[0.12em] text-[#151311] dark:text-[#f4efe8]"
                   htmlFor="inq-file"
                 >
                   Plans &amp; Reference Photos
                 </label>
-                <span className="font-label text-[11px] uppercase tracking-[0.1em] text-[#6f6962]">
+                <span className="font-label text-[11px] uppercase tracking-[0.1em] text-[#6f6962] dark:text-[#a89f95]">
                   Up to 5 files · 10 MB max
                 </span>
               </div>
@@ -866,8 +866,8 @@ export function ContactInquiryForm() {
                 onDrop={handleDrop}
                 className={`group rounded-[16px] border border-dashed p-4 sm:p-5 transition-colors duration-200 ${
                   dragActive
-                    ? "border-[var(--color-brand-terracotta)] bg-white"
-                    : "border-black/15 bg-white/65 hover:border-black/25 hover:bg-white"
+                    ? "border-[var(--color-brand-terracotta)] bg-white dark:bg-[#24201c]"
+                    : "border-black/15 dark:border-white/15 bg-white/65 dark:bg-[#24201c]/70 hover:border-black/25 dark:hover:border-white/25 hover:bg-white dark:hover:bg-[#24201c]"
                 }`}
               >
                 <input
@@ -883,7 +883,7 @@ export function ContactInquiryForm() {
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
                   <div className="flex items-start sm:items-center gap-3">
                     <span
-                      className={`flex size-10 shrink-0 items-center justify-center rounded-full bg-[#f4f2ef] text-[var(--color-brand-terracotta)] transition-transform duration-300 ${
+                      className={`flex size-10 shrink-0 items-center justify-center rounded-full bg-[#f4f2ef] dark:bg-[#1d1a17] text-[var(--color-brand-terracotta)] transition-transform duration-300 ${
                         dragActive
                           ? "-translate-y-0.5 scale-105"
                           : "group-hover:-translate-y-0.5"
@@ -892,10 +892,10 @@ export function ContactInquiryForm() {
                       <UploadIcon className="size-4" />
                     </span>
                     <div className="space-y-0.5">
-                      <p className="font-body text-[14px] font-medium text-[#151311]">
+                      <p className="font-body text-[14px] font-medium text-[#151311] dark:text-[#f4efe8]">
                         Drop floor plans, elevations, or moodboard images
                       </p>
-                      <p className="font-body text-[12.5px] text-[#6f6962]">
+                      <p className="font-body text-[12.5px] text-[#6f6962] dark:text-[#a89f95]">
                         JPG, PNG, WEBP, or PDF accepted.
                       </p>
                     </div>
@@ -905,7 +905,7 @@ export function ContactInquiryForm() {
                     type="button"
                     whileTap={reduceMotion ? undefined : { scale: 0.97 }}
                     onClick={() => fileInputRef.current?.click()}
-                    className="brand-button-secondary h-9 rounded-full bg-white px-4 text-[13px] font-medium shrink-0 self-start sm:self-auto cursor-pointer"
+                    className="brand-button-secondary h-9 rounded-full bg-white dark:bg-[#1d1a17] px-4 text-[13px] font-medium shrink-0 self-start sm:self-auto cursor-pointer"
                   >
                     Browse Files
                   </motion.button>
@@ -929,14 +929,14 @@ export function ContactInquiryForm() {
                       {files.map((item, index) => (
                         <div
                           key={`${item.name}-${item.size}`}
-                          className="flex items-center justify-between gap-3 rounded-[10px] bg-[#f4f2ef] px-3.5 py-2.5 text-[13px] border border-black/[0.06]"
+                          className="flex items-center justify-between gap-3 rounded-[10px] bg-[#f4f2ef] dark:bg-[#1d1a17] px-3.5 py-2.5 text-[13px] border border-black/[0.06] dark:border-white/[0.08]"
                         >
                           <div className="flex items-center gap-2 min-w-0">
                             <PaperclipIcon className="size-3.5 text-[var(--color-brand-terracotta)] shrink-0" />
-                            <span className="truncate font-medium text-[#151311]">
+                            <span className="truncate font-medium text-[#151311] dark:text-[#f4efe8]">
                               {item.name}
                             </span>
-                            <span className="text-[12px] text-[#6f6962] shrink-0">
+                            <span className="text-[12px] text-[#6f6962] dark:text-[#a89f95] shrink-0">
                               ({formatFileSize(item.size)})
                             </span>
                           </div>
@@ -944,7 +944,7 @@ export function ContactInquiryForm() {
                             type="button"
                             onClick={() => removeFile(index)}
                             aria-label={`Remove ${item.name}`}
-                            className="inline-flex items-center gap-1 text-[12px] text-[#6f6962] hover:text-[var(--bp-coral)] transition-colors shrink-0 cursor-pointer"
+                            className="inline-flex items-center gap-1 text-[12px] text-[#6f6962] dark:text-[#a89f95] hover:text-[var(--bp-coral)] transition-colors shrink-0 cursor-pointer"
                           >
                             <CloseIcon className="size-3" />
                             <span>Remove</span>
@@ -960,9 +960,9 @@ export function ContactInquiryForm() {
             {/* Submit */}
             <motion.div
               variants={itemVariants}
-              className="pt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-t border-black/10"
+              className="pt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-t border-black/10 dark:border-white/10"
             >
-              <p className="font-body text-[12.5px] text-[#6f6962]">
+              <p className="font-body text-[12.5px] text-[#6f6962] dark:text-[#a89f95]">
                 Required fields are marked with{" "}
                 <span className="text-[var(--color-brand-terracotta)]">*</span>{" "}
                 · Response within 24 hours

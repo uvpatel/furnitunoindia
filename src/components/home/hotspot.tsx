@@ -220,16 +220,16 @@ export default function RoomHotspotsSectionHero() {
         className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end"
       >
         <div>
-          <p className="eyebrow font-label mb-1.5 text-[13px] text-[#6f6962]">
+          <p className="eyebrow font-label mb-1.5 text-[13px] text-[#6f6962] dark:text-[#a89f95]">
             Featured Space
           </p>
           <h2
             id="room-hotspots-hero-title"
-            className="font-heading text-[30px] font-normal tracking-[-0.02em] text-[#151311] md:text-[36px]"
+            className="font-heading text-[30px] font-normal tracking-[-0.02em] text-[#151311] dark:text-[#f4efe8] md:text-[36px]"
           >
             A Living Space, Thoughtfully Curated
           </h2>
-          <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#6f6962]">
+          <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#6f6962] dark:text-[#a89f95]">
             Discover the furniture pieces that bring this space together.
           </p>
         </div>
@@ -253,7 +253,7 @@ export default function RoomHotspotsSectionHero() {
         <div
           role="group"
           aria-label="Interactive living room showcase. Select or hover a marker to preview furniture pieces."
-          className="relative w-full aspect-[1376/768] overflow-hidden rounded-[20px] border border-[#151311]/10 bg-[#f4f2ef]"
+          className="relative w-full aspect-[1376/768] overflow-hidden rounded-[20px] border border-[#151311]/10 dark:border-white/10 bg-[#f4f2ef] dark:bg-[#1d1a17]"
         >
           <Image
             src={ROOM_IMAGE_SRC}
@@ -385,9 +385,9 @@ export default function RoomHotspotsSectionHero() {
                       >
                         <Link
                           href={`/products/${item.product.slug}`}
-                          className="group/preview flex w-[216px] md:w-[232px] items-center gap-3 rounded-[14px] border border-[#151311]/10 bg-white/95 p-2.5 shadow-[0_12px_32px_rgba(21,19,17,0.16)] backdrop-blur-sm outline-none transition-colors hover:border-[var(--color-brand-terracotta)]/45 focus-visible:ring-2 focus-visible:ring-[var(--color-brand-terracotta)]"
+                          className="group/preview flex w-[216px] md:w-[232px] items-center gap-3 rounded-[14px] border border-[#151311]/10 dark:border-white/12 bg-white/95 dark:bg-[#1d1a17]/95 p-2.5 shadow-[0_12px_32px_rgba(21,19,17,0.16)] dark:shadow-[0_12px_32px_rgba(0,0,0,0.45)] backdrop-blur-sm outline-none transition-colors hover:border-[var(--color-brand-terracotta)]/45 focus-visible:ring-2 focus-visible:ring-[var(--color-brand-terracotta)]"
                         >
-                          <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-[10px] bg-[#f4f2ef]">
+                          <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-[10px] bg-[#f4f2ef] dark:bg-[#e8e2da]">
                             <Image
                               src={item.product.studioImage}
                               alt={item.product.name}
@@ -403,11 +403,11 @@ export default function RoomHotspotsSectionHero() {
                               <span className="font-label text-[11px] font-medium tabular-nums text-[var(--color-brand-terracotta)]">
                                 {item.number}
                               </span>
-                              <p className="font-heading truncate text-[13px] font-medium text-[#151311]">
+                              <p className="font-heading truncate text-[13px] font-medium text-[#151311] dark:text-[#f4efe8]">
                                 {item.product.name}
                               </p>
                             </div>
-                            <p className="font-label truncate text-[11px] text-[#6f6962]">
+                            <p className="font-label truncate text-[11px] text-[#6f6962] dark:text-[#a89f95]">
                               {item.product.category}
                             </p>
                             <p className="font-label inline-flex items-center gap-1 pt-0.5 text-[11px] font-medium text-[var(--color-brand-terracotta)]">
@@ -437,20 +437,20 @@ export default function RoomHotspotsSectionHero() {
       </div>
 
       {/* Compact Product Rail Below Room Image */}
-      <div className="mt-4 rounded-[18px] border border-[#151311]/[0.07] bg-[#f4f2ef] px-4 py-3.5 sm:px-5 sm:py-4">
+      <div className="mt-4 rounded-[18px] border border-[#151311]/[0.07] dark:border-white/[0.08] bg-[#f4f2ef] dark:bg-[#1d1a17] px-4 py-3.5 sm:px-5 sm:py-4">
         {/* Compact Header */}
         <div className="mb-3 flex items-center justify-between gap-3">
           <div className="flex items-baseline gap-2.5">
-            <h3 className="font-heading text-[15px] font-medium tracking-[-0.01em] text-[#151311] sm:text-[16px]">
+            <h3 className="font-heading text-[15px] font-medium tracking-[-0.01em] text-[#151311] dark:text-[#f4efe8] sm:text-[16px]">
               Pieces in this space
             </h3>
-            <span className="hidden font-label text-[11.5px] text-[#6f6962] sm:inline">
+            <span className="hidden font-label text-[11.5px] text-[#6f6962] dark:text-[#a89f95] sm:inline">
               · {total} pieces
             </span>
           </div>
 
           <div className="flex items-center gap-1.5">
-            <span className="font-label mr-1 text-[11.5px] tabular-nums text-[#6f6962]">
+            <span className="font-label mr-1 text-[11.5px] tabular-nums text-[#6f6962] dark:text-[#a89f95]">
               {String(activeIndex + 1).padStart(2, "0")} /{" "}
               {String(total).padStart(2, "0")}
             </span>
@@ -459,7 +459,7 @@ export default function RoomHotspotsSectionHero() {
               type="button"
               aria-label="Previous piece"
               onClick={() => stepProduct(-1)}
-              className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-[#151311]/10 bg-white text-[#151311] outline-none transition-colors duration-200 hover:border-[#151311] hover:bg-[#151311] hover:text-white focus-visible:ring-2 focus-visible:ring-[var(--color-brand-terracotta)]"
+              className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-[#151311]/10 dark:border-white/12 bg-white dark:bg-[#24201c] text-[#151311] dark:text-[#f4efe8] outline-none transition-colors duration-200 hover:border-[#151311] dark:hover:border-[var(--color-brand-terracotta)] hover:bg-[#151311] dark:hover:bg-[var(--color-brand-terracotta)] hover:text-white focus-visible:ring-2 focus-visible:ring-[var(--color-brand-terracotta)]"
             >
               <ArrowLeftIcon className="h-3.5 w-3.5" />
             </button>
@@ -468,7 +468,7 @@ export default function RoomHotspotsSectionHero() {
               type="button"
               aria-label="Next piece"
               onClick={() => stepProduct(1)}
-              className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-[#151311]/10 bg-white text-[#151311] outline-none transition-colors duration-200 hover:border-[#151311] hover:bg-[#151311] hover:text-white focus-visible:ring-2 focus-visible:ring-[var(--color-brand-terracotta)]"
+              className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-[#151311]/10 dark:border-white/12 bg-white dark:bg-[#24201c] text-[#151311] dark:text-[#f4efe8] outline-none transition-colors duration-200 hover:border-[#151311] dark:hover:border-[var(--color-brand-terracotta)] hover:bg-[#151311] dark:hover:bg-[var(--color-brand-terracotta)] hover:text-white focus-visible:ring-2 focus-visible:ring-[var(--color-brand-terracotta)]"
             >
               <ArrowRightIcon className="h-3.5 w-3.5" />
             </button>
@@ -513,14 +513,14 @@ export default function RoomHotspotsSectionHero() {
                   onBlur={() =>
                     setHoveredId((prev) => (prev === item.id ? null : prev))
                   }
-                  className={`group relative flex items-center gap-3 rounded-[14px] border bg-white p-2.5 pr-3 outline-none transition-all duration-200 focus-visible:ring-2 focus-visible:ring-[var(--color-brand-terracotta)] ${
+                  className={`group relative flex items-center gap-3 rounded-[14px] border bg-white dark:bg-[#24201c] p-2.5 pr-3 outline-none transition-all duration-200 focus-visible:ring-2 focus-visible:ring-[var(--color-brand-terracotta)] ${
                     isActive
-                      ? "border-[var(--color-brand-terracotta)] shadow-[0_6px_18px_rgba(21,19,17,0.07)]"
-                      : "border-[#151311]/[0.08] hover:border-[#151311]/25 hover:shadow-[0_4px_14px_rgba(21,19,17,0.04)]"
+                      ? "border-[var(--color-brand-terracotta)] shadow-[0_6px_18px_rgba(21,19,17,0.07)] dark:shadow-[0_6px_18px_rgba(0,0,0,0.4)]"
+                      : "border-[#151311]/[0.08] dark:border-white/[0.08] hover:border-[#151311]/25 dark:hover:border-white/20 hover:shadow-[0_4px_14px_rgba(21,19,17,0.04)]"
                   }`}
                 >
                   {/* Compact Square Thumbnail */}
-                  <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-[10px] bg-[#f4f2ef]">
+                  <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-[10px] bg-[#f4f2ef] dark:bg-[#e8e2da]">
                     <Image
                       src={item.product.studioImage}
                       alt={`${item.product.name} — ${item.descriptor}`}
@@ -538,19 +538,19 @@ export default function RoomHotspotsSectionHero() {
                         className={`font-label text-[10.5px] font-medium tabular-nums ${
                           isActive
                             ? "text-[var(--color-brand-terracotta)]"
-                            : "text-[#6f6962]"
+                            : "text-[#6f6962] dark:text-[#a89f95]"
                         }`}
                       >
                         {item.number}
                       </span>
-                      <p className="font-heading truncate text-[14px] font-medium leading-tight text-[#151311]">
+                      <p className="font-heading truncate text-[14px] font-medium leading-tight text-[#151311] dark:text-[#f4efe8]">
                         {item.product.name}
                       </p>
                     </div>
-                    <p className="font-body mt-0.5 truncate text-[12px] leading-tight text-[#6f6962]">
+                    <p className="font-body mt-0.5 truncate text-[12px] leading-tight text-[#6f6962] dark:text-[#a89f95]">
                       {item.product.category}
                     </p>
-                    <p className="font-label mt-1 text-[11px] font-medium leading-none text-[#151311]">
+                    <p className="font-label mt-1 text-[11px] font-medium leading-none text-[#151311] dark:text-[#f4efe8]">
                       Bespoke
                     </p>
                   </div>
@@ -561,7 +561,7 @@ export default function RoomHotspotsSectionHero() {
                     className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full transition-colors duration-200 ${
                       isActive
                         ? "bg-[var(--color-brand-terracotta)] text-white"
-                        : "bg-[#f4f2ef] text-[#6f6962] group-hover:bg-[#151311] group-hover:text-white"
+                        : "bg-[#f4f2ef] dark:bg-[#2d2823] text-[#6f6962] dark:text-[#a89f95] group-hover:bg-[#151311] dark:group-hover:bg-[var(--color-brand-terracotta)] group-hover:text-white"
                     }`}
                   >
                     <ArrowUpRightIcon className="h-3 w-3 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

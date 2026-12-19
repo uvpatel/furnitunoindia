@@ -27,7 +27,7 @@ export function ProjectHero({ project, heroLightboxIndex }: ProjectHeroProps) {
         <div className="mb-8">
           <Link
             href="/our-projects"
-            className="inline-flex items-center gap-2 font-label text-[13px] font-medium text-[#6f6962] transition-colors duration-200 hover:text-[#151311]"
+            className="inline-flex items-center gap-2 font-label text-[13px] font-medium text-[#6f6962] dark:text-[#a89f95] transition-colors duration-200 hover:text-[#151311] dark:hover:text-[#f4efe8]"
           >
             <ArrowLeftIcon className="h-3.5 w-3.5" />
             <span>Back to Our Projects</span>
@@ -45,22 +45,22 @@ export function ProjectHero({ project, heroLightboxIndex }: ProjectHeroProps) {
               }}
               className="flex flex-wrap items-center gap-2.5"
             >
-              <span className="font-label rounded-full bg-[#f4f2ef] px-3.5 py-1 text-[11.5px] font-medium uppercase tracking-[0.12em] text-[var(--color-brand-terracotta)]">
+              <span className="font-label rounded-full bg-[#f4f2ef] dark:bg-[#24201c] px-3.5 py-1 text-[11.5px] font-medium uppercase tracking-[0.12em] text-[var(--color-brand-terracotta)]">
                 {project.category}
               </span>
               {project.location && (
-                <span className="font-label text-[12.5px] font-medium text-[#6f6962]">
+                <span className="font-label text-[12.5px] font-medium text-[#6f6962] dark:text-[#a89f95]">
                   {project.location}
                 </span>
               )}
               {project.year && (
-                <span className="font-label text-[12.5px] text-[#6f6962]">
+                <span className="font-label text-[12.5px] text-[#6f6962] dark:text-[#a89f95]">
                   · {project.year}
                 </span>
               )}
             </motion.div>
 
-            <h1 className="font-heading text-[clamp(2.25rem,4.4vw,4rem)] font-medium leading-[1.04] tracking-[-0.03em] text-[#151311] text-balance">
+            <h1 className="font-heading text-[clamp(2.25rem,4.4vw,4rem)] font-medium leading-[1.04] tracking-[-0.03em] text-[#151311] dark:text-[#f4efe8] text-balance">
               {project.title}
             </h1>
 
@@ -72,7 +72,7 @@ export function ProjectHero({ project, heroLightboxIndex }: ProjectHeroProps) {
                 delay: reduceMotion ? 0 : 0.1,
                 ease: FOLIO_EASE_OUT,
               }}
-              className="max-w-[48ch] font-body text-[16px] md:text-[17px] leading-[1.68] text-[#6f6962]"
+              className="max-w-[48ch] font-body text-[16px] md:text-[17px] leading-[1.68] text-[#6f6962] dark:text-[#a89f95]"
             >
               {project.shortDescription}
             </motion.p>
@@ -106,7 +106,7 @@ export function ProjectHero({ project, heroLightboxIndex }: ProjectHeroProps) {
               type="button"
               onClick={() => openLightbox(heroLightboxIndex)}
               aria-label={`View ${project.title} hero photograph in lightbox`}
-              className="group relative block w-full max-w-[540px] lg:ml-auto cursor-zoom-in overflow-hidden rounded-[22px] bg-[#f4f2ef] ring-1 ring-black/[0.06] aspect-[3/4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-terracotta)] focus-visible:ring-offset-4"
+              className="group relative block w-full max-w-[540px] lg:ml-auto cursor-zoom-in overflow-hidden rounded-[22px] bg-[#f4f2ef] dark:bg-[#24201c] ring-1 ring-black/[0.06] dark:ring-white/10 aspect-[3/4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-terracotta)] focus-visible:ring-offset-4"
             >
               <Image
                 src={project.heroImage.src}
@@ -133,7 +133,7 @@ export function ProjectHero({ project, heroLightboxIndex }: ProjectHeroProps) {
       <div className="space-y-6">
         <Link
           href="/our-projects"
-          className="inline-flex items-center gap-2 font-label text-[13px] font-medium text-[#6f6962] transition-colors duration-200 hover:text-[#151311]"
+          className="inline-flex items-center gap-2 font-label text-[13px] font-medium text-[#6f6962] dark:text-[#a89f95] transition-colors duration-200 hover:text-[#151311] dark:hover:text-[#f4efe8]"
         >
           <ArrowLeftIcon className="h-3.5 w-3.5" />
           <span>Back to Our Projects</span>
@@ -150,22 +150,22 @@ export function ProjectHero({ project, heroLightboxIndex }: ProjectHeroProps) {
               }}
               className="flex flex-wrap items-center gap-2.5"
             >
-              <span className="font-label rounded-full bg-[#f4f2ef] px-3.5 py-1 text-[11.5px] font-medium uppercase tracking-[0.12em] text-[var(--color-brand-terracotta)]">
+              <span className="font-label rounded-full bg-[#f4f2ef] dark:bg-[#24201c] px-3.5 py-1 text-[11.5px] font-medium uppercase tracking-[0.12em] text-[var(--color-brand-terracotta)]">
                 {project.category}
               </span>
               {project.location && (
-                <span className="font-label text-[12.5px] font-medium text-[#6f6962]">
+                <span className="font-label text-[12.5px] font-medium text-[#6f6962] dark:text-[#a89f95]">
                   {project.location}
                 </span>
               )}
               {project.year && (
-                <span className="font-label text-[12.5px] text-[#6f6962]">
+                <span className="font-label text-[12.5px] text-[#6f6962] dark:text-[#a89f95]">
                   · {project.year}
                 </span>
               )}
             </motion.div>
 
-            <h1 className="font-heading text-[clamp(2.25rem,4.6vw,4.25rem)] font-medium leading-[1.03] tracking-[-0.035em] text-[#151311] text-balance">
+            <h1 className="font-heading text-[clamp(2.25rem,4.6vw,4.25rem)] font-medium leading-[1.03] tracking-[-0.035em] text-[#151311] dark:text-[#f4efe8] text-balance">
               {project.title}
             </h1>
           </div>
@@ -180,13 +180,13 @@ export function ProjectHero({ project, heroLightboxIndex }: ProjectHeroProps) {
             }}
             className="flex flex-col gap-4 lg:max-w-[44ch]"
           >
-            <p className="font-body text-[15.5px] md:text-[16.5px] leading-[1.68] text-[#6f6962]">
+            <p className="font-body text-[15.5px] md:text-[16.5px] leading-[1.68] text-[#6f6962] dark:text-[#a89f95]">
               {project.shortDescription}
             </p>
             <button
               type="button"
               onClick={() => openLightbox(heroLightboxIndex)}
-              className="inline-flex w-fit cursor-pointer items-center gap-2 font-label text-[12.5px] font-medium uppercase tracking-[0.1em] text-[#151311] transition-colors duration-200 hover:text-[var(--color-brand-terracotta)]"
+              className="inline-flex w-fit cursor-pointer items-center gap-2 font-label text-[12.5px] font-medium uppercase tracking-[0.1em] text-[#151311] dark:text-[#f4efe8] transition-colors duration-200 hover:text-[var(--color-brand-terracotta)]"
             >
               <span>Browse {totalImages} Gallery Photographs</span>
               <ArrowUpRightIcon className="h-3.5 w-3.5" />
@@ -201,7 +201,7 @@ export function ProjectHero({ project, heroLightboxIndex }: ProjectHeroProps) {
           type="button"
           onClick={() => openLightbox(heroLightboxIndex)}
           aria-label={`View ${project.title} hero photograph in lightbox`}
-          className="group relative block w-full cursor-zoom-in overflow-hidden rounded-[22px] bg-[#f4f2ef] ring-1 ring-black/[0.06] aspect-[4/3] sm:aspect-[16/10] lg:aspect-[16/9] max-h-[78dvh] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-terracotta)] focus-visible:ring-offset-4"
+          className="group relative block w-full cursor-zoom-in overflow-hidden rounded-[22px] bg-[#f4f2ef] dark:bg-[#24201c] ring-1 ring-black/[0.06] dark:ring-white/10 aspect-[4/3] sm:aspect-[16/10] lg:aspect-[16/9] max-h-[78dvh] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-terracotta)] focus-visible:ring-offset-4"
         >
           <Image
             src={project.heroImage.src}

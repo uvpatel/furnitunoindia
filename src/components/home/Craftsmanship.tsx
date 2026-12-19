@@ -74,13 +74,13 @@ export default function CraftsmanshipSection() {
           className="mb-16 max-w-[680px] md:mb-24"
         >
           <div className="mb-5 flex items-center gap-3">
-            <span className="h-px w-9 bg-[#9A8061]" />
-            <span className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#8B7355]">
+            <span className="h-px w-9 bg-[#9A8061] dark:bg-[#b89d7d]" />
+            <span className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#8B7355] dark:text-[#b89d7d]">
               Our Philosophy
             </span>
           </div>
 
-          <h2 className="font-heading text-[clamp(34px,5vw,58px)] font-normal leading-[1.08] tracking-[-0.035em] text-[#151311]">
+          <h2 className="font-heading text-[clamp(34px,5vw,58px)] font-normal leading-[1.08] tracking-[-0.035em] text-[#151311] dark:text-[#f4efe8]">
             A world of design,
             <br />
             <span className="text-[#A56247]">
@@ -88,7 +88,7 @@ export default function CraftsmanshipSection() {
             </span>
           </h2>
 
-          <p className="mt-6 max-w-[530px] text-[14px] leading-[1.9] text-[#6f6962] md:text-[15px]">
+          <p className="mt-6 max-w-[530px] text-[14px] leading-[1.9] text-[#6f6962] dark:text-[#a89f95] md:text-[15px]">
             Bringing together the finest global inspirations and the
             timeless artistry of Indian craftsmanship to create
             furniture that tells a story.
@@ -113,7 +113,7 @@ export default function CraftsmanshipSection() {
               <div className="group relative">
 
                 {/* Image frame */}
-                <div className="relative aspect-[5/4] overflow-hidden rounded-[3px] bg-[#e9e4dc] md:aspect-[1.15/1]">
+                <div className="relative aspect-[5/4] overflow-hidden rounded-[3px] bg-[#e9e4dc] dark:bg-[#24201c] md:aspect-[1.15/1]">
 
                   <Image
                     src={section.image}
@@ -154,7 +154,7 @@ export default function CraftsmanshipSection() {
                 {/* Eyebrow */}
                
                 {/* Heading */}
-                <h3 className="max-w-[520px] font-heading text-[clamp(30px,3.6vw,46px)] font-normal leading-[1.12] tracking-[-0.035em] text-[#151311]">
+                <h3 className="max-w-[520px] font-heading text-[clamp(30px,3.6vw,46px)] font-normal leading-[1.12] tracking-[-0.035em] text-[#151311] dark:text-[#f4efe8]">
                   {section.title}
                 </h3>
 
@@ -164,7 +164,7 @@ export default function CraftsmanshipSection() {
                 </p>
 
                 {/* Divider */}
-                <div className="my-7 h-px w-full max-w-[420px] bg-[#DCD5CA]" />
+                <div className="my-7 h-px w-full max-w-[420px] bg-[#DCD5CA] dark:bg-white/12" />
 
                 {/* Description */}
                 <div className="max-w-[560px] space-y-5">
@@ -178,7 +178,7 @@ export default function CraftsmanshipSection() {
                         duration: 0.7,
                         delay: paragraphIndex * 0.12,
                       }}
-                      className="text-[14px] leading-[1.9] text-[#6f6962] md:text-[15px]"
+                      className="text-[14px] leading-[1.9] text-[#6f6962] dark:text-[#a89f95] md:text-[15px]"
                     >
                       {paragraph}
                     </motion.p>
@@ -187,8 +187,8 @@ export default function CraftsmanshipSection() {
 
                 {/* Bottom decorative line */}
                 <div className="mt-9 flex items-center gap-3">
-                  <span className="h-[3px] w-8 bg-[#9A8061]" />
-                  <span className="h-px w-14 bg-[#DCD5CA]" />
+                  <span className="h-[3px] w-8 bg-[#9A8061] dark:bg-[#b89d7d]" />
+                  <span className="h-px w-14 bg-[#DCD5CA] dark:bg-white/12" />
                 </div>
               </div>
             </motion.article>

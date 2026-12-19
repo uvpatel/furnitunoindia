@@ -4,21 +4,18 @@ import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
   variable: "--font-heading",
   display: "swap",
 });
 
 const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
   variable: "--font-body",
   display: "swap",
 });
 
 const manrope = Manrope({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
   variable: "--font-label",
   display: "swap",
 });
@@ -31,6 +28,10 @@ import { SiteHeader } from "@/components/sites/furnituno/header";
 import { SiteFooter } from "@/components/sites/furnituno/footer";
 import { BagDrawer } from "@/components/sites/furnituno/bag-drawer";
 import { PromoModal } from "@/components/sites/furnituno/promo-modal";
+import {
+  THEME_INIT_SCRIPT,
+  ThemeProvider,
+} from "@/components/theme/theme-provider";
 
 export const metadata: Metadata = {
   title: "Furnituno India — Bespoke Design Studio",
@@ -46,20 +47,28 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${spaceGrotesk.variable} ${inter.variable} ${manrope.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-white text-[#151311] font-body">
-        <MotionProvider>
-          <StoreProvider>
-            <InitialLoader />
-            <LenisProvider />
-             <SiteHeader variant="standard" />
-            <main className="flex-1">{children}</main>
-            <SiteFooter />
-            <BagDrawer />
-            <PromoModal />
-          </StoreProvider>
-        </MotionProvider>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }}
+        />
+      </head>
+      <body className="min-h-full flex flex-col bg-[var(--bp-bg)] text-[var(--bp-ink)] font-body">
+        <ThemeProvider>
+          <MotionProvider>
+            <StoreProvider>
+              <InitialLoader />
+              <LenisProvider />
+              <SiteHeader variant="standard" />
+              <main className="flex-1">{children}</main>
+              <SiteFooter />
+              <BagDrawer />
+              <PromoModal />
+            </StoreProvider>
+          </MotionProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

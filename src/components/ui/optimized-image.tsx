@@ -65,12 +65,12 @@ export function OptimizedImage({
   return (
     <span
       className={cn(
-        "relative block h-full w-full overflow-hidden bg-[#f4f2ef]",
+        "relative block h-full w-full overflow-hidden bg-[#f4f2ef] dark:bg-[#24201c]",
         wrapperClassName
       )}
     >
       {failed ? (
-        <span className="flex h-full w-full items-center justify-center bg-[#f4f2ef] text-[13px] text-[#6f6962]">
+        <span className="flex h-full w-full items-center justify-center bg-[#f4f2ef] dark:bg-[#24201c] text-[13px] text-[#6f6962] dark:text-[#a89f95]">
           {fallbackText}
         </span>
       ) : (

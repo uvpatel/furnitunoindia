@@ -18,12 +18,12 @@ export default async function ShopPage({
     <div className="bp-container py-12 md:py-16">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-4">
         <div>
-          <p className="eyebrow font-label text-[13px] text-[#6f6962] mb-2">Our Product Range</p>
-          <h1 className="font-heading text-[40px] md:text-[52px] font-normal leading-[1.08] tracking-[-0.025em] text-[#151311]">
+          <p className="eyebrow font-label text-[13px] text-[#6f6962] dark:text-[#a89f95] mb-2">Our Product Range</p>
+          <h1 className="font-heading text-[40px] md:text-[52px] font-normal leading-[1.08] tracking-[-0.025em] text-[#151311] dark:text-[#f4efe8]">
             Furniture for every room
           </h1>
         </div>
-        <p className="text-[15px] leading-[1.6] text-[#6f6962] max-w-[420px]">
+        <p className="text-[15px] leading-[1.6] text-[#6f6962] dark:text-[#a89f95] max-w-[420px]">
           Made-to-order Indian craftsmanship and curated international furniture for homes, hotels, and commercial spaces.
         </p>
       </div>

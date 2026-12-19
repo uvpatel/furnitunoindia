@@ -14,7 +14,7 @@ export default function CollectionsLoading() {
           <CollectionCardSkeleton key={idx} />
         ))}
       </div>
-      <div className="space-y-7 border-t border-black/10 pt-10">
+      <div className="space-y-7 border-t border-black/10 dark:border-white/10 pt-10">
         <div className="flex flex-wrap gap-2">
           {Array.from({ length: 6 }).map((_, idx) => (
             <Skeleton key={idx} className="h-9 w-24 rounded-full" />

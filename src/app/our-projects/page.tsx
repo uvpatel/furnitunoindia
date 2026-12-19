@@ -29,7 +29,7 @@ export default function OurProjectsPage() {
   const projects = getAllProjects();
 
   return (
-    <section className="bg-white">
+    <section className="bg-white dark:bg-[#151311]">
       <div className="bp-container pt-10 pb-20 md:pt-14 md:pb-28">
         <ProjectsHero totalProjects={projects.length} />
         <ProjectsGrid projects={projects} categories={PROJECT_CATEGORIES} />

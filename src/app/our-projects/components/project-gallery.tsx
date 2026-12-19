@@ -49,7 +49,7 @@ function GalleryTile({
         onClick={() => onOpen(entry.index)}
         aria-label={`Open photograph ${plateNumber} in lightbox`}
         className={cn(
-          "group relative block w-full h-full cursor-zoom-in overflow-hidden rounded-[18px] sm:rounded-[20px] bg-[#f4f2ef] ring-1 ring-black/[0.06] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-terracotta)] focus-visible:ring-offset-4",
+          "group relative block w-full h-full cursor-zoom-in overflow-hidden rounded-[18px] sm:rounded-[20px] bg-[#f4f2ef] dark:bg-[#24201c] ring-1 ring-black/[0.06] dark:ring-white/10 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-terracotta)] focus-visible:ring-offset-4",
           aspectClassName
         )}
       >
@@ -131,13 +131,13 @@ export function ProjectGallery({ rows, totalCount }: ProjectGalleryProps) {
           </p>
           <h2
             id="project-gallery-heading"
-            className="font-heading text-[28px] sm:text-[34px] font-normal tracking-[-0.02em] text-[#151311]"
+            className="font-heading text-[28px] sm:text-[34px] font-normal tracking-[-0.02em] text-[#151311] dark:text-[#f4efe8]"
           >
             Curated Gallery
           </h2>
         </div>
 
-        <p className="font-label text-[12px] font-medium uppercase tracking-[0.1em] text-[#6f6962] tabular-nums">
+        <p className="font-label text-[12px] font-medium uppercase tracking-[0.1em] text-[#6f6962] dark:text-[#a89f95] tabular-nums">
           {totalCount} Photographs · Select any plate to inspect
         </p>
       </div>

@@ -1,5 +1,4 @@
 import type {
-  BlogArticle,
   CategoryMeta,
   FaqItem,
   HeroSlide,
@@ -9,6 +8,9 @@ import type {
   ServicePillar,
   TestimonialItem,
 } from "@/types/furnituno";
+import { BLOG_ARTICLES } from "./blog/blog-data";
+import { getArticleBySlug } from "./blog/blog-utils";
+export { BLOG_ARTICLES, getArticleBySlug };
 import { COLLECTION_PRODUCTS } from "./furnituno-products";
 import { PORTFOLIO_PROJECTS } from "./projects/data";
 
@@ -422,193 +424,6 @@ export const PROJECTS: ProjectItem[] = PORTFOLIO_PROJECTS.map((project) => ({
   featuredOnHome: project.featured,
 }));
 
-export const BLOG_ARTICLES: BlogArticle[] = [
-  {
-    slug: "the-art-of-mixing-patterns",
-    date: "July 1, 2023",
-    category: "Ideas & Advice",
-    title: "The Art of Mixing Patterns: A Guide to Perfectly Layered Interiors",
-    excerpt:
-      "Balance scale, texture, and palette when pairing upholstery, cushions, and wood grain across living spaces.",
-    image: "/sites/beetlepro/images/o0IgMC3SDzRcgicmoO0S2OMs-88e3ab8e20.jpg",
-    readTime: "5 min read",
-    paragraphs: [
-      {
-        body: "Layering patterns and natural textures brings warmth and visual depth to custom interiors without overwhelming the architecture of a room.",
-      },
-      {
-        heading: "Start with a unified base",
-        body: "Anchor the room with a calm neutral sofa or solid wood dining table, then introduce subtle weaves, bouclé cushions, and accent armchairs in complementary tones.",
-      },
-    ],
-  },
-  {
-    slug: "from-drab-to-fab",
-    date: "July 14, 2023",
-    category: "Inspiration",
-    title: "From Drab to Fab: Transforming Your Home with a Fresh Coat of Paint",
-    excerpt:
-      "How warm wall tones frame bespoke furniture, timber finishes, and statement lighting.",
-    image: "/sites/beetlepro/images/623AQx5oRWQF95GDjtS4gnI1-ae8591c2bb.jpg",
-    readTime: "4 min read",
-    paragraphs: [
-      {
-        body: "Wall color sets the stage for every piece of furniture in the room—helping warm timber tones and sculptural silhouettes stand out naturally.",
-      },
-    ],
-  },
-  {
-    slug: "small-space-big-style",
-    date: "July 15, 2023",
-    category: "Ideas & Advice",
-    title: "Small Space, Big Style: Maximizing Design in Cozy Apartments",
-    excerpt:
-      "Tailored proportions, dual-purpose silhouettes, and open sightlines for contemporary urban apartments.",
-    image: "/sites/beetlepro/images/HOW0dVaKytiLXWMa2ABE7xDH-386b3f65ca.jpg",
-    readTime: "4 min read",
-    paragraphs: [
-      {
-        body: "Made-to-order dimensions allow every sofa, console, and dining table to fit compact rooms cleanly while keeping pathways effortless.",
-      },
-    ],
-  },
-  {
-    slug: "the-power-of-lighting",
-    date: "July 18, 2023",
-    category: "Inspiration",
-    title: "The Power of Lighting: Illuminating Your Space for Style and Function",
-    excerpt:
-      "Pairing ambient pendants, accent lamps, and natural daylight to highlight materials and craftsmanship.",
-    image: "/sites/beetlepro/images/4UuR2Rt492iWCiPFRAlowVW8-dc6f19804e.jpg",
-    readTime: "5 min read",
-    paragraphs: [
-      {
-        body: "Thoughtful layered lighting brings out the tactile grain of timber, stone, and woven upholstery from morning through evening.",
-      },
-    ],
-  },
-  {
-    slug: "luxury-living-on-a-budget",
-    date: "August 1, 2023",
-    category: "Houses",
-    title: "Luxury Living: Creating a High-End Look on a Budget",
-    excerpt:
-      "Prioritizing statement anchor pieces and tailored finishes that align design vision with project budgets.",
-    image: IMG.catLiving,
-    readTime: "5 min read",
-    paragraphs: [
-      {
-        body: "Investing in durable centerpiece sofas, dining tables, and timeless finishes helps spaces feel elevated without compromising quality.",
-      },
-    ],
-  },
-  {
-    slug: "psychology-of-color",
-    date: "August 5, 2023",
-    category: "Interiors",
-    title: "The Psychology of Color: How Hues Impact Mood in Interior Design",
-    excerpt:
-      "Choosing calming earth tones, warm timbers, and rich upholstery hues for residential and hospitality interiors.",
-    image: IMG.catBedroom,
-    readTime: "5 min read",
-    paragraphs: [
-      {
-        body: "Color shapes how a room feels—calm warm neutrals encourage rest in bedrooms, while richer tones invite conversation in dining spaces.",
-      },
-    ],
-  },
-  {
-    slug: "vintage-vibes-modern-interiors",
-    date: "August 8, 2023",
-    category: "Interiors",
-    title: "Vintage Vibes: Incorporating Retro Elements into Modern Interiors",
-    excerpt:
-      "Blending heritage artisanal details with crisp contemporary silhouettes.",
-    image: IMG.catStorage,
-    readTime: "4 min read",
-    paragraphs: [
-      {
-        body: "Classic cane work, turned solid wood, and sculptural curves pair seamlessly with modern architectural lines.",
-      },
-    ],
-  },
-  {
-    slug: "sustainable-style",
-    date: "August 10, 2023",
-    category: "Interiors",
-    title: "Sustainable Style: Eco-Friendly Interior Design Ideas",
-    excerpt:
-      "Building heirloom-grade pieces crafted for longevity and mindful material sourcing.",
-    image: HERO_ASSETS.storyHands,
-    readTime: "5 min read",
-    paragraphs: [
-      {
-        body: "Furniture built from enduring materials and timeless craftsmanship stays in daily use for years instead of being replaced.",
-      },
-    ],
-  },
-  {
-    slug: "timeless-interior-design-trends",
-    date: "November 2, 2023",
-    category: "Decoration",
-    title: "10 Timeless Interior Design Trends That Are Still Popular Today",
-    excerpt:
-      "Enduring principles of proportion, natural materials, and bespoke craftsmanship.",
-    image: IMG.catDining,
-    readTime: "6 min read",
-    paragraphs: [
-      {
-        body: "Honest materials, balanced proportions, and tailored comfort remain the foundation of timeless interiors across decades.",
-      },
-    ],
-  },
-  {
-    slug: "living-room-furniture-trends-2026",
-    date: "September 18, 2026",
-    category: "Blog",
-    title: "5 Living Room Furniture Trends Taking Over 2026",
-    excerpt:
-      "Curved modular seating, tactile bouclé upholstery, and warm bespoke woodwork defining contemporary living rooms.",
-    image: HERO_ASSETS.atelierLeft,
-    readTime: "5 min read",
-    paragraphs: [
-      {
-        body: "Modern living rooms favor welcoming curves, customizable modular sofas, and layered natural textures tailored to everyday living.",
-      },
-    ],
-  },
-  {
-    slug: "select-the-right-sofa",
-    date: "September 25, 2026",
-    category: "Blog",
-    title: "How to Select the Right Sofa Based on Your Height and Living Style",
-    excerpt:
-      "Matching seat depth, back height, and arm profile to the way your household relaxes and entertains.",
-    image: IMG.sofaHover,
-    readTime: "5 min read",
-    paragraphs: [
-      {
-        body: "Because our sofas are made to order, seat depth, cushion firmness, and overall length can be tailored around how you actually sit and live.",
-      },
-    ],
-  },
-  {
-    slug: "choose-right-sofa-fabric",
-    date: "October 4, 2026",
-    category: "Blog",
-    title: "How to Choose the Right Sofa Fabric and Softness for Your Lifestyle",
-    excerpt:
-      "Practical guidance on upholstery weaves, softness, and durability for homes and hospitality spaces.",
-    image: HERO_ASSETS.atelierRight,
-    readTime: "5 min read",
-    paragraphs: [
-      {
-        body: "Selecting the right weave and cushion softness ensures your bespoke sofa ages gracefully with daily residential or commercial use.",
-      },
-    ],
-  },
-];
-
 export const FAQS: FaqItem[] = [
   {
     number: "01",
@@ -708,8 +523,4 @@ export function getProductsByCategory(categorySlug: string): ProductItem[] {
 
 export function getCategoryBySlug(slug: string): CategoryMeta | undefined {
   return CATEGORIES.find((c) => c.slug === slug);
-}
-
-export function getArticleBySlug(slug: string): BlogArticle | undefined {
-  return BLOG_ARTICLES.find((a) => a.slug === slug);
 }

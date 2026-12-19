@@ -33,20 +33,20 @@ const SECTIONS = [
 export default function ShippingReturnsPage() {
   return (
     <div className="bp-container py-12 md:py-16 space-y-12">
-      <div className="border-b border-black/10 pb-8 max-w-[700px] space-y-3">
-        <p className="eyebrow font-label text-[13px] text-[#6f6962]">Studio Guide</p>
-        <h1 className="font-heading text-[40px] md:text-[52px] font-normal leading-[1.08] tracking-[-0.025em] text-[#151311]">
+      <div className="border-b border-black/10 dark:border-white/10 pb-8 max-w-[700px] space-y-3">
+        <p className="eyebrow font-label text-[13px] text-[#6f6962] dark:text-[#a89f95]">Studio Guide</p>
+        <h1 className="font-heading text-[40px] md:text-[52px] font-normal leading-[1.08] tracking-[-0.025em] text-[#151311] dark:text-[#f4efe8]">
           Sourcing &amp; Delivery
         </h1>
-        <p className="text-[15px] leading-[1.6] text-[#6f6962]">
+        <p className="text-[15px] leading-[1.6] text-[#6f6962] dark:text-[#a89f95]">
           Seamless coordination from workshop crafting and global sourcing to doorstep delivery across India.
         </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-        <aside className="lg:col-span-4 rounded-[18px] bg-[#f4f2ef] p-6 space-y-2.5 lg:sticky lg:top-24">
-          <p className="text-[14px] font-medium text-[#151311]">On this page</p>
-          <ul className="space-y-2 text-[14px] text-[#6f6962]">
+        <aside className="lg:col-span-4 rounded-[18px] bg-[#f4f2ef] dark:bg-[#1d1a17] dark:border dark:border-white/[0.08] p-6 space-y-2.5 lg:sticky lg:top-24">
+          <p className="text-[14px] font-medium text-[#151311] dark:text-[#f4efe8]">On this page</p>
+          <ul className="space-y-2 text-[14px] text-[#6f6962] dark:text-[#a89f95]">
             {SECTIONS.map((s) => (
               <li key={s.id}>
                 <a href={`#${s.id}`} className="brand-link">
@@ -57,13 +57,13 @@ export default function ShippingReturnsPage() {
           </ul>
         </aside>
 
-        <div className="lg:col-span-8 divide-y divide-black/10">
+        <div className="lg:col-span-8 divide-y divide-black/10 dark:divide-white/10">
           {SECTIONS.map((s) => (
             <section key={s.id} id={s.id} className="py-7 first:pt-0 space-y-2.5">
-              <h2 className="font-heading text-[26px] font-normal text-[#151311]">
+              <h2 className="font-heading text-[26px] font-normal text-[#151311] dark:text-[#f4efe8]">
                 {s.title}
               </h2>
-              <p className="text-[15px] leading-[1.7] text-[#6f6962]">{s.body}</p>
+              <p className="text-[15px] leading-[1.7] text-[#6f6962] dark:text-[#a89f95]">{s.body}</p>
             </section>
           ))}
         </div>

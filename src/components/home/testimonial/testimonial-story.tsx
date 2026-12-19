@@ -62,7 +62,7 @@ function AnimatedQuote({
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         transition={{ duration: 0.01 }}
-        className="font-heading max-w-[34ch] text-[#171411] tracking-[-0.022em]"
+        className="font-heading max-w-[34ch] text-[#171411] dark:text-[#f4efe8] tracking-[-0.022em]"
         style={{
           fontSize: "clamp(1.25rem, 2.1vw, 1.98rem)",
           lineHeight: 1.36,
@@ -281,7 +281,7 @@ export function TestimonialEditorialSection({
         variants={sectionHeaderVariants}
         initial={reducedMotion ? false : "hidden"}
         animate={headerInView || reducedMotion ? "visible" : "hidden"}
-        className="flex flex-col gap-6 border-b border-[#e5dfd7] pb-6 md:flex-row md:items-end md:justify-between md:pb-8"
+        className="flex flex-col gap-6 border-b border-[#e5dfd7] dark:border-white/10 pb-6 md:flex-row md:items-end md:justify-between md:pb-8"
       >
         <div className="space-y-3">
           <p className="font-body text-[11px] font-medium uppercase tracking-[0.22em] text-[#a56247]">
@@ -289,7 +289,7 @@ export function TestimonialEditorialSection({
           </p>
           <h2
             id="testimonial-heading"
-            className="font-heading max-w-[18ch] text-[#151311] tracking-[-0.03em]"
+            className="font-heading max-w-[18ch] text-[#151311] dark:text-[#f4efe8] tracking-[-0.03em]"
             style={{
               fontSize: "clamp(2rem, 3.8vw, 3.35rem)",
               lineHeight: 1.06,
@@ -301,11 +301,11 @@ export function TestimonialEditorialSection({
 
         {/* Counter & Editorial Prev / Next Controls */}
         <div className="flex items-center justify-between gap-6 md:justify-end">
-          <div className="font-body flex items-center gap-3 text-[12px] font-medium tracking-[0.14em] text-[#6f6962]">
-            <span className="tabular-nums text-[#151311]">
+          <div className="font-body flex items-center gap-3 text-[12px] font-medium tracking-[0.14em] text-[#6f6962] dark:text-[#a89f95]">
+            <span className="tabular-nums text-[#151311] dark:text-[#f4efe8]">
               {activeStory.indexLabel}
             </span>
-            <span className="h-[1px] w-6 bg-[#d6cfc6]" aria-hidden="true" />
+            <span className="h-[1px] w-6 bg-[#d6cfc6] dark:bg-white/20" aria-hidden="true" />
             <span className="tabular-nums">
               {String(total).padStart(2, "0")}
             </span>
@@ -319,7 +319,7 @@ export function TestimonialEditorialSection({
               type="button"
               onClick={handlePrev}
               aria-label="Previous customer story"
-              className="font-body inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#d9d1c7] bg-white text-[#151311] transition-colors duration-200 hover:border-[#a56247] hover:text-[#a56247] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a56247] focus-visible:ring-offset-2 active:scale-[0.97]"
+              className="font-body inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#d9d1c7] dark:border-white/15 bg-white dark:bg-[#24201c] text-[#151311] dark:text-[#f4efe8] transition-colors duration-200 hover:border-[#a56247] hover:text-[#a56247] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a56247] focus-visible:ring-offset-2 active:scale-[0.97]"
             >
               <ArrowLeftIcon size={16} />
             </button>
@@ -327,7 +327,7 @@ export function TestimonialEditorialSection({
               type="button"
               onClick={handleNext}
               aria-label="Next customer story"
-              className="font-body inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#d9d1c7] bg-white text-[#151311] transition-colors duration-200 hover:border-[#a56247] hover:text-[#a56247] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a56247] focus-visible:ring-offset-2 active:scale-[0.97]"
+              className="font-body inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#d9d1c7] dark:border-white/15 bg-white dark:bg-[#24201c] text-[#151311] dark:text-[#f4efe8] transition-colors duration-200 hover:border-[#a56247] hover:text-[#a56247] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a56247] focus-visible:ring-offset-2 active:scale-[0.97]"
             >
               <ArrowRightIcon size={16} />
             </button>
@@ -339,8 +339,8 @@ export function TestimonialEditorialSection({
       <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12 lg:gap-12">
         {/* Architectural Scene Frame */}
         <div className="lg:col-span-5">
-          <div className="overflow-hidden border border-[#e5dfd7] bg-[#f4f2ef]">
-            <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#f4f2ef] sm:aspect-[16/10] lg:aspect-[4/5]">
+          <div className="overflow-hidden border border-[#e5dfd7] dark:border-white/10 bg-[#f4f2ef] dark:bg-[#24201c]">
+            <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#f4f2ef] dark:bg-[#24201c] sm:aspect-[16/10] lg:aspect-[4/5]">
               <AnimatePresence
                 mode="wait"
                 initial={false}
@@ -369,7 +369,7 @@ export function TestimonialEditorialSection({
             </div>
 
             {/* Clean Architectural Caption Footer */}
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#e5dfd7] bg-white px-4 py-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#e5dfd7] dark:border-white/10 bg-white dark:bg-[#1d1a17] px-4 py-3">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.p
                   key={`${activeStory.id}-caption`}
@@ -380,7 +380,7 @@ export function TestimonialEditorialSection({
                     duration: reducedMotion ? 0.01 : 0.24,
                     ease: EDITORIAL_EASE,
                   }}
-                  className="font-body text-[12px] tracking-[0.02em] text-[#6f6962]"
+                  className="font-body text-[12px] tracking-[0.02em] text-[#6f6962] dark:text-[#a89f95]"
                 >
                   {activeStory.image.caption}
                 </motion.p>
@@ -414,7 +414,7 @@ export function TestimonialEditorialSection({
                 <span className="h-[1px] w-10 bg-[#ded8d0]" />
               </span>
 
-              <span className="font-body text-[11px] uppercase tracking-[0.16em] text-[#777069]">
+              <span className="font-body text-[11px] uppercase tracking-[0.16em] text-[#777069] dark:text-[#a89f95]">
                 {isHovered ? "Paused on hover" : "Architect Perspective"}
               </span>
             </div>
@@ -452,10 +452,10 @@ export function TestimonialEditorialSection({
                     aria-hidden="true"
                   />
                   <div className="space-y-0.5">
-                    <p className="font-body text-[16px] font-medium tracking-[-0.01em] text-[#151311] md:text-[17px]">
+                    <p className="font-body text-[16px] font-medium tracking-[-0.01em] text-[#151311] dark:text-[#f4efe8] md:text-[17px]">
                       {activeStory.author}
                     </p>
-                    <p className="font-body text-[13.5px] leading-[1.45] text-[#6f6962]">
+                    <p className="font-body text-[13.5px] leading-[1.45] text-[#6f6962] dark:text-[#a89f95]">
                       {activeStory.role}
                     </p>
                   </div>
@@ -465,7 +465,7 @@ export function TestimonialEditorialSection({
           </motion.div>
 
           {/* Clickable Story Indicators with Live Progress Track */}
-          <div className="space-y-3 border-t border-[#e5dfd7] pt-6">
+          <div className="space-y-3 border-t border-[#e5dfd7] dark:border-white/10 pt-6">
             <div
               className="grid grid-cols-1 gap-3 sm:grid-cols-2"
               role="tablist"
@@ -483,11 +483,11 @@ export function TestimonialEditorialSection({
                     className={cn(
                       "font-body group relative flex items-center gap-3.5 overflow-hidden border px-3.5 py-3 text-left transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a56247] focus-visible:ring-offset-2",
                       isActive
-                        ? "border-[#151311] bg-[#f4f2ef]"
-                        : "border-[#e5dfd7] bg-white hover:border-[#cfc7bc] hover:bg-[#faf8f5]",
+                        ? "border-[#151311] dark:border-[#b87356] bg-[#f4f2ef] dark:bg-[#24201c]"
+                        : "border-[#e5dfd7] dark:border-white/10 bg-white dark:bg-[#1d1a17] hover:border-[#cfc7bc] dark:hover:border-white/20 hover:bg-[#faf8f5] dark:hover:bg-[#24201c]",
                     )}
                   >
-                    <div className="relative h-11 w-11 shrink-0 overflow-hidden bg-[#ece8e1]">
+                    <div className="relative h-11 w-11 shrink-0 overflow-hidden bg-[#ece8e1] dark:bg-[#2d2823]">
                       <Image
                         src={story.image.src}
                         alt=""
@@ -503,16 +503,16 @@ export function TestimonialEditorialSection({
                         <span
                           className={cn(
                             "font-body text-[10px] font-medium uppercase tracking-[0.16em] tabular-nums",
-                            isActive ? "text-[#a56247]" : "text-[#8a8278]",
+                            isActive ? "text-[#a56247]" : "text-[#8a8278] dark:text-[#a89f95]",
                           )}
                         >
                           {story.indexLabel}
                         </span>
-                        <span className="font-body truncate text-[13.5px] font-medium text-[#151311]">
+                        <span className="font-body truncate text-[13.5px] font-medium text-[#151311] dark:text-[#f4efe8]">
                           {story.author}
                         </span>
                       </div>
-                      <p className="font-body truncate text-[12px] text-[#6f6962]">
+                      <p className="font-body truncate text-[12px] text-[#6f6962] dark:text-[#a89f95]">
                         {story.role}
                       </p>
                     </div>
@@ -538,7 +538,7 @@ export function TestimonialEditorialSection({
               })}
             </div>
 
-            <p className="font-body text-[11.5px] text-[#777069]">
+            <p className="font-body text-[11.5px] text-[#777069] dark:text-[#a89f95]">
               Use arrow keys, swipe, or select a studio story above.
             </p>
           </div>

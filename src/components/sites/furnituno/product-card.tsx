@@ -49,7 +49,13 @@ export function ProductCard({
         if (hasDistinctHover && !hoverIntent) setHoverIntent(true);
       }}
     >
-      <div className="relative aspect-[4/5] w-full shrink-0 overflow-hidden rounded-[16px] bg-[#f4f2ef] transition-shadow duration-300 group-hover:shadow-[0_12px_28px_rgba(21,19,17,0.06)]">
+      <div
+        className={`relative aspect-[4/5] w-full shrink-0 overflow-hidden rounded-[16px] transition-shadow duration-300 group-hover:shadow-[0_12px_28px_rgba(21,19,17,0.06)] dark:group-hover:shadow-[0_12px_28px_rgba(0,0,0,0.4)] ${
+          product.studioFit === "cover"
+            ? "bg-[#f4f2ef] dark:bg-[#24201c]"
+            : "bg-[#f4f2ef] dark:bg-[#e8e2da]"
+        }`}
+      >
         <Link
           href={`/products/${product.slug}`}
           className="relative flex h-full w-full items-center justify-center"
@@ -98,10 +104,10 @@ export function ProductCard({
           aria-label={saved ? `Remove ${product.name} from wishlist` : `Save ${product.name}`}
           onClick={() => toggleWishlist(product.slug)}
           whileTap={reduceMotion ? undefined : { scale: 0.88 }}
-          className={`absolute top-3 right-3 w-9 h-9 rounded-full bg-white/95 flex items-center justify-center shadow-[0_2px_8px_rgba(21,19,17,0.08)] transition-[color,transform,box-shadow] duration-200 hover:scale-105 cursor-pointer ${
+          className={`absolute top-3 right-3 w-9 h-9 rounded-full bg-white/95 dark:bg-[#1d1a17]/92 flex items-center justify-center shadow-[0_2px_8px_rgba(21,19,17,0.08)] transition-[color,transform,box-shadow] duration-200 hover:scale-105 cursor-pointer ${
             saved
               ? "text-[var(--color-brand-terracotta)] ring-1 ring-[var(--color-brand-terracotta)]/25"
-              : "text-[#151311] hover:text-[var(--color-brand-sage)]"
+              : "text-[#151311] dark:text-[#f4efe8] hover:text-[var(--color-brand-sage)]"
           }`}
         >
           <motion.span
@@ -130,11 +136,11 @@ export function ProductCard({
       {/* Text meta below */}
       <Link href={`/products/${product.slug}`} className="mt-3 flex flex-1 flex-col justify-between gap-1">
         <div className="flex items-baseline justify-between gap-2">
-          <h3 className="font-heading text-[15px] font-medium text-[#151311] leading-snug line-clamp-2 brand-link-group">
+          <h3 className="font-heading text-[15px] font-medium text-[#151311] dark:text-[#f4efe8] leading-snug line-clamp-2 brand-link-group">
             {product.name}
           </h3>
         </div>
-        <p className="font-label mt-auto text-[13px] text-[#6f6962] brand-link-group">{product.category}</p>
+        <p className="font-label mt-auto text-[13px] text-[#6f6962] dark:text-[#a89f95] brand-link-group">{product.category}</p>
       </Link>
     </div>
   );

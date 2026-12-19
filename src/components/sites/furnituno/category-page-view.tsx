@@ -15,19 +15,19 @@ export function CategoryPageView({ categorySlug }: { categorySlug: string }) {
 
   return (
     <div className="bp-container py-12 md:py-16 space-y-16">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-black/10 pb-8">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-black/10 dark:border-white/10 pb-8">
         <div>
-          <p className="eyebrow font-label text-[13px] text-[#6f6962] mb-2">
+          <p className="eyebrow font-label text-[13px] text-[#6f6962] dark:text-[#a89f95] mb-2">
             <Link href="/collections" className="brand-link">
               Collections
             </Link>{" "}
             / {category.name}
           </p>
-          <h1 className="font-heading text-[40px] md:text-[52px] font-normal leading-[1.08] tracking-[-0.025em] text-[#151311]">
+          <h1 className="font-heading text-[40px] md:text-[52px] font-normal leading-[1.08] tracking-[-0.025em] text-[#151311] dark:text-[#f4efe8]">
             {category.name}
           </h1>
         </div>
-        <p className="text-[15px] leading-[1.6] text-[#6f6962] max-w-[440px]">
+        <p className="text-[15px] leading-[1.6] text-[#6f6962] dark:text-[#a89f95] max-w-[440px]">
           {category.description}
         </p>
       </div>
@@ -41,8 +41,8 @@ export function CategoryPageView({ categorySlug }: { categorySlug: string }) {
       </StaggerContainer>
 
       {/* Related Categories */}
-      <div className="border-t border-black/10 pt-12 space-y-6">
-        <h2 className="font-heading text-[26px] font-normal text-[#151311]">
+      <div className="border-t border-black/10 dark:border-white/10 pt-12 space-y-6">
+        <h2 className="font-heading text-[26px] font-normal text-[#151311] dark:text-[#f4efe8]">
           Explore other categories
         </h2>
         <div className="flex flex-wrap gap-2.5">
@@ -50,7 +50,7 @@ export function CategoryPageView({ categorySlug }: { categorySlug: string }) {
             <Link
               key={cat.slug}
               href={cat.route}
-              className="h-10 rounded-full bg-[#f4f2ef] px-5 text-[14px] text-[#151311] inline-flex items-center hover:bg-[#ece6de] brand-link"
+              className="h-10 rounded-full bg-[#f4f2ef] dark:bg-[#24201c] px-5 text-[14px] text-[#151311] dark:text-[#f4efe8] inline-flex items-center hover:bg-[#ece6de] dark:hover:bg-[#2d2823] brand-link"
             >
               {cat.name}
             </Link>
@@ -59,12 +59,12 @@ export function CategoryPageView({ categorySlug }: { categorySlug: string }) {
       </div>
 
       {/* Global Closing CTA */}
-      <Reveal className="rounded-[24px] bg-[#f4f2ef] px-8 py-10 md:px-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <Reveal className="rounded-[24px] bg-[#f4f2ef] dark:bg-[#1d1a17] dark:border dark:border-white/[0.08] px-8 py-10 md:px-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="space-y-1.5">
-          <h2 className="font-heading text-[28px] font-normal text-[#151311]">
+          <h2 className="font-heading text-[28px] font-normal text-[#151311] dark:text-[#f4efe8]">
             {BRAND.closingHeading}
           </h2>
-          <p className="text-[14px] text-[#6f6962]">
+          <p className="text-[14px] text-[#6f6962] dark:text-[#a89f95]">
             {BRAND.phone} · {BRAND.email} · {BRAND.address}
           </p>
         </div>

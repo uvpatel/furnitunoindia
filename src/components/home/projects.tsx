@@ -64,7 +64,7 @@ export default function OurProjects({ homeProjects }: OurProjectsProps) {
             exitY={10}
             exitDuration={0.3}
           >
-            <p className="eyebrow font-label text-[13px] text-[#6f6962] mb-1">
+            <p className="eyebrow font-label text-[13px] text-[#6f6962] dark:text-[#a89f95] mb-1">
               recent works
             </p>
           </Reveal>
@@ -79,7 +79,7 @@ export default function OurProjects({ homeProjects }: OurProjectsProps) {
           >
             <h2
               id="our-projects-heading"
-              className="font-heading text-[30px] md:text-[36px] font-normal tracking-[-0.02em] text-[#151311]"
+              className="font-heading text-[30px] md:text-[36px] font-normal tracking-[-0.02em] text-[#151311] dark:text-[#f4efe8]"
             >
               Our Projects
             </h2>
@@ -133,7 +133,7 @@ export default function OurProjects({ homeProjects }: OurProjectsProps) {
             exitDuration={0.4}
           >
             <Link href={`/our-projects/${proj.slug}`} className="group block">
-              <div className="relative overflow-hidden rounded-[18px] bg-[#f4f2ef] aspect-[4/3]">
+              <div className="relative overflow-hidden rounded-[18px] bg-[#f4f2ef] dark:bg-[#24201c] aspect-[4/3]">
                 <Image
                   src={proj.image}
                   alt={proj.title}
@@ -145,10 +145,10 @@ export default function OurProjects({ homeProjects }: OurProjectsProps) {
               </div>
 
               <div className="mt-3 flex items-baseline justify-between gap-2">
-                <h3 className="font-heading text-[19px] font-normal text-[#151311] brand-link-group">
+                <h3 className="font-heading text-[19px] font-normal text-[#151311] dark:text-[#f4efe8] brand-link-group">
                   {proj.title}
                 </h3>
-                <span className="font-label text-[13px] text-[#6f6962] brand-link-group shrink-0">
+                <span className="font-label text-[13px] text-[#6f6962] dark:text-[#a89f95] brand-link-group shrink-0">
                   {proj.location}
                 </span>
               </div>

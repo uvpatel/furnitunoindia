@@ -35,15 +35,15 @@ export function OrderSummary({ bag, bagError }: OrderSummaryProps) {
     <aside
       id="selected-furniture"
       aria-label="Selected furniture summary"
-      className="lg:col-span-4 lg:sticky lg:top-24 rounded-[20px] bg-[#F8F5EF] p-6 space-y-5 border border-[#E3DDD2]"
+      className="lg:col-span-4 lg:sticky lg:top-24 rounded-[20px] bg-[#F8F5EF] dark:bg-[#1d1a17] p-6 space-y-5 border border-[#E3DDD2] dark:border-white/10"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="space-y-0.5">
-          <h2 className="font-heading text-[19px] font-normal text-[#292624]">
+          <h2 className="font-heading text-[19px] font-normal text-[#292624] dark:text-[#f4efe8]">
             Selected furniture
           </h2>
           {bag.length > 0 && (
-            <p className="text-[12.5px] text-[#81766C]">
+            <p className="text-[12.5px] text-[#81766C] dark:text-[#a89f95]">
               {bag.length} {bag.length === 1 ? "design" : "designs"} ·{" "}
               {totalPieces} {totalPieces === 1 ? "piece" : "pieces"}
             </p>
@@ -52,7 +52,7 @@ export function OrderSummary({ bag, bagError }: OrderSummaryProps) {
         {bag.length > 0 && (
           <Link
             href="/cart"
-            className="text-[12.5px] font-medium text-[#292624] underline underline-offset-4 hover:text-[#A96749] transition-colors shrink-0"
+            className="text-[12.5px] font-medium text-[#292624] dark:text-[#f4efe8] underline underline-offset-4 hover:text-[#A96749] transition-colors shrink-0"
           >
             Edit bag
           </Link>
@@ -61,11 +61,11 @@ export function OrderSummary({ bag, bagError }: OrderSummaryProps) {
 
       {bag.length === 0 ? (
         <div
-          className={`rounded-[14px] bg-white p-6 text-center space-y-3 border ${
-            bagError ? "border-[#c2584b]" : "border-[#E3DDD2]"
+          className={`rounded-[14px] bg-white dark:bg-[#24201c] p-6 text-center space-y-3 border ${
+            bagError ? "border-[#c2584b]" : "border-[#E3DDD2] dark:border-white/10"
           }`}
         >
-          <p className="text-[13.5px] text-[#81766C]">
+          <p className="text-[13.5px] text-[#81766C] dark:text-[#a89f95]">
             {bagError || "No furniture pieces in your bag yet."}
           </p>
           <Link
@@ -77,7 +77,7 @@ export function OrderSummary({ bag, bagError }: OrderSummaryProps) {
         </div>
       ) : (
         <>
-          <ul className="divide-y divide-[#E3DDD2]">
+          <ul className="divide-y divide-[#E3DDD2] dark:divide-white/10">
             {bag.map((item) => {
               const hasPrice =
                 typeof item.unitPrice === "number" && item.unitPrice > 0;
@@ -92,7 +92,7 @@ export function OrderSummary({ bag, bagError }: OrderSummaryProps) {
                 >
                   <Link
                     href={`/products/${item.slug}`}
-                    className="relative w-14 h-14 rounded-[12px] bg-white border border-[#E3DDD2] overflow-hidden shrink-0"
+                    className="relative w-14 h-14 rounded-[12px] bg-white dark:bg-[#e8e2da] border border-[#E3DDD2] dark:border-white/10 overflow-hidden shrink-0"
                   >
                     {item.image ? (
                       <OptimizedImage
@@ -115,21 +115,21 @@ export function OrderSummary({ bag, bagError }: OrderSummaryProps) {
                     <div className="flex items-start justify-between gap-2">
                       <Link
                         href={`/products/${item.slug}`}
-                        className="text-[14px] font-medium text-[#292624] leading-snug hover:text-[#A96749] transition-colors line-clamp-2"
+                        className="text-[14px] font-medium text-[#292624] dark:text-[#f4efe8] leading-snug hover:text-[#A96749] transition-colors line-clamp-2"
                       >
                         {item.name}
                       </Link>
-                      <span className="rounded-full bg-[#EFE9DF] px-2 py-0.5 text-[11.5px] font-medium text-[#292624] shrink-0">
+                      <span className="rounded-full bg-[#EFE9DF] dark:bg-[#24201c] px-2 py-0.5 text-[11.5px] font-medium text-[#292624] dark:text-[#f4efe8] shrink-0">
                         Qty {item.quantity}
                       </span>
                     </div>
 
-                    <p className="text-[12.5px] text-[#81766C] truncate">
+                    <p className="text-[12.5px] text-[#81766C] dark:text-[#a89f95] truncate">
                       {item.category} · {item.finish}
                     </p>
 
                     <div className="flex items-center justify-between gap-2 pt-0.5 text-[12px]">
-                      <span className="text-[#81766C]">
+                      <span className="text-[#81766C] dark:text-[#a89f95]">
                         Custom materials &amp; dimensions
                       </span>
                       <span className="font-medium text-[#A96749] shrink-0">
@@ -144,13 +144,13 @@ export function OrderSummary({ bag, bagError }: OrderSummaryProps) {
             })}
           </ul>
 
-          <div className="border-t border-[#E3DDD2] pt-4 space-y-2.5 text-[13px]">
+          <div className="border-t border-[#E3DDD2] dark:border-white/10 pt-4 space-y-2.5 text-[13px]">
             <div className="flex items-center justify-between">
-              <span className="text-[#81766C]">Total pieces</span>
-              <span className="font-medium text-[#292624]">{totalPieces}</span>
+              <span className="text-[#81766C] dark:text-[#a89f95]">Total pieces</span>
+              <span className="font-medium text-[#292624] dark:text-[#f4efe8]">{totalPieces}</span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-[#81766C]">Estimated quote</span>
+              <span className="text-[#81766C] dark:text-[#a89f95]">Estimated quote</span>
               <span className="font-medium text-[#A96749]">
                 {pricedTotal > 0
                   ? hasBespokeItems
@@ -163,19 +163,19 @@ export function OrderSummary({ bag, bagError }: OrderSummaryProps) {
         </>
       )}
 
-      <div className="border-t border-[#E3DDD2] pt-4 space-y-1.5 text-[12.5px] text-[#81766C]">
+      <div className="border-t border-[#E3DDD2] dark:border-white/10 pt-4 space-y-1.5 text-[12.5px] text-[#81766C] dark:text-[#a89f95]">
         <p>
           Questions? Call{" "}
           <a
             href={BRAND.phoneHref}
-            className="text-[#292624] underline underline-offset-2 hover:text-[#A96749] transition-colors"
+            className="text-[#292624] dark:text-[#f4efe8] underline underline-offset-2 hover:text-[#A96749] transition-colors"
           >
             {BRAND.phone}
           </a>{" "}
           or email{" "}
           <a
             href={BRAND.emailHref}
-            className="text-[#292624] underline underline-offset-2 hover:text-[#A96749] transition-colors"
+            className="text-[#292624] dark:text-[#f4efe8] underline underline-offset-2 hover:text-[#A96749] transition-colors"
           >
             {BRAND.email}
           </a>

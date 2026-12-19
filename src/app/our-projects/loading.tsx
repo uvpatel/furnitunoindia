@@ -19,7 +19,7 @@ export default function ProjectsLoading() {
         <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:gap-14">
           <div
             aria-hidden="true"
-            className="aspect-[3/2] w-full lg:w-[56%] shrink-0 rounded-[24px] bg-[#ece6de]"
+            className="aspect-[3/2] w-full lg:w-[56%] shrink-0 rounded-[24px] bg-[#ece6de] dark:bg-[#24201c]"
           />
           <div className="flex-1 space-y-4">
             <Skeleton className="h-8 w-44 rounded-full" />
@@ -37,7 +37,7 @@ export default function ProjectsLoading() {
         <div className="flex flex-col gap-8 lg:flex-row-reverse lg:items-center lg:gap-14">
           <div
             aria-hidden="true"
-            className="aspect-[4/5] w-full lg:w-[44%] shrink-0 rounded-[24px] bg-[#ece6de]"
+            className="aspect-[4/5] w-full lg:w-[44%] shrink-0 rounded-[24px] bg-[#ece6de] dark:bg-[#24201c]"
           />
           <div className="flex-1 space-y-4">
             <Skeleton className="h-8 w-44 rounded-full" />

@@ -19,7 +19,7 @@ export function ProjectsHero({ totalProjects }: ProjectsHeroProps) {
         
 
           <div className="overflow-hidden">
-            <h1 className="font-heading text-[clamp(2.35rem,4.6vw,4.25rem)] font-medium leading-[1.03] tracking-[-0.035em] text-[#151311] text-balance">
+            <h1 className="font-heading text-[clamp(2.35rem,4.6vw,4.25rem)] font-medium leading-[1.03] tracking-[-0.035em] text-[#151311] dark:text-[#f4efe8] text-balance">
               Spaces Designed to Inspire.
             </h1>
           </div>
@@ -35,11 +35,11 @@ export function ProjectsHero({ totalProjects }: ProjectsHeroProps) {
           }}
           className="flex flex-col gap-3 max-w-[44ch]"
         >
-          <p className="font-body text-[15.5px] md:text-[16.5px] leading-[1.68] text-[#6f6962]">
+          <p className="font-body text-[15.5px] md:text-[16.5px] leading-[1.68] text-[#6f6962] dark:text-[#a89f95]">
             Explore our collection of thoughtfully designed residential,
             commercial, and architectural spaces.
           </p>
-          <p className="font-label text-[12px] font-medium uppercase tracking-[0.12em] text-[#151311]/70">
+          <p className="font-label text-[12px] font-medium uppercase tracking-[0.12em] text-[#151311]/70 dark:text-[#f4efe8]/70">
             {totalProjects} Selected Works · Ahmedabad &amp; Anand
           </p>
         </motion.div>
@@ -54,7 +54,7 @@ export function ProjectsHero({ totalProjects }: ProjectsHeroProps) {
           ease: FOLIO_EASE_OUT,
         }}
         style={{ transformOrigin: "left center" }}
-        className="h-px w-full bg-black/10"
+        className="h-px w-full bg-black/10 dark:bg-white/12"
       />
     </header>
   );

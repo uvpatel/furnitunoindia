@@ -36,15 +36,15 @@ function getInputClassName(options: {
   isFilled: boolean;
 }): string {
   const base =
-    "h-12 w-full rounded-[12px] px-4 text-[16px] sm:text-[14px] text-[#292624] placeholder:text-[#81766C]/75 transition-[background-color,border-color,box-shadow] duration-200 focus:outline-none focus:bg-white focus:border-[#A96749] focus:ring-[3px] focus:ring-[#A96749]/15 disabled:opacity-60 disabled:cursor-not-allowed border";
+    "h-12 w-full rounded-[12px] px-4 text-[16px] sm:text-[14px] text-[#292624] dark:text-[#f4efe8] placeholder:text-[#81766C]/75 dark:placeholder:text-[#a89f95]/75 transition-[background-color,border-color,box-shadow] duration-200 focus:outline-none focus:bg-white dark:focus:bg-[#1d1a17] focus:border-[#A96749] dark:focus:border-[#b87356] focus:ring-[3px] focus:ring-[#A96749]/15 dark:focus:ring-[#b87356]/25 disabled:opacity-60 disabled:cursor-not-allowed border";
 
   if (options.hasError) {
-    return `${base} bg-white border-[#c2584b]`;
+    return `${base} bg-white dark:bg-[#1d1a17] border-[#c2584b] dark:border-[#df7467]`;
   }
   if (options.isFilled) {
-    return `${base} bg-white border-[#292624]/16 hover:border-[#292624]/25`;
+    return `${base} bg-white dark:bg-[#1d1a17] border-[#292624]/16 dark:border-white/15 hover:border-[#292624]/25 dark:hover:border-white/25`;
   }
-  return `${base} bg-[#F8F5EF] border-[#292624]/10 hover:bg-[#EFE9DF]/75`;
+  return `${base} bg-[#F8F5EF] dark:bg-[#24201c] border-[#292624]/10 dark:border-white/10 hover:bg-[#EFE9DF]/75 dark:hover:bg-[#2d2823]`;
 }
 
 function FieldStatusCheck({ visible }: { visible: boolean }) {
@@ -115,14 +115,14 @@ export function CustomerDetails({
         <div className="flex flex-wrap items-baseline justify-between gap-2 pb-1">
           <h2
             id="checkout-sec-contact"
-            className="font-heading text-[21px] sm:text-[22px] font-normal text-[#292624]"
+            className="font-heading text-[21px] sm:text-[22px] font-normal text-[#292624] dark:text-[#f4efe8]"
           >
             <span className="font-label text-[13px] font-medium text-[#A96749] mr-2.5">
               01
             </span>
             Contact
           </h2>
-          <span className="text-[12px] text-[#81766C]">
+          <span className="text-[12px] text-[#81766C] dark:text-[#a89f95]">
             Required fields marked with{" "}
             <span className="text-[#A96749]">*</span>
           </span>
@@ -132,7 +132,7 @@ export function CustomerDetails({
           <div className="space-y-1.5">
             <label
               htmlFor="checkout-email"
-              className="text-[13px] font-medium tracking-[0.005em] text-[#292624] flex items-center justify-between"
+              className="text-[13px] font-medium tracking-[0.005em] text-[#292624] dark:text-[#f4efe8] flex items-center justify-between"
             >
               <span>
                 Email address{" "}
@@ -174,7 +174,7 @@ export function CustomerDetails({
           <div className="space-y-1.5">
             <label
               htmlFor="checkout-phone"
-              className="text-[13px] font-medium tracking-[0.005em] text-[#292624] flex items-center justify-between"
+              className="text-[13px] font-medium tracking-[0.005em] text-[#292624] dark:text-[#f4efe8] flex items-center justify-between"
             >
               <span>
                 Phone / WhatsApp{" "}
@@ -217,7 +217,7 @@ export function CustomerDetails({
       <section aria-labelledby="checkout-sec-project" className="space-y-4">
         <h2
           id="checkout-sec-project"
-          className="font-heading text-[21px] sm:text-[22px] font-normal text-[#292624]"
+          className="font-heading text-[21px] sm:text-[22px] font-normal text-[#292624] dark:text-[#f4efe8]"
         >
           <span className="font-label text-[13px] font-medium text-[#A96749] mr-2.5">
             02
@@ -229,7 +229,7 @@ export function CustomerDetails({
           <div className="space-y-1.5">
             <label
               htmlFor="checkout-fullName"
-              className="text-[13px] font-medium tracking-[0.005em] text-[#292624] flex items-center justify-between"
+              className="text-[13px] font-medium tracking-[0.005em] text-[#292624] dark:text-[#f4efe8] flex items-center justify-between"
             >
               <span>
                 Full name{" "}
@@ -270,7 +270,7 @@ export function CustomerDetails({
           <div className="space-y-1.5">
             <label
               htmlFor="checkout-projectLocation"
-              className="text-[13px] font-medium tracking-[0.005em] text-[#292624] flex items-center justify-between"
+              className="text-[13px] font-medium tracking-[0.005em] text-[#292624] dark:text-[#f4efe8] flex items-center justify-between"
             >
               <span>
                 Project location{" "}
@@ -314,11 +314,11 @@ export function CustomerDetails({
         <div className="space-y-1.5">
           <label
             htmlFor="checkout-projectName"
-            className="text-[13px] font-medium tracking-[0.005em] text-[#292624] flex items-center justify-between"
+            className="text-[13px] font-medium tracking-[0.005em] text-[#292624] dark:text-[#f4efe8] flex items-center justify-between"
           >
             <span>
               Project name{" "}
-              <span className="font-normal text-[#81766C]">(optional)</span>
+              <span className="font-normal text-[#81766C] dark:text-[#a89f95]">(optional)</span>
             </span>
           </label>
           <input
@@ -350,7 +350,7 @@ export function CustomerDetails({
 
       {/* 03 Coordination Preference */}
       <fieldset className="space-y-3.5" disabled={disabled}>
-        <legend className="font-heading text-[21px] sm:text-[22px] font-normal text-[#292624] pb-1">
+        <legend className="font-heading text-[21px] sm:text-[22px] font-normal text-[#292624] dark:text-[#f4efe8] pb-1">
           <span className="font-label text-[13px] font-medium text-[#A96749] mr-2.5">
             03
           </span>
@@ -369,8 +369,8 @@ export function CustomerDetails({
                     : "cursor-pointer"
                 } ${
                   selected
-                    ? "border-[#A96749] bg-[#F8F5EF] ring-1 ring-[#A96749]/25"
-                    : "border-[#292624]/12 bg-white hover:border-[#A58B64] hover:bg-[#F8F5EF]/45"
+                    ? "border-[#A96749] dark:border-[#b87356] bg-[#F8F5EF] dark:bg-[#24201c] ring-1 ring-[#A96749]/25 dark:ring-[#b87356]/30"
+                    : "border-[#292624]/12 dark:border-white/10 bg-white dark:bg-[#1d1a17] hover:border-[#A58B64] dark:hover:border-white/25 hover:bg-[#F8F5EF]/45 dark:hover:bg-[#24201c]/70"
                 }`}
               >
                 <span className="relative mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center">
@@ -390,7 +390,7 @@ export function CustomerDetails({
                     className={`h-4 w-4 rounded-full border transition-colors duration-150 flex items-center justify-center ${
                       selected
                         ? "border-[#A96749] bg-[#A96749]"
-                        : "border-[#81766C]/55 bg-white group-hover:border-[#A58B64]"
+                        : "border-[#81766C]/55 bg-white dark:bg-[#1d1a17] group-hover:border-[#A58B64]"
                     }`}
                   >
                     {selected && (
@@ -401,7 +401,7 @@ export function CustomerDetails({
 
                 <span className="min-w-0 flex-1 space-y-0.5">
                   <span className="flex items-center justify-between gap-2">
-                    <span className="text-[14px] font-medium text-[#292624]">
+                    <span className="text-[14px] font-medium text-[#292624] dark:text-[#f4efe8]">
                       {opt.title}
                     </span>
                     {selected && (
@@ -410,7 +410,7 @@ export function CustomerDetails({
                       </span>
                     )}
                   </span>
-                  <span className="block text-[13px] leading-[1.45] text-[#81766C]">
+                  <span className="block text-[13px] leading-[1.45] text-[#81766C] dark:text-[#a89f95]">
                     {opt.desc}
                   </span>
                 </span>

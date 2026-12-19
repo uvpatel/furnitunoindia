@@ -10,7 +10,7 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
   const reduceMotion = useReducedMotion();
 
   return (
-    <div className="divide-y divide-black/10 border-t border-b border-black/10">
+    <div className="divide-y divide-black/10 dark:divide-white/10 border-t border-b border-black/10 dark:border-white/10">
       {items.map((item, idx) => {
         const isOpen = openIdx === idx;
         return (
@@ -21,14 +21,14 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
               onClick={() => setOpenIdx(isOpen ? null : idx)}
               className="group flex w-full items-center justify-between gap-4 text-left cursor-pointer"
             >
-              <span className="font-heading text-[17px] md:text-[18px] font-normal text-[#151311] brand-link-group">
+              <span className="font-heading text-[17px] md:text-[18px] font-normal text-[#151311] dark:text-[#f4efe8] brand-link-group">
                 {item.number}. {item.question}
               </span>
               <span
                 className={`w-8 h-8 rounded-full flex items-center justify-center text-[18px] shrink-0 transition-[background-color,color,transform] duration-200 ${
                   isOpen
                     ? "bg-[var(--color-brand-terracotta)] text-white"
-                    : "bg-[#f4f2ef] text-[#151311] group-hover:text-[var(--color-brand-sage)]"
+                    : "bg-[#f4f2ef] dark:bg-[#24201c] text-[#151311] dark:text-[#f4efe8] group-hover:text-[var(--color-brand-sage)]"
                 }`}
               >
                 {isOpen ? "−" : "+"}
@@ -51,7 +51,7 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
                   transition={{ duration: DURATION.fast, ease: EASE_OUT }}
                   className="overflow-hidden"
                 >
-                  <p className="mt-3 pr-10 text-[15px] leading-[1.65] text-[#6f6962]">
+                  <p className="mt-3 pr-10 text-[15px] leading-[1.65] text-[#6f6962] dark:text-[#a89f95]">
                     {item.answer}
                   </p>
                 </motion.div>

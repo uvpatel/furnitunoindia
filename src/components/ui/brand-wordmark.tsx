@@ -13,10 +13,14 @@ type BrandWordmarkProps = {
  */
 export function BrandWordmark({
   className = "block h-auto w-[196px]",
-  color = "#435152",
+  color,
   ariaLabel = "Furnituno",
   decorative = false,
 }: BrandWordmarkProps) {
+  const resolvedClass = color
+    ? className
+    : `text-[#435152] dark:text-[#F4EFE8] transition-colors duration-200 ${className}`;
+
   return (
     <svg
       viewBox="248 438 1504 126"
@@ -24,11 +28,11 @@ export function BrandWordmark({
       role={decorative ? undefined : "img"}
       aria-label={decorative ? undefined : ariaLabel}
       aria-hidden={decorative ? true : undefined}
-      className={className}
+      className={resolvedClass}
       fill="none"
       preserveAspectRatio="xMinYMid meet"
     >
-      <g fill={color}>
+      <g fill={color ?? "currentColor"}>
         <path d="M308.4 497.8h-7c-7.4 0-13.4-6-13.4-13.4s6-13.4 13.4-13.4h93.9v-31.5h-100.4c-20.1 0-37.2 13.2-42.9 31.5-1.3 4.2-2 8.7-2 13.4s.7 9.2 2 13.4c5.3 16.8 20.2 29.4 38.3 31.3v.2c-.1 0-18.2 31.4-18.2 31.4h42.1l18.1-31.4h63.1v-31.5h-86.9Z" />
         <path d="M687.8 497.8h7c7.4 0 13.4-6 13.4-13.4s-6-13.4-13.4-13.4h-93.9v-31.5h100.4c20.1 0 37.2 13.2 42.9 31.5 1.3 4.2 2 8.7 2 13.4s-.7 9.2-2 13.4c-5.3 16.8-20.2 29.4-38.3 31.3v.2c.1 0 18.2 31.4 18.2 31.4h-42.1l-18.1-31.4h-63.1v-31.5h86.9Z" />
         <polygon points="1126.5 439.5 1089.3 439.5 1012.6 439.5 1012.6 471.7 1077.5 471.7 1045.1 560.7 1082.4 560.7 1114.8 471.7 1177.9 471.7 1177.9 439.5 1126.5 439.5" />

@@ -101,35 +101,35 @@ function TestimonialCard({
   testimonial: Testimonial;
 }) {
   return (
-    <div className="group rounded-[20px] bg-[#F0F0F0] p-[5px] transition-colors duration-300 hover:bg-[#E8E3DC]">
+    <div className="group rounded-[20px] bg-[#F0F0F0] dark:bg-[#24201c] p-[5px] transition-colors duration-300 hover:bg-[#E8E3DC] dark:hover:bg-[#2d2823]">
       {/* Main quote card */}
-      <div className="relative flex min-h-[218px] flex-col justify-between rounded-[16px] border border-black/[0.06] bg-white p-5 shadow-[0_3px_12px_rgba(0,0,0,0.07)] transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-[0_12px_28px_rgba(0,0,0,0.09)]">
-        <div className="flex items-center gap-1 text-[12px] font-medium text-[#393939]">
+      <div className="relative flex min-h-[218px] flex-col justify-between rounded-[16px] border border-black/[0.06] dark:border-white/[0.08] bg-white dark:bg-[#1d1a17] p-5 shadow-[0_3px_12px_rgba(0,0,0,0.07)] dark:shadow-[0_3px_14px_rgba(0,0,0,0.3)] transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-[0_12px_28px_rgba(0,0,0,0.09)] dark:group-hover:shadow-[0_12px_28px_rgba(0,0,0,0.45)]">
+        <div className="flex items-center gap-1 text-[12px] font-medium text-[#393939] dark:text-[#d5ccc2]">
           <span>{testimonial.rating}</span>
           <span className="text-[#E5A72F]">★</span>
           <span>Rating</span>
         </div>
 
-        <p className="my-7 text-[15px] font-medium leading-[1.65] tracking-[-0.35px] text-[#222222]">
-          "{testimonial.quote}"
+        <p className="my-7 text-[15px] font-medium leading-[1.65] tracking-[-0.35px] text-[#222222] dark:text-[#f4efe8]">
+          &ldquo;{testimonial.quote}&rdquo;
         </p>
 
-        <span className="text-[11px] font-medium uppercase tracking-[0.13em] text-[#A09A93]">
+        <span className="text-[11px] font-medium uppercase tracking-[0.13em] text-[#A09A93] dark:text-[#a89f95]">
           Verified experience
         </span>
       </div>
 
       {/* Customer information */}
       <div className="flex items-center gap-3 px-3 py-3">
-        <div className="flex size-[42px] shrink-0 items-center justify-center rounded-full border border-black/5 bg-[#D8D1C8] text-[12px] font-semibold text-[#39332D]">
+        <div className="flex size-[42px] shrink-0 items-center justify-center rounded-full border border-black/5 dark:border-white/10 bg-[#D8D1C8] dark:bg-[#352e29] text-[12px] font-semibold text-[#39332D] dark:text-[#f4efe8]">
           {testimonial.initials}
         </div>
 
         <div className="min-w-0">
-          <h4 className="truncate text-[13px] font-semibold text-[#252525]">
+          <h4 className="truncate text-[13px] font-semibold text-[#252525] dark:text-[#f4efe8]">
             {testimonial.name}
           </h4>
-          <p className="mt-0.5 truncate text-[12px] text-[#777777]">
+          <p className="mt-0.5 truncate text-[12px] text-[#777777] dark:text-[#a89f95]">
             {testimonial.role}
           </p>
         </div>
@@ -214,7 +214,7 @@ export function Testimonials() {
   return (
     <section
       id="testimonials"
-      className="relative overflow-hidden bg-white py-20 md:py-28"
+      className="relative overflow-hidden bg-white dark:bg-[#151311] py-20 md:py-28 transition-colors duration-200"
     >
       <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-12 px-5 md:px-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 xl:px-16">
 
@@ -226,25 +226,25 @@ export function Testimonials() {
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           className="flex flex-col items-start"
         >
-          <span className="mb-7 inline-flex items-center rounded-full border border-black/[0.06] bg-[#F5F5F3] px-4 py-2 font-body text-[12px] font-medium text-[#454545]">
+          <span className="mb-7 inline-flex items-center rounded-full border border-black/[0.06] dark:border-white/10 bg-[#F5F5F3] dark:bg-[#24201c] px-4 py-2 font-body text-[12px] font-medium text-[#454545] dark:text-[#d5ccc2]">
             Testimonials
           </span>
 
-          <h2 className="max-w-[520px] font-heading text-[40px] font-semibold leading-[1.08] tracking-[-2px] text-[#171717] sm:text-[48px] lg:text-[54px]">
+          <h2 className="max-w-[520px] font-heading text-[40px] font-semibold leading-[1.08] tracking-[-2px] text-[#171717] dark:text-[#f4efe8] sm:text-[48px] lg:text-[54px]">
             Trusted by industry experts worldwide.
           </h2>
 
-          <p className="mt-5 max-w-[420px] font-body text-[15px] leading-[1.8] text-[#888888] md:text-[16px]">
-            <span className="font-medium text-[#242424]">
-              Our clients' stories
+          <p className="mt-5 max-w-[420px] font-body text-[15px] leading-[1.8] text-[#888888] dark:text-[#a89f95] md:text-[16px]">
+            <span className="font-medium text-[#242424] dark:text-[#f4efe8]">
+              Our clients&apos; stories
             </span>{" "}
             highlight the passion, craftsmanship, and creativity behind every
             piece we create.
           </p>
 
           <a
-            href="/contact"
-            className="group mt-7 inline-flex items-center gap-3 rounded-full bg-[#A56247] px-7 py-3.5 font-body text-[13px] font-semibold text-white transition-all duration-300 hover:bg-[#A56250] hover:shadow-lg"
+            href="/contacts"
+            className="group mt-7 inline-flex items-center gap-3 rounded-full bg-[#A56247] px-7 py-3.5 font-body text-[13px] font-semibold text-white transition-all duration-300 hover:bg-[#8F5039] dark:hover:bg-[#b87356] hover:shadow-lg"
           >
             Contact Us
             <span className="transition-transform duration-300 group-hover:translate-x-1">
@@ -254,7 +254,7 @@ export function Testimonials() {
 
           {/* Trust / categories */}
           <div className="mt-20 w-full">
-            <p className="mb-5 font-body text-[13px] text-[#999999]">
+            <p className="mb-5 font-body text-[13px] text-[#999999] dark:text-[#a89f95]">
               Designed for timeless spaces:
             </p>
 
@@ -262,7 +262,7 @@ export function Testimonials() {
               {["RESIDENTIAL", "HOSPITALITY", "INTERIORS"].map((label) => (
                 <span
                   key={label}
-                  className="font-heading text-[12px] font-bold tracking-[0.12em] text-[#444444]"
+                  className="font-heading text-[12px] font-bold tracking-[0.12em] text-[#444444] dark:text-[#d5ccc2]"
                 >
                   {label}
                 </span>
@@ -284,10 +284,10 @@ export function Testimonials() {
           className="relative h-[600px] min-h-0 w-full"
         >
           {/* Top fade */}
-          <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-24 bg-gradient-to-b from-white via-white/75 to-transparent" />
+          <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-24 bg-gradient-to-b from-white via-white/75 dark:from-[#151311] dark:via-[#151311]/75 to-transparent" />
 
           {/* Bottom fade */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-24 bg-gradient-to-t from-white via-white/75 to-transparent" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-24 bg-gradient-to-t from-white via-white/75 dark:from-[#151311] dark:via-[#151311]/75 to-transparent" />
 
           {/* Two vertical marquee columns */}
           <div className="grid h-full grid-cols-2 gap-3 overflow-hidden sm:gap-4">

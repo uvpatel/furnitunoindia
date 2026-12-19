@@ -31,7 +31,7 @@ export function LoadingSpinner({
         SIZE_MAP[size],
         light
           ? "border-white/30 border-t-white"
-          : "border-[#151311]/15 border-t-[var(--color-brand-terracotta)]",
+          : "border-[#151311]/15 dark:border-white/15 border-t-[var(--color-brand-terracotta)]",
         className
       )}
     />

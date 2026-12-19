@@ -69,7 +69,7 @@ export function CatalogBrowser({
                 }}
               >
                 <Link href={cat.route} className="group block">
-                  <div className="relative overflow-hidden rounded-[20px] bg-[#f4f2ef] aspect-[4/3]">
+                  <div className="relative overflow-hidden rounded-[20px] bg-[#f4f2ef] dark:bg-[#e8e2da] aspect-[4/3]">
                     <OptimizedImage
                       src={cat.image}
                       alt={cat.name}
@@ -80,11 +80,11 @@ export function CatalogBrowser({
                     />
                   </div>
                   <div className="mt-3.5 space-y-1">
-                    <h2 className="font-heading text-[22px] font-normal text-[#151311] brand-link-group">
+                    <h2 className="font-heading text-[22px] font-normal text-[#151311] dark:text-[#f4efe8] brand-link-group">
                       {cat.name}
                     </h2>
                   
-                    <span className="pt-1 inline-flex items-center gap-1.5 text-[13px] font-medium text-[#151311] brand-link-group">
+                    <span className="pt-1 inline-flex items-center gap-1.5 text-[13px] font-medium text-[#151311] dark:text-[#f4efe8] brand-link-group">
                       <span>Explore more </span>
                       <ArrowUpRightIcon className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </span>
@@ -99,7 +99,7 @@ export function CatalogBrowser({
       {/* Filterable Product Catalog (shown on /shop or when searching/filtering /collections) */}
       {!showCategoryGrid && (
       <div className="space-y-7">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-t border-black/10 pt-10">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-t border-black/10 dark:border-white/10 pt-10">
           <div className="flex flex-wrap items-center gap-2">
             {filterChips.map((chip) => {
               const active = selectedCategory === chip.slug;
@@ -111,7 +111,7 @@ export function CatalogBrowser({
                   className={`relative h-9 rounded-full px-4 text-[13px] transition-colors duration-200 cursor-pointer ${
                     active
                       ? "text-white font-medium"
-                      : "bg-[#f4f2ef] text-[#151311] hover:bg-[#ece6de] hover:text-[var(--color-brand-sage)]"
+                      : "bg-[#f4f2ef] dark:bg-[#24201c] text-[#151311] dark:text-[#f4efe8] hover:bg-[#ece6de] dark:hover:bg-[#2d2823] hover:text-[var(--color-brand-sage)]"
                   }`}
                 >
                   {active && (
@@ -132,34 +132,34 @@ export function CatalogBrowser({
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortMode)}
               aria-label="Sort furniture"
-              className="brand-input h-10 rounded-full bg-[#f4f2ef] px-4 text-[13px] text-[#151311] focus:bg-white cursor-pointer"
+              className="brand-input h-10 rounded-full bg-[#f4f2ef] dark:bg-[#24201c] px-4 text-[13px] text-[#151311] dark:text-[#f4efe8] focus:bg-white dark:focus:bg-[#1d1a17] cursor-pointer"
             >
               <option value="featured">Sort: Featured</option>
               <option value="name-asc">Sort: Name (A–Z)</option>
               <option value="name-desc">Sort: Name (Z–A)</option>
             </select>
 
-            <div className="brand-input flex items-center gap-2 h-10 w-full sm:w-[240px] rounded-full bg-[#f4f2ef] px-4 focus-within:bg-white">
-              <SearchIcon className="w-4 h-4 text-[#6f6962] shrink-0" />
+            <div className="brand-input flex items-center gap-2 h-10 w-full sm:w-[240px] rounded-full bg-[#f4f2ef] dark:bg-[#24201c] px-4 focus-within:bg-white dark:focus-within:bg-[#1d1a17]">
+              <SearchIcon className="w-4 h-4 text-[#6f6962] dark:text-[#a89f95] shrink-0" />
               <input
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search furniture"
                 aria-label="Filter furniture"
-                className="w-full bg-transparent text-[14px] text-[#151311] placeholder:text-[#6f6962] focus:outline-none"
+                className="w-full bg-transparent text-[14px] text-[#151311] dark:text-[#f4efe8] placeholder:text-[#6f6962] dark:placeholder:text-[#a89f95] focus:outline-none"
               />
             </div>
           </div>
         </div>
 
-        <p className="text-[13px] text-[#6f6962]">
+        <p className="text-[13px] text-[#6f6962] dark:text-[#a89f95]">
           Showing {filteredProducts.length} {filteredProducts.length === 1 ? "piece" : "pieces"}
         </p>
 
         {filteredProducts.length === 0 ? (
-          <div className="rounded-[20px] bg-[#f4f2ef] py-14 px-6 text-center">
-            <p className="text-[15px] text-[#6f6962]">
+          <div className="rounded-[20px] bg-[#f4f2ef] dark:bg-[#1d1a17] py-14 px-6 text-center">
+            <p className="text-[15px] text-[#6f6962] dark:text-[#a89f95]">
               No matching pieces found. Try clearing your filter or contacting our studio for bespoke orders.
             </p>
           </div>

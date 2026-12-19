@@ -83,7 +83,7 @@ export default async function ProjectDetailPage({
   const galleryRows = buildGalleryRows(galleryEntries);
 
   return (
-    <article className="bg-white">
+    <article className="bg-white dark:bg-[#151311]">
       <ProjectLightboxProvider
         projectTitle={project.title}
         images={lightboxImages}

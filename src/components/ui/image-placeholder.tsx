@@ -13,7 +13,7 @@ export function ImagePlaceholder({
     <div
       aria-hidden="true"
       className={cn(
-        "pointer-events-none absolute inset-0 bg-[#f4f2ef]",
+        "pointer-events-none absolute inset-0 bg-[#f4f2ef] dark:bg-[#24201c]",
         className
       )}
     />

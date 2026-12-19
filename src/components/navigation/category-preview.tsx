@@ -54,10 +54,10 @@ export function CategoryPreview({
       href={category.href}
       onClick={onNavigate}
       aria-label={`Explore ${category.title} collection`}
-      className="group/preview block overflow-hidden rounded-[14px] border border-black/8 bg-[#f4f2ef] no-underline transition-shadow duration-250 ease-[var(--ease-out)] hover:shadow-[0_12px_32px_rgba(21,19,17,0.1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-terracotta)]"
+      className="group/preview block overflow-hidden rounded-[14px] border border-black/8 dark:border-white/10 bg-[#f4f2ef] dark:bg-[#24201c] no-underline transition-shadow duration-250 ease-[var(--ease-out)] hover:shadow-[0_12px_32px_rgba(21,19,17,0.1)] dark:hover:shadow-[0_12px_32px_rgba(0,0,0,0.4)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-terracotta)]"
     >
       <div
-        className={`relative w-full overflow-hidden bg-[#f4f2ef] ${
+        className={`relative w-full overflow-hidden bg-[#f4f2ef] dark:bg-[#24201c] ${
           compact ? "aspect-[16/10]" : "aspect-[4/3]"
         }`}
       >
@@ -76,7 +76,7 @@ export function CategoryPreview({
         )}
 
         {isFailed ? (
-          <div className="flex h-full w-full items-center justify-center bg-[#f4f2ef] text-[13px] text-[#6f6962]">
+          <div className="flex h-full w-full items-center justify-center bg-[#f4f2ef] dark:bg-[#24201c] text-[13px] text-[#6f6962] dark:text-[#a89f95]">
             Preview unavailable
           </div>
         ) : (

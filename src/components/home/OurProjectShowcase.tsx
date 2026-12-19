@@ -262,7 +262,7 @@ export default function OurProjectShowcase() {
   return (
     <section
       ref={sectionRef}
-      className="relative isolate cursor-grab overflow-hidden bg-[#f4f2ef] py-16 focus-visible:outline-none data-[dragging=true]:cursor-grabbing md:py-24"
+      className="relative isolate cursor-grab overflow-hidden bg-[#f4f2ef] dark:bg-[#1a1714] py-16 focus-visible:outline-none data-[dragging=true]:cursor-grabbing md:py-24 transition-colors duration-200"
       aria-labelledby="projects-showcase-heading"
       tabIndex={0}
     >
@@ -272,7 +272,7 @@ export default function OurProjectShowcase() {
           <div className="max-w-2xl space-y-2">
             <p
               data-reveal
-              className="eyebrow font-label text-[13px] font-medium text-[#6f6962]"
+              className="eyebrow font-label text-[13px] font-medium text-[#6f6962] dark:text-[#a89f95]"
             >
               Spaces That Inspire
             </p>
@@ -280,7 +280,7 @@ export default function OurProjectShowcase() {
             <h2
               id="projects-showcase-heading"
               data-reveal
-              className="font-heading text-[32px] font-normal leading-[1.12] tracking-[-0.02em] text-[#151311] md:text-[40px]"
+              className="font-heading text-[32px] font-normal leading-[1.12] tracking-[-0.02em] text-[#151311] dark:text-[#f4efe8] md:text-[40px]"
             >
               Thoughtfully designed.
               <br />
@@ -309,8 +309,8 @@ export default function OurProjectShowcase() {
         role="region"
         aria-roledescription="carousel"
       >
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-[200] hidden w-16 bg-gradient-to-r from-[#f4f2ef] to-transparent sm:block md:w-24" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-[200] hidden w-16 bg-gradient-to-l from-[#f4f2ef] to-transparent sm:block md:w-24" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-[200] hidden w-16 bg-gradient-to-r from-[#f4f2ef] dark:from-[#1a1714] to-transparent sm:block md:w-24" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-[200] hidden w-16 bg-gradient-to-l from-[#f4f2ef] dark:from-[#1a1714] to-transparent sm:block md:w-24" />
 
         {PROJECTS.map((project: ProjectItem, index: number) => (
           <Link
@@ -324,10 +324,10 @@ export default function OurProjectShowcase() {
                 event.preventDefault();
               }
             }}
-            className="group absolute left-0 top-6 block w-[280px] overflow-hidden rounded-[20px] border border-black/10 bg-white p-3 will-change-transform md:w-[320px]"
+            className="group absolute left-0 top-6 block w-[280px] overflow-hidden rounded-[20px] border border-black/10 dark:border-white/10 bg-white dark:bg-[#24201c] p-3 will-change-transform md:w-[320px]"
             draggable={false}
           >
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[14px] bg-[#ece6de]">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[14px] bg-[#ece6de] dark:bg-[#2d2823]">
               <Image
                 src={project.image}
                 alt={project.title}
@@ -352,12 +352,12 @@ export default function OurProjectShowcase() {
 
             <div className="flex items-start justify-between gap-3 px-2 pb-1.5 pt-4">
               <div className="min-w-0">
-                <h3 className="font-heading truncate text-[18px] font-normal leading-[1.3] tracking-[-0.01em] text-[#151311] transition-colors duration-250 group-hover:text-[var(--color-brand-terracotta)] md:text-[19px]">
+                <h3 className="font-heading truncate text-[18px] font-normal leading-[1.3] tracking-[-0.01em] text-[#151311] dark:text-[#f4efe8] transition-colors duration-250 group-hover:text-[var(--color-brand-terracotta)] md:text-[19px]">
                   {project.title}
                 </h3>
 
                 {project.location && (
-                  <p className="font-body mt-1 truncate text-[13px] leading-[1.5] text-[#6f6962]">
+                  <p className="font-body mt-1 truncate text-[13px] leading-[1.5] text-[#6f6962] dark:text-[#a89f95]">
                     {project.location}
                   </p>
                 )}
@@ -373,11 +373,11 @@ export default function OurProjectShowcase() {
 
       {/* Footer indicator */}
       <div className="bp-container mt-4 flex flex-wrap items-center justify-between gap-3">
-        <p className="font-label text-[12px] tracking-[0.06em] text-[#6f6962]">
+        <p className="font-label text-[12px] tracking-[0.06em] text-[#6f6962] dark:text-[#a89f95]">
           Drag or use arrow keys to explore
         </p>
 
-        <p className="font-label text-[12px] tracking-[0.06em] text-[#6f6962]">
+        <p className="font-label text-[12px] tracking-[0.06em] text-[#6f6962] dark:text-[#a89f95]">
           Furnituno — Project Collection
         </p>
       </div>

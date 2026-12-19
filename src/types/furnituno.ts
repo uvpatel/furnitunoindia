@@ -65,16 +65,13 @@ export interface ProjectItem {
   featuredOnHome?: boolean;
 }
 
-export interface BlogArticle {
-  slug: string;
-  date: string;
-  category: string;
-  title: string;
-  excerpt: string;
-  image: string;
-  readTime: string;
-  paragraphs: { heading?: string; body: string }[];
-}
+export type {
+  BlogArticle,
+  BlogCategory,
+  BlogContentBlock,
+  BlogImageAsset,
+  EditorialStatus,
+} from "@/lib/blog/blog-types";
 
 export interface FaqItem {
   number: string;

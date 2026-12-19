@@ -8,7 +8,7 @@ export default function BlogLoading() {
   return (
     <div className="bp-container py-12 md:py-16 space-y-16">
       <PageHeaderSkeleton />
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center border-b border-black/10 pb-14">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center border-b border-black/10 dark:border-white/10 pb-14">
         <Skeleton className="lg:col-span-6 aspect-[4/3] w-full rounded-[20px]" />
         <div className="lg:col-span-6 space-y-4">
           <Skeleton className="h-3.5 w-36 rounded-full" />

@@ -11,7 +11,7 @@ export function Skeleton({ className }: { className?: string }) {
 
 export function PageHeaderSkeleton() {
   return (
-    <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-black/10 pb-8">
+    <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-black/10 dark:border-white/10 pb-8">
       <div className="space-y-3">
         <Skeleton className="h-3.5 w-24 rounded-full" />
         <Skeleton className="h-11 w-72 sm:w-96 rounded-[14px]" />
@@ -81,7 +81,7 @@ export function ProductDetailSkeleton() {
             </div>
             <Skeleton className="h-12 w-full rounded-full" />
           </div>
-          <div className="space-y-3 border-t border-black/10 pt-5">
+          <div className="space-y-3 border-t border-black/10 dark:border-white/10 pt-5">
             <Skeleton className="h-4 w-5/6 rounded-full" />
             <Skeleton className="h-4 w-4/5 rounded-full" />
             <Skeleton className="h-4 w-3/4 rounded-full" />
@@ -119,7 +119,7 @@ export function ProjectCardSkeleton() {
 
 export function OrderRowSkeleton() {
   return (
-    <div className="rounded-[20px] border border-black/10 bg-white p-6 space-y-3">
+    <div className="rounded-[20px] border border-black/10 dark:border-white/10 bg-white dark:bg-[#1d1a17] p-6 space-y-3">
       <div className="flex items-center justify-between">
         <Skeleton className="h-5 w-32 rounded-full" />
         <Skeleton className="h-3.5 w-24 rounded-full" />

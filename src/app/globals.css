@@ -54,6 +54,7 @@
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 
   --bp-bg: #ffffff;
+  --bp-surface: #ffffff;
   --bp-stone: #f4f2ef;
   --bp-stone-alt: #ece6de;
   --bp-stone-warm: #eeeae5;
@@ -68,6 +69,7 @@
   --bp-coral: #c2584b;
   --bp-overlay: rgba(21, 19, 17, 0.6);
   --bp-border: rgba(21, 19, 17, 0.1);
+  --bp-border-subtle: rgba(21, 19, 17, 0.07);
   --bp-shadow: 0 2px 6px rgba(110, 80, 50, 0.05), 0 24px 64px rgba(21, 19, 17, 0.1);
 
   --background: #ffffff;
@@ -91,6 +93,55 @@
   --radius: 0.75rem;
 }
 
+.dark {
+  color-scheme: dark;
+
+  --color-brand-sage: #a5b092;
+  --color-brand-terracotta: #b87356;
+  --color-text-primary: #f4efe8;
+  --color-text-secondary: #a89f95;
+  --color-brand-sage-hover: #b8c3a4;
+  --color-brand-terracotta-hover: #c98265;
+
+  --bp-bg: #151311;
+  --bp-surface: #1d1a17;
+  --bp-stone: #24201c;
+  --bp-stone-alt: #2d2823;
+  --bp-stone-warm: #292420;
+  --bp-stone-soft: #26211d;
+  --bp-ink: #f4efe8;
+  --bp-muted: #a89f95;
+  --bp-espresso: #201c19;
+  --bp-espresso-mid: #2a2521;
+  --bp-espresso-soft: #352e29;
+  --bp-espresso-deep: #12100e;
+  --bp-green: #5ca479;
+  --bp-coral: #df7467;
+  --bp-overlay: rgba(10, 9, 8, 0.76);
+  --bp-border: rgba(244, 239, 232, 0.12);
+  --bp-border-subtle: rgba(244, 239, 232, 0.08);
+  --bp-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), 0 24px 64px rgba(0, 0, 0, 0.55);
+
+  --background: #151311;
+  --foreground: #f4efe8;
+  --card: #1d1a17;
+  --card-foreground: #f4efe8;
+  --popover: #1d1a17;
+  --popover-foreground: #f4efe8;
+  --primary: #f4efe8;
+  --primary-foreground: #151311;
+  --secondary: #24201c;
+  --secondary-foreground: #f4efe8;
+  --muted: #24201c;
+  --muted-foreground: #a89f95;
+  --accent: #2d2823;
+  --accent-foreground: #f4efe8;
+  --destructive: #df7467;
+  --border: rgba(244, 239, 232, 0.12);
+  --input: rgba(244, 239, 232, 0.16);
+  --ring: rgba(184, 115, 86, 0.45);
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -101,12 +152,14 @@
     color: var(--bp-ink);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    transition: background-color 200ms ease, color 200ms ease;
   }
   body {
     background-color: var(--bp-bg);
     color: var(--bp-ink);
     font-family: var(--font-body);
     overflow-x: hidden;
+    transition: background-color 200ms ease, color 200ms ease;
   }
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
@@ -282,9 +335,9 @@ h3 {
 .brand-skeleton {
   background: linear-gradient(
     90deg,
-    #f4f2ef 25%,
-    #ece6de 50%,
-    #f4f2ef 75%
+    var(--bp-stone) 25%,
+    var(--bp-stone-alt) 50%,
+    var(--bp-stone) 75%
   );
   background-size: 200% 100%;
   animation: brand-shimmer 1.6s linear infinite;
@@ -388,8 +441,28 @@ dialog.lightbox-dialog::backdrop {
 
   .brand-skeleton {
     animation: none;
-    background: #f4f2ef;
+    background: var(--bp-stone);
   }
+}
+
+.dark .contact-input {
+  background: #24201c;
+  color: #f4efe8;
+}
+
+.dark .contact-input::placeholder {
+  color: #a89f95;
+}
+
+.dark .contact-input:focus {
+  border-color: #b87356;
+  background: #1d1a17;
+  box-shadow: 0 0 0 3px rgba(184, 115, 86, 0.18);
+}
+
+.dark .contact-input option {
+  background: #1d1a17;
+  color: #f4efe8;
 }
 
 

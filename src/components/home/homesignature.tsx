@@ -181,7 +181,7 @@ function SignatureCardTile({
       aria-label={item.ariaLabel}
       className="group absolute left-0 top-0 block select-none focus:outline-none"
     >
-      <div className="relative h-full w-full overflow-hidden bg-[#F4EEEA] transition-colors">
+      <div className="relative h-full w-full overflow-hidden bg-[#F4EEEA] dark:bg-[#24201c] transition-colors">
         <Image
           src={item.image}
           alt={item.title}
@@ -769,7 +769,7 @@ export default function Homesignature() {
     <section
       ref={sectionRef}
       aria-labelledby="signature-collection-heading"
-      className="relative w-full overflow-hidden bg-white"
+      className="relative w-full overflow-hidden bg-white dark:bg-[#151311] transition-colors duration-200"
       style={{ containerType: "inline-size" }}
     >
       {/* DESKTOP STAGE (> 820px): 1440 x 985 frame units */}
@@ -796,7 +796,7 @@ export default function Homesignature() {
           {/* 2-line blurred rise headline */}
           <h2
             id="signature-collection-heading"
-            className="font-heading absolute inset-x-0 text-center font-bold text-[#151311]"
+            className="font-heading absolute inset-x-0 text-center font-bold text-[#151311] dark:text-[#f4efe8]"
             style={{
               top: "calc(var(--u) * 121)",
               fontSize: "calc(var(--u) * 88)",
@@ -826,7 +826,7 @@ export default function Homesignature() {
           >
             <p
               ref={sublineRef}
-              className="text-center font-normal text-[#6F6962]"
+              className="text-center font-normal text-[#6F6962] dark:text-[#a89f95]"
               style={{
                 maxWidth: "calc(var(--u) * 690)",
                 fontSize: "calc(var(--u) * 20.8)",
@@ -978,13 +978,13 @@ export default function Homesignature() {
         <div className="mx-auto flex max-w-xl flex-col items-center px-5 text-center">
           <div
             ref={mobileBadgeRef}
-            className="inline-flex h-9 items-center justify-center rounded-full border border-[#A56247]/20 bg-[#FAF3F0] px-4 text-[13.5px] font-medium tracking-[-0.01em] text-[#8F5039]"
+            className="inline-flex h-9 items-center justify-center rounded-full border border-[#A56247]/20 dark:border-[#b87356]/30 bg-[#FAF3F0] dark:bg-[#24201c] px-4 text-[13.5px] font-medium tracking-[-0.01em] text-[#8F5039] dark:text-[#e2a489]"
           >
             Signature Collection · Curated Craft
           </div>
 
           <h2
-            className="font-heading mt-5 font-bold text-[#151311]"
+            className="font-heading mt-5 font-bold text-[#151311] dark:text-[#f4efe8]"
             style={{
               fontSize: "clamp(38px, 10vw, 56px)",
               lineHeight: 1.03,
@@ -1006,7 +1006,7 @@ export default function Homesignature() {
 
           <p
             ref={mobileSublineRef}
-            className="mt-4 max-w-[36ch] text-[15px] leading-[1.6] text-[#6F6962]"
+            className="mt-4 max-w-[36ch] text-[15px] leading-[1.6] text-[#6F6962] dark:text-[#a89f95]"
           >
             Discover a carefully curated selection of exquisite furniture that
             blends masterful Indian craftsmanship with globally inspired designs.
@@ -1098,7 +1098,7 @@ export default function Homesignature() {
               type="button"
               onClick={() => setIsPaused((prev) => !prev)}
               aria-label={isPaused ? "Play carousel" : "Pause carousel"}
-              className="mt-4 inline-flex h-8 items-center gap-1.5 rounded-full border border-[#A56247]/25 bg-[#FAF3F0] px-3.5 text-[12px] font-medium text-[#8F5039] transition-colors hover:bg-[#F3E5DE] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A56247]"
+              className="mt-4 inline-flex h-8 items-center gap-1.5 rounded-full border border-[#A56247]/25 dark:border-[#b87356]/35 bg-[#FAF3F0] dark:bg-[#24201c] px-3.5 text-[12px] font-medium text-[#8F5039] dark:text-[#e2a489] transition-colors hover:bg-[#F3E5DE] dark:hover:bg-[#2d2823] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A56247]"
             >
               {isPaused ? (
                 <>

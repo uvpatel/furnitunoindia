@@ -32,7 +32,7 @@ export function ImageReveal({
   const [failed, setFailed] = useState(false);
 
   const imageEl = failed ? (
-    <div className="flex h-full w-full items-center justify-center bg-[#f4f2ef] text-[13px] text-[#6f6962]">
+    <div className="flex h-full w-full items-center justify-center bg-[#f4f2ef] dark:bg-[#24201c] text-[13px] text-[#6f6962] dark:text-[#a89f95]">
       Image unavailable
     </div>
   ) : (
@@ -52,7 +52,7 @@ export function ImageReveal({
 
   if (immediate) {
     return (
-      <div className={cn("relative overflow-hidden bg-[#f4f2ef]", containerClassName)}>
+      <div className={cn("relative overflow-hidden bg-[#f4f2ef] dark:bg-[#24201c]", containerClassName)}>
         {imageEl}
       </div>
     );
@@ -75,7 +75,7 @@ export function ImageReveal({
         duration: reduceMotion ? 0.2 : 0.55,
         ease: EASE_OUT,
       }}
-      className={cn("relative overflow-hidden bg-[#f4f2ef]", containerClassName)}
+      className={cn("relative overflow-hidden bg-[#f4f2ef] dark:bg-[#24201c]", containerClassName)}
     >
       {imageEl}
     </motion.div>

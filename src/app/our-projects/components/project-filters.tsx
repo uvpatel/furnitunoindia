@@ -88,7 +88,7 @@ export function ProjectFilters({
                   "font-body relative inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-4.5 text-[14px] font-medium whitespace-nowrap transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-terracotta)] focus-visible:ring-offset-2",
                   isSelected
                     ? "text-white"
-                    : "bg-[#f4f2ef] text-[#6f6962] hover:bg-[#ece6de] hover:text-[#151311]"
+                    : "bg-[#f4f2ef] dark:bg-[#24201c] text-[#6f6962] dark:text-[#a89f95] hover:bg-[#ece6de] dark:hover:bg-[#2d2823] hover:text-[#151311] dark:hover:text-[#f4efe8]"
                 )}
               >
                 {isSelected && (
@@ -100,7 +100,7 @@ export function ProjectFilters({
                         ? { duration: 0.12 }
                         : { type: "spring", stiffness: 420, damping: 34 }
                     }
-                    className="absolute inset-0 rounded-full bg-[#151311]"
+                    className="absolute inset-0 rounded-full bg-[#151311] dark:bg-[var(--color-brand-terracotta)]"
                   />
                 )}
                 <span className="relative z-10">{category}</span>
@@ -118,12 +118,12 @@ export function ProjectFilters({
         </div>
       </LayoutGroup>
 
-      <div className="flex items-center justify-between gap-4 border-t border-black/8 pt-3 lg:border-t-0 lg:pt-0">
-        <p className="font-label text-[12px] font-medium uppercase tracking-[0.1em] text-[#6f6962] tabular-nums">
+      <div className="flex items-center justify-between gap-4 border-t border-black/8 dark:border-white/10 pt-3 lg:border-t-0 lg:pt-0">
+        <p className="font-label text-[12px] font-medium uppercase tracking-[0.1em] text-[#6f6962] dark:text-[#a89f95] tabular-nums">
           Showing {visibleCount}{" "}
           {visibleCount === 1 ? "project" : "projects"}
         </p>
-        <span className="font-label hidden sm:inline-block text-[12px] text-[#6f6962] transition-opacity duration-200">
+        <span className="font-label hidden sm:inline-block text-[12px] text-[#6f6962] dark:text-[#a89f95] transition-opacity duration-200">
           Select any work to view gallery
         </span>
       </div>

@@ -277,15 +277,15 @@ export function CheckoutForm() {
     >
       {/* Mobile quick selection jump bar */}
       {bag.length > 0 && (
-        <div className="lg:hidden flex items-center justify-between gap-3 rounded-[14px] bg-[#F8F5EF] border border-[#E3DDD2] px-4 py-3 text-[13px]">
-          <span className="text-[#292624]">
+        <div className="lg:hidden flex items-center justify-between gap-3 rounded-[14px] bg-[#F8F5EF] dark:bg-[#1d1a17] border border-[#E3DDD2] dark:border-white/10 px-4 py-3 text-[13px]">
+          <span className="text-[#292624] dark:text-[#f4efe8]">
             <strong className="font-medium">{totalPieces}</strong>{" "}
             {totalPieces === 1 ? "piece" : "pieces"} selected ({bag.length}{" "}
             {bag.length === 1 ? "design" : "designs"})
           </span>
           <a
             href="#selected-furniture"
-            className="font-medium text-[#A96749] underline underline-offset-4 shrink-0"
+            className="font-medium text-[#A96749] dark:text-[var(--color-brand-terracotta)] underline underline-offset-4 shrink-0"
           >
             Review selection
           </a>
@@ -302,8 +302,8 @@ export function CheckoutForm() {
           onFieldBlur={handleFieldBlur}
         />
 
-        <div className="space-y-4 border-t border-[#292624]/10 pt-6">
-          <p className="text-[13px] text-[#81766C]">
+        <div className="space-y-4 border-t border-[#292624]/10 dark:border-white/10 pt-6">
+          <p className="text-[13px] text-[#81766C] dark:text-[#a89f95]">
             Complete your details to continue — our Anand studio will review your
             selection and respond with a bespoke quotation.
           </p>
@@ -320,7 +320,7 @@ export function CheckoutForm() {
                 }
                 exit={{ opacity: 0 }}
                 transition={{ duration: DURATION.fast, ease: EASE_OUT }}
-                className="rounded-[12px] border border-[#c2584b]/35 bg-[#c2584b]/8 px-4 py-3 text-[13.5px] text-[#9b3b30]"
+                className="rounded-[12px] border border-[#c2584b]/35 dark:border-[#df7467]/40 bg-[#c2584b]/8 dark:bg-[#df7467]/12 px-4 py-3 text-[13.5px] text-[#9b3b30] dark:text-[#f4a49a]"
               >
                 {submitError || bagError}
               </motion.div>
