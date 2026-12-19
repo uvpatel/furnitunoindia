@@ -29,6 +29,7 @@ import OurProjectShowcase from "@/components/home/OurProjectShowcase";
 
 import RoomHotspotsSectionHero from "@/components/home/hotspot";
 import Homesignature from "@/components/home/homesignature";
+import HeroSection2 from "@/components/home/HeroSection";
 
 export default function HomePage() {
   const featuredProducts = PRODUCTS.filter((p) => p.featuredHome).slice(0, 8);
@@ -44,6 +45,7 @@ export default function HomePage() {
 
       <HeroSection />
 
+    <HeroSection2 />
 
       {/* 2. Signature Collection 8-Card Product Grid */}
      
@@ -178,53 +180,7 @@ export default function HomePage() {
 
 
       {/* 7. Shop by Category / Collection Highlight Cards */}
-      <Reveal className="bp-container py-16 md:py-24">
-        <div className="flex items-end justify-between gap-4 mb-8">
-          <div>
-            <p className="eyebrow font-label text-[13px] text-[#6f6962] mb-1">Luxury &amp; Relaxation</p>
-            <h2 className="font-heading text-[30px] md:text-[36px] font-normal tracking-[-0.02em] text-[#151311]">
-              Explore Our Collections
-            </h2>
-          </div>
-          <Link
-            href="/collections"
-            className="brand-button inline-flex h-10 items-center rounded-full px-5 text-[14px] font-medium shrink-0"
-          >
-            View all
-          </Link>
-        </div>
-
-        <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {homeCategories.map((cat) => (
-            <StaggerItem key={cat.slug}>
-              <Link
-                href={cat.route}
-                className="group overflow-hidden rounded-[20px] bg-[#f4f2ef] p-3 flex flex-col"
-              >
-                <div className="relative overflow-hidden rounded-[14px] bg-white aspect-[4/3]">
-                  <OptimizedImage
-                    src={cat.image}
-                    alt={cat.name}
-                    fill
-                    preset="product"
-                    sizes={IMAGE_SIZES.cardGrid3}
-                    className="object-contain object-center p-4 transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-                  />
-                  <span className="absolute top-3 right-3 w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#151311] shadow-sm transition-all duration-250 group-hover:scale-105 group-hover:text-[var(--color-brand-sage)]">
-                    <ArrowUpRightIcon className="w-4 h-4" />
-                  </span>
-                </div>
-                <div className="flex items-center justify-between px-2 pt-3.5 pb-1">
-                  <h3 className="font-heading text-[18px] font-normal text-[#151311] brand-link-group">
-                    {cat.name}
-                  </h3>
-                </div>
-              </Link>
-            </StaggerItem>
-          ))}
-        </StaggerContainer>
-      </Reveal>
-
+      
       {/* 8. Client Testimonials + Frequent Questions */}
       <Testimonial />
       

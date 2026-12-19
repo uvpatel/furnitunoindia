@@ -15,6 +15,7 @@ import {
 } from "@/components/icons";
 import {
   DURATION,
+  EASE_EDITORIAL,
   EASE_OUT,
   SPRING_TACTILE,
   createStaggerContainerVariants,
@@ -22,12 +23,28 @@ import {
 } from "@/components/animations/motion-tokens";
 import { LoadingSpinner } from "@/components/animations/loading-spinner";
 
+type InquiryMode = "project" | "visit";
+
 type FormErrors = {
   name?: string;
   email?: string;
 };
 
+type UploadedFileItem = {
+  name: string;
+  size: number;
+};
+
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const MODE_OPTIONS: ReadonlyArray<{
+  id: InquiryMode;
+  label: string;
+  eyebrow: string;
+}> = [
+  { id: "project", label: "Project Brief", eyebrow: "01" },
+  { id: "visit", label: "Studio Visit", eyebrow: "02" },
+];
 
 const SERVICE_OPTIONS = [
   {
@@ -56,12 +73,35 @@ const SERVICE_OPTIONS = [
   },
 ] as const;
 
+const BUDGET_PRESETS = [
+  "Below ₹5L",
+  "₹5–15L",
+  "₹15–35L",
+  "₹35L+",
+  "Flexible",
+] as const;
+
 const TIMEFRAME_PRESETS = [
   "1–2 months",
   "2–3 months",
   "3–6 months",
   "Flexible",
 ] as const;
+
+const VISIT_SLOTS = [
+  "Morning · 10:30 – 13:00",
+  "Afternoon · 14:00 – 16:30",
+  "Late Afternoon · 16:30 – 19:00",
+] as const;
+
+const MAX_FILES = 5;
+const MAX_FILE_BYTES = 10 * 1024 * 1024;
+const ACCEPTED_MIME_TYPES = new Set([
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+  "application/pdf",
+]);
 
 function formatFileSize(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
@@ -73,27 +113,34 @@ export function ContactInquiryForm() {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const reduceMotion = useReducedMotion();
 
+  const [mode, setMode] = useState<InquiryMode>("project");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
   const [service, setService] = useState<string>(SERVICE_OPTIONS[0].value);
   const [budget, setBudget] = useState("");
   const [timeframe, setTimeframe] = useState("");
-  const [selectedFile, setSelectedFile] = useState<{
-    name: string;
-    size: number;
-  } | null>(null);
+  const [visitDate, setVisitDate] = useState("");
+  const [visitSlot, setVisitSlot] = useState<string>(VISIT_SLOTS[0]);
+  const [notes, setNotes] = useState("");
+  const [files, setFiles] = useState<UploadedFileItem[]>([]);
+  const [fileNotice, setFileNotice] = useState<string | null>(null);
   const [dragActive, setDragActive] = useState(false);
   const [errors, setErrors] = useState<FormErrors>({});
   const [touched, setTouched] = useState<{ name?: boolean; email?: boolean }>({});
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
+  const shuttleSpring = reduceMotion
+    ? { duration: 0.12 }
+    : { type: "spring" as const, stiffness: 360, damping: 32 };
+
   const containerVariants = createStaggerContainerVariants(
     reduceMotion,
-    0.045,
-    0.04
+    0.04,
+    0.02
   );
-  const itemVariants = createStaggerItemVariants(reduceMotion, 12);
+  const itemVariants = createStaggerItemVariants(reduceMotion, 10);
 
   const validateField = (
     field: "name" | "email",
@@ -133,27 +180,64 @@ export function ContactInquiryForm() {
     setErrors((prev) => ({ ...prev, [field]: validateField(field, value) }));
   };
 
-  const applyFile = (file: File | undefined) => {
-    if (!file) {
-      setSelectedFile(null);
-      return;
-    }
-    setSelectedFile({ name: file.name, size: file.size });
+  const addFiles = (incoming: FileList | null) => {
+    if (!incoming || incoming.length === 0) return;
+
+    let skippedMessage: string | null = null;
+    const validCandidates: UploadedFileItem[] = [];
+
+    Array.from(incoming).forEach((file) => {
+      const isAllowedType =
+        ACCEPTED_MIME_TYPES.has(file.type) ||
+        /\.(jpe?g|png|webp|pdf)$/i.test(file.name);
+
+      if (!isAllowedType) {
+        skippedMessage = "Only JPG, PNG, WEBP, or PDF files are accepted.";
+        return;
+      }
+
+      if (file.size > MAX_FILE_BYTES) {
+        skippedMessage = "Each file must be 10 MB or smaller.";
+        return;
+      }
+
+      validCandidates.push({ name: file.name, size: file.size });
+    });
+
+    setFiles((prev) => {
+      const merged = [...prev];
+      for (const candidate of validCandidates) {
+        if (merged.length >= MAX_FILES) {
+          skippedMessage = `Maximum ${MAX_FILES} reference files allowed.`;
+          break;
+        }
+        const duplicate = merged.some(
+          (item) => item.name === candidate.name && item.size === candidate.size
+        );
+        if (!duplicate) {
+          merged.push(candidate);
+        }
+      }
+      return merged;
+    });
+
+    setFileNotice(skippedMessage);
   };
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    applyFile(e.target.files?.[0]);
+    addFiles(e.target.files);
+    e.target.value = "";
   };
 
   const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
     e.preventDefault();
     setDragActive(false);
-    applyFile(e.dataTransfer.files?.[0]);
+    addFiles(e.dataTransfer.files);
   };
 
-  const clearFile = () => {
-    setSelectedFile(null);
-    if (fileInputRef.current) fileInputRef.current.value = "";
+  const removeFile = (index: number) => {
+    setFiles((prev) => prev.filter((_, i) => i !== index));
+    setFileNotice(null);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -174,22 +258,28 @@ export function ContactInquiryForm() {
     window.setTimeout(() => {
       setSubmitting(false);
       setSubmitted(true);
-    }, 380);
+    }, 360);
   };
 
   const resetForm = () => {
     setSubmitted(false);
     setName("");
     setEmail("");
+    setPhone("");
     setBudget("");
     setTimeframe("");
+    setVisitDate("");
+    setVisitSlot(VISIT_SLOTS[0]);
+    setNotes("");
+    setFiles([]);
+    setFileNotice(null);
     setErrors({});
     setTouched({});
-    clearFile();
+    if (fileInputRef.current) fileInputRef.current.value = "";
   };
 
   const inputBaseClass =
-    "brand-input h-12 w-full rounded-[12px] bg-[#f4f2ef] px-4 text-[14px] text-[#151311] placeholder:text-[#6f6962]/80 hover:bg-[#efece7] focus:bg-white";
+    "brand-input h-12 w-full rounded-[12px] bg-white px-4 font-body text-[14.5px] text-[#151311] placeholder:text-[#6f6962]/70 border border-black/[0.08] hover:border-black/20";
 
   return (
     <AnimatePresence mode="wait">
@@ -206,59 +296,75 @@ export function ContactInquiryForm() {
           transition={{ duration: DURATION.ui, ease: EASE_OUT }}
           role="status"
           aria-live="polite"
-          className="rounded-[20px] border border-black/8 bg-[#f4f2ef] p-7 sm:p-9 space-y-6"
+          className="rounded-[20px] border border-black/8 bg-white p-7 sm:p-9 space-y-6"
         >
           <div className="flex items-start justify-between gap-4">
             <motion.div
               initial={reduceMotion ? false : { scale: 0.75, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={SPRING_TACTILE}
-              className="flex size-12 items-center justify-center rounded-full bg-[var(--color-brand-terracotta)] text-white shadow-[0_6px_18px_rgba(165,98,71,0.28)]"
+              className="flex size-12 items-center justify-center rounded-full bg-[var(--color-brand-terracotta)] text-white shadow-[0_8px_22px_rgba(165,98,71,0.26)]"
             >
               <CheckIcon className="size-5" />
             </motion.div>
 
-            <span className="font-label text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--color-brand-terracotta)] rounded-full bg-white px-3 py-1 border border-black/6">
-              Inquiry Received
+            <span className="font-label text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--color-brand-terracotta)] rounded-full bg-[#f4f2ef] px-3.5 py-1.5">
+              {mode === "visit" ? "Visit Requested" : "Inquiry Received"}
             </span>
           </div>
 
           <div className="space-y-2.5">
-            <h3 className="font-heading text-[24px] sm:text-[26px] font-medium tracking-[-0.02em] text-[#151311]">
+            <h3 className="font-heading text-[26px] sm:text-[30px] font-normal leading-[1.15] tracking-[-0.025em] text-[#151311]">
               Thank you{name.trim() ? `, ${name.trim().split(" ")[0]}` : ""} for
-              reaching out
+              reaching out.
             </h3>
-            <p className="font-body text-[15px] leading-[1.65] text-[#6f6962]">
-              We have received your inquiry for{" "}
-              <strong className="font-medium text-[#151311]">{service}</strong>.
-              Our studio team will connect with you shortly to guide you towards
-              the best solutions for your space.
+            <p className="font-body text-[15px] leading-[1.68] text-[#6f6962]">
+              {mode === "visit" ? (
+                <>
+                  We have noted your studio visit request for{" "}
+                  <strong className="font-medium text-[#151311]">
+                    {service}
+                  </strong>
+                  . Our Anand atelier team will confirm your appointment shortly.
+                </>
+              ) : (
+                <>
+                  We have received your project brief for{" "}
+                  <strong className="font-medium text-[#151311]">
+                    {service}
+                  </strong>
+                  . Our studio team will connect within 24 hours with tailored
+                  guidance.
+                </>
+              )}
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 rounded-[14px] bg-white/85 border border-black/6 p-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 rounded-[16px] bg-[#f4f2ef] border border-black/[0.06] p-4">
             <div>
-              <p className="font-label text-[11px] uppercase tracking-[0.1em] text-[#6f6962]">
+              <p className="font-label text-[11px] uppercase tracking-[0.12em] text-[#6f6962]">
                 Email
               </p>
-              <p className="truncate font-body text-[13.5px] font-medium text-[#151311] mt-0.5">
+              <p className="truncate font-body text-[14px] font-medium text-[#151311] mt-0.5">
                 {email}
               </p>
             </div>
             <div>
-              <p className="font-label text-[11px] uppercase tracking-[0.1em] text-[#6f6962]">
-                Budget
+              <p className="font-label text-[11px] uppercase tracking-[0.12em] text-[#6f6962]">
+                {mode === "visit" ? "Preferred Date" : "Budget"}
               </p>
-              <p className="truncate font-body text-[13.5px] font-medium text-[#151311] mt-0.5">
-                {budget.trim() || "To be discussed"}
+              <p className="truncate font-body text-[14px] font-medium text-[#151311] mt-0.5">
+                {mode === "visit"
+                  ? visitDate || "Flexible"
+                  : budget.trim() || "To be discussed"}
               </p>
             </div>
             <div>
-              <p className="font-label text-[11px] uppercase tracking-[0.1em] text-[#6f6962]">
-                Timeframe
+              <p className="font-label text-[11px] uppercase tracking-[0.12em] text-[#6f6962]">
+                {mode === "visit" ? "Session" : "Timeframe"}
               </p>
-              <p className="truncate font-body text-[13.5px] font-medium text-[#151311] mt-0.5">
-                {timeframe.trim() || "Flexible"}
+              <p className="truncate font-body text-[14px] font-medium text-[#151311] mt-0.5">
+                {mode === "visit" ? visitSlot : timeframe.trim() || "Flexible"}
               </p>
             </div>
           </div>
@@ -279,21 +385,62 @@ export function ContactInquiryForm() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: DURATION.fast, ease: EASE_OUT }}
+          className="space-y-7"
         >
+          {/* Mode Shuttle Bar */}
+          <div
+            role="tablist"
+            aria-label="Inquiry mode"
+            className="inline-flex w-full sm:w-auto rounded-full border border-black/[0.08] bg-white p-1"
+          >
+            {MODE_OPTIONS.map((tab) => {
+              const active = mode === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setMode(tab.id)}
+                  className={`relative flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[13px] font-medium transition-colors duration-200 cursor-pointer ${
+                    active ? "text-white" : "text-[#6f6962] hover:text-[#151311]"
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="contact-intent-shuttle"
+                      transition={shuttleSpring}
+                      aria-hidden="true"
+                      className="absolute inset-0 rounded-full bg-[#2e2824]"
+                    />
+                  )}
+                  <span
+                    className={`relative z-10 font-label text-[10.5px] tracking-[0.12em] ${
+                      active ? "text-[#939E80]" : "text-[#6f6962]/75"
+                    }`}
+                  >
+                    {tab.eyebrow}
+                  </span>
+                  <span className="relative z-10 font-body">{tab.label}</span>
+                </button>
+              );
+            })}
+          </div>
+
           <motion.form
             noValidate
             variants={containerVariants}
             initial="hidden"
             animate="visible"
             onSubmit={handleSubmit}
-            className="space-y-6"
+            className="space-y-7"
           >
-            {/* Step 1: Service & Space Type Interactive Selector */}
-            <motion.div variants={itemVariants} className="space-y-2.5">
+            {/* Step 1: Service Selector with Shuttle Highlight */}
+            <motion.div variants={itemVariants} className="space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <span
                   id="inq-service-label"
-                  className="text-[13px] font-medium tracking-[0.005em] text-[#151311]"
+                  className="font-label text-[11.5px] font-medium uppercase tracking-[0.14em] text-[#151311]"
                 >
                   Service &amp; Space Type
                 </span>
@@ -305,7 +452,7 @@ export function ContactInquiryForm() {
               <div
                 role="radiogroup"
                 aria-labelledby="inq-service-label"
-                className="grid grid-cols-1 sm:grid-cols-2 gap-2.5"
+                className="grid grid-cols-1 sm:grid-cols-2 gap-3"
               >
                 {SERVICE_OPTIONS.map((option) => {
                   const isSelected = service === option.value;
@@ -318,40 +465,36 @@ export function ContactInquiryForm() {
                       role="radio"
                       aria-checked={isSelected}
                       onClick={() => setService(option.value)}
-                      className={`group relative flex items-start gap-3 rounded-[14px] p-3.5 text-left transition-colors duration-200 cursor-pointer border ${
+                      className={`group relative flex items-start gap-3.5 rounded-[16px] p-4 text-left transition-colors duration-200 cursor-pointer border ${
                         isSelected
-                          ? "border-[var(--color-brand-terracotta)]/45 text-[#151311]"
-                          : "border-black/8 bg-[#f4f2ef]/55 text-[#151311] hover:bg-[#f4f2ef] hover:border-black/15"
+                          ? "border-transparent text-[#151311]"
+                          : "border-black/[0.08] bg-white/60 text-[#151311] hover:bg-white hover:border-black/15"
                       }`}
                     >
                       {isSelected && (
                         <motion.span
-                          layoutId="contact-service-active"
-                          transition={
-                            reduceMotion
-                              ? { duration: 0.12 }
-                              : { type: "spring", stiffness: 380, damping: 32 }
-                          }
+                          layoutId="contact-service-shuttle"
+                          transition={shuttleSpring}
                           aria-hidden="true"
-                          className="absolute inset-0 rounded-[13px] bg-[#f4f2ef] ring-1 ring-[var(--color-brand-terracotta)]/35 shadow-[0_4px_14px_rgba(165,98,71,0.08)]"
+                          className="absolute inset-0 rounded-[15px] bg-white ring-1 ring-[var(--color-brand-terracotta)]/45 shadow-[0_8px_24px_rgba(21,19,17,0.06)]"
                         />
                       )}
 
                       <span
-                        className={`relative z-10 flex size-9 shrink-0 items-center justify-center rounded-[10px] transition-colors duration-200 ${
+                        className={`relative z-10 flex size-10 shrink-0 items-center justify-center rounded-[12px] transition-colors duration-200 ${
                           isSelected
                             ? "bg-[var(--color-brand-terracotta)] text-white"
-                            : "bg-white text-[var(--color-brand-terracotta)] group-hover:bg-white"
+                            : "bg-[#f4f2ef] text-[var(--color-brand-terracotta)] group-hover:bg-[#ece6de]"
                         }`}
                       >
-                        <Icon className="size-4" />
+                        <Icon className="size-[18px]" />
                       </span>
 
-                      <span className="relative z-10 min-w-0 flex-1 space-y-0.5">
-                        <span className="block text-[13.5px] font-medium leading-[1.3] text-[#151311]">
+                      <span className="relative z-10 min-w-0 flex-1 space-y-1">
+                        <span className="block font-heading text-[15px] font-medium leading-[1.25] tracking-[-0.01em] text-[#151311]">
                           {option.shortLabel}
                         </span>
-                        <span className="block text-[12px] leading-[1.4] text-[#6f6962]">
+                        <span className="block font-body text-[12.5px] leading-[1.45] text-[#6f6962]">
                           {option.hint}
                         </span>
                       </span>
@@ -361,18 +504,18 @@ export function ContactInquiryForm() {
               </div>
             </motion.div>
 
-            {/* Step 2: Name + E-Mail */}
+            {/* Step 2: Name + E-Mail + Optional Phone */}
             <motion.div
               variants={itemVariants}
-              className="grid grid-cols-1 sm:grid-cols-2 gap-5"
+              className="grid grid-cols-1 sm:grid-cols-2 gap-4"
             >
               <div className="space-y-1.5">
                 <label
-                  className="text-[13px] font-medium tracking-[0.005em] text-[#151311] flex items-center justify-between"
+                  className="font-label text-[11.5px] font-medium uppercase tracking-[0.12em] text-[#151311] flex items-center justify-between"
                   htmlFor="inq-name"
                 >
                   <span>
-                    Name{" "}
+                    Full Name{" "}
                     <span className="text-[var(--color-brand-terracotta)]">
                       *
                     </span>
@@ -384,7 +527,7 @@ export function ContactInquiryForm() {
                         animate={{ opacity: 1, scale: 1 }}
                         exit={{ opacity: 0, scale: 0.7 }}
                         transition={{ duration: DURATION.fast }}
-                        className="inline-flex items-center gap-1 text-[11.5px] font-medium text-[#3e7b57]"
+                        className="inline-flex items-center gap-1 text-[11px] font-medium text-[#3e7b57] normal-case tracking-normal"
                       >
                         <CheckIcon className="size-3" />
                       </motion.span>
@@ -403,7 +546,7 @@ export function ContactInquiryForm() {
                   aria-describedby={errors.name ? "inq-name-error" : undefined}
                   placeholder="Your full name"
                   className={`${inputBaseClass} ${
-                    errors.name ? "border-[var(--bp-coral)] bg-white" : ""
+                    errors.name ? "border-[var(--bp-coral)]" : ""
                   }`}
                 />
                 <AnimatePresence initial={false}>
@@ -429,11 +572,11 @@ export function ContactInquiryForm() {
 
               <div className="space-y-1.5">
                 <label
-                  className="text-[13px] font-medium tracking-[0.005em] text-[#151311] flex items-center justify-between"
+                  className="font-label text-[11.5px] font-medium uppercase tracking-[0.12em] text-[#151311] flex items-center justify-between"
                   htmlFor="inq-email"
                 >
                   <span>
-                    E-Mail{" "}
+                    Email Address{" "}
                     <span className="text-[var(--color-brand-terracotta)]">
                       *
                     </span>
@@ -445,7 +588,7 @@ export function ContactInquiryForm() {
                         animate={{ opacity: 1, scale: 1 }}
                         exit={{ opacity: 0, scale: 0.7 }}
                         transition={{ duration: DURATION.fast }}
-                        className="inline-flex items-center gap-1 text-[11.5px] font-medium text-[#3e7b57]"
+                        className="inline-flex items-center gap-1 text-[11px] font-medium text-[#3e7b57] normal-case tracking-normal"
                       >
                         <CheckIcon className="size-3" />
                       </motion.span>
@@ -466,7 +609,7 @@ export function ContactInquiryForm() {
                   }
                   placeholder="you@example.com"
                   className={`${inputBaseClass} ${
-                    errors.email ? "border-[var(--bp-coral)] bg-white" : ""
+                    errors.email ? "border-[var(--bp-coral)]" : ""
                   }`}
                 />
                 <AnimatePresence initial={false}>
@@ -491,77 +634,228 @@ export function ContactInquiryForm() {
               </div>
             </motion.div>
 
-            {/* Step 3: Budget + Timeframe */}
-            <motion.div
-              variants={itemVariants}
-              className="grid grid-cols-1 sm:grid-cols-2 gap-5"
-            >
-              <div className="space-y-1.5">
-                <label
-                  className="text-[13px] font-medium tracking-[0.005em] text-[#151311] block"
-                  htmlFor="inq-budget"
+            {/* Step 3: Mode-specific scope details */}
+            <AnimatePresence mode="wait" initial={false}>
+              {mode === "project" ? (
+                <motion.div
+                  key="scope-project"
+                  initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
+                  transition={{ duration: DURATION.ui, ease: EASE_EDITORIAL }}
+                  className="grid grid-cols-1 sm:grid-cols-2 gap-5"
                 >
-                  Construction Budget
-                </label>
-                <input
-                  id="inq-budget"
-                  type="text"
-                  value={budget}
-                  onChange={(e) => setBudget(e.target.value)}
-                  placeholder="Approximate project budget"
-                  className={inputBaseClass}
-                />
-              </div>
+                  <div className="space-y-2">
+                    <label
+                      className="font-label text-[11.5px] font-medium uppercase tracking-[0.12em] text-[#151311] block"
+                      htmlFor="inq-budget"
+                    >
+                      Project Budget
+                    </label>
+                    <input
+                      id="inq-budget"
+                      type="text"
+                      value={budget}
+                      onChange={(e) => setBudget(e.target.value)}
+                      placeholder="Approximate budget or pick below"
+                      className={inputBaseClass}
+                    />
+                    <div className="flex flex-wrap gap-1.5 pt-0.5">
+                      {BUDGET_PRESETS.map((preset) => {
+                        const active = budget === preset;
+                        return (
+                          <button
+                            key={preset}
+                            type="button"
+                            onClick={() => setBudget(active ? "" : preset)}
+                            className={`relative rounded-full px-3 py-1 text-[11.5px] font-medium transition-colors duration-150 cursor-pointer border ${
+                              active
+                                ? "border-transparent text-white"
+                                : "border-black/[0.08] bg-white/75 text-[#6f6962] hover:bg-white hover:text-[#151311]"
+                            }`}
+                          >
+                            {active && (
+                              <motion.span
+                                layoutId="contact-budget-shuttle"
+                                transition={shuttleSpring}
+                                aria-hidden="true"
+                                className="absolute inset-0 rounded-full bg-[var(--color-brand-terracotta)]"
+                              />
+                            )}
+                            <span className="relative z-10">{preset}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
 
-              <div className="space-y-1.5">
-                <label
-                  className="text-[13px] font-medium tracking-[0.005em] text-[#151311] block"
-                  htmlFor="inq-timeframe"
+                  <div className="space-y-2">
+                    <label
+                      className="font-label text-[11.5px] font-medium uppercase tracking-[0.12em] text-[#151311] block"
+                      htmlFor="inq-timeframe"
+                    >
+                      Completion Timeframe
+                    </label>
+                    <input
+                      id="inq-timeframe"
+                      type="text"
+                      value={timeframe}
+                      onChange={(e) => setTimeframe(e.target.value)}
+                      placeholder="e.g. 2–3 months"
+                      className={inputBaseClass}
+                    />
+                    <div className="flex flex-wrap gap-1.5 pt-0.5">
+                      {TIMEFRAME_PRESETS.map((preset) => {
+                        const active = timeframe === preset;
+                        return (
+                          <button
+                            key={preset}
+                            type="button"
+                            onClick={() => setTimeframe(active ? "" : preset)}
+                            className={`relative rounded-full px-3 py-1 text-[11.5px] font-medium transition-colors duration-150 cursor-pointer border ${
+                              active
+                                ? "border-transparent text-white"
+                                : "border-black/[0.08] bg-white/75 text-[#6f6962] hover:bg-white hover:text-[#151311]"
+                            }`}
+                          >
+                            {active && (
+                              <motion.span
+                                layoutId="contact-timeframe-shuttle"
+                                transition={shuttleSpring}
+                                aria-hidden="true"
+                                className="absolute inset-0 rounded-full bg-[var(--color-brand-terracotta)]"
+                              />
+                            )}
+                            <span className="relative z-10">{preset}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </motion.div>
+              ) : (
+                <motion.div
+                  key="scope-visit"
+                  initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
+                  transition={{ duration: DURATION.ui, ease: EASE_EDITORIAL }}
+                  className="grid grid-cols-1 sm:grid-cols-2 gap-5"
                 >
-                  Completion Timeframe
+                  <div className="space-y-1.5">
+                    <label
+                      className="font-label text-[11.5px] font-medium uppercase tracking-[0.12em] text-[#151311] block"
+                      htmlFor="inq-visit-date"
+                    >
+                      Preferred Date
+                    </label>
+                    <input
+                      id="inq-visit-date"
+                      type="date"
+                      value={visitDate}
+                      onChange={(e) => setVisitDate(e.target.value)}
+                      className={inputBaseClass}
+                    />
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label
+                      className="font-label text-[11.5px] font-medium uppercase tracking-[0.12em] text-[#151311] block"
+                      htmlFor="inq-phone"
+                    >
+                      Phone / WhatsApp
+                    </label>
+                    <input
+                      id="inq-phone"
+                      type="tel"
+                      autoComplete="tel"
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      placeholder="+91 94090 40767"
+                      className={inputBaseClass}
+                    />
+                  </div>
+
+                  <div className="sm:col-span-2 space-y-2">
+                    <span className="font-label text-[11.5px] font-medium uppercase tracking-[0.12em] text-[#151311] block">
+                      Preferred Studio Window
+                    </span>
+                    <div className="flex flex-wrap gap-2">
+                      {VISIT_SLOTS.map((slot) => {
+                        const active = visitSlot === slot;
+                        return (
+                          <button
+                            key={slot}
+                            type="button"
+                            onClick={() => setVisitSlot(slot)}
+                            className={`relative rounded-full px-3.5 py-1.5 text-[12px] font-medium transition-colors duration-150 cursor-pointer border ${
+                              active
+                                ? "border-transparent text-white"
+                                : "border-black/[0.08] bg-white/75 text-[#6f6962] hover:bg-white hover:text-[#151311]"
+                            }`}
+                          >
+                            {active && (
+                              <motion.span
+                                layoutId="contact-slot-shuttle"
+                                transition={shuttleSpring}
+                                aria-hidden="true"
+                                className="absolute inset-0 rounded-full bg-[var(--color-brand-terracotta)]"
+                              />
+                            )}
+                            <span className="relative z-10">{slot}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+
+            {/* Step 4: Project Notes */}
+            <motion.div variants={itemVariants} className="space-y-1.5">
+              <div className="flex items-center justify-between gap-2">
+                <label
+                  className="font-label text-[11.5px] font-medium uppercase tracking-[0.12em] text-[#151311]"
+                  htmlFor="inq-notes"
+                >
+                  Space &amp; Design Notes
                 </label>
-                <input
-                  id="inq-timeframe"
-                  type="text"
-                  value={timeframe}
-                  onChange={(e) => setTimeframe(e.target.value)}
-                  placeholder="e.g. 2–3 months"
-                  className={inputBaseClass}
-                />
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  {TIMEFRAME_PRESETS.map((preset) => {
-                    const active = timeframe === preset;
-                    return (
-                      <button
-                        key={preset}
-                        type="button"
-                        onClick={() => setTimeframe(active ? "" : preset)}
-                        className={`rounded-full px-2.5 py-1 text-[11.5px] font-medium transition-colors duration-150 cursor-pointer border ${
-                          active
-                            ? "border-[var(--color-brand-terracotta)] bg-[var(--color-brand-terracotta)] text-white"
-                            : "border-black/8 bg-[#f4f2ef]/75 text-[#6f6962] hover:bg-[#ece6de] hover:text-[#151311]"
-                        }`}
-                      >
-                        {preset}
-                      </button>
-                    );
-                  })}
-                </div>
+                <span className="font-label text-[11px] uppercase tracking-[0.1em] text-[#6f6962]">
+                  Optional
+                </span>
               </div>
+              <textarea
+                id="inq-notes"
+                rows={3}
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+                placeholder={
+                  mode === "visit"
+                    ? "Tell us which collections, finishes, or room dimensions you'd like to explore during your visit."
+                    : "Tell us about your room, desired finishes, dimensions, or architectural style."
+                }
+                className="brand-input w-full resize-y rounded-[14px] border border-black/[0.08] bg-white px-4 py-3 font-body text-[14.5px] leading-[1.6] text-[#151311] placeholder:text-[#6f6962]/70 hover:border-black/20"
+              />
             </motion.div>
 
-            {/* Step 4: Image Uploads */}
+            {/* Step 5: Reference Plans / Images */}
             <motion.div variants={itemVariants} className="space-y-2">
-              <label
-                className="text-[13px] font-medium tracking-[0.005em] text-[#151311] block"
-                htmlFor="inq-file"
-              >
-                Image Uploads
-              </label>
+              <div className="flex items-center justify-between gap-2">
+                <label
+                  className="font-label text-[11.5px] font-medium uppercase tracking-[0.12em] text-[#151311]"
+                  htmlFor="inq-file"
+                >
+                  Plans &amp; Reference Photos
+                </label>
+                <span className="font-label text-[11px] uppercase tracking-[0.1em] text-[#6f6962]">
+                  Up to 5 files · 10 MB max
+                </span>
+              </div>
 
               <motion.div
                 animate={
-                  reduceMotion ? undefined : { scale: dragActive ? 1.01 : 1 }
+                  reduceMotion ? undefined : { scale: dragActive ? 1.008 : 1 }
                 }
                 transition={{ duration: DURATION.fast, ease: EASE_OUT }}
                 onDragOver={(e) => {
@@ -572,15 +866,16 @@ export function ContactInquiryForm() {
                 onDrop={handleDrop}
                 className={`group rounded-[16px] border border-dashed p-4 sm:p-5 transition-colors duration-200 ${
                   dragActive
-                    ? "border-[var(--color-brand-terracotta)] bg-[#f4f2ef]"
-                    : "border-black/15 bg-[#f4f2ef]/55 hover:border-black/25 hover:bg-[#f4f2ef]"
+                    ? "border-[var(--color-brand-terracotta)] bg-white"
+                    : "border-black/15 bg-white/65 hover:border-black/25 hover:bg-white"
                 }`}
               >
                 <input
                   ref={fileInputRef}
                   id="inq-file"
                   type="file"
-                  accept="image/*,.pdf"
+                  multiple
+                  accept=".jpg,.jpeg,.png,.webp,.pdf"
                   onChange={handleFileChange}
                   className="hidden"
                 />
@@ -588,7 +883,7 @@ export function ContactInquiryForm() {
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
                   <div className="flex items-start sm:items-center gap-3">
                     <span
-                      className={`flex size-10 shrink-0 items-center justify-center rounded-full bg-white text-[var(--color-brand-terracotta)] shadow-[0_1px_4px_rgba(21,19,17,0.06)] transition-transform duration-300 ${
+                      className={`flex size-10 shrink-0 items-center justify-center rounded-full bg-[#f4f2ef] text-[var(--color-brand-terracotta)] transition-transform duration-300 ${
                         dragActive
                           ? "-translate-y-0.5 scale-105"
                           : "group-hover:-translate-y-0.5"
@@ -597,12 +892,11 @@ export function ContactInquiryForm() {
                       <UploadIcon className="size-4" />
                     </span>
                     <div className="space-y-0.5">
-                      <p className="text-[13.5px] font-medium text-[#151311]">
-                        Architectural plans or reference photos
+                      <p className="font-body text-[14px] font-medium text-[#151311]">
+                        Drop floor plans, elevations, or moodboard images
                       </p>
-                      <p className="text-[12.5px] text-[#6f6962]">
-                        If you have architectural plans or photos, please upload
-                        them here.
+                      <p className="font-body text-[12.5px] text-[#6f6962]">
+                        JPG, PNG, WEBP, or PDF accepted.
                       </p>
                     </div>
                   </div>
@@ -611,45 +905,52 @@ export function ContactInquiryForm() {
                     type="button"
                     whileTap={reduceMotion ? undefined : { scale: 0.97 }}
                     onClick={() => fileInputRef.current?.click()}
-                    className="brand-button-secondary h-9 rounded-full bg-white/90 px-4 text-[13px] font-medium shrink-0 self-start sm:self-auto cursor-pointer"
+                    className="brand-button-secondary h-9 rounded-full bg-white px-4 text-[13px] font-medium shrink-0 self-start sm:self-auto cursor-pointer"
                   >
-                    Choose File
+                    Browse Files
                   </motion.button>
                 </div>
 
+                {fileNotice && (
+                  <p className="mt-2.5 text-[12.5px] text-[var(--bp-coral)]">
+                    {fileNotice}
+                  </p>
+                )}
+
                 <AnimatePresence initial={false}>
-                  {selectedFile && (
+                  {files.length > 0 && (
                     <motion.div
-                      initial={
-                        reduceMotion ? { opacity: 0 } : { opacity: 0, y: -6 }
-                      }
-                      animate={
-                        reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }
-                      }
-                      exit={
-                        reduceMotion ? { opacity: 0 } : { opacity: 0, y: -4 }
-                      }
-                      transition={SPRING_TACTILE}
-                      className="mt-3.5 flex items-center justify-between gap-3 rounded-[10px] bg-white px-3.5 py-2.5 text-[13px] border border-black/8"
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: "auto" }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: DURATION.ui, ease: EASE_OUT }}
+                      className="mt-3.5 space-y-2 overflow-hidden"
                     >
-                      <div className="flex items-center gap-2 min-w-0">
-                        <PaperclipIcon className="size-3.5 text-[var(--color-brand-terracotta)] shrink-0" />
-                        <span className="truncate font-medium text-[#151311]">
-                          {selectedFile.name}
-                        </span>
-                        <span className="text-[12px] text-[#6f6962] shrink-0">
-                          ({formatFileSize(selectedFile.size)})
-                        </span>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={clearFile}
-                        aria-label="Delete uploaded file"
-                        className="inline-flex items-center gap-1 text-[12px] text-[#6f6962] hover:text-[var(--bp-coral)] transition-colors shrink-0 cursor-pointer"
-                      >
-                        <CloseIcon className="size-3" />
-                        <span>Remove</span>
-                      </button>
+                      {files.map((item, index) => (
+                        <div
+                          key={`${item.name}-${item.size}`}
+                          className="flex items-center justify-between gap-3 rounded-[10px] bg-[#f4f2ef] px-3.5 py-2.5 text-[13px] border border-black/[0.06]"
+                        >
+                          <div className="flex items-center gap-2 min-w-0">
+                            <PaperclipIcon className="size-3.5 text-[var(--color-brand-terracotta)] shrink-0" />
+                            <span className="truncate font-medium text-[#151311]">
+                              {item.name}
+                            </span>
+                            <span className="text-[12px] text-[#6f6962] shrink-0">
+                              ({formatFileSize(item.size)})
+                            </span>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => removeFile(index)}
+                            aria-label={`Remove ${item.name}`}
+                            className="inline-flex items-center gap-1 text-[12px] text-[#6f6962] hover:text-[var(--bp-coral)] transition-colors shrink-0 cursor-pointer"
+                          >
+                            <CloseIcon className="size-3" />
+                            <span>Remove</span>
+                          </button>
+                        </div>
+                      ))}
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -659,11 +960,12 @@ export function ContactInquiryForm() {
             {/* Submit */}
             <motion.div
               variants={itemVariants}
-              className="pt-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-t border-black/8"
+              className="pt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-t border-black/10"
             >
-              <p className="text-[12.5px] text-[#6f6962]">
+              <p className="font-body text-[12.5px] text-[#6f6962]">
                 Required fields are marked with{" "}
-                <span className="text-[var(--color-brand-terracotta)]">*</span>
+                <span className="text-[var(--color-brand-terracotta)]">*</span>{" "}
+                · Response within 24 hours
               </p>
 
               <motion.button
@@ -679,7 +981,11 @@ export function ContactInquiryForm() {
                   </>
                 ) : (
                   <>
-                    <span>Send Inquiry</span>
+                    <span>
+                      {mode === "visit"
+                        ? "Request Studio Visit"
+                        : "Send Inquiry"}
+                    </span>
                     <ArrowRightIcon className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
                   </>
                 )}

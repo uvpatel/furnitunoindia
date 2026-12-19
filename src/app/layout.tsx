@@ -22,6 +22,7 @@ const manrope = Manrope({
   variable: "--font-label",
   display: "swap",
 });
+
 import { StoreProvider } from "@/components/sites/furnituno/store-provider";
 import { MotionProvider } from "@/components/animations/motion-provider";
 import { InitialLoader } from "@/components/animations/initial-loader";

@@ -186,8 +186,8 @@ function SignatureCardTile({
           src={item.image}
           alt={item.title}
           fill
-          sizes={isMobile ? "140px" : "220px"}
-          quality={80}
+          sizes={isMobile ? "180px" : "280px"}
+          quality={85}
           loading="lazy"
           draggable={false}
           className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.05] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
@@ -958,8 +958,7 @@ export default function Homesignature() {
             </div>
           </div>
 
-          <div className="pointer-events-none absolute inset-y-0 left-0 z-20 w-[calc(var(--u)*80)] bg-gradient-to-r from-white via-white/55 to-transparent" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 z-20 w-[calc(var(--u)*80)] bg-gradient-to-l from-white via-white/55 to-transparent" />
+          {/* Clean crisp stage edges without white haze */}
 
           {/* Bottom-left Caveat note + small arrow to CTA */}
           

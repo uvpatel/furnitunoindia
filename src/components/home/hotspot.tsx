@@ -436,21 +436,21 @@ export default function RoomHotspotsSectionHero() {
         {`Selected piece ${activeItem.number} of 0${total}: ${activeItem.product.name}, ${activeItem.product.category}`}
       </div>
 
-      {/* Product Collection Below Room Image */}
-      <div className="mt-6 rounded-[20px] border border-[#151311]/8 bg-[#f4f2ef] p-5 md:p-7">
-        {/* Collection Header & Prev/Next Controls */}
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h3 className="font-heading text-[18px] font-normal tracking-[-0.015em] text-[#151311] md:text-[20px]">
+      {/* Compact Product Rail Below Room Image */}
+      <div className="mt-4 rounded-[18px] border border-[#151311]/[0.07] bg-[#f4f2ef] px-4 py-3.5 sm:px-5 sm:py-4">
+        {/* Compact Header */}
+        <div className="mb-3 flex items-center justify-between gap-3">
+          <div className="flex items-baseline gap-2.5">
+            <h3 className="font-heading text-[15px] font-medium tracking-[-0.01em] text-[#151311] sm:text-[16px]">
               Pieces in this space
             </h3>
-            <p className="font-label mt-0.5 text-[12px] text-[#6f6962]">
-              Select a marker or browse each piece in the room
-            </p>
+            <span className="hidden font-label text-[11.5px] text-[#6f6962] sm:inline">
+              · {total} pieces
+            </span>
           </div>
 
-          <div className="flex items-center gap-2">
-            <span className="font-label mr-1 text-[13px] tabular-nums text-[#6f6962]">
+          <div className="flex items-center gap-1.5">
+            <span className="font-label mr-1 text-[11.5px] tabular-nums text-[#6f6962]">
               {String(activeIndex + 1).padStart(2, "0")} /{" "}
               {String(total).padStart(2, "0")}
             </span>
@@ -459,26 +459,26 @@ export default function RoomHotspotsSectionHero() {
               type="button"
               aria-label="Previous piece"
               onClick={() => stepProduct(-1)}
-              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#151311]/10 bg-white text-[#151311] outline-none transition-colors duration-200 hover:border-[#151311] hover:bg-[#151311] hover:text-white focus-visible:ring-2 focus-visible:ring-[var(--color-brand-terracotta)]"
+              className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-[#151311]/10 bg-white text-[#151311] outline-none transition-colors duration-200 hover:border-[#151311] hover:bg-[#151311] hover:text-white focus-visible:ring-2 focus-visible:ring-[var(--color-brand-terracotta)]"
             >
-              <ArrowLeftIcon className="h-4 w-4" />
+              <ArrowLeftIcon className="h-3.5 w-3.5" />
             </button>
 
             <button
               type="button"
               aria-label="Next piece"
               onClick={() => stepProduct(1)}
-              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#151311]/10 bg-white text-[#151311] outline-none transition-colors duration-200 hover:border-[#151311] hover:bg-[#151311] hover:text-white focus-visible:ring-2 focus-visible:ring-[var(--color-brand-terracotta)]"
+              className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-[#151311]/10 bg-white text-[#151311] outline-none transition-colors duration-200 hover:border-[#151311] hover:bg-[#151311] hover:text-white focus-visible:ring-2 focus-visible:ring-[var(--color-brand-terracotta)]"
             >
-              <ArrowRightIcon className="h-4 w-4" />
+              <ArrowRightIcon className="h-3.5 w-3.5" />
             </button>
           </div>
         </div>
 
-        {/* Horizontal Collection: Scrollable Strip on Mobile, Grid on Tablet/Desktop */}
+        {/* Compact Horizontal Pill Cards */}
         <div
           ref={stripRef}
-          className="bp-scrollbar-none -m-1 flex snap-x snap-mandatory gap-3.5 overflow-x-auto p-1 md:m-0 md:grid md:grid-cols-2 md:gap-4 md:overflow-visible md:p-0 lg:grid-cols-4"
+          className="bp-scrollbar-none -m-1 flex snap-x snap-mandatory gap-2.5 overflow-x-auto p-1 sm:m-0 sm:grid sm:grid-cols-3 sm:gap-3 sm:overflow-visible sm:p-0"
         >
           {items.map((item) => {
             const isActive = activeId === item.id;
@@ -490,14 +490,14 @@ export default function RoomHotspotsSectionHero() {
                   reduceMotion
                     ? undefined
                     : {
-                        y: isActive ? -2 : 0,
+                        y: isActive ? -1.5 : 0,
                       }
                 }
                 transition={{
-                  duration: DURATION.ui,
+                  duration: DURATION.fast,
                   ease: EASE_OUT,
                 }}
-                className="w-[252px] shrink-0 snap-center md:w-auto"
+                className="w-[248px] shrink-0 snap-center sm:w-auto"
               >
                 <Link
                   ref={(element) => {
@@ -513,68 +513,59 @@ export default function RoomHotspotsSectionHero() {
                   onBlur={() =>
                     setHoveredId((prev) => (prev === item.id ? null : prev))
                   }
-                  className={`group relative flex h-full flex-col overflow-hidden rounded-[16px] border bg-white p-3.5 outline-none transition-all duration-200 focus-visible:ring-2 focus-visible:ring-[var(--color-brand-terracotta)] ${
+                  className={`group relative flex items-center gap-3 rounded-[14px] border bg-white p-2.5 pr-3 outline-none transition-all duration-200 focus-visible:ring-2 focus-visible:ring-[var(--color-brand-terracotta)] ${
                     isActive
-                      ? "border-[var(--color-brand-terracotta)] shadow-[0_10px_28px_rgba(21,19,17,0.08)]"
-                      : "border-[#151311]/10 hover:border-[#151311]/25 hover:shadow-[0_6px_18px_rgba(21,19,17,0.05)]"
+                      ? "border-[var(--color-brand-terracotta)] shadow-[0_6px_18px_rgba(21,19,17,0.07)]"
+                      : "border-[#151311]/[0.08] hover:border-[#151311]/25 hover:shadow-[0_4px_14px_rgba(21,19,17,0.04)]"
                   }`}
                 >
-                  {/* Top Row: Number & Active Indicator */}
-                  <div className="mb-2.5 flex items-center justify-between">
-                    <span
-                      className={`font-label text-[12px] font-medium tabular-nums transition-colors duration-200 ${
-                        isActive
-                          ? "text-[var(--color-brand-terracotta)]"
-                          : "text-[#6f6962]"
-                      }`}
-                    >
-                      {item.number}
-                    </span>
-
-                    <span
-                      aria-hidden="true"
-                      className={`h-1.5 w-1.5 rounded-full transition-colors duration-200 ${
-                        isActive
-                          ? "bg-[var(--color-brand-terracotta)]"
-                          : "bg-[#151311]/15 group-hover:bg-[#151311]/40"
-                      }`}
-                    />
-                  </div>
-
-                  {/* Transparent Product Studio Image */}
-                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[12px] bg-[#f4f2ef]">
+                  {/* Compact Square Thumbnail */}
+                  <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-[10px] bg-[#f4f2ef]">
                     <Image
                       src={item.product.studioImage}
                       alt={`${item.product.name} — ${item.descriptor}`}
                       fill
                       quality={75}
-                      sizes="(max-width: 768px) 224px, (max-width: 1024px) 44vw, 280px"
-                      className="object-contain p-3 transition-transform duration-300 ease-out group-hover:scale-[1.04]"
+                      sizes="56px"
+                      className="object-contain p-1.5 transition-transform duration-300 ease-out group-hover:scale-105"
                     />
                   </div>
 
-                  {/* Product Metadata */}
-                  <div className="mt-3.5 flex items-end justify-between gap-2">
-                    <div className="min-w-0 flex-1">
-                      <p className="font-heading truncate text-[16px] font-medium text-[#151311]">
+                  {/* Compact Metadata */}
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-1.5">
+                      <span
+                        className={`font-label text-[10.5px] font-medium tabular-nums ${
+                          isActive
+                            ? "text-[var(--color-brand-terracotta)]"
+                            : "text-[#6f6962]"
+                        }`}
+                      >
+                        {item.number}
+                      </span>
+                      <p className="font-heading truncate text-[14px] font-medium leading-tight text-[#151311]">
                         {item.product.name}
                       </p>
-                      <p className="font-label mt-0.5 truncate text-[12px] text-[#6f6962]">
-                        {item.product.category}
-                      </p>
                     </div>
-
-                    <span
-                      aria-hidden="true"
-                      className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border transition-all duration-200 ${
-                        isActive
-                          ? "border-[var(--color-brand-terracotta)] bg-[var(--color-brand-terracotta)] text-white"
-                          : "border-[#151311]/12 bg-[#f4f2ef] text-[#151311] group-hover:border-[#151311] group-hover:bg-[#151311] group-hover:text-white"
-                      }`}
-                    >
-                      <ArrowUpRightIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                    </span>
+                    <p className="font-body mt-0.5 truncate text-[12px] leading-tight text-[#6f6962]">
+                      {item.product.category}
+                    </p>
+                    <p className="font-label mt-1 text-[11px] font-medium leading-none text-[#151311]">
+                      Bespoke
+                    </p>
                   </div>
+
+                  {/* Compact Action Indicator */}
+                  <span
+                    aria-hidden="true"
+                    className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full transition-colors duration-200 ${
+                      isActive
+                        ? "bg-[var(--color-brand-terracotta)] text-white"
+                        : "bg-[#f4f2ef] text-[#6f6962] group-hover:bg-[#151311] group-hover:text-white"
+                    }`}
+                  >
+                    <ArrowUpRightIcon className="h-3 w-3 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </span>
                 </Link>
               </motion.div>
             );

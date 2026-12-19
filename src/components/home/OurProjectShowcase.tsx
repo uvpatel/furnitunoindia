@@ -262,7 +262,7 @@ export default function OurProjectShowcase() {
   return (
     <section
       ref={sectionRef}
-      className="relative cursor-grab overflow-hidden bg-[#f4f2ef] py-16 focus-visible:outline-none data-[dragging=true]:cursor-grabbing md:py-24"
+      className="relative isolate cursor-grab overflow-hidden bg-[#f4f2ef] py-16 focus-visible:outline-none data-[dragging=true]:cursor-grabbing md:py-24"
       aria-labelledby="projects-showcase-heading"
       tabIndex={0}
     >
