@@ -31,10 +31,48 @@ const SIGNATURE_SLUGS = [
 ] as const;
 
 const CARD_PITCH = 196;
-const AUTO_SCROLL_SPEED_U = 50; // frame units per second (right -> left)
+const AUTO_SCROLL_SPEED_DESKTOP_U = 50; // frame units per second (right -> left)
+const AUTO_SCROLL_SPEED_MOBILE_U = 38; // calmer editorial glide on touch screens
 const MOMENTUM_DECAY_PER_SEC = 0.05; // ~95% decay per second
 const DRAG_THRESHOLD_PX = 6;
 const CORNER_RADIUS_U = 15;
+
+/**
+ * Multi-stop eased horizontal alpha mask (smoothstep curve) so moving cards
+ * dissolve into the section background with zero visible seam in both light
+ * and dark themes.
+ */
+function buildHorizontalFadeMask(fadePercent: number): string {
+  const f = fadePercent;
+  const stops: Array<[number, number]> = [
+    [0, 0],
+    [0.14, 0.03],
+    [0.28, 0.1],
+    [0.42, 0.22],
+    [0.56, 0.4],
+    [0.7, 0.62],
+    [0.82, 0.81],
+    [0.92, 0.94],
+    [1, 1],
+  ];
+
+  const left = stops.map(
+    ([t, a]) =>
+      `rgba(0, 0, 0, ${a}) ${(t * f).toFixed(2)}%`
+  );
+  const right = [...stops]
+    .reverse()
+    .map(
+      ([t, a]) =>
+        `rgba(0, 0, 0, ${a}) ${(100 - t * f).toFixed(2)}%`
+    );
+
+  return `linear-gradient(to right, ${left.join(", ")}, ${right.join(", ")})`;
+}
+
+const EDGE_MASK_DESKTOP = buildHorizontalFadeMask(13);
+const EDGE_MASK_TABLET = buildHorizontalFadeMask(12);
+const EDGE_MASK_MOBILE = buildHorizontalFadeMask(11);
 
 interface SignatureCardData {
   id: string;
@@ -58,11 +96,18 @@ const DESKTOP_PROFILE: CurveProfile = {
   cyBase: 632,
 };
 
+const TABLET_PROFILE: CurveProfile = {
+  refWidth: 860,
+  centerX: 430,
+  halfSpan: 416,
+  cyBase: 205,
+};
+
 const MOBILE_PROFILE: CurveProfile = {
-  refWidth: 640,
-  centerX: 320,
-  halfSpan: 314,
-  cyBase: 125 / 0.61,
+  refWidth: 520,
+  centerX: 260,
+  halfSpan: 256,
+  cyBase: 160,
 };
 
 function wrapSigned(value: number, period: number): number {
@@ -186,45 +231,49 @@ function SignatureCardTile({
           src={item.image}
           alt={item.title}
           fill
-          sizes={isMobile ? "180px" : "280px"}
+          sizes={
+            isMobile
+              ? "(max-width: 767px) 160px, 220px"
+              : "(max-width: 1279px) 220px, 280px"
+          }
           quality={85}
           loading="lazy"
           draggable={false}
           className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.05] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         />
 
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#2E1A12]/55 via-transparent to-transparent opacity-70 transition-opacity duration-300 group-hover:opacity-90" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#2E1A12]/55 via-transparent to-transparent opacity-70 transition-opacity duration-300 group-hover:opacity-90 motion-reduce:transition-none" />
 
         {/* Frosted round indicator at bottom-left + hover piece title */}
         <div
-          className="pointer-events-none absolute flex items-center gap-2"
+          className="pointer-events-none absolute flex items-center gap-1.5 sm:gap-2"
           style={{
-            bottom: isMobile ? "10px" : "calc(var(--u) * 14)",
-            left: isMobile ? "10px" : "calc(var(--u) * 14)",
-            right: isMobile ? "10px" : "calc(var(--u) * 14)",
+            bottom: isMobile ? "8px" : "calc(var(--u) * 14)",
+            left: isMobile ? "8px" : "calc(var(--u) * 14)",
+            right: isMobile ? "8px" : "calc(var(--u) * 14)",
           }}
         >
           <span
-            className="inline-flex shrink-0 items-center justify-center rounded-full border border-white/40 bg-white/25 text-white backdrop-blur-md transition-transform duration-300 group-hover:scale-105 group-hover:border-[#A56247] group-hover:bg-[#A56247]"
+            className="inline-flex shrink-0 items-center justify-center rounded-full border border-white/40 bg-white/25 text-white backdrop-blur-md transition-transform duration-300 group-hover:scale-105 group-hover:border-[#A56247] group-hover:bg-[#A56247] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
             style={{
-              width: isMobile ? "24px" : "calc(var(--u) * 32)",
-              height: isMobile ? "24px" : "calc(var(--u) * 32)",
+              width: isMobile ? "22px" : "max(26px, calc(var(--u) * 32))",
+              height: isMobile ? "22px" : "max(26px, calc(var(--u) * 32))",
             }}
           >
             <ArrowUpRight
               className={
                 isMobile
                   ? "h-3 w-3"
-                  : "h-[calc(var(--u)*15)] w-[calc(var(--u)*15)]"
+                  : "h-[max(13px,calc(var(--u)*15))] w-[max(13px,calc(var(--u)*15))]"
               }
               strokeWidth={2}
             />
           </span>
 
           <span
-            className="truncate rounded-full bg-white/20 px-2.5 py-0.5 font-medium text-white opacity-0 backdrop-blur-md transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
+            className="truncate rounded-full bg-white/20 px-2.5 py-0.5 font-medium text-white opacity-0 backdrop-blur-md transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
             style={{
-              fontSize: isMobile ? "10px" : "calc(var(--u) * 12)",
+              fontSize: isMobile ? "10.5px" : "max(11px, calc(var(--u) * 12))",
             }}
           >
             {item.title}
@@ -248,17 +297,13 @@ export default function Homesignature() {
   const desktopCardRefs = useRef<(HTMLAnchorElement | null)[]>([]);
   const mobileCardRefs = useRef<(HTMLAnchorElement | null)[]>([]);
 
-  const badgeRef = useRef<HTMLDivElement>(null);
   const headlineLine1Ref = useRef<HTMLSpanElement>(null);
   const headlineLine2Ref = useRef<HTMLSpanElement>(null);
   const sublineRef = useRef<HTMLParagraphElement>(null);
   const cardRowDesktopWrapRef = useRef<HTMLDivElement>(null);
-  const ctaWrapDesktopRef = useRef<HTMLDivElement>(null);
   const doodleSlashRef = useRef<SVGSVGElement>(null);
   const noteRightRef = useRef<HTMLDivElement>(null);
   const arrowRightRef = useRef<SVGSVGElement>(null);
-  const noteBottomRef = useRef<HTMLDivElement>(null);
-  const arrowBottomRef = useRef<SVGSVGElement>(null);
 
   const mobileBadgeRef = useRef<HTMLDivElement>(null);
   const mobileHeadline1Ref = useRef<HTMLSpanElement>(null);
@@ -269,6 +314,7 @@ export default function Homesignature() {
   const mobileArrowRef = useRef<SVGSVGElement>(null);
 
   const [isPaused, setIsPaused] = useState(false);
+  const [isTabletMask, setIsTabletMask] = useState(false);
   const prefersReducedMotion = Boolean(useReducedMotion());
   const isPausedRef = useRef(false);
   const suppressClickRef = useRef(false);
@@ -277,16 +323,24 @@ export default function Homesignature() {
     isPausedRef.current = isPaused;
   }, [isPaused]);
 
+  useEffect(() => {
+    const tabletQuery = window.matchMedia("(min-width: 768px) and (max-width: 1023px)");
+    const sync = () => setIsTabletMask(tabletQuery.matches);
+    sync();
+    tabletQuery.addEventListener("change", sync);
+    return () => tabletQuery.removeEventListener("change", sync);
+  }, []);
+
   // One-time choreographed Web Animations entrance on scroll into view
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const isMobileViewport = window.matchMedia("(max-width: 820px)").matches;
-    const activeSvgs = isMobileViewport
+    const isCompactViewport = window.matchMedia("(max-width: 1023px)").matches;
+    const activeSvgs = isCompactViewport
       ? [mobileArrowRef.current]
-      : [doodleSlashRef.current, arrowRightRef.current, arrowBottomRef.current];
+      : [doodleSlashRef.current, arrowRightRef.current];
     const strokePaths = activeSvgs.flatMap((svg) =>
       svg ? Array.from(svg.querySelectorAll<SVGGeometryElement>("[data-draw-stroke]")) : []
     );
@@ -305,7 +359,7 @@ export default function Homesignature() {
       }
     };
 
-    const entranceTargets = isMobileViewport
+    const entranceTargets = isCompactViewport
       ? [
           mobileBadgeRef.current,
           mobileHeadline1Ref.current,
@@ -316,14 +370,11 @@ export default function Homesignature() {
           mobileNoteRef.current,
         ]
       : [
-          badgeRef.current,
           headlineLine1Ref.current,
           headlineLine2Ref.current,
           sublineRef.current,
           cardRowDesktopWrapRef.current,
-          ctaWrapDesktopRef.current,
           noteRightRef.current,
-          noteBottomRef.current,
         ];
 
     entranceTargets.forEach(hideInitially);
@@ -347,59 +398,60 @@ export default function Homesignature() {
       const easeOut = "cubic-bezier(0.22, 1, 0.36, 1)";
       const easePop = "cubic-bezier(0.34, 1.42, 0.64, 1)";
 
-      if (isMobileViewport) {
+      if (isCompactViewport) {
+        // GPU-friendly transforms & opacity only on mobile/tablet (no text blur repaints)
         runAnimation(
           mobileBadgeRef.current,
           [
-            { opacity: 0, transform: "scale(0.86) translateY(8px)" },
+            { opacity: 0, transform: "scale(0.9) translateY(8px)" },
             { opacity: 1, transform: "scale(1) translateY(0)" },
           ],
-          { duration: 480, delay: 40, easing: easePop }
+          { duration: 460, delay: 40, easing: easePop }
         );
         runAnimation(
           mobileHeadline1Ref.current,
           [
-            { opacity: 0, transform: "translateY(24px)", filter: "blur(10px)" },
-            { opacity: 1, transform: "translateY(0)", filter: "blur(0px)" },
+            { opacity: 0, transform: "translateY(20px)" },
+            { opacity: 1, transform: "translateY(0)" },
           ],
-          { duration: 680, delay: 110, easing: easeOut }
+          { duration: 600, delay: 100, easing: easeOut }
         );
         runAnimation(
           mobileHeadline2Ref.current,
           [
-            { opacity: 0, transform: "translateY(26px)", filter: "blur(10px)" },
-            { opacity: 1, transform: "translateY(0)", filter: "blur(0px)" },
+            { opacity: 0, transform: "translateY(22px)" },
+            { opacity: 1, transform: "translateY(0)" },
           ],
-          { duration: 680, delay: 200, easing: easeOut }
+          { duration: 620, delay: 180, easing: easeOut }
         );
         runAnimation(
           mobileSublineRef.current,
           [
-            { opacity: 0, transform: "translateY(16px)", filter: "blur(6px)" },
-            { opacity: 1, transform: "translateY(0)", filter: "blur(0px)" },
+            { opacity: 0, transform: "translateY(14px)" },
+            { opacity: 1, transform: "translateY(0)" },
           ],
-          { duration: 600, delay: 290, easing: easeOut }
+          { duration: 540, delay: 260, easing: easeOut }
         );
         runAnimation(
           mobileBandRef.current,
           [
-            { opacity: 0, transform: "translateY(32px)" },
+            { opacity: 0, transform: "translateY(26px)" },
             { opacity: 1, transform: "translateY(0)" },
           ],
-          { duration: 720, delay: 360, easing: easeOut }
+          { duration: 680, delay: 320, easing: easeOut }
         );
         runAnimation(
           mobileCtaRef.current,
           [
-            { opacity: 0, transform: "scale(0.88)" },
+            { opacity: 0, transform: "scale(0.9)" },
             { opacity: 1, transform: "scale(1)" },
           ],
-          { duration: 520, delay: 460, easing: easePop }
+          { duration: 500, delay: 420, easing: easePop }
         );
         runAnimation(
           mobileNoteRef.current,
           [{ opacity: 0 }, { opacity: 1 }],
-          { duration: 480, delay: 580, easing: easeOut }
+          { duration: 460, delay: 520, easing: easeOut }
         );
         if (mobileArrowRef.current) {
           mobileArrowRef.current
@@ -410,7 +462,7 @@ export default function Homesignature() {
                 [{ strokeDashoffset: len }, { strokeDashoffset: 0 }],
                 {
                   duration: 420,
-                  delay: 540 + idx * 140,
+                  delay: 500 + idx * 140,
                   easing: easeOut,
                   fill: "both",
                 }
@@ -422,57 +474,39 @@ export default function Homesignature() {
 
       // Desktop choreographed Web Animations sequence
       runAnimation(
-        badgeRef.current,
-        [
-          { opacity: 0, transform: "scale(0.84) translateY(8px)" },
-          { opacity: 1, transform: "scale(1) translateY(0)" },
-        ],
-        { duration: 500, delay: 50, easing: easePop }
-      );
-
-      runAnimation(
         headlineLine1Ref.current,
         [
-          { opacity: 0, transform: "translateY(28px)", filter: "blur(12px)" },
+          { opacity: 0, transform: "translateY(28px)", filter: "blur(10px)" },
           { opacity: 1, transform: "translateY(0)", filter: "blur(0px)" },
         ],
-        { duration: 720, delay: 130, easing: easeOut }
+        { duration: 720, delay: 80, easing: easeOut }
       );
 
       runAnimation(
         headlineLine2Ref.current,
         [
-          { opacity: 0, transform: "translateY(30px)", filter: "blur(12px)" },
+          { opacity: 0, transform: "translateY(30px)", filter: "blur(10px)" },
           { opacity: 1, transform: "translateY(0)", filter: "blur(0px)" },
         ],
-        { duration: 720, delay: 220, easing: easeOut }
+        { duration: 720, delay: 170, easing: easeOut }
       );
 
       runAnimation(
         sublineRef.current,
         [
-          { opacity: 0, transform: "translateY(18px)", filter: "blur(7px)" },
+          { opacity: 0, transform: "translateY(18px)", filter: "blur(6px)" },
           { opacity: 1, transform: "translateY(0)", filter: "blur(0px)" },
         ],
-        { duration: 640, delay: 320, easing: easeOut }
+        { duration: 640, delay: 270, easing: easeOut }
       );
 
       runAnimation(
         cardRowDesktopWrapRef.current,
         [
-          { opacity: 0, transform: "translateY(42px)" },
+          { opacity: 0, transform: "translateY(36px)" },
           { opacity: 1, transform: "translateY(0)" },
         ],
-        { duration: 780, delay: 400, easing: easeOut }
-      );
-
-      runAnimation(
-        ctaWrapDesktopRef.current,
-        [
-          { opacity: 0, transform: "scale(0.86)" },
-          { opacity: 1, transform: "scale(1)" },
-        ],
-        { duration: 540, delay: 510, easing: easePop }
+        { duration: 760, delay: 340, easing: easeOut }
       );
 
       const drawGroup = (svg: SVGSVGElement | null, baseDelay: number, stepDelay: number) => {
@@ -493,9 +527,8 @@ export default function Homesignature() {
           });
       };
 
-      drawGroup(doodleSlashRef.current, 580, 120);
-      drawGroup(arrowRightRef.current, 660, 260);
-      drawGroup(arrowBottomRef.current, 720, 180);
+      drawGroup(doodleSlashRef.current, 500, 120);
+      drawGroup(arrowRightRef.current, 580, 260);
 
       runAnimation(
         noteRightRef.current,
@@ -503,16 +536,7 @@ export default function Homesignature() {
           { opacity: 0, transform: "rotate(16deg) translateY(8px)" },
           { opacity: 1, transform: "rotate(16deg) translateY(0)" },
         ],
-        { duration: 520, delay: 620, easing: easeOut }
-      );
-
-      runAnimation(
-        noteBottomRef.current,
-        [
-          { opacity: 0, transform: "rotate(24deg) translateY(8px)" },
-          { opacity: 1, transform: "rotate(24deg) translateY(0)" },
-        ],
-        { duration: 520, delay: 680, easing: easeOut }
+        { duration: 520, delay: 540, easing: easeOut }
       );
     };
 
@@ -530,26 +554,22 @@ export default function Homesignature() {
     return () => observer.disconnect();
   }, []);
 
-  // Curved cylinder carousel loop + Web Animations clock + 1:1 drag & momentum
+  // Curved cylinder carousel loop with visibility gating + 1:1 drag & momentum
   useEffect(() => {
-    const mobileQuery = window.matchMedia("(max-width: 820px)");
+    const section = sectionRef.current;
+    const compactQuery = window.matchMedia("(max-width: 1023px)");
+    const tabletQuery = window.matchMedia("(min-width: 768px) and (max-width: 1023px)");
     const reducedQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    // Long-running Web Animations clock for time-based carousel scroll
-    const clockAnim = document.documentElement.animate(
-      [{ opacity: 1 }, { opacity: 1 }],
-      { duration: 1e9, iterations: Infinity }
-    );
-
-    const getClockMs = () => {
-      const t = clockAnim.currentTime;
-      return typeof t === "number" ? t : performance.now();
-    };
-
-    let lastClockMs = getClockMs();
+    let lastClockMs = performance.now();
     let scrollU = 0;
     let momentumU = 0;
     let rafId = 0;
+    let isInView = true;
+    let needsRender = true;
+    let lastRenderedScrollU = Number.NaN;
+    let lastRenderedWidth = -1;
+    let lastRenderedHeight = -1;
 
     let pointerDown = false;
     let dragging = false;
@@ -563,13 +583,20 @@ export default function Homesignature() {
     const totalLoop = cards.length * CARD_PITCH;
 
     const getActiveSurface = () => {
-      const isMobile = mobileQuery.matches;
+      const isCompact = compactQuery.matches;
+      const isTablet = tabletQuery.matches;
+      const profile = isCompact
+        ? isTablet
+          ? TABLET_PROFILE
+          : MOBILE_PROFILE
+        : DESKTOP_PROFILE;
+
       return {
-        isMobile,
-        profile: isMobile ? MOBILE_PROFILE : DESKTOP_PROFILE,
-        stageEl: isMobile ? mobileStageRef.current : desktopStageRef.current,
-        bandEl: isMobile ? mobileBandRef.current : desktopBandRef.current,
-        cardEls: isMobile ? mobileCardRefs.current : desktopCardRefs.current,
+        isCompact,
+        profile,
+        stageEl: isCompact ? mobileStageRef.current : desktopStageRef.current,
+        bandEl: isCompact ? mobileBandRef.current : desktopBandRef.current,
+        cardEls: isCompact ? mobileCardRefs.current : desktopCardRefs.current,
       };
     };
 
@@ -579,13 +606,28 @@ export default function Homesignature() {
       return w > 0 ? w / refWidth : 1;
     };
 
-    const renderCarousel = () => {
-      const { profile, stageEl, cardEls, isMobile } = getActiveSurface();
+    const renderCarousel = (force = false) => {
+      const { profile, stageEl, cardEls, isCompact } = getActiveSurface();
       if (!stageEl) return;
+
+      const stageW = stageEl.clientWidth;
+      const stageH = stageEl.clientHeight;
+      if (
+        !force &&
+        scrollU === lastRenderedScrollU &&
+        stageW === lastRenderedWidth &&
+        stageH === lastRenderedHeight
+      ) {
+        return;
+      }
+
+      lastRenderedScrollU = scrollU;
+      lastRenderedWidth = stageW;
+      lastRenderedHeight = stageH;
 
       const uPx = getUPx(stageEl, profile.refWidth);
       const { centerX, halfSpan } = profile;
-      const cyBase = isMobile ? (stageEl.clientHeight / 2) / uPx : profile.cyBase;
+      const cyBase = isCompact ? stageH / 2 / uPx : profile.cyBase;
       const cornerPx = CORNER_RADIUS_U * uPx;
 
       for (let i = 0; i < cards.length; i++) {
@@ -621,9 +663,8 @@ export default function Homesignature() {
         cardEl.style.zIndex = `${Math.round(50 - d * 20)}`;
 
         const clipTarget = cardEl.firstElementChild as HTMLElement | null;
-        const pathStr = `path('${buildRoundedQuadPath(wPx, hLPx, hRPx, maxHPx, cornerPx)}')`;
         if (clipTarget) {
-          clipTarget.style.clipPath = pathStr;
+          clipTarget.style.clipPath = `path('${buildRoundedQuadPath(wPx, hLPx, hRPx, maxHPx, cornerPx)}')`;
         }
       }
     };
@@ -639,7 +680,7 @@ export default function Homesignature() {
       dragStartX = event.clientX;
       dragStartScrollU = scrollU;
       lastPointerX = event.clientX;
-      lastPointerMs = getClockMs();
+      lastPointerMs = performance.now();
       velocityU = 0;
       momentumU = 0;
       suppressClickRef.current = false;
@@ -664,7 +705,7 @@ export default function Homesignature() {
 
       if (!dragging) return;
 
-      const nowMs = getClockMs();
+      const nowMs = performance.now();
       const dtSec = (nowMs - lastPointerMs) / 1000;
       if (dtSec > 0.001) {
         const instantVel = -((event.clientX - lastPointerX) / uPx) / dtSec;
@@ -725,39 +766,74 @@ export default function Homesignature() {
     const detachDesktop = attachBandListeners(desktopBandRef.current);
     const detachMobile = attachBandListeners(mobileBandRef.current);
 
-    const resizeObserver = new ResizeObserver(() => renderCarousel());
+    const handleResize = () => {
+      needsRender = true;
+      renderCarousel(true);
+    };
+
+    const resizeObserver = new ResizeObserver(handleResize);
     if (desktopStageRef.current) resizeObserver.observe(desktopStageRef.current);
     if (mobileStageRef.current) resizeObserver.observe(mobileStageRef.current);
 
+    compactQuery.addEventListener("change", handleResize);
+    tabletQuery.addEventListener("change", handleResize);
+
+    let visibilityObserver: IntersectionObserver | null = null;
+    if (section) {
+      visibilityObserver = new IntersectionObserver(
+        (entries) => {
+          const visible = entries.some((entry) => entry.isIntersecting);
+          isInView = visible;
+          if (visible) {
+            lastClockMs = performance.now();
+            needsRender = true;
+          }
+        },
+        { rootMargin: "120px 0px" }
+      );
+      visibilityObserver.observe(section);
+    }
+
     const tick = () => {
-      const nowMs = getClockMs();
+      const nowMs = performance.now();
       const dt = Math.min(Math.max((nowMs - lastClockMs) / 1000, 0), 0.05);
       lastClockMs = nowMs;
 
-      if (!dragging) {
+      if (isInView && !dragging) {
         const shouldAutoScroll = !isPausedRef.current && !reducedQuery.matches;
         if (shouldAutoScroll) {
-          scrollU += AUTO_SCROLL_SPEED_U * dt;
+          const speed = compactQuery.matches
+            ? AUTO_SCROLL_SPEED_MOBILE_U
+            : AUTO_SCROLL_SPEED_DESKTOP_U;
+          scrollU += speed * dt;
+          needsRender = true;
         }
         if (Math.abs(momentumU) > 0.5) {
           scrollU += momentumU * dt;
           momentumU *= Math.pow(MOMENTUM_DECAY_PER_SEC, dt);
+          needsRender = true;
         } else {
           momentumU = 0;
         }
       }
 
-      renderCarousel();
+      if (needsRender) {
+        renderCarousel();
+        needsRender = false;
+      }
+
       rafId = requestAnimationFrame(tick);
     };
 
-    renderCarousel();
+    renderCarousel(true);
     rafId = requestAnimationFrame(tick);
 
     return () => {
       cancelAnimationFrame(rafId);
-      clockAnim.cancel();
       resizeObserver.disconnect();
+      visibilityObserver?.disconnect();
+      compactQuery.removeEventListener("change", handleResize);
+      tabletQuery.removeEventListener("change", handleResize);
       detachDesktop();
       detachMobile();
     };
@@ -772,8 +848,8 @@ export default function Homesignature() {
       className="relative w-full overflow-hidden bg-white dark:bg-[#151311] transition-colors duration-200"
       style={{ containerType: "inline-size" }}
     >
-      {/* DESKTOP STAGE (> 820px): 1440 x 985 frame units */}
-      <div className="hidden min-[821px]:block">
+      {/* DESKTOP STAGE (1024px+): 1440 x 896 frame units */}
+      <div className="hidden lg:block">
         <div
           ref={desktopStageRef}
           className="relative mx-auto overflow-hidden"
@@ -781,18 +857,10 @@ export default function Homesignature() {
             {
               "--u": "min(calc(100cqw / 1440), 1px)",
               width: "calc(var(--u) * 1440)",
-              height: "calc(var(--u) * 985)",
+              height: "calc(var(--u) * 896)",
             } as React.CSSProperties
           }
         >
-          {/* Mint badge */}
-          <div
-            className="absolute inset-x-0 flex justify-center"
-            style={{ top: "calc(var(--u) * 60)" }}
-          >
-           
-          </div>
-
           {/* 2-line blurred rise headline */}
           <h2
             id="signature-collection-heading"
@@ -829,8 +897,8 @@ export default function Homesignature() {
               className="text-center font-normal text-[#6F6962] dark:text-[#a89f95]"
               style={{
                 maxWidth: "calc(var(--u) * 690)",
-                fontSize: "calc(var(--u) * 20.8)",
-                lineHeight: "calc(var(--u) * 32)",
+                fontSize: "max(15px, calc(var(--u) * 20.8))",
+                lineHeight: "max(24px, calc(var(--u) * 32))",
                 letterSpacing: "-0.01em",
               }}
             >
@@ -880,7 +948,7 @@ export default function Homesignature() {
             style={{
               left: "calc(var(--u) * 1205)",
               top: "calc(var(--u) * 255)",
-              fontSize: "calc(var(--u) * 26)",
+              fontSize: "max(20px, calc(var(--u) * 26))",
               lineHeight: 1.05,
               transform: "rotate(16deg)",
             }}
@@ -921,7 +989,7 @@ export default function Homesignature() {
             />
           </svg>
 
-          {/* Curved Cylinder Video/Product Carousel */}
+          {/* Curved Cylinder Carousel with seamless editorial horizontal edge fade */}
           <div
             ref={cardRowDesktopWrapRef}
             className="absolute inset-0"
@@ -932,10 +1000,12 @@ export default function Homesignature() {
               role="region"
               aria-roledescription="carousel"
               aria-label="Furnituno Signature Collection curved showcase. Drag horizontally or use left and right arrow keys."
-              className="absolute inset-x-0 cursor-grab touch-pan-y select-none focus-visible:outline-none data-[dragging=true]:cursor-grabbing"
+              className="absolute inset-x-0 cursor-grab touch-pan-y select-none overflow-hidden focus-visible:outline-none data-[dragging=true]:cursor-grabbing"
               style={{
                 top: "calc(var(--u) * 432)",
                 height: "calc(var(--u) * 400)",
+                maskImage: EDGE_MASK_DESKTOP,
+                WebkitMaskImage: EDGE_MASK_DESKTOP,
               }}
             >
               {/* Offset wrapper so cards share stage coordinates */}
@@ -957,37 +1027,24 @@ export default function Homesignature() {
               </div>
             </div>
           </div>
-
-          {/* Clean crisp stage edges without white haze */}
-
-          {/* Bottom-left Caveat note + small arrow to CTA */}
-          
-
-         
-
-          {/* Bottom CTA pill inside dashed forest-green ring */}
-         
-
-          {/* Accessible Pause / Play button (WCAG 2.2.2) */}
-          
         </div>
       </div>
 
-      {/* MOBILE & COMPACT STAGE (<= 820px) */}
-      <div className="block min-[821px]:hidden py-12">
-        <div className="mx-auto flex max-w-xl flex-col items-center px-5 text-center">
+      {/* MOBILE & TABLET STAGE (320px–1023px) */}
+      <div className="block lg:hidden py-10 sm:py-12 md:py-16">
+        <div className="mx-auto flex max-w-2xl flex-col items-center px-5 text-center sm:px-6 md:px-8">
           <div
             ref={mobileBadgeRef}
-            className="inline-flex h-9 items-center justify-center rounded-full border border-[#A56247]/20 dark:border-[#b87356]/30 bg-[#FAF3F0] dark:bg-[#24201c] px-4 text-[13.5px] font-medium tracking-[-0.01em] text-[#8F5039] dark:text-[#e2a489]"
+            className="inline-flex min-h-[34px] items-center justify-center rounded-full border border-[#A56247]/20 bg-[#FAF3F0] px-4 py-1 text-[12.5px] font-medium tracking-[-0.01em] text-[#8F5039] sm:text-[13.5px] dark:border-[#b87356]/30 dark:bg-[#24201c] dark:text-[#e2a489]"
           >
             Signature Collection · Curated Craft
           </div>
 
           <h2
-            className="font-heading mt-5 font-bold text-[#151311] dark:text-[#f4efe8]"
+            className="font-heading mt-4 font-bold text-[#151311] sm:mt-5 dark:text-[#f4efe8]"
             style={{
-              fontSize: "clamp(38px, 10vw, 56px)",
-              lineHeight: 1.03,
+              fontSize: "clamp(32px, 9.2vw, 62px)",
+              lineHeight: 1.04,
             }}
           >
             <span
@@ -1006,18 +1063,21 @@ export default function Homesignature() {
 
           <p
             ref={mobileSublineRef}
-            className="mt-4 max-w-[36ch] text-[15px] leading-[1.6] text-[#6F6962] dark:text-[#a89f95]"
+            className="mt-3.5 max-w-[38ch] text-[clamp(14.5px,3.8vw,17px)] leading-[1.6] text-[#6F6962] sm:mt-4 md:max-w-[50ch] dark:text-[#a89f95]"
           >
             Discover a carefully curated selection of exquisite furniture that
             blends masterful Indian craftsmanship with globally inspired designs.
           </p>
         </div>
 
-        {/* 640-unit scaled curved carousel in a 250px-tall band */}
+        {/* Responsive curved carousel with seamless horizontal edge fade */}
         <div
           ref={mobileStageRef}
-          className="relative mt-7 w-full overflow-hidden"
-          style={{ height: "250px" }}
+          className="relative mt-6 h-[clamp(254px,78vw,408px)] w-full overflow-hidden sm:mt-8 md:mt-10 md:h-[clamp(360px,46vw,480px)]"
+          style={{
+            maskImage: isTabletMask ? EDGE_MASK_TABLET : EDGE_MASK_MOBILE,
+            WebkitMaskImage: isTabletMask ? EDGE_MASK_TABLET : EDGE_MASK_MOBILE,
+          }}
         >
           <div
             ref={mobileBandRef}
@@ -1041,16 +1101,16 @@ export default function Homesignature() {
           </div>
         </div>
 
-        {/* Bottom CTA + Handwritten Note + Pause toggle */}
-        <div className="relative mt-7 flex flex-col items-center px-5">
-          <div className="relative flex items-center justify-center">
+        {/* Bottom CTA + Handwritten Note + Touch-friendly Pause toggle */}
+        <div className="relative mt-6 flex flex-col items-center px-5 sm:mt-8">
+          <div className="flex max-w-full items-center justify-center gap-1.5 sm:gap-2.5">
             <div
               ref={mobileNoteRef}
               aria-hidden="true"
-              className={`${caveat.className} pointer-events-none absolute -left-24 top-3 font-semibold text-[#A56247]`}
+              className={`${caveat.className} pointer-events-none shrink-0 font-semibold text-[#A56247]`}
               style={{
-                fontSize: "19px",
-                transform: "rotate(20deg)",
+                fontSize: "clamp(16px, 4.5vw, 20px)",
+                transform: "rotate(-10deg)",
               }}
             >
               Bespoke
@@ -1061,7 +1121,7 @@ export default function Homesignature() {
               aria-hidden="true"
               viewBox="0 0 46 28"
               fill="none"
-              className="pointer-events-none absolute -left-9 top-4 h-6 w-10"
+              className="pointer-events-none h-5 w-7 shrink-0 sm:h-6 sm:w-9"
             >
               <path
                 data-draw-stroke
@@ -1082,11 +1142,11 @@ export default function Homesignature() {
 
             <div
               ref={mobileCtaRef}
-              className="flex h-[64px] w-[174px] items-center justify-center rounded-full border border-dashed border-[#A56247]/45"
+              className="flex h-[58px] shrink-0 items-center justify-center rounded-full border border-dashed border-[#A56247]/45 px-1.5 sm:h-[64px] sm:px-2"
             >
               <Link
                 href="/collections"
-                className="inline-flex h-[50px] w-[158px] items-center justify-center rounded-full bg-[#A56247] text-[15px] font-medium text-white transition-all duration-200 hover:bg-[#8F5039] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A56247]"
+                className="inline-flex h-[46px] items-center justify-center rounded-full bg-[#A56247] px-6 text-[14.5px] font-medium text-white transition-all duration-200 hover:bg-[#8F5039] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A56247] sm:h-[50px] sm:px-7 sm:text-[15px]"
               >
                 Discover More
               </Link>
@@ -1098,16 +1158,16 @@ export default function Homesignature() {
               type="button"
               onClick={() => setIsPaused((prev) => !prev)}
               aria-label={isPaused ? "Play carousel" : "Pause carousel"}
-              className="mt-4 inline-flex h-8 items-center gap-1.5 rounded-full border border-[#A56247]/25 dark:border-[#b87356]/35 bg-[#FAF3F0] dark:bg-[#24201c] px-3.5 text-[12px] font-medium text-[#8F5039] dark:text-[#e2a489] transition-colors hover:bg-[#F3E5DE] dark:hover:bg-[#2d2823] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A56247]"
+              className="mt-4 inline-flex h-10 min-w-[96px] items-center justify-center gap-1.5 rounded-full border border-[#A56247]/25 bg-[#FAF3F0] px-4 text-[13px] font-medium text-[#8F5039] transition-colors hover:bg-[#F3E5DE] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A56247] dark:border-[#b87356]/35 dark:bg-[#24201c] dark:text-[#e2a489] dark:hover:bg-[#2d2823]"
             >
               {isPaused ? (
                 <>
-                  <Play className="h-3 w-3 fill-current" />
+                  <Play className="h-3.5 w-3.5 fill-current" />
                   <span>Play</span>
                 </>
               ) : (
                 <>
-                  <Pause className="h-3 w-3 fill-current" />
+                  <Pause className="h-3.5 w-3.5 fill-current" />
                   <span>Pause</span>
                 </>
               )}
