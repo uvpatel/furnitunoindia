@@ -177,11 +177,6 @@ export function SiteHeader({
   const navLinkBaseClass =
     "inline-flex min-h-11 items-center justify-center whitespace-nowrap px-2 xl:px-4 text-[14px] leading-none no-underline transition-colors duration-150 hover:text-[var(--color-brand-terracotta)] focus-visible:text-[var(--color-brand-terracotta)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-terracotta)]";
 
-  const headerGridClass =
-    variant === "centered"
-      ? "grid-cols-[1fr_auto_1fr] grid-rows-[64px_48px] lg:h-[112px]"
-      : "grid-cols-[1fr_auto_1fr] grid-rows-[76px] h-[76px]";
-
   return (
     <>
       <header
@@ -192,10 +187,10 @@ export function SiteHeader({
         }`}
       >
         <div
-          className={`bp-container relative grid items-center gap-4 ${
+          className={`bp-container relative grid items-center gap-2 sm:gap-4 ${
             variant === "centered"
               ? "h-[76px] grid-cols-[1fr_auto_1fr] lg:h-[112px] lg:grid-rows-[64px_48px]"
-              : "h-[76px] grid-cols-[1fr_auto_1fr]"
+              : "h-[76px] grid-cols-[auto_1fr_auto] sm:grid-cols-[1fr_auto_1fr]"
           }`}
         >
           {/* Logo */}
@@ -212,8 +207,8 @@ export function SiteHeader({
               decorative
               className={`block h-auto ${
                 variant === "centered"
-                  ? "w-[152px] sm:w-[190px] md:w-[204px] lg:w-[228px] xl:w-[250px]"
-                  : "w-[156px] sm:w-[190px] md:w-[200px] lg:w-[196px] xl:w-[220px]"
+                  ? "w-[122px] sm:w-[190px] md:w-[204px] lg:w-[228px] xl:w-[250px]"
+                  : "w-[132px] sm:w-[190px] md:w-[200px] lg:w-[196px] xl:w-[220px]"
               }`}
             />
           </Link>
@@ -302,7 +297,7 @@ export function SiteHeader({
 
           {/* Right Controls */}
           <div
-            className={`flex items-center gap-3.5 ${
+            className={`flex items-center gap-1.5 sm:gap-2.5 lg:gap-3.5 ${
               variant === "centered"
                 ? "col-start-3 row-start-1 justify-self-end"
                 : "col-start-3 row-start-1 justify-self-end"
@@ -311,11 +306,11 @@ export function SiteHeader({
             {/* Desktop Search */}
             <div
               ref={searchWrapRef}
-              className="relative hidden md:block"
+              className="relative hidden lg:block"
             >
               <form
                 onSubmit={handleSearchSubmit}
-                className="brand-input flex h-[40px] w-[220px] items-center gap-2 rounded-full bg-[#f4f2ef] dark:bg-[#24201c] px-4 focus-within:bg-white dark:focus-within:bg-[#1d1a17]"
+                className="brand-input flex h-[40px] w-[180px] xl:w-[220px] items-center gap-2 rounded-full bg-[#f4f2ef] dark:bg-[#24201c] px-4 focus-within:bg-white dark:focus-within:bg-[#1d1a17]"
               >
                 <SearchIcon className="h-4 w-4 shrink-0 text-[#6f6962] dark:text-[#a89f95]" />
 
@@ -357,7 +352,7 @@ export function SiteHeader({
                       ease: EASE_OUT,
                     }}
                     style={{ transformOrigin: "top right" }}
-                    className="absolute right-0 top-[48px] z-50 w-[340px] rounded-[20px] border border-black/8 dark:border-white/10 bg-white dark:bg-[#1d1a17] p-3 shadow-[0_24px_64px_rgba(21,19,17,0.14)] dark:shadow-[0_24px_64px_rgba(0,0,0,0.55)]"
+                    className="absolute right-0 top-[48px] z-50 max-h-[calc(100dvh-120px)] w-[340px] overflow-y-auto rounded-[20px] border border-black/8 dark:border-white/10 bg-white dark:bg-[#1d1a17] p-3 shadow-[0_24px_64px_rgba(21,19,17,0.14)] dark:shadow-[0_24px_64px_rgba(0,0,0,0.55)]"
                   >
                     <p className="px-2 pb-2 text-[12px] text-[#6f6962] dark:text-[#a89f95]">
                       {searchResults.length > 0
@@ -428,7 +423,7 @@ export function SiteHeader({
             <Link
               href="/wishlist"
               aria-label="Wishlist"
-              className={`relative inline-flex h-8 w-8 items-center justify-center no-underline transition-transform duration-150 active:scale-95 ${
+              className={`relative hidden h-9 w-9 sm:inline-flex items-center justify-center no-underline transition-transform duration-150 active:scale-95 ${
                 pathname === "/wishlist"
                   ? "text-[var(--color-brand-terracotta)]"
                   : "text-[var(--color-text-primary)]"
@@ -542,7 +537,7 @@ export function SiteHeader({
               duration: DURATION.ui,
               ease: EASE_OUT,
             }}
-            className="fixed inset-x-0 bottom-0 top-[76px] z-40 overflow-y-auto bg-white dark:bg-[#151311] px-5 py-6 lg:hidden"
+            className="fixed inset-x-0 bottom-0 top-[76px] z-40 overflow-y-auto bg-white dark:bg-[#151311] px-5 pt-6 pb-[max(2rem,env(safe-area-inset-bottom))] lg:hidden"
           >
             {/* Mobile Search */}
             <form onSubmit={handleSearchSubmit} className="mb-6">
@@ -555,7 +550,7 @@ export function SiteHeader({
                   onChange={(event) => setQuery(event.target.value)}
                   placeholder="Search furniture"
                   aria-label="Search furniture"
-                  className="w-full bg-transparent text-[15px] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-secondary)] focus:outline-none"
+                  className="w-full bg-transparent text-[16px] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-secondary)] focus:outline-none"
                 />
               </div>
             </form>

@@ -14,7 +14,7 @@ export default function OrdersPage() {
   return (
     <div className="bp-container py-12 md:py-16 space-y-16">
       <div className="space-y-2">
-        <h1 className="font-heading text-[40px] md:text-[52px] font-normal leading-[1.08] tracking-[-0.025em] text-[#151311] dark:text-[#f4efe8]">
+        <h1 className="font-heading text-[clamp(2rem,4vw,3.25rem)] font-normal leading-[1.08] tracking-[-0.025em] text-[#151311] dark:text-[#f4efe8]">
           Your inquiries
         </h1>
         <p className="text-[15px] text-[#6f6962] dark:text-[#a89f95]">
@@ -37,13 +37,13 @@ export default function OrdersPage() {
           {orders.map((ord) => (
             <StaggerItem
               key={ord.id}
-              className="rounded-[20px] border border-black/10 dark:border-white/10 bg-white dark:bg-[#1d1a17] p-6 space-y-3"
+              className="rounded-[20px] border border-black/10 dark:border-white/10 bg-white dark:bg-[#1d1a17] p-4 sm:p-6 space-y-3"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="font-heading text-[18px] text-[var(--color-brand-terracotta)]">{ord.id}</p>
                 <span className="font-label text-[13px] text-[#6f6962] dark:text-[#a89f95]">{ord.createdAt}</span>
               </div>
-              <p className="text-[14px] text-[#6f6962] dark:text-[#a89f95]">
+              <p className="break-words text-[14px] text-[#6f6962] dark:text-[#a89f95]">
                 {ord.customerName} · {ord.email}
                 {ord.projectName ? ` · ${ord.projectName}` : ""} · {ord.city} ({ord.deliveryMethod})
               </p>
@@ -51,7 +51,7 @@ export default function OrdersPage() {
                 {ord.items.map((item) => (
                   <span
                     key={`${item.slug}-${item.finish}`}
-                    className="rounded-full bg-[#f4f2ef] dark:bg-[#24201c] px-3 py-1 text-[12px] text-[#151311] dark:text-[#f4efe8]"
+                    className="rounded-2xl sm:rounded-full bg-[#f4f2ef] dark:bg-[#24201c] px-3 py-1 text-[12px] text-[#151311] dark:text-[#f4efe8]"
                   >
                     {item.quantity} × {item.name} ({item.finish})
                   </span>

@@ -78,7 +78,7 @@ export function BlogListing({
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search articles..."
                 aria-label="Search blog articles"
-                className="w-full sm:w-44 bg-transparent text-[13px] text-[#151311] dark:text-[#f4efe8] placeholder:text-[#6f6962] dark:placeholder:text-[#a89f95] focus:outline-none"
+                className="w-full sm:w-44 bg-transparent text-[16px] sm:text-[13px] text-[#151311] dark:text-[#f4efe8] placeholder:text-[#6f6962] dark:placeholder:text-[#a89f95] focus:outline-none"
               />
             </div>
 
@@ -96,7 +96,7 @@ export function BlogListing({
                     type="button"
                     aria-pressed={active}
                     onClick={() => setSelectedCategory(category)}
-                    className={`font-label inline-flex h-9 items-center rounded-full px-3.5 text-[12px] font-medium transition-colors cursor-pointer ${
+                    className={`font-label inline-flex min-h-11 sm:min-h-9 items-center rounded-full px-3.5 text-[12px] font-medium transition-colors cursor-pointer ${
                       active
                         ? "bg-[#151311] text-white dark:bg-[#f4efe8] dark:text-[#151311]"
                         : "bg-[#f4f2ef] dark:bg-[#24201c] text-[#6f6962] dark:text-[#a89f95] hover:text-[#151311] dark:hover:text-[#f4efe8]"

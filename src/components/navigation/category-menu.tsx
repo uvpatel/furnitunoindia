@@ -113,7 +113,7 @@ export function CategoryMenu({ open, pathname, onClose }: CategoryMenuProps) {
         >
           <div
             onMouseLeave={handleResetMenuPreview}
-            className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_288px] gap-6 rounded-[20px] border border-black/10 dark:border-white/10 bg-white dark:bg-[#1d1a17] p-6 shadow-[0_24px_64px_rgba(21,19,17,0.12)] dark:shadow-[0_24px_64px_rgba(0,0,0,0.55)] xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_360px] xl:gap-8 xl:p-8"
+            className="grid max-h-[calc(100dvh-120px)] overflow-y-auto grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_288px] gap-6 rounded-[20px] border border-black/10 dark:border-white/10 bg-white dark:bg-[#1d1a17] p-6 shadow-[0_24px_64px_rgba(21,19,17,0.12)] dark:shadow-[0_24px_64px_rgba(0,0,0,0.55)] xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_360px] xl:gap-8 xl:p-8"
           >
             {CATEGORY_MENU_COLUMNS.map((group) => (
               <CategoryColumn
@@ -176,7 +176,7 @@ export function MobileCategoryMenu({
 
   return (
     <div className="px-1 pb-4 pt-1">
-      <div className="sticky -top-6 z-20 -mx-1 mb-4 bg-white/95 dark:bg-[#151311]/95 px-1 pb-3 pt-2 backdrop-blur-xs">
+      <div className="[@media(min-height:700px)]:sticky [@media(min-height:700px)]:-top-6 z-20 -mx-1 mb-4 bg-white/95 dark:bg-[#151311]/95 px-1 pb-3 pt-2 backdrop-blur-xs">
         <CategoryPreview
           category={selectedCategory}
           initialSlug={defaultCategory.slug}

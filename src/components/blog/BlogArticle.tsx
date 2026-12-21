@@ -49,7 +49,7 @@ export function BlogArticle({
           {article.readingTime} · By {article.author}
         </p>
 
-        <h1 className="font-heading text-[36px] md:text-[48px] font-normal leading-[1.1] tracking-[-0.025em] text-[#151311] dark:text-[#f4efe8]">
+        <h1 className="font-heading text-balance text-[clamp(1.875rem,4.2vw,3rem)] font-normal leading-[1.1] tracking-[-0.025em] text-[#151311] dark:text-[#f4efe8]">
           {article.title}
         </h1>
 
@@ -63,7 +63,7 @@ export function BlogArticle({
         alt={article.featuredImageAlt}
         immediate
         sizes="(max-width: 1024px) calc(100vw - 40px), 1000px"
-        containerClassName="max-w-[1000px] mx-auto h-[300px] sm:h-[460px] rounded-[22px]"
+        containerClassName="aspect-[4/3] sm:aspect-[16/10] max-h-[72dvh] w-full max-w-[1000px] mx-auto rounded-[22px]"
         className="object-cover"
       />
 

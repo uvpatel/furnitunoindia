@@ -357,7 +357,7 @@ export function GalleryLightbox({
               autoFocus
               onClick={onClose}
               aria-label="Close gallery lightbox"
-              className="pointer-events-auto inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition-colors duration-200 hover:bg-white hover:text-[#151311] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="pointer-events-auto inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition-colors duration-200 hover:bg-white hover:text-[#151311] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               <CloseIcon className="h-3.5 w-3.5" />
             </button>
@@ -370,7 +370,8 @@ export function GalleryLightbox({
                 type="button"
                 onClick={goPrev}
                 aria-label="Previous image"
-                className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-20 hidden sm:inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/18 bg-[#151311]/70 text-white backdrop-blur-sm transition-all duration-200 hover:border-white/40 hover:bg-white hover:text-[#151311] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                className="absolute top-1/2 -translate-y-1/2 z-20 hidden sm:inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/18 bg-[#151311]/70 text-white backdrop-blur-sm transition-all duration-200 hover:border-white/40 hover:bg-white hover:text-[#151311] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                style={{ left: "max(1rem, env(safe-area-inset-left))" }}
               >
                 <ArrowLeftIcon className="h-4 w-4" />
               </button>
@@ -379,7 +380,8 @@ export function GalleryLightbox({
                 type="button"
                 onClick={goNext}
                 aria-label="Next image"
-                className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-20 hidden sm:inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/18 bg-[#151311]/70 text-white backdrop-blur-sm transition-all duration-200 hover:border-white/40 hover:bg-white hover:text-[#151311] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                className="absolute top-1/2 -translate-y-1/2 z-20 hidden sm:inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/18 bg-[#151311]/70 text-white backdrop-blur-sm transition-all duration-200 hover:border-white/40 hover:bg-white hover:text-[#151311] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                style={{ right: "max(1rem, env(safe-area-inset-right))" }}
               >
                 <ArrowRightIcon className="h-4 w-4" />
               </button>
@@ -408,9 +410,9 @@ export function GalleryLightbox({
                   type="button"
                   onClick={goPrev}
                   aria-label="Previous image"
-                  className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/10 text-white"
+                  className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/10 text-white"
                 >
-                  <ArrowLeftIcon className="h-3.5 w-3.5" />
+                  <ArrowLeftIcon className="h-4 w-4" />
                 </button>
                 <span className="font-label text-[12px] text-white/75 tabular-nums">
                   {formattedCurrent} / {formattedTotal}
@@ -419,9 +421,9 @@ export function GalleryLightbox({
                   type="button"
                   onClick={goNext}
                   aria-label="Next image"
-                  className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/10 text-white"
+                  className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/10 text-white"
                 >
-                  <ArrowRightIcon className="h-3.5 w-3.5" />
+                  <ArrowRightIcon className="h-4 w-4" />
                 </button>
               </div>
             )}

@@ -48,7 +48,7 @@ export function PromoModal() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: DURATION.ui, ease: EASE_OUT }}
-          className="fixed inset-0 z-[300] flex items-center justify-center p-6 bg-[#151311]/60 backdrop-blur-[3px]"
+          className="fixed inset-0 z-[300] flex items-center justify-center p-4 sm:p-6 bg-[#151311]/60 backdrop-blur-[3px]"
           onClick={() => setPromoOpen(false)}
         >
           <motion.div
@@ -61,29 +61,29 @@ export function PromoModal() {
             }
             transition={{ duration: 0.25, ease: EASE_OUT }}
             style={{ transformOrigin: "center" }}
-            className="relative flex flex-col sm:flex-row w-full max-w-[760px] max-h-[88vh] overflow-hidden bg-white dark:bg-[#1d1a17] dark:border dark:border-white/10 rounded-[20px] shadow-[0_2px_6px_rgba(110,80,50,0.05),0_24px_64px_rgba(21,19,17,0.18)]"
+            className="relative flex flex-col sm:flex-row w-full max-w-[760px] max-h-[88dvh] overflow-hidden bg-white dark:bg-[#1d1a17] dark:border dark:border-white/10 rounded-[20px] shadow-[0_2px_6px_rgba(110,80,50,0.05),0_24px_64px_rgba(21,19,17,0.18)]"
             onClick={(e) => e.stopPropagation()}
           >
             <div
-              className="h-44 sm:h-auto sm:w-[44%] shrink-0 bg-[#ece6de] dark:bg-[#24201c] bg-cover bg-center"
+              className="h-36 sm:h-auto sm:w-[44%] shrink-0 bg-[#ece6de] dark:bg-[#24201c] bg-cover bg-center"
               style={{ backgroundImage: `url(${HERO_ASSETS.modalImage})` }}
             />
 
-            <div className="flex-1 flex flex-col gap-3.5 p-7 sm:p-10 min-w-0 overflow-y-auto">
-              <div className="eyebrow font-label text-[14px] font-medium tracking-[0.01em] text-[#6f6962] dark:text-[#a89f95]">
+            <div className="flex-1 flex flex-col gap-3 sm:gap-3.5 p-5 sm:p-10 min-w-0 overflow-y-auto">
+              <div className="eyebrow font-label text-[13px] sm:text-[14px] font-medium tracking-[0.01em] text-[#6f6962] dark:text-[#a89f95]">
                 Welcome to {BRAND.fullName}
               </div>
-              <h2 className="font-heading text-[30px] sm:text-[32px] font-normal leading-[1.15] tracking-[-0.02em] text-[#151311] dark:text-[#f4efe8]">
+              <h2 className="font-heading text-[24px] sm:text-[32px] font-normal leading-[1.15] tracking-[-0.02em] text-[#151311] dark:text-[#f4efe8]">
                 {BRAND.closingHeading}
               </h2>
-              <p className="text-[15px] leading-[1.6] text-[#6f6962] dark:text-[#a89f95]">
+              <p className="text-[14px] sm:text-[15px] leading-[1.6] text-[#6f6962] dark:text-[#a89f95]">
                 Bespoke Indian craftsmanship, international furniture sourcing, and turnkey coordination for homes, hotels, and commercial spaces.
               </p>
 
               <button
                 type="button"
                 onClick={handleCopy}
-                className="group mt-1 flex items-center justify-between gap-3 py-3 pl-[18px] pr-3 bg-[#f4f2ef] dark:bg-[#24201c] rounded-[12px] cursor-pointer text-left border border-transparent hover:border-[var(--color-brand-terracotta)]/30 active:scale-[0.99] transition-[border-color,transform] duration-200"
+                className="group mt-1 flex flex-wrap items-center justify-between gap-2 sm:gap-3 py-3 pl-4 pr-3 bg-[#f4f2ef] dark:bg-[#24201c] rounded-[12px] cursor-pointer text-left border border-transparent hover:border-[var(--color-brand-terracotta)]/30 active:scale-[0.99] transition-[border-color,transform] duration-200"
               >
                 <span className="font-body text-[16px] font-medium tracking-[0.02em] text-[#151311] dark:text-[#f4efe8] brand-link-group">
                   {BRAND.phone}
@@ -112,7 +112,7 @@ export function PromoModal() {
               type="button"
               aria-label="Close"
               onClick={() => setPromoOpen(false)}
-              className="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-[#f4f2ef] dark:bg-[#24201c] flex items-center justify-center text-[#151311] dark:text-[#f4efe8] brand-link hover:bg-[#ece6de] dark:hover:bg-[#2d2823] active:scale-95 transition-transform duration-150 cursor-pointer"
+              className="absolute top-3 right-3 w-10 h-10 rounded-full bg-[#f4f2ef] dark:bg-[#24201c] flex items-center justify-center text-[#151311] dark:text-[#f4efe8] brand-link hover:bg-[#ece6de] dark:hover:bg-[#2d2823] active:scale-95 transition-transform duration-150 cursor-pointer"
             >
               <CloseIcon className="w-3 h-3" />
             </button>

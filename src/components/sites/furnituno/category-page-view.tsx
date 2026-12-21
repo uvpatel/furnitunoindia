@@ -21,7 +21,7 @@ export function CategoryPageView({ categorySlug }: { categorySlug: string }) {
             </Link>{" "}
             / {category.name}
           </p>
-          <h1 className="font-heading text-[40px] md:text-[52px] font-normal leading-[1.08] tracking-[-0.025em] text-[#151311] dark:text-[#f4efe8]">
+          <h1 className="font-heading text-[clamp(2rem,4vw,3.25rem)] font-normal leading-[1.08] tracking-[-0.025em] text-[#151311] dark:text-[#f4efe8]">
             {category.name}
           </h1>
         </div>
@@ -48,7 +48,7 @@ export function CategoryPageView({ categorySlug }: { categorySlug: string }) {
             <Link
               key={cat.slug}
               href={cat.route}
-              className="h-10 rounded-full bg-[#f4f2ef] dark:bg-[#24201c] px-5 text-[14px] text-[#151311] dark:text-[#f4efe8] inline-flex items-center hover:bg-[#ece6de] dark:hover:bg-[#2d2823] brand-link"
+              className="min-h-[44px] sm:h-10 rounded-full bg-[#f4f2ef] dark:bg-[#24201c] px-5 text-[14px] text-[#151311] dark:text-[#f4efe8] inline-flex items-center hover:bg-[#ece6de] dark:hover:bg-[#2d2823] brand-link"
             >
               {cat.name}
             </Link>

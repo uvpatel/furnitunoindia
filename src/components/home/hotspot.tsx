@@ -304,7 +304,7 @@ export default function RoomHotspotsSectionHero() {
           onPointerCancel={() => {
             pointerStartX.current = null;
           }}
-          className="relative w-full aspect-[16/9] touch-pan-y overflow-hidden rounded-[20px] border border-[#151311]/10 dark:border-white/10 bg-[#f4f2ef] dark:bg-[#1d1a17]"
+          className="relative w-full aspect-[4/3] sm:aspect-[16/9] min-h-[240px] sm:min-h-0 touch-pan-y overflow-hidden rounded-[20px] border border-[#151311]/10 dark:border-white/10 bg-[#f4f2ef] dark:bg-[#1d1a17]"
         >
           <AnimatePresence mode="sync" initial={false}>
             <motion.div
@@ -375,7 +375,7 @@ export default function RoomHotspotsSectionHero() {
                     aria-label={`View space: ${scene.label}`}
                     aria-current={active ? "true" : undefined}
                     onClick={() => switchScene(idx, true)}
-                    className={`font-label inline-flex h-6 cursor-pointer items-center gap-1.5 rounded-full px-2.5 text-[11px] font-medium transition-colors duration-200 ${
+                    className={`font-label inline-flex h-8 sm:h-6 cursor-pointer items-center gap-1.5 rounded-full px-3 sm:px-2.5 text-[11px] font-medium transition-colors duration-200 ${
                       active
                         ? "bg-white text-[#151311]"
                         : "text-white/80 hover:bg-white/15 hover:text-white"

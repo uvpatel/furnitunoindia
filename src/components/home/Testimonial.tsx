@@ -216,7 +216,7 @@ export function Testimonials() {
       id="testimonials"
       className="relative overflow-hidden bg-white dark:bg-[#151311] py-20 md:py-28 transition-colors duration-200"
     >
-      <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-12 px-5 md:px-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 xl:px-16">
+      <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-12 px-5 md:px-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 xl:px-20">
 
         {/* LEFT CONTENT */}
         <motion.div
@@ -230,7 +230,7 @@ export function Testimonials() {
             Testimonials
           </span>
 
-          <h2 className="max-w-[520px] font-heading text-[40px] font-semibold leading-[1.08] tracking-[-2px] text-[#171717] dark:text-[#f4efe8] sm:text-[48px] lg:text-[54px]">
+          <h2 className="max-w-[520px] font-heading text-[clamp(2rem,4.5vw,3.375rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-[#171717] dark:text-[#f4efe8]">
             Trusted by industry experts worldwide.
           </h2>
 
@@ -253,7 +253,7 @@ export function Testimonials() {
           </a>
 
           {/* Trust / categories */}
-          <div className="mt-20 w-full">
+          <div className="mt-10 w-full lg:mt-20">
             <p className="mb-5 font-body text-[13px] text-[#999999] dark:text-[#a89f95]">
               Designed for timeless spaces:
             </p>
@@ -289,8 +289,8 @@ export function Testimonials() {
           {/* Bottom fade */}
           <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-24 bg-gradient-to-t from-white via-white/75 dark:from-[#151311] dark:via-[#151311]/75 to-transparent" />
 
-          {/* Two vertical marquee columns */}
-          <div className="grid h-full grid-cols-2 gap-3 overflow-hidden sm:gap-4">
+          {/* Vertical marquee: 1 readable column on small phones, 2 columns from sm+ */}
+          <div className="grid h-full grid-cols-1 gap-3 overflow-hidden sm:grid-cols-2 sm:gap-4">
 
             <MarqueeColumn
               items={firstColumn}
@@ -298,11 +298,13 @@ export function Testimonials() {
               duration={32}
             />
 
-            <MarqueeColumn
-              items={secondColumn}
-              direction="down"
-              duration={38}
-            />
+            <div className="hidden h-full sm:block">
+              <MarqueeColumn
+                items={secondColumn}
+                direction="down"
+                duration={38}
+              />
+            </div>
 
           </div>
         </motion.div>

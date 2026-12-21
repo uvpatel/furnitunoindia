@@ -148,7 +148,7 @@ export default function HeroSection3() {
     <section
       aria-roledescription="carousel"
       aria-label="Furnituno Featured Interior Showcase"
-      className="relative h-[100svh] min-h-[620px] w-full select-none overflow-hidden bg-[#292624] text-[#F8F5EF]"
+      className="relative h-[calc(100svh-76px)] lg:h-[calc(100svh-112px)] min-h-[420px] sm:min-h-[520px] max-h-[1080px] w-full select-none overflow-hidden bg-[#292624] text-[#F8F5EF]"
     >
       {/* ================= CINEMATIC IMAGE STACK ================= */}
       <div className="pointer-events-none absolute -inset-[2%]">

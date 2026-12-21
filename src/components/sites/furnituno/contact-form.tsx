@@ -293,30 +293,30 @@ export function ContactInquiryForm() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 rounded-[16px] bg-[#f4f2ef] dark:bg-[#1d1a17] border border-black/[0.06] dark:border-white/[0.08] p-4">
-            <div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 rounded-[16px] bg-[#f4f2ef] dark:bg-[#1d1a17] border border-black/[0.06] dark:border-white/[0.08] p-4">
+            <div className="min-w-0">
               <p className="font-label text-[11px] uppercase tracking-[0.12em] text-[#6f6962] dark:text-[#a89f95]">
                 Email
               </p>
-              <p className="truncate font-body text-[14px] font-medium text-[#151311] dark:text-[#f4efe8] mt-0.5">
+              <p className="break-words font-body text-[14px] font-medium text-[#151311] dark:text-[#f4efe8] mt-0.5">
                 {email}
               </p>
             </div>
-            <div>
+            <div className="min-w-0">
               <p className="font-label text-[11px] uppercase tracking-[0.12em] text-[#6f6962] dark:text-[#a89f95]">
                 {mode === "visit" ? "Preferred Date" : "Budget"}
               </p>
-              <p className="truncate font-body text-[14px] font-medium text-[#151311] dark:text-[#f4efe8] mt-0.5">
+              <p className="break-words font-body text-[14px] font-medium text-[#151311] dark:text-[#f4efe8] mt-0.5">
                 {mode === "visit"
                   ? visitDate || "Flexible"
                   : budget.trim() || "To be discussed"}
               </p>
             </div>
-            <div>
+            <div className="min-w-0">
               <p className="font-label text-[11px] uppercase tracking-[0.12em] text-[#6f6962] dark:text-[#a89f95]">
                 {mode === "visit" ? "Session" : "Timeframe"}
               </p>
-              <p className="truncate font-body text-[14px] font-medium text-[#151311] dark:text-[#f4efe8] mt-0.5">
+              <p className="break-words font-body text-[14px] font-medium text-[#151311] dark:text-[#f4efe8] mt-0.5">
                 {mode === "visit" ? visitSlot : timeframe.trim() || "Flexible"}
               </p>
             </div>

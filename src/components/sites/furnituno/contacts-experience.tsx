@@ -155,7 +155,7 @@ export function ContactsExperience() {
         ======================================================= */}
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
           {/* LEFT: STICKY ESPRESSO STUDIO & DIRECT CHANNELS */}
-          <aside className="lg:col-span-5 lg:sticky lg:top-28">
+          <aside className="lg:col-span-5 lg:[@media(min-height:820px)]:sticky lg:top-28">
             <Reveal y={16}>
               <div
                 ref={studioCardRef}
@@ -281,7 +281,7 @@ export function ContactsExperience() {
                     Connect
                   </span>
 
-                  <div className="flex items-center gap-2.5">
+                  <div className="flex flex-wrap items-center gap-2.5">
                     {BRAND.socials.map((social) => {
                       const SocialIcon = SOCIAL_ICONS[social.name];
                       if (!SocialIcon) return null;

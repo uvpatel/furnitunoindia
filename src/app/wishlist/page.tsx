@@ -15,7 +15,7 @@ export default function WishlistPage() {
   return (
     <div className="bp-container py-12 md:py-16 space-y-16">
       <div className="space-y-2">
-        <h1 className="font-heading text-[40px] md:text-[52px] font-normal leading-[1.08] tracking-[-0.025em] text-[#151311] dark:text-[#f4efe8]">
+        <h1 className="font-heading text-[clamp(2rem,4vw,3.25rem)] font-normal leading-[1.08] tracking-[-0.025em] text-[#151311] dark:text-[#f4efe8]">
           Your wishlist
         </h1>
         <p className="text-[15px] text-[#6f6962] dark:text-[#a89f95]">

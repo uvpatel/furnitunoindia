@@ -48,7 +48,7 @@ export default function AboutUsPage() {
           alt="Furnituno workshop and artisans"
           immediate
           sizes={IMAGE_SIZES.fullContainer}
-          containerClassName="h-[320px] sm:h-[460px] lg:h-[540px] rounded-[22px]"
+          containerClassName="aspect-[4/3] sm:aspect-[16/10] lg:aspect-[16/9] max-h-[75dvh] rounded-[22px]"
           className="object-cover"
         />
       </div>
@@ -60,7 +60,7 @@ export default function AboutUsPage() {
             src={HERO_ASSETS.storyHands}
             alt="Artisanal tailoring and furniture craft"
             sizes={IMAGE_SIZES.halfSplit}
-            containerClassName="h-[360px] lg:h-[440px] rounded-[22px]"
+            containerClassName="aspect-[4/3] lg:aspect-[5/4] max-h-[70dvh] rounded-[22px]"
             className="object-cover"
           />
         </div>
@@ -85,21 +85,21 @@ export default function AboutUsPage() {
       </Reveal>
 
       {/* Key Legacy Stats */}
-      <Reveal className="grid grid-cols-2 lg:grid-cols-4 gap-8 border-t border-b border-black/10 dark:border-white/10 py-10">
+      <Reveal className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 border-t border-b border-black/10 dark:border-white/10 py-10">
         <div>
-          <p className="font-heading text-[36px] md:text-[42px] font-normal text-[#A56247]">1981</p>
+          <p className="font-heading text-[28px] sm:text-[36px] md:text-[42px] leading-tight font-normal text-[#A56247]">1981</p>
           <p className="text-[14px] text-[#6f6962] dark:text-[#a89f95]">Maruti Furniture heritage</p>
         </div>
         <div>
-          <p className="font-heading text-[36px] md:text-[42px] font-normal text-[#A56247]">2020</p>
+          <p className="font-heading text-[28px] sm:text-[36px] md:text-[42px] leading-tight font-normal text-[#A56247]">2020</p>
           <p className="text-[14px] text-[#6f6962] dark:text-[#a89f95]">Furnituno founded by ID Harsh Kharadi</p>
         </div>
         <div>
-          <p className="font-heading text-[36px] md:text-[42px] font-normal text-[#A56247]">15+ yrs</p>
+          <p className="font-heading text-[28px] sm:text-[36px] md:text-[42px] leading-tight font-normal text-[#A56247]">15+ yrs</p>
           <p className="text-[14px] text-[#6f6962] dark:text-[#a89f95]">Bespoke design &amp; manufacturing</p>
         </div>
         <div>
-          <p className="font-heading text-[36px] md:text-[42px] font-normal text-[#A56247]">5 Countries</p>
+          <p className="font-heading text-[28px] sm:text-[36px] md:text-[42px] leading-tight font-normal text-[#A56247]">5 Countries</p>
           <p className="text-[14px] text-[#6f6962] dark:text-[#a89f95]">Italy, Turkey, Bali, Vietnam &amp; China</p>
         </div>
       </Reveal>
@@ -119,7 +119,7 @@ export default function AboutUsPage() {
           </h2>
         </div>
 
-        <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+        <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
           {WHY_US_BENEFITS.map((b, i) => (
             <StaggerItem
               key={b.title}

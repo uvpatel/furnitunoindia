@@ -322,7 +322,7 @@ export function HeroSection() {
       onKeyDown={handleKeyDown}
       onPointerDown={handlePointerDown}
       onPointerUp={handlePointerUp}
-      className="relative h-[100svh] min-h-[580px] w-full overflow-hidden bg-[#292624] text-[#F8F5EF] select-none touch-pan-y"
+      className="relative h-[calc(100svh-76px)] lg:h-[calc(100svh-112px)] min-h-[420px] sm:min-h-[500px] max-h-[1080px] w-full overflow-hidden bg-[#292624] text-[#F8F5EF] select-none touch-pan-y"
     >
       {/* =======================================================
           FULL-BLEED CINEMATIC PHOTOGRAPHY LAYER
@@ -427,7 +427,7 @@ export function HeroSection() {
       {/* =======================================================
           FOREGROUND EDITORIAL CONTENT & BOTTOM NAVIGATION
       ======================================================= */}
-      <div className="relative z-20 mx-auto flex h-full w-full max-w-[1440px] flex-col justify-end px-5 pt-24 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-10 sm:pb-10 lg:px-20 lg:pb-12">
+      <div className="relative z-20 mx-auto flex h-full w-full max-w-[1440px] flex-col justify-end px-5 pt-6 sm:pt-8 lg:pt-10 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-10 sm:pb-10 lg:px-20 lg:pb-12">
         {/* Lower-left Editorial Copy & CTAs */}
         <div className="max-w-[680px]">
           <AnimatePresence mode="wait" initial={false}>

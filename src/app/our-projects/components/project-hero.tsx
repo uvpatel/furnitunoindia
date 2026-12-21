@@ -106,7 +106,7 @@ export function ProjectHero({ project, heroLightboxIndex }: ProjectHeroProps) {
               type="button"
               onClick={() => openLightbox(heroLightboxIndex)}
               aria-label={`View ${project.title} hero photograph in lightbox`}
-              className="group relative block w-full max-w-[540px] lg:ml-auto cursor-zoom-in overflow-hidden rounded-[22px] bg-[#f4f2ef] dark:bg-[#24201c] ring-1 ring-black/[0.06] dark:ring-white/10 aspect-[3/4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-terracotta)] focus-visible:ring-offset-4"
+              className="group relative block w-full max-w-[min(540px,56dvh)] lg:ml-auto cursor-zoom-in overflow-hidden rounded-[22px] bg-[#f4f2ef] dark:bg-[#24201c] ring-1 ring-black/[0.06] dark:ring-white/10 aspect-[3/4] max-h-[78dvh] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-terracotta)] focus-visible:ring-offset-4"
             >
               <Image
                 src={project.heroImage.src}

@@ -247,8 +247,8 @@ export function ProjectGallery({ rows, totalCount }: ProjectGalleryProps) {
                   entry={first}
                   aspectClassName={
                     isLandscapeFirst
-                      ? "aspect-[3/2] lg:aspect-auto lg:h-[520px]"
-                      : "aspect-[3/4] lg:aspect-auto lg:h-[520px]"
+                      ? "aspect-[3/2] lg:aspect-[4/3]"
+                      : "aspect-[3/4] lg:aspect-[4/5]"
                   }
                   sizes={
                     isLandscapeFirst
@@ -268,8 +268,8 @@ export function ProjectGallery({ rows, totalCount }: ProjectGalleryProps) {
                   entry={second}
                   aspectClassName={
                     isLandscapeFirst
-                      ? "aspect-[3/4] lg:aspect-auto lg:h-[520px]"
-                      : "aspect-[3/2] lg:aspect-auto lg:h-[520px]"
+                      ? "aspect-[3/4] lg:aspect-[4/5]"
+                      : "aspect-[3/2] lg:aspect-[4/3]"
                   }
                   sizes={
                     isLandscapeFirst

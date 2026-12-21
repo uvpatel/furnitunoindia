@@ -30,12 +30,11 @@ const SIGNATURE_SLUGS = [
   "baxter-so-soft",
 ] as const;
 
-const CARD_PITCH = 196;
-const AUTO_SCROLL_SPEED_DESKTOP_U = 50; // frame units per second (right -> left)
-const AUTO_SCROLL_SPEED_MOBILE_U = 38; // calmer editorial glide on touch screens
+const CARD_PITCH = 164;
+const AUTO_SCROLL_SPEED_DESKTOP_U = 38; // calm sculptural glide (right -> left)
+const AUTO_SCROLL_SPEED_MOBILE_U = 30; // calmer editorial glide on touch screens
 const MOMENTUM_DECAY_PER_SEC = 0.05; // ~95% decay per second
 const DRAG_THRESHOLD_PX = 6;
-const CORNER_RADIUS_U = 15;
 
 /**
  * Multi-stop eased horizontal alpha mask (smoothstep curve) so moving cards
@@ -70,9 +69,9 @@ function buildHorizontalFadeMask(fadePercent: number): string {
   return `linear-gradient(to right, ${left.join(", ")}, ${right.join(", ")})`;
 }
 
-const EDGE_MASK_DESKTOP = buildHorizontalFadeMask(13);
-const EDGE_MASK_TABLET = buildHorizontalFadeMask(12);
-const EDGE_MASK_MOBILE = buildHorizontalFadeMask(11);
+const EDGE_MASK_DESKTOP = buildHorizontalFadeMask(1.4);
+const EDGE_MASK_TABLET = buildHorizontalFadeMask(1.8);
+const EDGE_MASK_MOBILE = buildHorizontalFadeMask(2);
 
 interface SignatureCardData {
   id: string;
@@ -92,22 +91,22 @@ interface CurveProfile {
 const DESKTOP_PROFILE: CurveProfile = {
   refWidth: 1440,
   centerX: 720,
-  halfSpan: 630,
-  cyBase: 632,
+  halfSpan: 650,
+  cyBase: 672,
 };
 
 const TABLET_PROFILE: CurveProfile = {
   refWidth: 860,
   centerX: 430,
   halfSpan: 416,
-  cyBase: 205,
+  cyBase: 250,
 };
 
 const MOBILE_PROFILE: CurveProfile = {
   refWidth: 520,
   centerX: 260,
-  halfSpan: 256,
-  cyBase: 160,
+  halfSpan: 254,
+  cyBase: 165,
 };
 
 function wrapSigned(value: number, period: number): number {
@@ -628,25 +627,28 @@ export default function Homesignature() {
       const uPx = getUPx(stageEl, profile.refWidth);
       const { centerX, halfSpan } = profile;
       const cyBase = isCompact ? stageH / 2 / uPx : profile.cyBase;
-      const cornerPx = CORNER_RADIUS_U * uPx;
 
       for (let i = 0; i < cards.length; i++) {
         const cardEl = cardEls[i];
         if (!cardEl) continue;
 
+        // Sweeping concave cylinder perspective (compact receding center -> tall flared wings)
         const t = wrapSigned(i * CARD_PITCH - scrollU, totalLoop);
-        const x = centerX + t * (1 + 0.083 * Math.pow(t / halfSpan, 2));
+        const s = t / halfSpan;
+        const x = centerX + t * (1 + 0.24 * s * s);
         const d = Math.abs(x - centerX) / halfSpan;
-        const wU = 170 + 48 * d * d;
+        const dClamped = Math.min(d, 1.15);
+        const wU = 132 + 108 * Math.pow(dClamped, 1.85);
 
         const xL = x - wU / 2;
         const xR = x + wU / 2;
-        const qL = Math.abs(xL - centerX) / halfSpan;
-        const qR = Math.abs(xR - centerX) / halfSpan;
+        const qL = Math.min(Math.abs(xL - centerX) / halfSpan, 1.15);
+        const qR = Math.min(Math.abs(xR - centerX) / halfSpan, 1.15);
 
-        const hLU = 280 + 92 * Math.pow(qL, 2.6);
-        const hRU = 280 + 92 * Math.pow(qR, 2.6);
-        const cyU = cyBase - 12 * d * d;
+        const hLU = 192 + 258 * Math.pow(qL, 1.95);
+        const hRU = 192 + 258 * Math.pow(qR, 1.95);
+        const cyU = cyBase;
+        const cornerPx = (10 + 9 * Math.min(d, 1.1)) * uPx;
 
         const wPx = wU * uPx;
         const hLPx = hLU * uPx;
@@ -655,7 +657,7 @@ export default function Homesignature() {
         const leftPx = x * uPx - wPx / 2;
         const topPx = cyU * uPx - maxHPx / 2;
 
-        const offscreen = x + wU < -120 || x - wU > profile.refWidth + 120;
+        const offscreen = x + wU < -160 || x - wU > profile.refWidth + 160;
         cardEl.style.visibility = offscreen ? "hidden" : "visible";
         cardEl.style.width = `${wPx.toFixed(2)}px`;
         cardEl.style.height = `${maxHPx.toFixed(2)}px`;
@@ -848,7 +850,7 @@ export default function Homesignature() {
       className="relative w-full overflow-hidden bg-white dark:bg-[#151311] transition-colors duration-200"
       style={{ containerType: "inline-size" }}
     >
-      {/* DESKTOP STAGE (1024px+): 1440 x 896 frame units */}
+      {/* DESKTOP STAGE (1024px+): 1440 x 964 frame units */}
       <div className="hidden lg:block">
         <div
           ref={desktopStageRef}
@@ -857,7 +859,7 @@ export default function Homesignature() {
             {
               "--u": "min(calc(100cqw / 1440), 1px)",
               width: "calc(var(--u) * 1440)",
-              height: "calc(var(--u) * 896)",
+              height: "calc(var(--u) * 964)",
             } as React.CSSProperties
           }
         >
@@ -1002,8 +1004,8 @@ export default function Homesignature() {
               aria-label="Furnituno Signature Collection curved showcase. Drag horizontally or use left and right arrow keys."
               className="absolute inset-x-0 cursor-grab touch-pan-y select-none overflow-hidden focus-visible:outline-none data-[dragging=true]:cursor-grabbing"
               style={{
-                top: "calc(var(--u) * 432)",
-                height: "calc(var(--u) * 400)",
+                top: "calc(var(--u) * 412)",
+                height: "calc(var(--u) * 520)",
                 maskImage: EDGE_MASK_DESKTOP,
                 WebkitMaskImage: EDGE_MASK_DESKTOP,
               }}
@@ -1011,7 +1013,7 @@ export default function Homesignature() {
               {/* Offset wrapper so cards share stage coordinates */}
               <div
                 className="relative h-full w-full"
-                style={{ transform: "translateY(calc(var(--u) * -432))" }}
+                style={{ transform: "translateY(calc(var(--u) * -412))" }}
               >
                 {cards.map((item, idx) => (
                   <SignatureCardTile
@@ -1073,7 +1075,7 @@ export default function Homesignature() {
         {/* Responsive curved carousel with seamless horizontal edge fade */}
         <div
           ref={mobileStageRef}
-          className="relative mt-6 h-[clamp(254px,78vw,408px)] w-full overflow-hidden sm:mt-8 md:mt-10 md:h-[clamp(360px,46vw,480px)]"
+          className="relative mt-6 h-[clamp(290px,88vw,460px)] w-full overflow-hidden sm:mt-8 md:mt-10 md:h-[clamp(420px,54vw,540px)]"
           style={{
             maskImage: isTabletMask ? EDGE_MASK_TABLET : EDGE_MASK_MOBILE,
             WebkitMaskImage: isTabletMask ? EDGE_MASK_TABLET : EDGE_MASK_MOBILE,

@@ -33,7 +33,7 @@ export function BagDrawer() {
     <AnimatePresence>
       {bagOpen && (
         <div
-          className="fixed inset-0 z-50 flex justify-end"
+          className="fixed inset-0 z-[200] flex justify-end"
           role="dialog"
           aria-modal="true"
           aria-label="Your bag"
@@ -59,20 +59,20 @@ export function BagDrawer() {
             className="relative z-10 flex h-full w-full max-w-[430px] flex-col bg-white dark:bg-[#1d1a17] dark:border-l dark:border-white/10 shadow-2xl"
           >
             {/* Header */}
-            <div className="flex items-center justify-between px-7 pt-6 pb-4">
-              <h2 className="font-heading text-[24px] font-normal text-[#151311] dark:text-[#f4efe8]">Your bag</h2>
+            <div className="flex items-center justify-between px-5 sm:px-7 pt-5 sm:pt-6 pb-4">
+              <h2 className="font-heading text-[22px] sm:text-[24px] font-normal text-[#151311] dark:text-[#f4efe8]">Your bag</h2>
               <button
                 type="button"
                 aria-label="Close"
                 onClick={() => setBagOpen(false)}
-                className="w-9 h-9 rounded-full bg-[#f4f2ef] dark:bg-[#24201c] flex items-center justify-center text-[#151311] dark:text-[#f4efe8] brand-link hover:bg-[#ece6de] dark:hover:bg-[#2d2823] active:scale-95 transition-transform duration-150 cursor-pointer"
+                className="w-10 h-10 rounded-full bg-[#f4f2ef] dark:bg-[#24201c] flex items-center justify-center text-[#151311] dark:text-[#f4efe8] brand-link hover:bg-[#ece6de] dark:hover:bg-[#2d2823] active:scale-95 transition-transform duration-150 cursor-pointer"
               >
-                <CloseIcon className="w-3 h-3" />
+                <CloseIcon className="w-3.5 h-3.5" />
               </button>
             </div>
 
             {/* Body */}
-            <div className="flex-1 overflow-y-auto px-7 py-2">
+            <div className="flex-1 overflow-y-auto px-5 sm:px-7 py-2">
               {bag.length === 0 ? (
                 <div className="rounded-[16px] bg-[#f4f2ef] dark:bg-[#24201c] py-12 px-6 text-center">
                   <p className="text-[15px] text-[#6f6962] dark:text-[#a89f95]">Your bag is empty.</p>
@@ -139,21 +139,21 @@ export function BagDrawer() {
                           </div>
 
                           <div className="flex items-center justify-between pt-2">
-                            <div className="inline-flex items-center rounded-full bg-white dark:bg-[#1d1a17] px-2 h-7 gap-3 text-[13px]">
+                            <div className="inline-flex items-center rounded-full bg-white dark:bg-[#1d1a17] px-1 h-9 gap-1 text-[13px]">
                               <button
                                 type="button"
                                 onClick={() => updateBagQty(item.slug, item.finish, -1)}
                                 aria-label="Decrease quantity"
-                                className="text-[#6f6962] dark:text-[#a89f95] brand-link active:scale-90 transition-transform cursor-pointer"
+                                className="inline-flex h-8 w-8 items-center justify-center text-[#6f6962] dark:text-[#a89f95] brand-link active:scale-90 transition-transform cursor-pointer"
                               >
                                 −
                               </button>
-                              <span className="font-medium text-[#151311] dark:text-[#f4efe8]">{item.quantity}</span>
+                              <span className="min-w-[18px] text-center font-medium text-[#151311] dark:text-[#f4efe8]">{item.quantity}</span>
                               <button
                                 type="button"
                                 onClick={() => updateBagQty(item.slug, item.finish, 1)}
                                 aria-label="Increase quantity"
-                                className="text-[#6f6962] dark:text-[#a89f95] brand-link active:scale-90 transition-transform cursor-pointer"
+                                className="inline-flex h-8 w-8 items-center justify-center text-[#6f6962] dark:text-[#a89f95] brand-link active:scale-90 transition-transform cursor-pointer"
                               >
                                 +
                               </button>
@@ -171,7 +171,7 @@ export function BagDrawer() {
             </div>
 
             {/* Footer */}
-            <div className="border-t border-black/8 dark:border-white/10 px-7 py-6 space-y-4">
+            <div className="border-t border-black/8 dark:border-white/10 px-5 sm:px-7 pt-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] space-y-4">
               <div className="flex items-center justify-between text-[15px]">
                 <span className="text-[#6f6962] dark:text-[#a89f95]">Selected pieces</span>
                 <span className="font-medium text-[var(--color-brand-terracotta)]">{totalCount}</span>

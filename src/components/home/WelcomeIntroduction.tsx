@@ -68,7 +68,7 @@ export function WelcomeIntroduction() {
           }}
           className="lg:col-span-6"
         >
-          <div className="group relative h-full min-h-[340px] sm:min-h-[440px] lg:min-h-[500px] overflow-hidden rounded-[22px] bg-[#f4f2ef] dark:bg-[#24201c]">
+          <div className="group relative h-full aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto min-h-[260px] lg:min-h-[500px] overflow-hidden rounded-[22px] bg-[#f4f2ef] dark:bg-[#24201c]">
             <motion.div
               style={reduceMotion ? undefined : { y: imageParallaxY }}
               className="absolute inset-x-0 -top-[6%] h-[112%] w-full"
@@ -153,13 +153,13 @@ export function WelcomeIntroduction() {
 
           {/* Aligned Heritage Highlights + CTAs */}
           <div className="space-y-6">
-            <div className="grid grid-cols-3 gap-4 border-y border-black/10 dark:border-white/10 py-4">
+            <div className="grid grid-cols-3 gap-2.5 sm:gap-4 border-y border-black/10 dark:border-white/10 py-4">
               {HERITAGE_HIGHLIGHTS.map((item) => (
-                <div key={item.label} className="space-y-0.5">
-                  <p className="font-heading text-[16px] sm:text-[18px] font-medium tracking-[-0.015em] text-[#151311] dark:text-[#f4efe8]">
+                <div key={item.label} className="min-w-0 space-y-0.5">
+                  <p className="font-heading text-[14px] sm:text-[18px] font-medium leading-tight tracking-[-0.015em] text-[#151311] dark:text-[#f4efe8]">
                     {item.value}
                   </p>
-                  <p className="font-label text-[11px] uppercase tracking-[0.08em] text-[#6f6962] dark:text-[#a89f95]">
+                  <p className="font-label text-[10.5px] sm:text-[11px] uppercase tracking-[0.06em] sm:tracking-[0.08em] text-[#6f6962] dark:text-[#a89f95]">
                     {item.label}
                   </p>
                 </div>

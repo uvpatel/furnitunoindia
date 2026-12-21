@@ -332,7 +332,7 @@ export function LegalSections({
         <div className="grid grid-cols-1">
           <div
             aria-hidden="true"
-            className="pointer-events-none invisible col-start-1 row-start-1 grid grid-cols-1 select-none"
+            className="pointer-events-none invisible hidden lg:grid col-start-1 row-start-1 grid-cols-1 select-none"
           >
             {blocks.map((block, index) => (
               <div key={block.id} className="col-start-1 row-start-1">

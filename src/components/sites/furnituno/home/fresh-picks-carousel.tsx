@@ -29,20 +29,20 @@ export function FreshPicksCarousel({
   const scrollByCard = (dir: -1 | 1) => {
     const el = trackRef.current;
     if (!el) return;
-    el.scrollBy({ left: dir * 340, behavior: "smooth" });
+    el.scrollBy({ left: dir * Math.max(260, el.clientWidth * 0.8), behavior: "smooth" });
   };
 
   return (
     <section className="bp-container py-16 md:py-24">
-      <div className="flex items-end justify-between gap-4 mb-8">
+      <div className="mb-8 flex flex-col items-start gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h2 className="font-heading text-[30px] md:text-[36px] font-normal tracking-[-0.02em] text-[#151311] dark:text-[#f4efe8]">
+          <h2 className="font-heading text-[clamp(1.65rem,3vw,2.25rem)] font-normal tracking-[-0.02em] text-[#151311] dark:text-[#f4efe8]">
             Our Product Range
           </h2>
         </div>
         <Link
           href="/collections"
-          className="brand-button group inline-flex h-10 items-center gap-2 rounded-full px-5 text-[14px] font-medium shrink-0"
+          className="brand-button group inline-flex h-11 sm:h-10 items-center gap-2 rounded-full px-5 text-[14px] font-medium shrink-0"
         >
           <span>Discover More</span>
           <ArrowUpRightIcon className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -96,7 +96,7 @@ export function FreshPicksCarousel({
             type="button"
             aria-label="Previous"
             onClick={() => scrollByCard(-1)}
-            className="brand-button-secondary group w-10 h-10 rounded-full bg-transparent flex items-center justify-center cursor-pointer"
+            className="brand-button-secondary group w-11 h-11 sm:w-10 sm:h-10 rounded-full bg-transparent flex items-center justify-center cursor-pointer"
           >
             <ArrowLeftIcon className="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-0.5" />
           </button>
@@ -104,7 +104,7 @@ export function FreshPicksCarousel({
             type="button"
             aria-label="Next"
             onClick={() => scrollByCard(1)}
-            className="brand-button group w-10 h-10 rounded-full flex items-center justify-center cursor-pointer"
+            className="brand-button group w-11 h-11 sm:w-10 sm:h-10 rounded-full flex items-center justify-center cursor-pointer"
           >
             <ArrowRightIcon className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
           </button>

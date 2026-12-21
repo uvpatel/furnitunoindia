@@ -17,7 +17,7 @@ export default function CartPage() {
 
   return (
     <div className="bp-container py-12 md:py-16 space-y-16">
-      <h1 className="font-heading text-[40px] md:text-[52px] font-normal leading-[1.08] tracking-[-0.025em] text-[#151311] dark:text-[#f4efe8]">
+      <h1 className="font-heading text-[clamp(2rem,4vw,3.25rem)] font-normal leading-[1.08] tracking-[-0.025em] text-[#151311] dark:text-[#f4efe8]">
         Your bag
       </h1>
 
@@ -41,11 +41,11 @@ export default function CartPage() {
                       : { opacity: 0, scale: 0.96, transition: { duration: DURATION.fast } }
                   }
                   transition={{ duration: DURATION.ui, ease: EASE_OUT }}
-                  className="flex items-center gap-5 rounded-[20px] bg-[#f4f2ef] dark:bg-[#1d1a17] dark:border dark:border-white/[0.08] p-4"
+                  className="flex items-start sm:items-center gap-3 sm:gap-5 rounded-[20px] bg-[#f4f2ef] dark:bg-[#1d1a17] dark:border dark:border-white/[0.08] p-3.5 sm:p-4"
                 >
                   <Link
                     href={`/products/${item.slug}`}
-                    className="relative w-24 h-24 rounded-xl bg-white dark:bg-[#e8e2da] overflow-hidden shrink-0"
+                    className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-xl bg-white dark:bg-[#e8e2da] overflow-hidden shrink-0"
                   >
                     <OptimizedImage
                       src={item.image}
@@ -66,20 +66,22 @@ export default function CartPage() {
                     <p className="text-[13px] text-[#6f6962] dark:text-[#a89f95]">
                       {item.category} · {item.finish}
                     </p>
-                    <div className="pt-2 flex items-center gap-4">
-                      <div className="inline-flex items-center rounded-full bg-white dark:bg-[#24201c] px-3 h-8 gap-3 text-[13px] text-[#151311] dark:text-[#f4efe8]">
+                    <div className="pt-2 flex flex-wrap items-center gap-3 sm:gap-4">
+                      <div className="inline-flex items-center rounded-full bg-white dark:bg-[#24201c] px-1 h-9 gap-1 text-[13px] text-[#151311] dark:text-[#f4efe8]">
                         <button
                           type="button"
                           onClick={() => updateBagQty(item.slug, item.finish, -1)}
-                          className="text-[#6f6962] dark:text-[#a89f95] brand-link active:scale-90 transition-transform cursor-pointer"
+                          aria-label="Decrease quantity"
+                          className="inline-flex h-8 w-8 items-center justify-center text-[#6f6962] dark:text-[#a89f95] brand-link active:scale-90 transition-transform cursor-pointer"
                         >
                           −
                         </button>
-                        <span className="font-medium">{item.quantity}</span>
+                        <span className="min-w-[18px] text-center font-medium">{item.quantity}</span>
                         <button
                           type="button"
                           onClick={() => updateBagQty(item.slug, item.finish, 1)}
-                          className="text-[#6f6962] dark:text-[#a89f95] brand-link active:scale-90 transition-transform cursor-pointer"
+                          aria-label="Increase quantity"
+                          className="inline-flex h-8 w-8 items-center justify-center text-[#6f6962] dark:text-[#a89f95] brand-link active:scale-90 transition-transform cursor-pointer"
                         >
                           +
                         </button>
@@ -109,17 +111,17 @@ export default function CartPage() {
         <aside className="lg:col-span-4 rounded-[20px] bg-[#f4f2ef] dark:bg-[#1d1a17] dark:border dark:border-white/[0.08] p-6 space-y-5">
           <p className="text-[14px] font-medium text-[#151311] dark:text-[#f4efe8]">Selection summary</p>
           <div className="space-y-2.5 text-[14px]">
-            <div className="flex justify-between">
+            <div className="flex justify-between gap-4">
               <span className="text-[#6f6962] dark:text-[#a89f95]">Selected pieces</span>
-              <span className="text-[var(--color-brand-terracotta)] font-medium">{totalCount}</span>
+              <span className="text-right text-[var(--color-brand-terracotta)] font-medium">{totalCount}</span>
             </div>
-            <div className="flex justify-between">
+            <div className="flex justify-between gap-4">
               <span className="text-[#6f6962] dark:text-[#a89f95]">Customization</span>
-              <span className="text-[#151311] dark:text-[#f4efe8]">Materials &amp; dimensions</span>
+              <span className="text-right text-[#151311] dark:text-[#f4efe8]">Materials &amp; dimensions</span>
             </div>
-            <div className="flex justify-between">
+            <div className="flex justify-between gap-4">
               <span className="text-[#6f6962] dark:text-[#a89f95]">Studio support</span>
-              <span className="text-[#151311] dark:text-[#f4efe8]">Pan-India coordination</span>
+              <span className="text-right text-[#151311] dark:text-[#f4efe8]">Pan-India coordination</span>
             </div>
           </div>
 
@@ -131,7 +133,7 @@ export default function CartPage() {
             <ArrowUpRightIcon className="w-3.5 h-3.5" />
           </Link>
 
-          <p className="text-[12px] text-[#6f6962] dark:text-[#a89f95] text-center">
+          <p className="break-words text-[12px] text-[#6f6962] dark:text-[#a89f95] text-center">
             Direct assistance: {BRAND.phone} · {BRAND.email}
           </p>
         </aside>

@@ -104,7 +104,7 @@ export function ProductCard({
           aria-label={saved ? `Remove ${product.name} from wishlist` : `Save ${product.name}`}
           onClick={() => toggleWishlist(product.slug)}
           whileTap={reduceMotion ? undefined : { scale: 0.88 }}
-          className={`absolute top-3 right-3 w-9 h-9 rounded-full bg-white/95 dark:bg-[#1d1a17]/92 flex items-center justify-center shadow-[0_2px_8px_rgba(21,19,17,0.08)] transition-[color,transform,box-shadow] duration-200 hover:scale-105 cursor-pointer ${
+          className={`absolute top-3 right-3 w-11 h-11 sm:w-9 sm:h-9 rounded-full bg-white/95 dark:bg-[#1d1a17]/92 flex items-center justify-center shadow-[0_2px_8px_rgba(21,19,17,0.08)] transition-[color,transform,box-shadow] duration-200 hover:scale-105 cursor-pointer ${
             saved
               ? "text-[var(--color-brand-terracotta)] ring-1 ring-[var(--color-brand-terracotta)]/25"
               : "text-[#151311] dark:text-[#f4efe8] hover:text-[var(--color-brand-sage)]"
@@ -126,7 +126,7 @@ export function ProductCard({
           <button
             type="button"
             onClick={handleQuickAdd}
-            className="brand-button absolute bottom-3 left-1/2 -translate-x-1/2 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 focus-visible:translate-y-0 focus-visible:opacity-100 transition-[transform,opacity,background-color] duration-200 rounded-full px-4 py-2 text-[13px] font-medium whitespace-nowrap shadow-md cursor-pointer"
+            className="brand-button absolute bottom-3 left-1/2 -translate-x-1/2 max-sm:translate-y-0 max-sm:opacity-100 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 focus-visible:translate-y-0 focus-visible:opacity-100 transition-[transform,opacity,background-color] duration-200 rounded-full px-4 py-2 text-[13px] font-medium whitespace-nowrap shadow-md cursor-pointer"
           >
             {addedFlash ? "Added ✓" : "Add to bag"}
           </button>

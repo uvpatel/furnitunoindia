@@ -58,7 +58,7 @@ export function SiteFooter() {
                 >
                   <BrandWordmark
                     color="#FFFFFF"
-                    className="block h-auto w-[260px] md:w-[320px] lg:w-[350px]"
+                    className="block h-auto w-full max-w-[260px] md:w-[320px] md:max-w-none lg:w-[350px]"
                   />
                 </Link>
 
@@ -114,7 +114,7 @@ export function SiteFooter() {
                     }}
                     placeholder="Email address"
                     aria-label="Email address"
-                    className="brand-input h-12 min-w-[200px] max-w-[260px] flex-1 rounded-full bg-white/10 px-5 text-[14px] text-white placeholder:text-white/55 focus:bg-white/15"
+                    className="brand-input h-12 min-w-[200px] max-w-full sm:max-w-[260px] flex-1 rounded-full bg-white/10 px-5 text-[16px] sm:text-[14px] text-white placeholder:text-white/55 focus:bg-white/15"
                   />
 
                   <button
@@ -156,33 +156,33 @@ export function SiteFooter() {
             </div>
 
             {/* Right: Footer Navigation */}
-            <div className="grid grid-cols-2 gap-8 lg:col-span-7 lg:pl-12">
-              <div className="space-y-3.5">
+            <div className="grid grid-cols-2 gap-6 sm:gap-8 lg:col-span-7 lg:pl-12">
+              <div className="space-y-3">
                 <p className="text-[14px] font-medium text-white">
                   Collections
                 </p>
 
-                <ul className="space-y-2.5 text-[14px] text-white/66">
-                  <li><Link href="/collections" className="brand-link">Collection</Link></li>
-                  <li><Link href="/sofa" className="brand-link">Living</Link></li>
-                  <li><Link href="/dining" className="brand-link">Dining</Link></li>
-                  <li><Link href="/beds" className="brand-link">Bedroom</Link></li>
-                  <li><Link href="/armchairs" className="brand-link">Armchairs</Link></li>
-                  <li><Link href="/coffee-tables" className="brand-link">Coffee Tables</Link></li>
-                  <li><Link href="/consoles" className="brand-link">Consoles</Link></li>
+                <ul className="space-y-1 text-[14px] text-white/66">
+                  <li><Link href="/collections" className="brand-link inline-flex min-h-9 items-center">Collection</Link></li>
+                  <li><Link href="/sofa" className="brand-link inline-flex min-h-9 items-center">Living</Link></li>
+                  <li><Link href="/dining" className="brand-link inline-flex min-h-9 items-center">Dining</Link></li>
+                  <li><Link href="/beds" className="brand-link inline-flex min-h-9 items-center">Bedroom</Link></li>
+                  <li><Link href="/armchairs" className="brand-link inline-flex min-h-9 items-center">Armchairs</Link></li>
+                  <li><Link href="/coffee-tables" className="brand-link inline-flex min-h-9 items-center">Coffee Tables</Link></li>
+                  <li><Link href="/consoles" className="brand-link inline-flex min-h-9 items-center">Consoles</Link></li>
                 </ul>
               </div>
 
-              <div className="space-y-3.5">
+              <div className="space-y-3">
                 <p className="text-[14px] font-medium text-white">
                   Studio
                 </p>
 
-                <ul className="space-y-2.5 text-[14px] text-white/66">
-                  <li><Link href="/about-us" className="brand-link">About Us</Link></li>
-                  <li><Link href="/our-projects" className="brand-link">Our Projects</Link></li>
-                  <li><Link href="/blog-page" className="brand-link">Blog Page</Link></li>
-                  <li><Link href="/contacts" className="brand-link">Contacts</Link></li>
+                <ul className="space-y-1 text-[14px] text-white/66">
+                  <li><Link href="/about-us" className="brand-link inline-flex min-h-9 items-center">About Us</Link></li>
+                  <li><Link href="/our-projects" className="brand-link inline-flex min-h-9 items-center">Our Projects</Link></li>
+                  <li><Link href="/blog-page" className="brand-link inline-flex min-h-9 items-center">Blog Page</Link></li>
+                  <li><Link href="/contacts" className="brand-link inline-flex min-h-9 items-center">Contacts</Link></li>
                 </ul>
               </div>
             </div>

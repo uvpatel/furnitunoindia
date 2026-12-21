@@ -100,7 +100,7 @@ export function CatalogBrowser({
       {!showCategoryGrid && (
       <div className="space-y-7">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-t border-black/10 dark:border-white/10 pt-10">
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="bp-scrollbar-none -mx-4 flex flex-nowrap items-center gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
             {filterChips.map((chip) => {
               const active = selectedCategory === chip.slug;
               return (
@@ -108,7 +108,7 @@ export function CatalogBrowser({
                   key={chip.slug}
                   type="button"
                   onClick={() => setSelectedCategory(chip.slug)}
-                  className={`relative h-9 rounded-full px-4 text-[13px] transition-colors duration-200 cursor-pointer ${
+                  className={`relative h-10 shrink-0 sm:h-9 rounded-full px-4 text-[13px] transition-colors duration-200 cursor-pointer ${
                     active
                       ? "text-white font-medium"
                       : "bg-[#f4f2ef] dark:bg-[#24201c] text-[#151311] dark:text-[#f4efe8] hover:bg-[#ece6de] dark:hover:bg-[#2d2823] hover:text-[var(--color-brand-sage)]"
@@ -132,7 +132,7 @@ export function CatalogBrowser({
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortMode)}
               aria-label="Sort furniture"
-              className="brand-input h-10 rounded-full bg-[#f4f2ef] dark:bg-[#24201c] px-4 text-[13px] text-[#151311] dark:text-[#f4efe8] focus:bg-white dark:focus:bg-[#1d1a17] cursor-pointer"
+              className="brand-input h-10 rounded-full bg-[#f4f2ef] dark:bg-[#24201c] px-4 text-[16px] sm:text-[13px] text-[#151311] dark:text-[#f4efe8] focus:bg-white dark:focus:bg-[#1d1a17] cursor-pointer"
             >
               <option value="featured">Sort: Featured</option>
               <option value="name-asc">Sort: Name (A–Z)</option>
@@ -147,7 +147,7 @@ export function CatalogBrowser({
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search furniture"
                 aria-label="Filter furniture"
-                className="w-full bg-transparent text-[14px] text-[#151311] dark:text-[#f4efe8] placeholder:text-[#6f6962] dark:placeholder:text-[#a89f95] focus:outline-none"
+                className="w-full bg-transparent text-[16px] sm:text-[14px] text-[#151311] dark:text-[#f4efe8] placeholder:text-[#6f6962] dark:placeholder:text-[#a89f95] focus:outline-none"
               />
             </div>
           </div>
