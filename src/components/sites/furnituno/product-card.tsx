@@ -31,7 +31,7 @@ export function ProductCard({
   const studioFitClass =
     product.studioFit === "cover"
       ? "object-cover object-center"
-      : "object-contain object-center p-5 sm:p-6";
+      : "object-contain object-center p-5 sm:p-6 mix-blend-multiply";
 
   return (
     <div className="group flex h-full flex-col">
@@ -53,7 +53,7 @@ export function ProductCard({
             fill
             preset="product"
             sizes={IMAGE_SIZES.cardGrid4}
-            className={`${studioFitClass} mix-blend-multiply transition-transform duration-500 ease-out group-hover:scale-[1.05] motion-reduce:transition-none motion-reduce:group-hover:scale-100`}
+            className={`${studioFitClass} transition-transform duration-500 ease-out group-hover:scale-[1.05] motion-reduce:transition-none motion-reduce:group-hover:scale-100`}
           />
         </Link>
 

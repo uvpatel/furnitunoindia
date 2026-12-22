@@ -119,11 +119,11 @@ export function ProductDetailClient({
                   loading="eager"
                   preset="hero"
                   sizes="(max-width: 1023px) calc(100vw - 40px), 58vw"
-                  className={`${
+                  className={
                     product.galleryFits?.[slideIdx] === "cover"
                       ? "object-cover object-center"
-                      : "object-contain object-center p-6 sm:p-10"
-                  } mix-blend-multiply`}
+                      : "object-contain object-center p-6 sm:p-10 mix-blend-multiply"
+                  }
                 />
               </motion.button>
             </AnimatePresence>
@@ -199,8 +199,8 @@ export function ProductDetailClient({
                   className={`rounded-[8px] ${
                     product.galleryFits?.[idx] === "cover"
                       ? "object-cover object-center"
-                      : "object-contain object-center p-1"
-                  } mix-blend-multiply`}
+                      : "object-contain object-center p-1 mix-blend-multiply"
+                  }`}
                 />
               </button>
             ))}

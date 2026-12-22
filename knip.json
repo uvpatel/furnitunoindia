@@ -1,0 +1,16 @@
+
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    "src/app/**/*.{js,jsx,ts,tsx}",
+    "src/middleware.ts",
+    "src/instrumentation.ts"
+  ],
+  "project": [
+    "src/**/*.{js,jsx,ts,tsx}"
+  ],
+  "ignore": [
+    ".agents/**",
+    "docs/**"
+  ]
+}

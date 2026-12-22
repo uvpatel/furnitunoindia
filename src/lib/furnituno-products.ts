@@ -6672,7 +6672,7 @@ const RAW_SEEDS: RawProductSeed[] = [
     "name": "Cilek Loof Large Bunk Bed",
     "categorySlug": "kids",
     "images": [
-      "/images/collections/bedroom/kids/cilek-loof-large-bunk-bed.png",
+      "/images/kids/product.png",
       "/images/collections/bedroom/kids/cilek-loof-large-bunk-bed-2.png",
       "/images/collections/bedroom/kids/cilek-loof-large-bunk-bed-3.png",
       "/images/collections/bedroom/kids/cilek-loof-large-bunk-bed-4.png"
@@ -6721,13 +6721,13 @@ const RAW_SEEDS: RawProductSeed[] = [
     "name": "Loof Baby Convertible",
     "categorySlug": "kids",
     "images": [
-      "/images/collections/bedroom/kids/loof-baby-convertible.png",
+      "/images/kids/crib.png",
       "/images/collections/bedroom/kids/loof-baby-convertible-2.png",
       "/images/collections/bedroom/kids/loof-baby-convertible-3.png",
       "/images/collections/bedroom/kids/loof-baby-convertible-4.png"
     ],
     "galleryFits": [
-      "cover",
+      "contain",
       "cover",
       "cover",
       "cover"
