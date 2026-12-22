@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import './ios.css'
 
 // The iOS 27 keyboard, at true points inside a Phone: the Liquid Glass sheet
@@ -74,17 +74,20 @@ function Glyph({ name }: { name: 'shift' | 'shift-on' | 'delete' | 'return' | 'e
  */
 export function Keyboard({ typed = '', shift, suggestions = ['I', 'The', 'I’m'], pressed, dark, className, style }: KeyboardProps) {
   // The key that just landed, shown in its callout for a moment
+  const [prevTyped, setPrevTyped] = useState(typed)
   const [pop, setPop] = useState<{ ch: string; n: number } | null>(null)
-  const last = useRef(typed)
+  if (typed !== prevTyped) {
+    setPrevTyped(typed)
+    if (typed.length > prevTyped.length && typed.startsWith(prevTyped)) {
+      const ch = typed[typed.length - 1].toLowerCase()
+      setPop((p) => ({ ch, n: (p?.n ?? 0) + 1 }))
+    }
+  }
   useEffect(() => {
-    const was = last.current
-    last.current = typed
-    if (typed.length <= was.length || !typed.startsWith(was)) return
-    const ch = typed[typed.length - 1].toLowerCase()
-    setPop((p) => ({ ch, n: (p?.n ?? 0) + 1 }))
+    if (!pop) return
     const id = setTimeout(() => setPop(null), 140)
     return () => clearTimeout(id)
-  }, [typed])
+  }, [pop])
   const auto = typed === '' || /[.!?]\s$/.test(typed)
   const upper = shift ?? auto
   const down = (k: string) => pressed === k || (k.length === 1 && pop?.ch === k)

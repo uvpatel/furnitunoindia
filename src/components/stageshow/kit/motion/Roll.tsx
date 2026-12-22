@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
+import { Component, useEffect, useState, type CSSProperties } from 'react'
 import { useReducedMotion } from '../reduced-motion'
 import './Roll.css'
 
@@ -11,29 +11,25 @@ import './Roll.css'
  * The changing part eases to its new width, so the text after it moves with it.
  * For prices, counts in words, statuses and labels.
  */
-export function Roll({ delay = 0, children, ...rest }: Parameters<typeof RollNow>[0] & {
+export function Roll({ delay = 0, children, ...rest }: Omit<RollNowProps, 'reduced'> & {
   /** Hold the old text this many ms before rolling: a total that changes
    * after the row that caused it has landed, not on the same frame. */
   delay?: number
 }) {
   const reduced = useReducedMotion()
   const [held, setHeld] = useState(children)
+  if ((!delay || reduced) && held !== children) {
+    setHeld(children)
+  }
   useEffect(() => {
-    if (!delay || reduced) return setHeld(children)
+    if (!delay || reduced) return
     const id = setTimeout(() => setHeld(children), delay)
     return () => clearTimeout(id)
   }, [children, delay, reduced])
-  return <RollNow {...rest}>{delay && !reduced ? held : children}</RollNow>
+  return <RollNow {...rest} reduced={reduced}>{delay && !reduced ? held : children}</RollNow>
 }
 
-function RollNow({
-  children,
-  stagger = 45,
-  variant = 'roll',
-  align,
-  className,
-  style,
-}: {
+interface RollNowProps {
   children: string
   stagger?: number
   /** The side the text is pinned to. Found from the layout when left out: a
@@ -46,36 +42,61 @@ function RollNow({
   variant?: 'roll' | 'fade'
   className?: string
   style?: CSSProperties
-}) {
-  const reduced = useReducedMotion()
-  const [view, setView] = useState({ text: children, head: 0, tail: 0, old: '', key: 0, numeric: true })
-  const mid = useRef<HTMLSpanElement>(null)
-  const root = useRef<HTMLSpanElement>(null)
-  const fromWidth = useRef<number | null>(null)
-  // Inline text has no computed width. Use the line box's scale to convert
-  // its painted width back to local CSS pixels, including inside a Phone or
-  // Camera. offsetWidth rounds away the fractions that keep a suffix still.
-  const rootWidth = () => {
-    if (!root.current || !mid.current) return 0
-    const height = parseFloat(getComputedStyle(mid.current).height)
-    const scale = height > 0 ? mid.current.getBoundingClientRect().height / height : 1
-    return root.current.getBoundingClientRect().width / (scale || 1)
+  reduced: boolean
+}
+
+interface RollNowState {
+  text: string
+  head: number
+  tail: number
+  old: string
+  key: number
+  numeric: boolean
+  side: 'start' | 'end'
+}
+
+class RollNow extends Component<RollNowProps, RollNowState> {
+  private mid: HTMLSpanElement | null = null
+  private root: HTMLSpanElement | null = null
+  private fromWidth: number | null = null
+  private clearTimer: ReturnType<typeof setTimeout> | null = null
+  private widthTimer: ReturnType<typeof setTimeout> | null = null
+
+  constructor(props: RollNowProps) {
+    super(props)
+    this.state = {
+      text: props.children,
+      head: 0,
+      tail: 0,
+      old: '',
+      key: 0,
+      numeric: true,
+      side: props.align ?? 'start',
+    }
   }
-  const [side, setSide] = useState<'start' | 'end'>(align ?? 'start')
-  useLayoutEffect(() => {
-    if (align) return setSide(align)
-    const el = root.current
+
+  private rootWidth = () => {
+    if (!this.root || !this.mid) return 0
+    const height = parseFloat(getComputedStyle(this.mid).height)
+    const scale = height > 0 ? this.mid.getBoundingClientRect().height / height : 1
+    return this.root.getBoundingClientRect().width / (scale || 1)
+  }
+
+  private measureSide = () => {
+    if (this.props.align) {
+      if (this.state.side !== this.props.align) this.setState({ side: this.props.align })
+      return
+    }
+    const el = this.root
     if (!el?.parentElement) return
-    // Look through wrappers that only hold the roll (a <b>, a value span):
-    // they size to it, so where the wrapper sits is where the text pins
     let box: HTMLElement = el
-    while (box.parentElement && box.parentElement.childElementCount === 1 && Math.abs(box.parentElement.getBoundingClientRect().width - box.getBoundingClientRect().width) < 1) box = box.parentElement
+    while (box.parentElement && box.parentElement.childElementCount === 1 && Math.abs(box.parentElement.getBoundingClientRect().width - box.getBoundingClientRect().width) < 1) {
+      box = box.parentElement
+    }
     const parent = box.parentElement
     if (!parent) return
     const p = getComputedStyle(parent)
     const flex = /flex/.test(p.display) && p.flexDirection.startsWith('row')
-    // Pushed to the right edge by an auto margin (or anything else) reads the
-    // same from the layout: flush with the row's end, slack before it
     const pushed = () => {
       const prev = box.previousElementSibling
       const r = box.getBoundingClientRect()
@@ -87,65 +108,33 @@ function RollNow({
     const end =
       /right|end/.test(getComputedStyle(el).textAlign) ||
       (flex && box === parent.lastElementChild && (/space-between|flex-end|^end/.test(p.justifyContent) || pushed()))
-    setSide(end ? 'end' : 'start')
-  }, [align])
-  useEffect(() => {
-    if (reduced) {
-      setView({ text: children, head: 0, tail: 0, old: '', key: 0, numeric: true })
-      return
-    }
-    if (view.text === children) return
-    const a = view.text
-    const b = children
-    let head = 0
-    while (head < a.length && head < b.length && a[head] === b[head]) head++
-    let tail = 0
-    while (tail < a.length - head && tail < b.length - head && a[a.length - 1 - tail] === b[b.length - 1 - tail]) tail++
-    // Digits can change one at a time; words can't. Snap a wordy change out to
-    // whole words.
-    const numeric = /^[\d.,$€£%+\-−\s]*$/.test(a.slice(head, a.length - tail) + b.slice(head, b.length - tail))
-    if (!numeric) {
-      const space = (c: string | undefined) => c === undefined || /\s/.test(c)
-      while (head > 0 && !space(b[head - 1]) && !space(b[head])) head--
-      while (tail > 0 && !space(b[b.length - tail - 1]) && !space(b[b.length - tail])) tail--
-    }
-    const key = view.key + 1
-    // Capture the rendered width before repartitioning head/middle/tail.
-    // During interruption this is between endpoints, not the old target.
-    fromWidth.current = rootWidth()
-    setView({ text: b, head, tail, old: a.slice(head, a.length - tail), key, numeric })
-    const id = setTimeout(() => setView((v) => (v.key === key ? { ...v, old: '' } : v)), 700)
-    return () => clearTimeout(id)
-  }, [children, reduced]) // eslint-disable-line react-hooks/exhaustive-deps
-  // While the old and new text swap, the box starts at the old text's width,
-  // opens to the wider of the two so neither runs into what follows, then
-  // settles to the new width. Set on the element directly so the starting
-  // width never animates from a stale value.
-  useLayoutEffect(() => {
-    const el = mid.current
+    const nextSide = end ? 'end' : 'start'
+    if (this.state.side !== nextSide) this.setState({ side: nextSide })
+  }
+
+  private layoutWidth = () => {
+    const { variant = 'roll', reduced } = this.props
+    const { key } = this.state
+    const el = this.mid
     const live = el?.querySelector<HTMLElement>('[data-live]')
     const out = el?.querySelector<HTMLElement>('[data-out]')
     if (!el || !live) return
     const width = (node: HTMLElement) => parseFloat(getComputedStyle(node).width) || 0
     const next = width(live)
-    if (reduced || view.key === 0) {
+    if (reduced || key === 0) {
       el.style.transition = 'none'
       el.style.width = `${next}px`
-      fromWidth.current = null
+      this.fromWidth = null
       return
     }
-    // Repartitioning moves unchanged text out of the grid. Subtract its new
-    // width from the old rendered total so that move itself changes no room.
-    const affixes = rootWidth() - width(el)
-    const previous = fromWidth.current
-    fromWidth.current = null
+    const affixes = this.rootWidth() - width(el)
+    const previous = this.fromWidth
+    this.fromWidth = null
     const start = previous === null ? (out ? width(out) : 0) : Math.max(0, previous - affixes)
     el.style.transition = 'none'
     el.style.width = `${start}px`
     void el.offsetWidth
     el.style.transition = ''
-    // A control's label: the box and the crossfade are one move, straight to
-    // the new width, and the box clips the old label as it goes
     if (variant === 'fade') {
       el.style.width = `${next}px`
       return
@@ -153,39 +142,101 @@ function RollNow({
     const widest = Math.max(next, start, out ? width(out) : 0)
     el.style.width = `${widest}px`
     if (widest === next) return
-    const id = setTimeout(() => (el.style.width = `${next}px`), 360)
-    return () => clearTimeout(id)
-  }, [view.key, reduced, reduced ? children : undefined])
-  // The settled render must not wait for an effect: a Stage poster can
-  // arrive in the same commit that disables its CSS animations.
-  const { text, head, tail, old, key, numeric } = reduced
-    ? { text: children, head: 0, tail: 0, old: '', key: 0, numeric: true }
-    : view
-  const now = text.slice(head, text.length - tail)
-  // Characters for numbers, whole words (with their spaces) for text
-  const units = numeric ? now.split('') : now.split(/(?<=\s)/)
-  return (
-    <span ref={root} className={`ss-roll${className ? ` ${className}` : ''}`} data-variant={variant} data-align={side} style={style}>
-      {text.slice(0, head)}
-      <span ref={mid} className="ss-roll__mid">
-        {old && (
-          <span key={`o${key}`} className="ss-roll__item" data-out>
-            {old}
+    if (this.widthTimer) clearTimeout(this.widthTimer)
+    this.widthTimer = setTimeout(() => {
+      el.style.width = `${next}px`
+    }, 360)
+  }
+
+  componentDidMount() {
+    this.measureSide()
+    this.layoutWidth()
+  }
+
+  componentDidUpdate(prevProps: RollNowProps, prevState: RollNowState) {
+    const { children, align, reduced } = this.props
+    if (align !== prevProps.align) {
+      this.measureSide()
+    }
+    if (children !== prevProps.children || reduced !== prevProps.reduced) {
+      if (reduced) {
+        if (this.clearTimer) clearTimeout(this.clearTimer)
+        this.setState({ text: children, head: 0, tail: 0, old: '', key: 0, numeric: true })
+      } else if (this.state.text !== children) {
+        const a = this.state.text
+        const b = children
+        let head = 0
+        while (head < a.length && head < b.length && a[head] === b[head]) head++
+        let tail = 0
+        while (tail < a.length - head && tail < b.length - head && a[a.length - 1 - tail] === b[b.length - 1 - tail]) tail++
+        const numeric = /^[\d.,$€£%+\-−\s]*$/.test(a.slice(head, a.length - tail) + b.slice(head, b.length - tail))
+        if (!numeric) {
+          const space = (c: string | undefined) => c === undefined || /\s/.test(c)
+          while (head > 0 && !space(b[head - 1]) && !space(b[head])) head--
+          while (tail > 0 && !space(b[b.length - tail - 1]) && !space(b[b.length - tail])) tail--
+        }
+        const key = this.state.key + 1
+        this.fromWidth = this.rootWidth()
+        if (this.clearTimer) clearTimeout(this.clearTimer)
+        this.setState({ text: b, head, tail, old: a.slice(head, a.length - tail), key, numeric })
+        this.clearTimer = setTimeout(() => {
+          this.setState((v) => (v.key === key ? { ...v, old: '' } : v))
+        }, 700)
+      }
+    }
+    if (this.state.key !== prevState.key || reduced !== prevProps.reduced || (reduced && children !== prevProps.children)) {
+      this.layoutWidth()
+    }
+  }
+
+  componentWillUnmount() {
+    if (this.clearTimer) clearTimeout(this.clearTimer)
+    if (this.widthTimer) clearTimeout(this.widthTimer)
+  }
+
+  render() {
+    const { children, stagger = 45, variant = 'roll', align, className, style, reduced } = this.props
+    const { text, head, tail, old, key, numeric } = reduced
+      ? { text: children, head: 0, tail: 0, old: '', key: 0, numeric: true }
+      : this.state
+    const now = text.slice(head, text.length - tail)
+    const units = numeric ? now.split('') : now.split(/(?<=\s)/)
+    return (
+      <span
+        ref={(el) => {
+          this.root = el
+        }}
+        className={`ss-roll${className ? ` ${className}` : ''}`}
+        data-variant={variant}
+        data-align={align ?? this.state.side}
+        style={style}
+      >
+        {text.slice(0, head)}
+        <span
+          ref={(el) => {
+            this.mid = el
+          }}
+          className="ss-roll__mid"
+        >
+          {old && (
+            <span key={`o${key}`} className="ss-roll__item" data-out>
+              {old}
+            </span>
+          )}
+          <span key={`n${key}`} className="ss-roll__item" data-live>
+            {key > 0 && variant === 'fade'
+              ? <span className="ss-roll__char">{now}</span>
+              : key > 0
+              ? units.map((c, i) => (
+                  <span key={i} className="ss-roll__char" style={{ animationDelay: `${i * stagger}ms` }}>
+                    {c}
+                  </span>
+                ))
+              : now}
           </span>
-        )}
-        <span key={`n${key}`} className="ss-roll__item" data-live>
-          {key > 0 && variant === 'fade'
-            ? <span className="ss-roll__char">{now}</span>
-            : key > 0
-            ? units.map((c, i) => (
-                <span key={i} className="ss-roll__char" style={{ animationDelay: `${i * stagger}ms` }}>
-                  {c}
-                </span>
-              ))
-            : now}
         </span>
+        {text.slice(text.length - tail)}
       </span>
-      {text.slice(text.length - tail)}
-    </span>
-  )
+    )
+  }
 }

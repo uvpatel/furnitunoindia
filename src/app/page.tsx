@@ -2,14 +2,8 @@ import Link from "next/link";
 import {
   BLOG_ARTICLES,
   CATEGORIES,
-  FAQS,
   HERO_ASSETS,
-  PRODUCTS,
-  PROJECTS,
-  TESTIMONIALS,
 } from "@/lib/furnituno-data";
-import { ArrowUpRightIcon, QuoteIcon, StarIcon } from "@/components/sites/furnituno/icons";
-import { ProductCard } from "@/components/sites/furnituno/product-card";
 import { Reveal } from "@/components/sites/furnituno/reveal";
 import { OptimizedImage } from "@/components/ui/optimized-image";
 import { IMAGE_SIZES } from "@/lib/assets/images";
@@ -18,11 +12,8 @@ import { StaggerItem } from "@/components/animations/stagger-item";
 import { HeroSection } from "@/components/sites/furnituno/home/hero-section";
 import { FreshPicksCarousel } from "@/components/sites/furnituno/home/fresh-picks-carousel";
 
-import { FaqAccordion } from "@/components/sites/furnituno/home/faq-accordion";
-import { SiteHeader } from "@/components/sites/furnituno/header";
 import Testimonial from "@/components/home/Testimonial";
 
-import { OurProjectsPresence } from "@/components/home/projects";
 import OurProjectShowcase from "@/components/home/OurProjectShowcase";
 
 import RoomHotspotsSectionHero from "@/components/home/hotspot";

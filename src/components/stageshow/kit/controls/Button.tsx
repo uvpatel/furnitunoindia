@@ -35,16 +35,22 @@ export function Button({ variant = 'secondary', size = 'medium', icon, trailingI
   // The leading slot stays mounted once it has held an icon, so it can open
   // and close; an icon that arrives after mount opens it a frame later, from
   // closed, rather than appearing at full size
-  const [last, setLast] = useState<ReactNode>(icon)
-  const [open, setOpen] = useState(!!icon)
   const has = !!icon
-  useLayoutEffect(() => {
-    if (!has) return setOpen(false)
+  const [last, setLast] = useState<ReactNode>(icon)
+  const [open, setOpen] = useState(has)
+  const [prevHas, setPrevHas] = useState(has)
+  if (has !== prevHas) {
+    setPrevHas(has)
+    if (!has) setOpen(false)
+  }
+  if (has && icon !== last) {
     setLast(icon)
-    if (open) return
+  }
+  useLayoutEffect(() => {
+    if (!has || open) return
     const id = requestAnimationFrame(() => setOpen(true))
     return () => cancelAnimationFrame(id)
-  }, [has])
+  }, [has, open])
   return (
     <span
       role="button"

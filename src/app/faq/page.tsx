@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { BRAND, FAQS } from "@/lib/furnituno-data";
+import { FAQS } from "@/lib/furnituno-data";
 import { FaqAccordion } from "@/components/sites/furnituno/home/faq-accordion";
-import { ArrowUpRightIcon } from "@/components/sites/furnituno/icons";
 
 export const metadata: Metadata = {
   title: "Frequent Questions — Help & FAQ | Furnituno India",

@@ -9,7 +9,6 @@ export interface HeroSectionProps {
 }
 
 export function HeroSection({
-  variant = "editorial",
   intervalMs = 1000,
 }: HeroSectionProps) {
 

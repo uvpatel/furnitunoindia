@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
-import Link from "next/link";
 import {
   AnimatePresence,
   LayoutGroup,
@@ -10,14 +9,12 @@ import {
 } from "motion/react";
 
 import { DURATION, EASE_OUT } from "@/components/animations/motion-tokens";
-import { Reveal } from "@/components/animations/reveal";
 import { StaggerContainer } from "@/components/animations/stagger-container";
 import { StaggerItem } from "@/components/animations/stagger-item";
 import { PROJECTS } from "@/lib/furnituno-data";
 import { PROJECT_IMAGE_OVERRIDES } from "@/lib/furnituno-project-images";
 import { cn } from "@/lib/utils";
 import type { ProjectCategory, ProjectItem } from "@/types/furnituno";
-import { ArrowRightIcon, ArrowUpRightIcon } from "./icons";
 import { ProjectsCuratorialIndex } from "./projects-curatorial-index";
 import { ProjectsExhibitionStage } from "./projects-exhibition-stage";
 import { ProjectsMonographStream } from "./projects-monograph-stream";

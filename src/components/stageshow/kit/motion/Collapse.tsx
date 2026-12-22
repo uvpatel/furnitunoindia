@@ -1,5 +1,14 @@
-import { useLayoutEffect, useRef, useState, type HTMLAttributes, type ReactNode } from 'react'
+import { Component, useLayoutEffect, useRef, useState, type HTMLAttributes, type ReactNode } from 'react'
 import './Collapse.css'
+
+class FrozenContent extends Component<{ freeze: boolean; children: ReactNode }> {
+  shouldComponentUpdate(nextProps: { freeze: boolean; children: ReactNode }) {
+    return !nextProps.freeze
+  }
+  render() {
+    return this.props.children
+  }
+}
 
 /**
  * Opens and closes its content's height, so what comes after moves with it:
@@ -37,46 +46,46 @@ export function Collapse({ open, reveal = 'clip', from = 'above', solid = false,
   children: ReactNode
 }) {
   // Marked moving from the frame open changes until the height settles
+  const [prevOpen, setPrevOpen] = useState(open)
   const [moving, setMoving] = useState(false)
-  // Taller than a row: unfolding from the middle would cut its first line
-  // while it's already visible, so it reveals from the top and fades in late
-  const [tall, setTall] = useState(false)
+  const outer = useRef<HTMLDivElement>(null)
   const inner = useRef<HTMLDivElement>(null)
-  const first = useRef(true)
-  // What it showed while open, held through the close (decided while
-  // rendering, so the first closing frame already shows it)
-  const held = useRef<ReactNode>(children)
+  // What it showed while open, held through the close
   const [released, setReleased] = useState(true)
-  if (open) held.current = children
-  useLayoutEffect(() => {
-    const h = inner.current?.scrollHeight ?? 0
-    if (h) setTall(h > 44)
-    if (first.current) return void (first.current = false)
+  if (open !== prevOpen) {
+    setPrevOpen(open)
     setMoving(true)
     if (!open) setReleased(false)
+  }
+  useLayoutEffect(() => {
+    const h = inner.current?.scrollHeight ?? 0
+    if (h) outer.current?.toggleAttribute('data-tall', h > 44)
+    if (!moving) return
     // No transitionend without a transition (reduced motion): never leave it moving
     const t = setTimeout(() => { setMoving(false); setReleased(true) }, 900)
     return () => clearTimeout(t)
-  }, [open])
+  }, [open, moving])
   return (
     <div
       {...rest}
+      ref={outer}
       className={`ss-collapse${className ? ` ${className}` : ''}`}
       data-open={open || undefined}
       data-reveal={reveal}
       data-solid={solid || undefined}
       data-from={reveal === 'drop' ? from : undefined}
       data-moving={moving || undefined}
-      data-tall={tall || undefined}
       onTransitionEnd={(e) => {
         if (e.target === e.currentTarget && e.propertyName === 'grid-template-rows') { setMoving(false); setReleased(true) }
         rest.onTransitionEnd?.(e)
       }}
     >
       <div ref={inner} className="ss-collapse__inner" data-crop={reveal === 'clip' || undefined}>
-        {reveal === 'drop'
-          ? <div className="ss-collapse__glide">{open || released ? children : held.current}</div>
-          : open || released ? children : held.current}
+        <FrozenContent freeze={!open && !released}>
+          {reveal === 'drop'
+            ? <div className="ss-collapse__glide">{children}</div>
+            : children}
+        </FrozenContent>
       </div>
     </div>
   )

@@ -1,4 +1,4 @@
-import { Children, cloneElement, createContext, isValidElement, useContext, useEffect, useLayoutEffect, useRef, type CSSProperties, type ReactElement, type ReactNode } from 'react'
+import { Children, Component, cloneElement, createContext, isValidElement, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactElement, type ReactNode } from 'react'
 import { useLook } from './looks'
 import { Roll } from './motion/Roll'
 import './messages.css'
@@ -10,7 +10,7 @@ import './messages.css'
 
 // Whether the thread has finished its first render: bubbles there from the
 // start are the opening picture and don't rise in; only arrivals do
-const Ready = createContext<{ current: boolean }>({ current: true })
+const Ready = createContext<() => boolean>(() => true)
 
 // offsetTop rounds to whole pixels. Keep fractional positions through the
 // FLIP, including inside a scaled Phone, or a row steps before its glide starts.
@@ -45,21 +45,26 @@ export interface ThreadProps {
  * clips what scrolls off its top, so put it under a header or let the stage
  * crop it. Tails go on the last bubble of each run automatically.
  */
-export function Thread({ app = 'imessage', className, style, children }: ThreadProps) {
-  const ref = useRef<HTMLDivElement>(null)
-  const ready = useRef(false)
-  // Where each message is right before this update. Read fresh every time,
-  // not remembered from the last update: CSS motion in between (a receipt
-  // opening, a bubble growing) moves messages without a render, and a stale
-  // position would glide them from somewhere they no longer are
-  const tops = ref.current ? threadTops(ref.current) : new Map<Element, number>()
-  useEffect(() => {
-    ready.current = true
-  }, [])
-  // Glide: every message that moved since the last render starts where it
-  // was and eases to where it is (FLIP), so an arrival pushes the rest up
-  useLayoutEffect(() => {
-    const root = ref.current
+class ThreadList extends Component<{
+  app: 'imessage' | 'sms' | 'chat'
+  className?: string
+  style?: CSSProperties
+  children: ReactNode
+}> {
+  private rootRef = { current: null as HTMLDivElement | null }
+
+  getSnapshotBeforeUpdate() {
+    // Where each message is right before this update. Read fresh every time,
+    // not remembered from the last update: CSS motion in between (a receipt
+    // opening, a bubble growing) moves messages without a render, and a stale
+    // position would glide them from somewhere they no longer are
+    return this.rootRef.current ? threadTops(this.rootRef.current) : new Map<Element, number>()
+  }
+
+  componentDidUpdate(_prevProps: unknown, _prevState: unknown, tops: Map<Element, number>) {
+    // Glide: every message that moved since the last render starts where it
+    // was and eases to where it is (FLIP), so an arrival pushes the rest up
+    const root = this.rootRef.current
     if (!root) return
     const next = threadTops(root)
     for (const [node, top] of Array.from(next)) {
@@ -77,7 +82,31 @@ export function Thread({ app = 'imessage', className, style, children }: ThreadP
       el.style.transition = ''
       el.style.top = ''
     }
-  })
+  }
+
+  render() {
+    const { app, className, style, children } = this.props
+    return (
+      <div
+        ref={(el) => {
+          this.rootRef.current = el
+        }}
+        className={`ss-thread${className ? ` ${className}` : ''}`}
+        data-app={app}
+        style={style}
+      >
+        {children}
+      </div>
+    )
+  }
+}
+
+export function Thread({ app = 'imessage', className, style, children }: ThreadProps) {
+  const ready = useRef(false)
+  const isReady = useCallback(() => ready.current, [])
+  useEffect(() => {
+    ready.current = true
+  }, [])
   // A tail closes each run: the last bubble before the sender changes
   const list = Children.toArray(children).filter(isValidElement) as ReactElement<BubbleProps>[]
   const fromOf = (c: ReactElement<BubbleProps>) => (c.type === Bubble ? c.props.from : null)
@@ -87,10 +116,10 @@ export function Thread({ app = 'imessage', className, style, children }: ThreadP
     return cloneElement(c, { tail: !next || fromOf(next) !== c.props.from })
   })
   return (
-    <Ready.Provider value={ready}>
-      <div ref={ref} className={`ss-thread${className ? ` ${className}` : ''}`} data-app={app} style={style}>
+    <Ready.Provider value={isReady}>
+      <ThreadList app={app} className={className} style={style}>
         {out}
-      </div>
+      </ThreadList>
     </Ready.Provider>
   )
 }
@@ -131,14 +160,17 @@ export interface BubbleProps {
  */
 export function Bubble({ avatar, from, typing = false, tail, source, tapback, className, style, children, ...data }: BubbleProps) {
   const { fidelity } = useLook()
-  const arrived = useRef(useContext(Ready).current).current
+  const isReady = useContext(Ready)
+  const [arrived] = useState(() => isReady())
   const ref = useRef<HTMLDivElement>(null)
   const size = useRef<{ w: number; h: number } | null>(null)
   // Whether this bubble grew out of the typing dots (its words fade in as it grows)
-  const wasTyping = useRef(typing)
-  const grew = useRef(false)
-  if (wasTyping.current && !typing) grew.current = true
-  wasTyping.current = typing
+  const [prevTyping, setPrevTyping] = useState(typing)
+  const [grew, setGrew] = useState(false)
+  if (typing !== prevTyping) {
+    setPrevTyping(typing)
+    if (prevTyping && !typing) setGrew(true)
+  }
   // Morph: measure the bubble before and after the content changes, then ease
   // its box from the old size to the new
   useLayoutEffect(() => {
@@ -214,7 +246,7 @@ export function Bubble({ avatar, from, typing = false, tail, source, tapback, cl
   return (
     <div className={`ss-bubble-row${className ? ` ${className}` : ''}`} data-from={from} data-avatar={avatar ? '' : undefined} style={style}>
       {avatar && from !== 'me' && <span className="ss-bubble__avatar" aria-hidden>{avatar}</span>}
-      <div {...data} ref={ref} className="ss-bubble" data-arrived={arrived || undefined} data-source={source ? '' : undefined} data-tail={tail || undefined} data-typing={typing || undefined} data-grew={grew.current || undefined} data-tapback={tapback && tapback.show !== false ? '' : undefined}>
+      <div {...data} ref={ref} className="ss-bubble" data-arrived={arrived || undefined} data-source={source ? '' : undefined} data-tail={tail || undefined} data-typing={typing || undefined} data-grew={grew || undefined} data-tapback={tapback && tapback.show !== false ? '' : undefined}>
         {tapback && (
           <span className="ss-tapback" data-show={tapback.show !== false || undefined} aria-hidden>
             <span className="ss-tapback__emoji">{tapback.emoji}</span>

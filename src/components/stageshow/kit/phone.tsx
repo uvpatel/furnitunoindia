@@ -1,4 +1,4 @@
-import { type CSSProperties, type HTMLAttributes, type ReactNode, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
+import { type CSSProperties, type HTMLAttributes, type ReactNode, useEffect, useId, useRef, useState } from 'react'
 import { useLook } from './looks'
 import './phone.css'
 
@@ -112,8 +112,15 @@ export function Phone({ width, frame: asked = 'pro', time = '9:41', island, stat
     if (asked !== 'photo' || !photoRef.current) return
     const bg = getComputedStyle(photoRef.current).backgroundImage
     const url = bg.match(/url\(["']?([^"')]+)["']?\)/)?.[1]
-    if (!url) return void setPhotoOk(false)
     let live = true
+    if (!url) {
+      queueMicrotask(() => {
+        if (live) setPhotoOk(false)
+      })
+      return () => {
+        live = false
+      }
+    }
     const img = new Image()
     img.onerror = () => live && setPhotoOk(false)
     img.src = url

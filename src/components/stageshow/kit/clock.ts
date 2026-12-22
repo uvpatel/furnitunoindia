@@ -79,8 +79,22 @@ export const clock = {
  * `epoch` is the wall-clock time Date reports at frame 0, so a clock drawn
  * in a scene reads the same on every render.
  */
+type VirtualWindow = Omit<
+  Window,
+  'setTimeout' | 'setInterval' | 'clearTimeout' | 'clearInterval' | 'requestAnimationFrame' | 'cancelAnimationFrame' | 'Date'
+> & {
+  __stageshow?: { clock?: ClockControl }
+  setTimeout: (fn: unknown, ms?: unknown, ...args: unknown[]) => number
+  setInterval: (fn: unknown, ms?: unknown, ...args: unknown[]) => number
+  clearTimeout: (id: number) => void
+  clearInterval: (id: number) => void
+  requestAnimationFrame: (fn: FrameRequestCallback) => number
+  cancelAnimationFrame: (id: number) => void
+  Date: DateConstructor
+}
+
 export function installVirtualClock(opts: { fps?: number; epoch?: number; onLayout?: () => void } = {}): ClockControl {
-  const w = window as any
+  const w = window as unknown as VirtualWindow
   if (w.__stageshow?.clock) return w.__stageshow.clock
   const fps = opts.fps ?? 60
   const RealDate = Date
@@ -118,7 +132,7 @@ export function installVirtualClock(opts: { fps?: number; epoch?: number; onLayo
   const dateNow = () => Math.floor(epoch + (vt - BASE))
   const VDate = function (this: unknown, ...a: unknown[]) {
     if (!new.target) return new RealDate(dateNow()).toString()
-    return a.length ? new (RealDate as any)(...a) : new RealDate(dateNow())
+    return a.length ? new (RealDate as unknown as { new (...args: unknown[]): Date })(...a) : new RealDate(dateNow())
   } as unknown as DateConstructor
   Object.assign(VDate, { prototype: RealDate.prototype, now: dateNow, parse: RealDate.parse, UTC: RealDate.UTC })
   w.Date = VDate

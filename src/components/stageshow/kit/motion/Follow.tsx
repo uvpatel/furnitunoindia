@@ -23,7 +23,6 @@ export function Follow({ to, stiffness = 0.25, className, style, children, ...re
   const cur = useRef<Rect | null>(null)
   const vel = useRef({ x: 0, y: 0, width: 0, height: 0 })
   const target = useRef(to)
-  target.current = to
   // The loop sleeps once it has settled; a new target wakes it
   const wake = useRef<() => void>(() => {})
   useLayoutEffect(() => {
@@ -118,7 +117,15 @@ export function Follow({ to, stiffness = 0.25, className, style, children, ...re
       wake.current = () => {}
     }
   }, [stiffness, reduced])
-  useLayoutEffect(() => wake.current(), [to?.x, to?.y, to?.width, to?.height, !to])
+  const hasTarget = !!to
+  const toX = to?.x
+  const toY = to?.y
+  const toW = to?.width
+  const toH = to?.height
+  useLayoutEffect(() => {
+    target.current = to
+    wake.current()
+  }, [to, hasTarget, toX, toY, toW, toH])
   return (
     <div {...rest} ref={el} className={`ss-follow${className ? ` ${className}` : ''}`} data-show={to ? true : undefined} style={{ ...style, ...(reduced ? { transition: 'none' } : null) }}>
       {children}

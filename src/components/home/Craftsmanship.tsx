@@ -97,7 +97,7 @@ export default function CraftsmanshipSection() {
 
         {/* Editorial content rows */}
         <div className="space-y-20 md:space-y-32">
-          {sections.map((section, index) => (
+          {sections.map((section) => (
             <motion.article
               key={section.number}
               initial={shouldReduceMotion ? false : 'hidden'}

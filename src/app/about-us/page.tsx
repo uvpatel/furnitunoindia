@@ -1,19 +1,14 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import {
-  ABOUT_PARTNERS,
-  BRAND,
   HERO_ASSETS,
-  TESTIMONIALS,
   WHY_US_BENEFITS,
 } from "@/lib/furnituno-data";
-import { ArrowUpRightIcon, QuoteIcon, ServiceGlyph, StarIcon } from "@/components/sites/furnituno/icons";
+import { ServiceGlyph } from "@/components/sites/furnituno/icons";
 import { Reveal } from "@/components/animations/reveal";
 import { ImageReveal } from "@/components/animations/image-reveal";
 import { IMAGE_SIZES } from "@/lib/assets/images";
 import { StaggerContainer } from "@/components/animations/stagger-container";
 import { StaggerItem } from "@/components/animations/stagger-item";
-import Testimonials from "@/components/home/Testimonial";
 import CraftsmanshipSection from "@/components/home/Craftsmanship";
 
 export const metadata: Metadata = {

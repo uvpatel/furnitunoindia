@@ -120,7 +120,7 @@ export default function OurProjects({ homeProjects }: OurProjectsProps) {
         exitStaggerStep={0.065}
         viewportAmount={0.08}
       >
-        {homeProjects.map((proj, index) => (
+        {homeProjects.map((proj) => (
           <StaggerItem
             key={proj.slug}
             className="min-w-0"

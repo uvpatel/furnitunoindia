@@ -311,7 +311,8 @@ export  default function HeroSection2() {
     const dy = e.clientY - swipeStartRef.current.y;
     swipeStartRef.current = null;
     if (Math.abs(dx) > SWIPE_THRESHOLD_PX && Math.abs(dx) > Math.abs(dy) * 1.2) {
-      dx < 0 ? goToNext() : goToPrev();
+      if (dx < 0) goToNext();
+      else goToPrev();
     }
   };
 

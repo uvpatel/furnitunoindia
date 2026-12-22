@@ -48,7 +48,13 @@ export function Connector({ from, to, route = 'h', show, radius = 8, dots, arrow
   const line = useRef<SVGPathElement>(null)
   const reveal = useRef<SVGPathElement>(null)
   const revealId = `ss-connector-${useId().replace(/:/g, '')}`
+  const key = `${d}|${!!dashed}|${show}`
+  const [prevKey, setPrevKey] = useState(key)
   const [arrived, setArrived] = useState(false)
+  if (key !== prevKey) {
+    setPrevKey(key)
+    if (arrived) setArrived(false)
+  }
   useLayoutEffect(() => {
     const el = line.current
     if (!el) return
@@ -63,7 +69,6 @@ export function Connector({ from, to, route = 'h', show, radius = 8, dots, arrow
   }, [d, dashed])
   useLayoutEffect(() => {
     const el = dashed ? reveal.current : line.current
-    setArrived(false)
     if (!show || !el) return
     // The endpoint belongs to the visible line, not a guessed delay. This
     // also works when reduced motion removes the transition, or a host

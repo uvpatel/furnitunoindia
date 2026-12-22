@@ -27,17 +27,24 @@ export function Expand({ open, from, radius = 16, duration, face, children, clas
   // (the stage's scale, times a phone screen's own)
   const [box, setBox] = useState({ w: 0, h: 0, x: 0, y: 0, k: 1, r: 0 })
   useLayoutEffect(() => {
-    const p = ref.current?.parentElement
-    const stage = p?.closest<HTMLElement>('.ss-stage')
-    if (!p || !stage) return
-    const sr = stage.getBoundingClientRect()
-    const pr = p.getBoundingClientRect()
-    const s = sr.width / stage.offsetWidth || 1
-    const k = pr.width / p.offsetWidth || 1
-    // Inside a Phone, open is the display's own corner, not square: the app
-    // keeps its rounded corners all the way in and lands under the bezel's
-    const r = parseFloat(getComputedStyle(p).getPropertyValue('--ss-screen-r')) || 0
-    setBox({ w: p.clientWidth, h: p.clientHeight, x: (pr.left - sr.left) / s + (p.clientLeft * k) / s, y: (pr.top - sr.top) / s + (p.clientTop * k) / s, k: k / s, r })
+    let cancelled = false
+    queueMicrotask(() => {
+      if (cancelled) return
+      const p = ref.current?.parentElement
+      const stage = p?.closest<HTMLElement>('.ss-stage')
+      if (!p || !stage) return
+      const sr = stage.getBoundingClientRect()
+      const pr = p.getBoundingClientRect()
+      const s = sr.width / stage.offsetWidth || 1
+      const k = pr.width / p.offsetWidth || 1
+      // Inside a Phone, open is the display's own corner, not square: the app
+      // keeps its rounded corners all the way in and lands under the bezel's
+      const r = parseFloat(getComputedStyle(p).getPropertyValue('--ss-screen-r')) || 0
+      setBox({ w: p.clientWidth, h: p.clientHeight, x: (pr.left - sr.left) / s + (p.clientLeft * k) / s, y: (pr.top - sr.top) / s + (p.clientTop * k) / s, k: k / s, r })
+    })
+    return () => {
+      cancelled = true
+    }
   }, [from.x, from.y, from.width, from.height])
   const reduced = useReducedMotion()
   // Only opening and closing animate. A new `from` while the state holds (the
@@ -45,13 +52,13 @@ export function Expand({ open, from, radius = 16, duration, face, children, clas
   // the clip in from wherever the unmeasured rect put it, the stage's top left.
   // A card not measured yet (no size) isn't shown at all
   const key = `${open}|${from.x}|${from.y}|${from.width}|${from.height}|${box.w}|${box.h}|${box.x}|${box.y}`
-  const last = useRef({ open, key })
+  const [prev, setPrev] = useState({ open, key, moving: true })
   // Open, the target doesn't depend on `from`, so a re-measure mid-open (the
   // tapped notification easing back from its press) must not cut it short
-  const moving = last.current.key === key || last.current.open !== open || open
-  useLayoutEffect(() => {
-    last.current = { open, key }
-  })
+  const moving = prev.key === key ? prev.moving : prev.open !== open || open
+  if (prev.open !== open || prev.key !== key) {
+    setPrev({ open, key, moving })
+  }
   const unmeasured = !open && (!from.width || !from.height || !box.w)
   // `from` in the parent's own pixels
   const x = (from.x - box.x) / box.k
