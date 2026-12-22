@@ -53,7 +53,7 @@ export function HotspotProductCard({
             : "border-[#151311]/[0.08] dark:border-white/[0.08] hover:border-[#151311]/25 dark:hover:border-white/20 hover:shadow-[0_4px_14px_rgba(21,19,17,0.04)]"
         }`}
       >
-        <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-[10px] bg-[#f4f2ef] dark:bg-[#e8e2da]">
+        <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-[10px] bg-[#f4f2ef]">
           <Image
             src={item.product.studioImage}
             alt={`${item.product.name} — ${item.descriptor}`}

@@ -34,23 +34,26 @@ export default function AboutUsPage() {
             </h1>
           </div>
           <div className="max-w-[58ch] space-y-5 text-pretty text-[16px] leading-[1.7] text-[#6f6962] dark:text-[#a89f95] lg:col-span-6">
-            <p>
-              The story of Furnituno began with a vision to redefine how Indian homes experience luxury. Inspired by global design trends and driven by a passion for interiors, ID Harsh Kharadi embarked on a journey to bring world‑class furniture to Indian spaces. Rooted in Anand, Gujarat, this mission bridges international elegance with the rich tradition of Indian craftsmanship.
-            </p>
-            <p>
-              For over four decades, our parent brand Maruti Furniture has set the standard for precision and detail. Today, Furnituno builds on that legacy—uniting age‑old artisanal skills with cutting‑edge global design.
-            </p>
+            <div className="flex h-full flex-col justify-center max-w-[58ch] space-y-5 text-pretty text-[16px] leading-[1.7] text-[#6f6962] dark:text-[#a89f95] lg:col-span-6">
+  <p>
+    The story of Furnituno began with a vision to redefine how Indian homes experience luxury. Inspired by global design trends and driven by a passion for interiors, ID Harsh Kharadi embarked on a journey to bring world-class furniture to Indian spaces. Rooted in Anand, Gujarat, this mission bridges international elegance with the rich tradition of Indian craftsmanship.
+  </p>
+
+  <p>
+    For over four decades, our parent brand Maruti Furniture has set the standard for precision and detail. Today, Furnituno builds on that legacy—uniting age-old artisanal skills with cutting-edge global design.
+  </p>
+</div>
           </div>
         </div>
 
         <ImageReveal
-          src={HERO_ASSETS.workshopHero}
-          alt="Furnituno workshop and artisans"
-          immediate
-          sizes={IMAGE_SIZES.fullContainer}
-          containerClassName="aspect-[4/3] sm:aspect-[16/10] lg:aspect-[16/9] max-h-[75dvh] rounded-[22px]"
-          className="object-cover"
-        />
+  src={HERO_ASSETS.workshopHero}
+  alt="Furnituno workshop and artisans"
+  immediate
+  sizes="100vw"
+  containerClassName="w-full max-w-none aspect-[4/3] sm:aspect-[16/10] lg:aspect-[16/9] max-h-[75dvh] rounded-[22px]"
+  className="w-full h-full object-cover"
+/>
       </div>
 
       {/* Brand Story: From Vision to Perfection */}

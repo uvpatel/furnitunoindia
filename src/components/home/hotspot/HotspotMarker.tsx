@@ -149,7 +149,7 @@ export function HotspotMarker({
                 href={`/products/${item.product.slug}`}
                 className="group/preview flex w-[216px] md:w-[232px] items-center gap-3 rounded-[14px] border border-[#151311]/10 dark:border-white/12 bg-white/95 dark:bg-[#1d1a17]/95 p-2.5 shadow-[0_12px_32px_rgba(21,19,17,0.16)] dark:shadow-[0_12px_32px_rgba(0,0,0,0.45)] backdrop-blur-sm outline-none transition-colors hover:border-[var(--color-brand-terracotta)]/45 focus-visible:ring-2 focus-visible:ring-[var(--color-brand-terracotta)]"
               >
-                <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-[10px] bg-[#f4f2ef] dark:bg-[#e8e2da]">
+                <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-[10px] bg-[#f4f2ef]">
                   <Image
                     src={item.product.studioImage}
                     alt={item.product.name}

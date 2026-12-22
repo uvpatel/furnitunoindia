@@ -34,7 +34,7 @@ import {
 } from "@/components/home/hotspot/HotspotMarker";
 import { HotspotProductCard } from "@/components/home/hotspot/HotspotProductCard";
 
-const AUTO_SWIPE_INTERVAL_MS = 6500;
+const AUTO_SWIPE_INTERVAL_MS = 2500;
 const SWIPE_THRESHOLD_PX = 48;
 
 export default function RoomHotspotsSectionHero() {

@@ -2100,13 +2100,13 @@ const RAW_SEEDS: RawProductSeed[] = [
     "name": "Barbuda 3",
     "categorySlug": "recliners",
     "images": [
-      "/images/collections/lounge-living/recliners/barbuda-3.png",
+      "/images/collections/lounge-living/recliners/barbuda-3-1.png",
       "/images/collections/lounge-living/recliners/barbuda-3-2.png",
       "/images/collections/lounge-living/recliners/barbuda-3-3.png",
       "/images/collections/lounge-living/recliners/barbuda-3-4.png"
     ],
     "galleryFits": [
-      "cover",
+      "contain",
       "contain",
       "contain",
       "contain"

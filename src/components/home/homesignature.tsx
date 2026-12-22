@@ -36,43 +36,6 @@ const AUTO_SCROLL_SPEED_MOBILE_U = 30; // calmer editorial glide on touch screen
 const MOMENTUM_DECAY_PER_SEC = 0.05; // ~95% decay per second
 const DRAG_THRESHOLD_PX = 6;
 
-/**
- * Multi-stop eased horizontal alpha mask (smoothstep curve) so moving cards
- * dissolve into the section background with zero visible seam in both light
- * and dark themes.
- */
-function buildHorizontalFadeMask(fadePercent: number): string {
-  const f = fadePercent;
-  const stops: Array<[number, number]> = [
-    [0, 0],
-    [0.14, 0.03],
-    [0.28, 0.1],
-    [0.42, 0.22],
-    [0.56, 0.4],
-    [0.7, 0.62],
-    [0.82, 0.81],
-    [0.92, 0.94],
-    [1, 1],
-  ];
-
-  const left = stops.map(
-    ([t, a]) =>
-      `rgba(0, 0, 0, ${a}) ${(t * f).toFixed(2)}%`
-  );
-  const right = [...stops]
-    .reverse()
-    .map(
-      ([t, a]) =>
-        `rgba(0, 0, 0, ${a}) ${(100 - t * f).toFixed(2)}%`
-    );
-
-  return `linear-gradient(to right, ${left.join(", ")}, ${right.join(", ")})`;
-}
-
-const EDGE_MASK_DESKTOP = buildHorizontalFadeMask(1.4);
-const EDGE_MASK_TABLET = buildHorizontalFadeMask(1.8);
-const EDGE_MASK_MOBILE = buildHorizontalFadeMask(2);
-
 interface SignatureCardData {
   id: string;
   title: string;
@@ -313,7 +276,6 @@ export default function Homesignature() {
   const mobileArrowRef = useRef<SVGSVGElement>(null);
 
   const [isPaused, setIsPaused] = useState(false);
-  const [isTabletMask, setIsTabletMask] = useState(false);
   const prefersReducedMotion = Boolean(useReducedMotion());
   const isPausedRef = useRef(false);
   const suppressClickRef = useRef(false);
@@ -321,14 +283,6 @@ export default function Homesignature() {
   useEffect(() => {
     isPausedRef.current = isPaused;
   }, [isPaused]);
-
-  useEffect(() => {
-    const tabletQuery = window.matchMedia("(min-width: 768px) and (max-width: 1023px)");
-    const sync = () => setIsTabletMask(tabletQuery.matches);
-    sync();
-    tabletQuery.addEventListener("change", sync);
-    return () => tabletQuery.removeEventListener("change", sync);
-  }, []);
 
   // One-time choreographed Web Animations entrance on scroll into view
   useEffect(() => {
@@ -1006,10 +960,14 @@ export default function Homesignature() {
               style={{
                 top: "calc(var(--u) * 412)",
                 height: "calc(var(--u) * 520)",
-                maskImage: EDGE_MASK_DESKTOP,
-                WebkitMaskImage: EDGE_MASK_DESKTOP,
               }}
             >
+              {/* Left fade */}
+              <div className="pointer-events-none absolute inset-y-0 left-0 z-[60] w-24 bg-gradient-to-r from-white via-white/75 dark:from-[#151311] dark:via-[#151311]/75 to-transparent" />
+
+              {/* Right fade */}
+              <div className="pointer-events-none absolute inset-y-0 right-0 z-[60] w-24 bg-gradient-to-l from-white via-white/75 dark:from-[#151311] dark:via-[#151311]/75 to-transparent" />
+
               {/* Offset wrapper so cards share stage coordinates */}
               <div
                 className="relative h-full w-full"
@@ -1076,11 +1034,13 @@ export default function Homesignature() {
         <div
           ref={mobileStageRef}
           className="relative mt-6 h-[clamp(290px,88vw,460px)] w-full overflow-hidden sm:mt-8 md:mt-10 md:h-[clamp(420px,54vw,540px)]"
-          style={{
-            maskImage: isTabletMask ? EDGE_MASK_TABLET : EDGE_MASK_MOBILE,
-            WebkitMaskImage: isTabletMask ? EDGE_MASK_TABLET : EDGE_MASK_MOBILE,
-          }}
         >
+          {/* Left fade */}
+          <div className="pointer-events-none absolute inset-y-0 left-0 z-[60] w-14 bg-gradient-to-r from-white via-white/75 dark:from-[#151311] dark:via-[#151311]/75 to-transparent sm:w-20 md:w-24" />
+
+          {/* Right fade */}
+          <div className="pointer-events-none absolute inset-y-0 right-0 z-[60] w-14 bg-gradient-to-l from-white via-white/75 dark:from-[#151311] dark:via-[#151311]/75 to-transparent sm:w-20 md:w-24" />
+
           <div
             ref={mobileBandRef}
             tabIndex={0}

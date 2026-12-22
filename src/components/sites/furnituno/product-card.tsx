@@ -20,7 +20,6 @@ export function ProductCard({
   const { isWishlisted, toggleWishlist, addToBag } = useStore();
   const reduceMotion = useReducedMotion();
   const [addedFlash, setAddedFlash] = useState(false);
-  const [hoverIntent, setHoverIntent] = useState(false);
   const saved = isWishlisted(product.slug);
 
   const handleQuickAdd = () => {
@@ -33,22 +32,9 @@ export function ProductCard({
     product.studioFit === "cover"
       ? "object-cover object-center"
       : "object-contain object-center p-5 sm:p-6";
-  const hoverFitClass =
-    product.hoverFit === "cover"
-      ? "object-cover object-center"
-      : "object-contain object-center p-5 sm:p-6";
-  const hasDistinctHover = Boolean(product.hoverImage && product.hoverImage !== product.studioImage);
 
   return (
-    <div
-      className="group flex h-full flex-col"
-      onMouseEnter={() => {
-        if (hasDistinctHover && !hoverIntent) setHoverIntent(true);
-      }}
-      onFocusCapture={() => {
-        if (hasDistinctHover && !hoverIntent) setHoverIntent(true);
-      }}
-    >
+    <div className="group flex h-full flex-col">
       <div
         className={`relative aspect-[4/5] w-full shrink-0 overflow-hidden rounded-[16px] transition-shadow duration-300 group-hover:shadow-[0_12px_28px_rgba(21,19,17,0.06)] dark:group-hover:shadow-[0_12px_28px_rgba(0,0,0,0.4)] ${
           product.studioFit === "cover"
@@ -67,21 +53,8 @@ export function ProductCard({
             fill
             preset="product"
             sizes={IMAGE_SIZES.cardGrid4}
-            className={`${studioFitClass} mix-blend-multiply transition-[opacity,transform] duration-500 ease-out group-hover:scale-[1.04] ${
-              hasDistinctHover ? "group-hover:opacity-0" : ""
-            }`}
+            className={`${studioFitClass} mix-blend-multiply transition-transform duration-500 ease-out group-hover:scale-[1.05] motion-reduce:transition-none motion-reduce:group-hover:scale-100`}
           />
-          {hasDistinctHover && hoverIntent && (
-            <OptimizedImage
-              src={product.hoverImage}
-              alt={`${product.name} alternate view`}
-              fill
-              preset="product"
-              loading="eager"
-              sizes={IMAGE_SIZES.cardGrid4}
-              className={`${hoverFitClass} mix-blend-multiply opacity-0 transition-[opacity,transform] duration-500 ease-out group-hover:scale-[1.04] group-hover:opacity-100`}
-            />
-          )}
         </Link>
 
         {/* Top-left badge */}
