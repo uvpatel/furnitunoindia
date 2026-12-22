@@ -119,8 +119,7 @@ export default function HomePage() {
 
       {/* 6. Featured Project — Interactive Room Scene */}
       
-
-<RoomHotspotsSectionHero />
+      <RoomHotspotsSectionHero />
 
 
       {/* 7. Shop by Category / Collection Highlight Cards */}
