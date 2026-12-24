@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, ViewTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
@@ -86,13 +86,18 @@ export function ProductDetailClient({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
         {/* Left Gallery */}
         <div className="lg:col-span-7 space-y-3.5">
-          <div
-            className={`relative overflow-hidden rounded-[20px] aspect-[4/4.3] ${
-              product.galleryFits?.[slideIdx] === "cover"
-                ? "bg-[#f4f2ef] dark:bg-[#24201c]"
-                : "bg-[#f4f2ef] dark:bg-[#e8e2da]"
-            }`}
+          <ViewTransition
+            name={`product-image-${product.slug}`}
+            share="morph"
+            default="none"
           >
+            <div
+              className={`relative overflow-hidden rounded-[20px] aspect-[4/4.3] ${
+                product.galleryFits?.[slideIdx] === "cover"
+                  ? "bg-[#f4f2ef] dark:bg-[#24201c]"
+                  : "bg-[#f4f2ef] dark:bg-[#e8e2da]"
+              }`}
+            >
             <AnimatePresence mode="wait">
               <motion.button
                 key={slides[slideIdx]}
@@ -170,6 +175,7 @@ export function ProductDetailClient({
               ))}
             </div>
           </div>
+          </ViewTransition>
 
           <div className="grid grid-cols-4 gap-3 max-w-[340px]">
             {slides.map((src, idx) => (

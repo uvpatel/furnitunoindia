@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, ViewTransition } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import type { ProductItem } from "@/types/furnituno";
@@ -47,14 +47,22 @@ export function ProductCard({
           className="relative flex h-full w-full items-center justify-center"
           aria-label={product.name}
         >
-          <OptimizedImage
-            src={product.studioImage}
-            alt={product.name}
-            fill
-            preset="product"
-            sizes={IMAGE_SIZES.cardGrid4}
-            className={`${studioFitClass} transition-transform duration-500 ease-out group-hover:scale-[1.05] motion-reduce:transition-none motion-reduce:group-hover:scale-100`}
-          />
+          <ViewTransition
+            name={`product-image-${product.slug}`}
+            share="morph"
+            default="none"
+          >
+            <div className="relative h-full w-full">
+              <OptimizedImage
+                src={product.studioImage}
+                alt={product.name}
+                fill
+                preset="product"
+                sizes={IMAGE_SIZES.cardGrid4}
+                className={`${studioFitClass} transition-transform duration-500 ease-out group-hover:scale-[1.05] motion-reduce:transition-none motion-reduce:group-hover:scale-100`}
+              />
+            </div>
+          </ViewTransition>
         </Link>
 
         {/* Top-left badge */}

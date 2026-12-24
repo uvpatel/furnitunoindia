@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, { useMemo, useRef, useState } from "react";
+import React, { useMemo, useRef, useState, ViewTransition } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -180,6 +180,7 @@ export function SiteHeader({
   return (
     <>
       <header
+        style={{ viewTransitionName: "site-header" }}
         className={`sticky top-0 z-100 w-full border-b backdrop-blur-md transition-[background-color,border-color,box-shadow] duration-250 ${
           scrolled
             ? "border-black/8 dark:border-white/10 bg-white/95 dark:bg-[#151311]/92 shadow-[0_8px_28px_rgba(21,19,17,0.05)] dark:shadow-[0_8px_28px_rgba(0,0,0,0.45)]"
@@ -203,14 +204,18 @@ export function SiteHeader({
                 : "col-start-1 row-start-1 justify-self-start"
             }`}
           >
-            <BrandWordmark
-              decorative
-              className={`block h-auto ${
-                variant === "centered"
-                  ? "w-[122px] sm:w-[190px] md:w-[204px] lg:w-[228px] xl:w-[250px]"
-                  : "w-[132px] sm:w-[190px] md:w-[200px] lg:w-[196px] xl:w-[220px]"
-              }`}
-            />
+            <ViewTransition name="brand-logo" share="morph" default="none">
+              <span className="inline-flex">
+                <BrandWordmark
+                  decorative
+                  className={`block h-auto ${
+                    variant === "centered"
+                      ? "w-[122px] sm:w-[190px] md:w-[204px] lg:w-[228px] xl:w-[250px]"
+                      : "w-[132px] sm:w-[190px] md:w-[200px] lg:w-[196px] xl:w-[220px]"
+                  }`}
+                />
+              </span>
+            </ViewTransition>
           </Link>
 
           {/* Desktop Navigation */}

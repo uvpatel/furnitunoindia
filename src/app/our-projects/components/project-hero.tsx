@@ -1,5 +1,6 @@
 "use client";
 
+import { ViewTransition } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
@@ -102,26 +103,32 @@ export function ProjectHero({ project, heroLightboxIndex }: ProjectHeroProps) {
           </div>
 
           <div className="lg:col-span-6">
-            <button
-              type="button"
-              onClick={() => openLightbox(heroLightboxIndex)}
-              aria-label={`View ${project.title} hero photograph in lightbox`}
-              className="group relative block w-full max-w-[min(540px,56dvh)] lg:ml-auto cursor-zoom-in overflow-hidden rounded-[22px] bg-[#f4f2ef] dark:bg-[#24201c] ring-1 ring-black/[0.06] dark:ring-white/10 aspect-[3/4] max-h-[78dvh] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-terracotta)] focus-visible:ring-offset-4"
+            <ViewTransition
+              name={`project-image-${project.slug}`}
+              share="morph"
+              default="none"
             >
-              <Image
-                src={project.heroImage.src}
-                alt={project.heroImage.alt}
-                fill
-                preload
-                fetchPriority="high"
-                quality={IMAGE_QUALITY.hero}
-                sizes="(max-width: 639px) calc(100vw - 40px), 540px"
-                className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none md:group-hover:scale-[1.03]"
-              />
-              <span className="font-label pointer-events-none absolute bottom-4 right-4 rounded-full bg-[#151311]/70 px-3.5 py-1.5 text-[11.5px] font-medium text-white opacity-0 transition-opacity duration-300 md:group-hover:opacity-100">
-                Click to expand
-              </span>
-            </button>
+              <button
+                type="button"
+                onClick={() => openLightbox(heroLightboxIndex)}
+                aria-label={`View ${project.title} hero photograph in lightbox`}
+                className="group relative block w-full max-w-[min(540px,56dvh)] lg:ml-auto cursor-zoom-in overflow-hidden rounded-[22px] bg-[#f4f2ef] dark:bg-[#24201c] ring-1 ring-black/[0.06] dark:ring-white/10 aspect-[3/4] max-h-[78dvh] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-terracotta)] focus-visible:ring-offset-4"
+              >
+                <Image
+                  src={project.heroImage.src}
+                  alt={project.heroImage.alt}
+                  fill
+                  preload
+                  fetchPriority="high"
+                  quality={IMAGE_QUALITY.hero}
+                  sizes="(max-width: 639px) calc(100vw - 40px), 540px"
+                  className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none md:group-hover:scale-[1.03]"
+                />
+                <span className="font-label pointer-events-none absolute bottom-4 right-4 rounded-full bg-[#151311]/70 px-3.5 py-1.5 text-[11.5px] font-medium text-white opacity-0 transition-opacity duration-300 md:group-hover:opacity-100">
+                  Click to expand
+                </span>
+              </button>
+            </ViewTransition>
           </div>
         </div>
       </header>
@@ -197,27 +204,33 @@ export function ProjectHero({ project, heroLightboxIndex }: ProjectHeroProps) {
 
       {/* Wide Hero Architectural Plate */}
       <div>
-        <button
-          type="button"
-          onClick={() => openLightbox(heroLightboxIndex)}
-          aria-label={`View ${project.title} hero photograph in lightbox`}
-          className="group relative block w-full cursor-zoom-in overflow-hidden rounded-[22px] bg-[#f4f2ef] dark:bg-[#24201c] ring-1 ring-black/[0.06] dark:ring-white/10 aspect-[4/3] sm:aspect-[16/10] lg:aspect-[16/9] max-h-[78dvh] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-terracotta)] focus-visible:ring-offset-4"
+        <ViewTransition
+          name={`project-image-${project.slug}`}
+          share="morph"
+          default="none"
         >
-          <Image
-            src={project.heroImage.src}
-            alt={project.heroImage.alt}
-            fill
-            preload
-            fetchPriority="high"
-            quality={IMAGE_QUALITY.hero}
-            sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1199px) calc(100vw - 80px), (max-width: 1439px) calc(100vw - 160px), 1280px"
-            className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none md:group-hover:scale-[1.025]"
-          />
+          <button
+            type="button"
+            onClick={() => openLightbox(heroLightboxIndex)}
+            aria-label={`View ${project.title} hero photograph in lightbox`}
+            className="group relative block w-full cursor-zoom-in overflow-hidden rounded-[22px] bg-[#f4f2ef] dark:bg-[#24201c] ring-1 ring-black/[0.06] dark:ring-white/10 aspect-[4/3] sm:aspect-[16/10] lg:aspect-[16/9] max-h-[78dvh] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-terracotta)] focus-visible:ring-offset-4"
+          >
+            <Image
+              src={project.heroImage.src}
+              alt={project.heroImage.alt}
+              fill
+              preload
+              fetchPriority="high"
+              quality={IMAGE_QUALITY.hero}
+              sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1199px) calc(100vw - 80px), (max-width: 1439px) calc(100vw - 160px), 1280px"
+              className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none md:group-hover:scale-[1.025]"
+            />
 
-          <span className="font-label pointer-events-none absolute bottom-5 right-5 rounded-full bg-[#151311]/72 px-4 py-1.5 text-[12px] font-medium text-white opacity-0 transition-opacity duration-300 md:group-hover:opacity-100">
-            Click to view full screen
-          </span>
-        </button>
+            <span className="font-label pointer-events-none absolute bottom-5 right-5 rounded-full bg-[#151311]/72 px-4 py-1.5 text-[12px] font-medium text-white opacity-0 transition-opacity duration-300 md:group-hover:opacity-100">
+              Click to view full screen
+            </span>
+          </button>
+        </ViewTransition>
       </div>
     </header>
   );

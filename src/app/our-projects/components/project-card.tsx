@@ -1,5 +1,6 @@
 "use client";
 
+import { ViewTransition } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
@@ -40,46 +41,52 @@ export function ProjectCard({
       )}
     >
       {/* Architectural Photo Plate — sized cleanly to natural landscape/portrait orientation */}
-      <div
-        className={cn(
-          "relative w-full shrink-0 overflow-hidden rounded-[24px] bg-[#ece6de] dark:bg-[#24201c] ring-1 ring-black/[0.06] dark:ring-white/10",
-          isPortrait
-            ? "aspect-[4/5] sm:max-w-[480px] lg:w-[44%] lg:max-w-none"
-            : "aspect-[3/2] lg:w-[56%]"
-        )}
+      <ViewTransition
+        name={`project-image-${project.slug}`}
+        share="morph"
+        default="none"
       >
-        <Image
-          src={project.thumbnailImage.src}
-          alt={project.heroImage.alt}
-          fill
-          preload={isLcp}
-          fetchPriority={isLcp ? "high" : undefined}
-          loading={isLcp ? undefined : eager ? "eager" : "lazy"}
-          quality={IMAGE_QUALITY.editorial}
-          sizes={
-            isPortrait
-              ? "(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) 480px, (max-width: 1439px) 40vw, 564px"
-              : "(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(100vw - 80px), (max-width: 1439px) 52vw, 720px"
-          }
-          className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none md:group-hover:scale-[1.035] motion-reduce:md:group-hover:scale-100"
-        />
-
         <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#151311]/35 via-transparent to-transparent opacity-65 transition-opacity duration-400 md:group-hover:opacity-85"
-        />
+          className={cn(
+            "relative w-full shrink-0 overflow-hidden rounded-[24px] bg-[#ece6de] dark:bg-[#24201c] ring-1 ring-black/[0.06] dark:ring-white/10",
+            isPortrait
+              ? "aspect-[4/5] sm:max-w-[480px] lg:w-[44%] lg:max-w-none"
+              : "aspect-[3/2] lg:w-[56%]"
+          )}
+        >
+          <Image
+            src={project.thumbnailImage.src}
+            alt={project.heroImage.alt}
+            fill
+            preload={isLcp}
+            fetchPriority={isLcp ? "high" : undefined}
+            loading={isLcp ? undefined : eager ? "eager" : "lazy"}
+            quality={IMAGE_QUALITY.editorial}
+            sizes={
+              isPortrait
+                ? "(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) 480px, (max-width: 1439px) 40vw, 564px"
+                : "(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(100vw - 80px), (max-width: 1439px) 52vw, 720px"
+            }
+            className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none md:group-hover:scale-[1.035] motion-reduce:md:group-hover:scale-100"
+          />
 
-        {/* Top Category Pill & Arrow Indicator */}
-        <div className="pointer-events-none absolute top-4 left-4 right-4 flex items-center justify-between gap-2 sm:top-5 sm:left-5 sm:right-5">
-          <span className="font-label rounded-full bg-white/94 px-3.5 py-1 text-[12px] font-medium text-[#151311] shadow-xs">
-            {project.category}
-          </span>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#151311]/35 via-transparent to-transparent opacity-65 transition-opacity duration-400 md:group-hover:opacity-85"
+          />
 
-          <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/94 text-[#151311] shadow-xs transition-all duration-300 group-hover:bg-[var(--color-brand-terracotta)] group-hover:text-white md:group-hover:scale-105">
-            <ArrowUpRightIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </span>
+          {/* Top Category Pill & Arrow Indicator */}
+          <div className="pointer-events-none absolute top-4 left-4 right-4 flex items-center justify-between gap-2 sm:top-5 sm:left-5 sm:right-5">
+            <span className="font-label rounded-full bg-white/94 px-3.5 py-1 text-[12px] font-medium text-[#151311] shadow-xs">
+              {project.category}
+            </span>
+
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/94 text-[#151311] shadow-xs transition-all duration-300 group-hover:bg-[var(--color-brand-terracotta)] group-hover:text-white md:group-hover:scale-105">
+              <ArrowUpRightIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </span>
+          </div>
         </div>
-      </div>
+      </ViewTransition>
 
       {/* Editorial Margin Notes */}
       <div className="min-w-0 flex-1 space-y-5">

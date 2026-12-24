@@ -91,6 +91,9 @@ export interface ServicePillar {
   title: string;
   description: string;
   icon: "bespoke" | "sourcing" | "interior" | "turnkey";
+  image: string;
+  imageAlt: string;
+  objectPosition?: string;
 }
 
 export interface RoomHotspot {

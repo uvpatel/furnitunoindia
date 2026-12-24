@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Space_Grotesk, Inter, Manrope } from "next/font/google";
 import "./globals.css";
@@ -24,6 +25,7 @@ import { StoreProvider } from "@/components/sites/furnituno/store-provider";
 import { MotionProvider } from "@/components/animations/motion-provider";
 import { InitialLoader } from "@/components/animations/initial-loader";
 import { LenisProvider } from "@/components/sites/furnituno/lenis-provider";
+import { NavigationScrollManager } from "@/components/navigation/navigation-scroll-manager";
 import { SiteHeader } from "@/components/sites/furnituno/header";
 import { SiteFooter } from "@/components/sites/furnituno/footer";
 import { BagDrawer } from "@/components/sites/furnituno/bag-drawer";
@@ -61,6 +63,9 @@ export default function RootLayout({
             <StoreProvider>
               <InitialLoader />
               <LenisProvider />
+              <Suspense fallback={null}>
+                <NavigationScrollManager />
+              </Suspense>
               <SiteHeader variant="standard" />
               <main className="flex-1">{children}</main>
               <SiteFooter />

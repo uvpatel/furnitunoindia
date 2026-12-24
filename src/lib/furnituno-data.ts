@@ -104,27 +104,39 @@ export const SERVICES: ServicePillar[] = [
     description:
       "At Furnituno, we specialize in crafting exclusive, made-to-order furniture that blends luxury with functionality. Our design studio ensures every piece reflects your unique vision with superior craftsmanship.",
     icon: "bespoke",
+    image: "/home/collection/1bespoke.png",
+    imageAlt: "Curved bouclé bespoke sofa crafted in the Furnituno design studio",
+    objectPosition: "object-[50%_58%]",
   },
   {
     id: "sourcing",
     title: "INTERNATIONAL SOURCING",
     description:
-      "Bringing the world’s finest furniture to your doorstep, we source premium designs from Italy, Turkey, Bali, Vietnam, and China—curating unparalleled quality and style.",
+      "Bringing the world's finest furniture to your doorstep, we source premium designs from Italy, Turkey, Bali, Vietnam, and China—curating unparalleled quality and style.",
     icon: "sourcing",
+    image: "/home/collection/2internationaloutsourcing.png",
+    imageAlt: "Global container vessel representing international furniture sourcing",
+    objectPosition: "object-center",
   },
   {
     id: "interior",
-    title: "INTERIOR DESIGN & STYLING SERVICES",
+    title: "INTERIOR DESIGN, STYLING & TURNKEY SOLUTIONS",
     description:
-      "We create thoughtfully designed interiors that balance aesthetics and functionality, turning spaces into elegant, personalized experiences tailored to your lifestyle.",
+      "From thoughtful space planning and interior styling to complete project coordination, we bring every element together seamlessly. Our expert team manages the journey from concept to completion, creating elegant, functional spaces tailored to your lifestyle—with precision, quality and care.",
     icon: "interior",
+    image: "/home/collection/3interiordesign.png",
+    imageAlt: "Tailored luxury living room showcasing turnkey interior design and styling",
+    objectPosition: "object-[50%_60%]",
   },
   {
-    id: "turnkey",
-    title: "TURNKEY SOLUTIONS & CO-ORDINATION",
+    id: "fabric-protection",
+    title: "FABRIC PROTECTION BY FURNITUNO",
     description:
-      "From concept to completion, our expert team manages everything seamlessly—ensuring a hassle-free transformation of your space with precision, quality, and efficiency.",
+      "Preserve the beauty of your furniture with advanced fabric protection powered by Vetro Power's nanotechnology. Its invisible, breathable protective coating helps repel water, oil and everyday spills while maintaining the original texture, colour and feel of your upholstery.",
     icon: "turnkey",
+    image: "/home/collection/4fabricprotection.png",
+    imageAlt: "Water droplets beading on nanotechnology-protected upholstery fabric",
+    objectPosition: "object-center",
   },
 ];
 

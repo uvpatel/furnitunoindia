@@ -23,6 +23,7 @@ import WelcomeIntroduction from "@/components/home/WelcomeIntroduction";
 import HeroSection3 from "@/components/home/HeroSection";
 import HeroSection from "@/components/home/HeroSection";
 
+
 export default function HomePage() {
   const homeArticles = BLOG_ARTICLES.slice(0, 3);
 
@@ -41,9 +42,10 @@ export default function HomePage() {
       {/* 3. Brand Introduction ("Welcome to Furnituno") + 4 Services Strip */}
       <WelcomeIntroduction />
 
- 
+
       {/* 5. Our Product Range Carousel */}
       <FreshPicksCarousel categories={CATEGORIES} />
+
 
       {/* 6. Featured Project — Interactive Room Scene */}
       
