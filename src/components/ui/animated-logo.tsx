@@ -9,6 +9,7 @@ export interface AnimatedLogoProps {
   color?: string;
   barColor?: string;
   showTopBar?: boolean;
+  trigger?: "mount" | "inView";
   ariaLabel?: string;
   decorative?: boolean;
 }
@@ -59,11 +60,13 @@ export function AnimatedLogo({
   color,
   barColor = "#4a3638",
   showTopBar = true,
+  trigger = "mount",
   ariaLabel = "Furnituno",
   decorative = false,
 }: AnimatedLogoProps) {
   const reduceMotion = useReducedMotion();
   const [replayKey, setReplayKey] = useState(0);
+  const useViewportTrigger = trigger === "inView" && replayKey === 0 && !reduceMotion;
 
   const handleReplay = () => {
     if (reduceMotion) return;
@@ -85,7 +88,9 @@ export function AnimatedLogo({
           key={`bar-${replayKey}`}
           aria-hidden="true"
           initial={{ scaleX: 0 }}
-          animate={{ scaleX: 1 }}
+          animate={useViewportTrigger ? undefined : { scaleX: 1 }}
+          whileInView={useViewportTrigger ? { scaleX: 1 } : undefined}
+          viewport={useViewportTrigger ? { once: true, amount: 0.2 } : undefined}
           transition={
             reduceMotion
               ? { duration: 0 }
@@ -120,7 +125,15 @@ export function AnimatedLogo({
               key={`${idx}-${stroke.d}`}
               d={stroke.d}
               initial={{ pathLength: 0, opacity: 0 }}
-              animate={{ pathLength: 1, opacity: 1 }}
+              animate={
+                useViewportTrigger ? undefined : { pathLength: 1, opacity: 1 }
+              }
+              whileInView={
+                useViewportTrigger ? { pathLength: 1, opacity: 1 } : undefined
+              }
+              viewport={
+                useViewportTrigger ? { once: true, amount: 0.2 } : undefined
+              }
               transition={
                 reduceMotion
                   ? { duration: 0 }

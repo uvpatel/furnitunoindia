@@ -150,6 +150,7 @@ export function SiteFooter() {
                   <AnimatedLogo
                     color="#FFFFFF"
                     showTopBar={false}
+                    trigger="inView"
                     className="block h-auto w-full max-w-[260px] md:w-[320px] md:max-w-none lg:w-[350px]"
                   />
                 </Link>
