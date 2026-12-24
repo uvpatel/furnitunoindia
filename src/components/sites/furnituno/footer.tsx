@@ -8,7 +8,7 @@ import { FadeIn } from "@/components/animations/fade-in";
 import { LoadingSpinner } from "@/components/animations/loading-spinner";
 import { AnimatePresence, motion } from "motion/react";
 import { DURATION, EASE_OUT } from "@/components/animations/motion-tokens";
-import { BrandWordmark } from "@/components/ui/brand-wordmark";
+import { AnimatedLogo } from "@/components/ui/animated-logo";
 import {
   ArrowRightIcon,
   InstagramIcon,
@@ -147,8 +147,9 @@ export function SiteFooter() {
                   aria-label="Furnituno Home"
                   className="inline-block"
                 >
-                  <BrandWordmark
+                  <AnimatedLogo
                     color="#FFFFFF"
+                    showTopBar={false}
                     className="block h-auto w-full max-w-[260px] md:w-[320px] md:max-w-none lg:w-[350px]"
                   />
                 </Link>

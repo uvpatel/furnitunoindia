@@ -18,7 +18,7 @@ import {
   CategoryMenu,
   MobileCategoryMenu,
 } from "@/components/navigation/category-menu";
-import { BrandWordmark } from "@/components/ui/brand-wordmark";
+import { AnimatedLogo } from "@/components/ui/animated-logo";
 import { OptimizedImage } from "@/components/ui/optimized-image";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { useStore } from "./store-provider";
@@ -206,9 +206,10 @@ export function SiteHeader({
           >
             <ViewTransition name="brand-logo" share="morph" default="none">
               <span className="inline-flex">
-                <BrandWordmark
+                <AnimatedLogo
                   decorative
-                  className={`block h-auto ${
+                  showTopBar={false}
+                  className={`block h-auto text-[#435152] dark:text-[#F4EFE8] transition-colors duration-200 ${
                     variant === "centered"
                       ? "w-[122px] sm:w-[190px] md:w-[204px] lg:w-[228px] xl:w-[250px]"
                       : "w-[132px] sm:w-[190px] md:w-[200px] lg:w-[196px] xl:w-[220px]"
