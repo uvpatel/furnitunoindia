@@ -12,6 +12,12 @@ import { StaggerItem } from "@/components/animations/stagger-item";
 import CraftsmanshipSection from "@/components/home/Craftsmanship";
 import { DecorativeBackground } from "@/components/ui/decorative-background";
 
+
+import {
+  AboutPageIntro,
+  AboutPageIntroText,
+} from "@/components/about/about-page-intro";
+
 export const metadata: Metadata = {
   title: "About Us — Welcome to a World of Luxury | Furnituno India",
   description:
@@ -20,17 +26,20 @@ export const metadata: Metadata = {
 
 export default function AboutUsPage() {
   return (
-    <div className="bp-container relative isolate py-12 md:py-16 space-y-20">
+    <AboutPageIntro className="bp-container relative isolate py-12 md:py-16 space-y-20">
       <DecorativeBackground variant="editorial-right" />
       {/* Top Hero Header */}
       <div className="space-y-8">
         <div className="grid grid-cols-1 gap-y-8 lg:grid-cols-12 lg:gap-x-16 items-start">
-          <div className="lg:col-span-6">
+          <AboutPageIntroText delay={0.14} className="lg:col-span-6">
             <h1 className="font-heading text-[clamp(2.5rem,4vw,3.75rem)] font-medium leading-[1.02] tracking-[-0.035em] text-black dark:text-[#f4efe8] text-balance">
               Welcome to a World of Luxury
             </h1>
-          </div>
-          <div className="max-w-[58ch] space-y-5 text-pretty text-[16px] leading-[1.7] text-[#6f6962] dark:text-[#a89f95] lg:col-span-6">
+          </AboutPageIntroText>
+          <AboutPageIntroText
+            delay={0.5}
+            className="max-w-[58ch] space-y-5 text-pretty text-[16px] leading-[1.7] text-[#6f6962] dark:text-[#a89f95] lg:col-span-6"
+          >
             <div className="flex h-full flex-col justify-center max-w-[58ch] space-y-5 text-pretty text-[16px] leading-[1.7] text-[#6f6962] dark:text-[#a89f95] lg:col-span-6">
   <p>
     The story of Furnituno began with a vision to redefine how Indian homes experience luxury. Inspired by global design trends and driven by a passion for interiors, ID Harsh Kharadi embarked on a journey to bring world-class furniture to Indian spaces. Rooted in Anand, Gujarat, this mission bridges international elegance with the rich tradition of Indian craftsmanship.
@@ -40,7 +49,7 @@ export default function AboutUsPage() {
     For over four decades, our parent brand Maruti Furniture has set the standard for precision and detail. Today, Furnituno builds on that legacy—uniting age-old artisanal skills with cutting-edge global design.
   </p>
 </div>
-          </div>
+          </AboutPageIntroText>
         </div>
 
         <ImageReveal
@@ -145,6 +154,6 @@ export default function AboutUsPage() {
 
 
     
-    </div>
+    </AboutPageIntro>
   );
 }

@@ -8,6 +8,7 @@ import {
   CloseIcon,
   PaperclipIcon,
   UploadIcon,
+  WhatsAppIcon,
 } from "@/components/icons";
 import {
   DURATION,
@@ -839,6 +840,70 @@ export function ContactInquiryForm() {
                   )}
                 </AnimatePresence>
               </motion.div>
+
+              <AnimatePresence initial={false}>
+                {mode === "visit" && (
+                  <motion.div
+                    key="visit-whatsapp-note"
+                    initial={
+                      reduceMotion
+                        ? { opacity: 0 }
+                        : { opacity: 0, height: 0, y: 6 }
+                    }
+                    animate={
+                      reduceMotion
+                        ? { opacity: 1 }
+                        : { opacity: 1, height: "auto", y: 0 }
+                    }
+                    exit={
+                      reduceMotion
+                        ? { opacity: 0 }
+                        : { opacity: 0, height: 0, y: -4 }
+                    }
+                    transition={{ duration: DURATION.ui, ease: EASE_OUT }}
+                    className="overflow-hidden"
+                  >
+                    <div className="rounded-[16px] border border-black/[0.08] dark:border-white/10 bg-[#faf8f5] dark:bg-[#1d1a17]/90 p-4 sm:p-5">
+                      <div className="flex items-start gap-3.5">
+                        <span
+                          aria-hidden="true"
+                          className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#f4f2ef] dark:bg-[#24201c] text-[var(--color-brand-terracotta)] border border-black/[0.06] dark:border-white/[0.08]"
+                        >
+                          <WhatsAppIcon className="size-4" />
+                        </span>
+                        <div className="space-y-1.5 min-w-0">
+                          <p className="font-body text-[14px] font-medium text-[#151311] dark:text-[#f4efe8]">
+                            Don&apos;t have your floor plans ready?
+                          </p>
+                          <p className="font-body text-[13px] leading-[1.6] text-[#6f6962] dark:text-[#a89f95]">
+                            No worries! You can still book your studio visit.
+                            Simply WhatsApp your floor plans, layouts, or
+                            reference images to us at least{" "}
+                            <strong className="font-medium text-[#151311] dark:text-[#f4efe8]">
+                              2 days before your appointment
+                            </strong>
+                            , so we can prepare better and serve you.
+                          </p>
+                          <div className="pt-1 flex flex-wrap items-center gap-1.5 text-[13px] font-body">
+                            <span className="text-[#6f6962] dark:text-[#a89f95]">
+                              WhatsApp:
+                            </span>
+                            <a
+                              href="https://wa.me/919409040767"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 font-medium text-[var(--color-brand-terracotta)] hover:underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-terracotta)] rounded-sm"
+                            >
+                              <WhatsAppIcon className="size-3.5 shrink-0" />
+                              <span>+91 94090 40767</span>
+                            </a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </motion.div>
 
             {/* Submit */}
