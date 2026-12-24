@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { PRODUCTS, getProductBySlug } from "@/lib/furnituno-data";
 import { ProductDetailClient } from "@/components/sites/furnituno/product-detail-client";
+import { PagePatternLayer } from "@/components/ui/page-pattern-layer";
 
 export async function generateStaticParams() {
   return PRODUCTS.map((p) => ({ slug: p.slug }));
@@ -42,11 +43,14 @@ export default async function ProductDetailPage({
   const nextProduct = idx < PRODUCTS.length - 1 ? PRODUCTS[idx + 1] : undefined;
 
   return (
-    <ProductDetailClient
-      product={product}
-      related={related}
-      prevProduct={prevProduct}
-      nextProduct={nextProduct}
-    />
+    <div className="relative isolate overflow-hidden">
+      <PagePatternLayer page="product" />
+      <ProductDetailClient
+        product={product}
+        related={related}
+        prevProduct={prevProduct}
+        nextProduct={nextProduct}
+      />
+    </div>
   );
 }

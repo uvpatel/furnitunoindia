@@ -1,5 +1,8 @@
-import type { CSSProperties } from "react";
 import { cn } from "@/lib/utils";
+import {
+  TopographicPattern,
+  type TopographicVariant,
+} from "@/components/ui/topographic-pattern";
 
 export type DecorativeBackgroundVariant =
   | "top-right"
@@ -16,15 +19,10 @@ interface DecorativeBackgroundProps {
   size?: DecorativeBackgroundSize;
   opacity?: number;
   hideOnMobile?: boolean;
+  seed?: number;
   className?: string;
 }
 
-/**
- * Each variant positions `/pattern.svg` (1247.2 × 870.2) inside quiet
- * whitespace zones. Combined with the radial edge-fading mask on
- * `.bp-pattern-layer`, all four edges dissolve naturally into the background
- * with no hard clipping or rectangular boundaries.
- */
 const VARIANT_CLASSES: Record<DecorativeBackgroundVariant, string> = {
   "top-right": "top-0 right-0 translate-x-[12%] -translate-y-[8%] rotate-180",
   "bottom-left": "bottom-0 left-0 -translate-x-[12%] translate-y-[8%]",
@@ -37,44 +35,46 @@ const VARIANT_CLASSES: Record<DecorativeBackgroundVariant, string> = {
 };
 
 const SIZE_CLASSES: Record<DecorativeBackgroundSize, string> = {
-  sm: "w-[280px] sm:w-[360px] md:w-[460px] lg:w-[560px]",
-  md: "w-[320px] sm:w-[440px] md:w-[580px] lg:w-[720px]",
-  lg: "w-[360px] sm:w-[500px] md:w-[700px] lg:w-[880px]",
+  sm: "clamp(240px, 38vw, 560px)",
+  md: "clamp(280px, 46vw, 720px)",
+  lg: "clamp(320px, 56vw, 880px)",
+};
+
+const PATTERN_VARIANTS: Record<
+  DecorativeBackgroundVariant,
+  { geometry: TopographicVariant; seed: number }
+> = {
+  "top-right": { geometry: "cluster", seed: 3191 },
+  "bottom-left": { geometry: "ridge", seed: 8243 },
+  "top-left": { geometry: "landmass", seed: 4597 },
+  "bottom-right": { geometry: "cluster", seed: 6929 },
+  "center-right": { geometry: "ridge", seed: 1733 },
+  "center-left": { geometry: "landmass", seed: 9403 },
 };
 
 /**
- * Pure-CSS decorative background layer rendering `/pattern.svg` exclusively
- * in empty whitespace with smooth CSS-masked edge fading.
+ * Places a seeded topographic composition in a page's quiet edge whitespace.
  */
 export function DecorativeBackground({
   variant = "top-right",
   size = "md",
   opacity,
   hideOnMobile = false,
+  seed,
   className,
 }: DecorativeBackgroundProps) {
-  const customStyle =
-    opacity !== undefined
-      ? ({ "--pattern-custom-opacity": String(opacity) } as CSSProperties)
-      : undefined;
+  const { geometry, seed: defaultSeed } = PATTERN_VARIANTS[variant];
 
   return (
-    <div
-      aria-hidden="true"
-      className={cn(
-        "pointer-events-none absolute inset-0 -z-10 select-none overflow-hidden",
-        hideOnMobile && "hidden md:block",
-        className
-      )}
-    >
-      <div
-        style={customStyle}
-        className={cn(
-          "bp-pattern-layer absolute aspect-[1247/870]",
-          SIZE_CLASSES[size],
-          VARIANT_CLASSES[variant]
-        )}
-      />
-    </div>
+    <TopographicPattern
+      variant={geometry}
+      position={VARIANT_CLASSES[variant]}
+      size={SIZE_CLASSES[size]}
+      opacity={opacity ?? 0.12}
+      contourCount={12}
+      seed={seed ?? defaultSeed}
+      hideBelow={hideOnMobile ? "md" : undefined}
+      className={cn(hideOnMobile && "hidden md:block", className)}
+    />
   );
 }

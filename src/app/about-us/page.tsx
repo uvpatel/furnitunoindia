@@ -126,7 +126,7 @@ export default function AboutUsPage() {
 
       {/* Why Choose Furnituno? */}
       <div className="relative isolate space-y-8">
-        <DecorativeBackground variant="top-right" size="sm" hideOnMobile />
+        <DecorativeBackground variant="top-right" size="sm" hideOnMobile seed={2117} />
         <div>
           <p className="eyebrow font-label text-[13px] text-[#6f6962] dark:text-[#a89f95] mb-1.5">Why Us</p>
           <BlurRevealHeading

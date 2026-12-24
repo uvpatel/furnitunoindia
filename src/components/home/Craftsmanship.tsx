@@ -57,7 +57,7 @@ const reveal = {
 export default function CraftsmanshipSection() {
   return (
     <section className="relative isolate overflow-hidden py-20 md:py-28">
-      <DecorativeBackground variant="top-right" size="md" hideOnMobile />
+      <DecorativeBackground variant="top-right" size="md" hideOnMobile seed={4139} />
 
       <div className="bp-container relative">
 

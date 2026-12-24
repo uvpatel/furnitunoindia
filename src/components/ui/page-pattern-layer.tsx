@@ -1,4 +1,4 @@
-import { PatternShape } from "@/components/ui/pattern-shape";
+import { TopographicPattern } from "@/components/ui/topographic-pattern";
 import {
   PATTERN_PLACEMENTS,
   type PatternPageKey,
@@ -9,7 +9,7 @@ interface PagePatternLayerProps {
 }
 
 /**
- * Renders the configured `PatternShape` composition for a specific page
+ * Renders the configured topographic composition for a specific page
  * inside a non-interactive, overflow-clipped background layer.
  */
 export function PagePatternLayer({ page }: PagePatternLayerProps) {
@@ -21,7 +21,7 @@ export function PagePatternLayer({ page }: PagePatternLayerProps) {
       className="pointer-events-none absolute inset-0 -z-10 select-none overflow-hidden"
     >
       {shapes.map(({ id, ...props }) => (
-        <PatternShape key={id} {...props} />
+        <TopographicPattern key={id} {...props} />
       ))}
     </div>
   );

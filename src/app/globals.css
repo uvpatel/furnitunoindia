@@ -92,10 +92,6 @@
   --ring: rgba(165, 98, 71, 0.35);
   --radius: 0.75rem;
 
-  --pattern-opacity: 0.28;
-  --pattern-opacity-mobile: 0.2;
-  --pattern-blend: normal;
-  --pattern-filter: none;
   --pattern-color: #425051;
 }
 
@@ -125,10 +121,6 @@
   --bp-coral: #df7467;
   --bp-overlay: rgba(10, 9, 8, 0.76);
 
-  --pattern-opacity: 0.22;
-  --pattern-opacity-mobile: 0.14;
-  --pattern-blend: normal;
-  --pattern-filter: none;
   --pattern-color: #7c8d8f;
   --bp-border: rgba(244, 239, 232, 0.12);
   --bp-border-subtle: rgba(244, 239, 232, 0.08);
@@ -610,52 +602,18 @@ dialog.lightbox-dialog::backdrop {
   }
 }
 
-/* Crisp organic wood-grain background layer tinted via --pattern-color */
-.bp-pattern-layer {
-  background-color: var(--pattern-color);
-  -webkit-mask-image: url("/pattern-wood-burl.svg");
-  mask-image: url("/pattern-wood-burl.svg");
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-position: center;
-  mask-position: center;
-  -webkit-mask-size: contain;
-  mask-size: contain;
-  opacity: var(--pattern-custom-opacity, var(--pattern-opacity-mobile));
-  pointer-events: none;
+.topographic-pattern {
+  display: block;
+  overflow: visible;
 }
 
-@media (min-width: 768px) {
-  .bp-pattern-layer {
-    opacity: var(--pattern-custom-opacity, var(--pattern-opacity));
+@media (max-width: 899px) {
+  .topographic-formation--secondary {
+    display: none;
+  }
+
+  .topographic-contour--deep {
+    display: none;
   }
 }
 
-/* CSS-masked /pattern.svg layer tinted via theme token */
-.bp-pattern-mask {
-  background-color: var(--pattern-color);
-  -webkit-mask-image: url("/pattern.svg");
-  mask-image: url("/pattern.svg");
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-}
-
-@keyframes bp-pattern-drift {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(6px, -8px, 0);
-  }
-}
-
-.bp-pattern-drift {
-  animation: bp-pattern-drift 18s ease-in-out infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bp-pattern-drift {
-    animation: none !important;
-  }
-}

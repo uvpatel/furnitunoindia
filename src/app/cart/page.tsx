@@ -19,7 +19,7 @@ export default function CartPage() {
 
   return (
     <div className="relative isolate overflow-hidden">
-      <DecorativeBackground variant="top-right" size="md" hideOnMobile />
+      <DecorativeBackground variant="top-right" size="md" hideOnMobile seed={2857} />
       <div className="bp-container pt-12 pb-24 md:pt-16 md:pb-32 space-y-16">
       <BlurRevealHeading
         as="h1"

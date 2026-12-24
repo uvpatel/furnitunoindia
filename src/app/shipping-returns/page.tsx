@@ -36,7 +36,7 @@ const SECTIONS = [
 export default function ShippingReturnsPage() {
   return (
     <div className="relative isolate overflow-hidden">
-      <DecorativeBackground variant="top-right" size="md" hideOnMobile />
+      <DecorativeBackground variant="top-right" size="md" hideOnMobile seed={7391} />
       <div className="bp-container pt-12 pb-24 md:pt-16 md:pb-32 space-y-12">
       <div className="border-b border-black/10 dark:border-white/10 pb-8 max-w-[700px] space-y-3">
         <p className="eyebrow font-label text-[13px] text-[#6f6962] dark:text-[#a89f95]">Studio Guide</p>

@@ -16,7 +16,7 @@ export default function OrdersPage() {
 
   return (
     <div className="relative isolate overflow-hidden">
-      <DecorativeBackground variant="top-right" size="md" hideOnMobile />
+      <DecorativeBackground variant="top-right" size="md" hideOnMobile seed={9361} />
       <div className="bp-container pt-12 pb-24 md:pt-16 md:pb-32 space-y-16">
       <div className="space-y-2">
         <BlurRevealHeading
