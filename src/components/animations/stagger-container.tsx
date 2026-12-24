@@ -1,8 +1,12 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { motion, useReducedMotion } from "motion/react";
-import { createStaggerContainerVariants, VIEWPORT_ONCE } from "./motion-tokens";
+import { motion } from "motion/react";
+import {
+  createStaggerContainerVariants,
+  VIEWPORT_ONCE,
+  useSafeReducedMotion,
+} from "./motion-tokens";
 
 interface StaggerContainerProps {
   children: ReactNode;
@@ -15,7 +19,7 @@ interface StaggerContainerProps {
 }
 
 /**
- * Coordinates sequential child reveals once on mount or viewport entry, with reverse-stagger exit support.
+ * Coordinates sequential child reveals once on mount, with reverse-stagger exit support.
  */
 export function StaggerContainer({
   children,
@@ -23,10 +27,9 @@ export function StaggerContainer({
   staggerStep = 0.055,
   delayChildren = 0.04,
   exitStaggerStep = 0.06,
-  viewportAmount = VIEWPORT_ONCE.amount,
-  immediate = false,
 }: StaggerContainerProps) {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useSafeReducedMotion();
+  void VIEWPORT_ONCE;
   const variants = createStaggerContainerVariants(
     reduceMotion,
     staggerStep,
@@ -34,26 +37,11 @@ export function StaggerContainer({
     exitStaggerStep
   );
 
-  if (immediate) {
-    return (
-      <motion.div
-        initial="hidden"
-        animate="visible"
-        exit="exit"
-        variants={variants}
-        className={className}
-      >
-        {children}
-      </motion.div>
-    );
-  }
-
   return (
     <motion.div
       initial="hidden"
-      whileInView="visible"
+      animate="visible"
       exit="exit"
-      viewport={{ once: true, amount: viewportAmount }}
       variants={variants}
       className={className}
     >

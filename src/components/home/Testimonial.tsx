@@ -7,7 +7,8 @@ import {
   useAnimationControls,
   useReducedMotion,
 } from "motion/react";
-import { DecorativeBackground } from "@/components/ui/decorative-background";
+import { BlurRevealHeading } from "@/components/animations/BlurRevealHeading";
+import { BlurRevealParagraph } from "@/components/animations/BlurRevealParagraph";
 
 type Testimonial = {
   id: number;
@@ -217,32 +218,32 @@ export function Testimonials() {
       id="testimonials"
       className="relative isolate overflow-hidden bg-white dark:bg-[#151311] py-20 md:py-28 transition-colors duration-200"
     >
-      <DecorativeBackground variant="editorial-left" />
       <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-12 px-5 md:px-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 xl:px-20">
 
         {/* LEFT CONTENT */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-col items-start"
-        >
+        <div className="flex flex-col items-start">
           <span className="mb-7 inline-flex items-center rounded-full border border-black/[0.06] dark:border-white/10 bg-[#F5F5F3] dark:bg-[#24201c] px-4 py-2 font-body text-[12px] font-medium text-[#454545] dark:text-[#d5ccc2]">
             Testimonials
           </span>
 
-          <h2 className="max-w-[520px] font-heading text-[clamp(2rem,4.5vw,3.375rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-[#171717] dark:text-[#f4efe8]">
+          <BlurRevealHeading
+            as="h2"
+            tier="section"
+            className="max-w-[520px] font-heading text-[clamp(2rem,4.5vw,3.375rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-[#171717] dark:text-[#f4efe8]"
+          >
             Trusted by industry experts worldwide.
-          </h2>
+          </BlurRevealHeading>
 
-          <p className="mt-5 max-w-[420px] font-body text-[15px] leading-[1.8] text-[#888888] dark:text-[#a89f95] md:text-[16px]">
+          <BlurRevealParagraph
+            tier="section"
+            className="mt-5 max-w-[420px] font-body text-[15px] leading-[1.8] text-[#888888] dark:text-[#a89f95] md:text-[16px]"
+          >
             <span className="font-medium text-[#242424] dark:text-[#f4efe8]">
               Our clients&apos; stories
             </span>{" "}
             highlight the passion, craftsmanship, and creativity behind every
             piece we create.
-          </p>
+          </BlurRevealParagraph>
 
           <a
             href="/contacts"
@@ -271,15 +272,14 @@ export function Testimonials() {
               ))}
             </div>
           </div>
-        </motion.div>
+        </div>
 
         {/* RIGHT TESTIMONIAL MARQUEE */}
         <motion.div
-          initial={{ opacity: 0, y: 35 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{
-            duration: 0.9,
+            duration: 0.8,
             delay: 0.15,
             ease: [0.22, 1, 0.36, 1],
           }}

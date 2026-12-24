@@ -1,4 +1,22 @@
-import type { Transition, Variants } from "motion/react";
+import { useSyncExternalStore } from "react";
+import { useReducedMotion, type Transition, type Variants } from "motion/react";
+
+const emptySubscribe = () => () => {};
+
+/**
+ * Hydration-safe reduced-motion hook: returns false during SSR and initial
+ * hydration, then reflects the user's system preference without React #418
+ * mismatches or setState-in-effect cascades.
+ */
+export function useSafeReducedMotion(): boolean {
+  const prefersReduced = useReducedMotion();
+  const hasMounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
+  return hasMounted && Boolean(prefersReduced);
+}
 
 /**
  * Centralized Furnituno motion tokens calibrated for editorial furniture UX.

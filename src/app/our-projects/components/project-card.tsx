@@ -6,6 +6,8 @@ import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 
 import { ArrowUpRightIcon } from "@/components/sites/furnituno/icons";
+import { BlurRevealHeading } from "@/components/animations/BlurRevealHeading";
+import { BlurRevealParagraph } from "@/components/animations/BlurRevealParagraph";
 import { IMAGE_QUALITY } from "@/lib/assets/images";
 import type { PortfolioProject } from "@/lib/projects/types";
 import { cn } from "@/lib/utils";
@@ -97,9 +99,12 @@ export function ProjectCard({
               {formattedIndex}
             </span>
             {project.location && (
-              <p className="font-label truncate text-[12px] font-medium uppercase tracking-[0.12em] text-[var(--color-brand-terracotta)]">
+              <BlurRevealParagraph
+                tier="card"
+                className="font-label truncate text-[12px] font-medium uppercase tracking-[0.12em] text-[var(--color-brand-terracotta)]"
+              >
                 {project.location}
-              </p>
+              </BlurRevealParagraph>
             )}
           </div>
 
@@ -112,19 +117,29 @@ export function ProjectCard({
 
         {/* Title & Description */}
         <div className="space-y-2">
-          <h2 className="font-heading text-[28px] sm:text-[34px] font-normal leading-[1.12] tracking-[-0.025em] text-[#151311] dark:text-[#f4efe8] transition-colors duration-250 group-hover:text-[var(--color-brand-terracotta)]">
+          <BlurRevealHeading
+            as="h2"
+            tier="card"
+            className="font-heading text-[28px] sm:text-[34px] font-normal leading-[1.12] tracking-[-0.025em] text-[#151311] dark:text-[#f4efe8] transition-colors duration-250 group-hover:text-[var(--color-brand-terracotta)]"
+          >
             {project.title}
-          </h2>
+          </BlurRevealHeading>
 
           {leadSpec && (
-            <p className="font-body text-[15.5px] sm:text-[16px] leading-[1.55] text-[#151311]/85 dark:text-[#f4efe8]/85">
+            <BlurRevealParagraph
+              tier="card"
+              className="font-body text-[15.5px] sm:text-[16px] leading-[1.55] text-[#151311]/85 dark:text-[#f4efe8]/85"
+            >
               {leadSpec}
-            </p>
+            </BlurRevealParagraph>
           )}
 
-          <p className="font-body text-[14.5px] leading-[1.65] text-[#6f6962] dark:text-[#a89f95] max-w-[56ch]">
+          <BlurRevealParagraph
+            tier="card"
+            className="font-body text-[14.5px] leading-[1.65] text-[#6f6962] dark:text-[#a89f95] max-w-[56ch]"
+          >
             {project.shortDescription}
-          </p>
+          </BlurRevealParagraph>
         </div>
 
         {/* 3 Warm-Stone Architectural Tags */}
@@ -159,8 +174,7 @@ export function ProjectCard({
   return (
     <motion.article
       initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
+      animate={{ opacity: 1, y: 0 }}
       transition={{
         duration: reduceMotion ? 0.18 : 0.68,
         ease: FOLIO_EASE_OUT,

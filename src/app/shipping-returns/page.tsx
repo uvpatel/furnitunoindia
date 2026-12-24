@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { BRAND } from "@/lib/furnituno-data";
+import { DecorativeBackground } from "@/components/ui/decorative-background";
+import { BlurRevealHeading } from "@/components/animations/BlurRevealHeading";
+import { BlurRevealParagraph } from "@/components/animations/BlurRevealParagraph";
 
 export const metadata: Metadata = {
   title: "International Sourcing & Delivery | Furnituno India",
@@ -32,15 +35,24 @@ const SECTIONS = [
 
 export default function ShippingReturnsPage() {
   return (
-    <div className="bp-container py-12 md:py-16 space-y-12">
+    <div className="relative isolate overflow-hidden">
+      <DecorativeBackground variant="top-right" size="md" hideOnMobile />
+      <div className="bp-container pt-12 pb-24 md:pt-16 md:pb-32 space-y-12">
       <div className="border-b border-black/10 dark:border-white/10 pb-8 max-w-[700px] space-y-3">
         <p className="eyebrow font-label text-[13px] text-[#6f6962] dark:text-[#a89f95]">Studio Guide</p>
-        <h1 className="font-heading text-[40px] md:text-[52px] font-normal leading-[1.08] tracking-[-0.025em] text-[#151311] dark:text-[#f4efe8]">
+        <BlurRevealHeading
+          as="h1"
+          tier="hero"
+          className="font-heading text-[40px] md:text-[52px] font-normal leading-[1.08] tracking-[-0.025em] text-[#151311] dark:text-[#f4efe8]"
+        >
           Sourcing &amp; Delivery
-        </h1>
-        <p className="text-[15px] leading-[1.6] text-[#6f6962] dark:text-[#a89f95]">
+        </BlurRevealHeading>
+        <BlurRevealParagraph
+          tier="hero"
+          className="text-[15px] leading-[1.6] text-[#6f6962] dark:text-[#a89f95]"
+        >
           Seamless coordination from workshop crafting and global sourcing to doorstep delivery across India.
-        </p>
+        </BlurRevealParagraph>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
@@ -60,13 +72,23 @@ export default function ShippingReturnsPage() {
         <div className="lg:col-span-8 divide-y divide-black/10 dark:divide-white/10">
           {SECTIONS.map((s) => (
             <section key={s.id} id={s.id} className="py-7 first:pt-0 space-y-2.5">
-              <h2 className="font-heading text-[26px] font-normal text-[#151311] dark:text-[#f4efe8]">
+              <BlurRevealHeading
+                as="h2"
+                tier="section"
+                className="font-heading text-[26px] font-normal text-[#151311] dark:text-[#f4efe8]"
+              >
                 {s.title}
-              </h2>
-              <p className="text-[15px] leading-[1.7] text-[#6f6962] dark:text-[#a89f95]">{s.body}</p>
+              </BlurRevealHeading>
+              <BlurRevealParagraph
+                tier="section"
+                className="text-[15px] leading-[1.7] text-[#6f6962] dark:text-[#a89f95]"
+              >
+                {s.body}
+              </BlurRevealParagraph>
             </section>
           ))}
         </div>
+      </div>
       </div>
     </div>
   );

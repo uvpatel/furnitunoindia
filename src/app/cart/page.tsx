@@ -8,6 +8,8 @@ import { useStore } from "@/components/sites/furnituno/store-provider";
 import { ProductCard } from "@/components/sites/furnituno/product-card";
 import { OptimizedImage } from "@/components/ui/optimized-image";
 import { ArrowUpRightIcon } from "@/components/sites/furnituno/icons";
+import { DecorativeBackground } from "@/components/ui/decorative-background";
+import { BlurRevealHeading } from "@/components/animations/BlurRevealHeading";
 
 export default function CartPage() {
   const { bag, updateBagQty, removeFromBag } = useStore();
@@ -16,10 +18,16 @@ export default function CartPage() {
   const suggestions = PRODUCTS.slice(4, 8);
 
   return (
-    <div className="bp-container py-12 md:py-16 space-y-16">
-      <h1 className="font-heading text-[clamp(2rem,4vw,3.25rem)] font-normal leading-[1.08] tracking-[-0.025em] text-[#151311] dark:text-[#f4efe8]">
+    <div className="relative isolate overflow-hidden">
+      <DecorativeBackground variant="top-right" size="md" hideOnMobile />
+      <div className="bp-container pt-12 pb-24 md:pt-16 md:pb-32 space-y-16">
+      <BlurRevealHeading
+        as="h1"
+        tier="hero"
+        className="font-heading text-[clamp(2rem,4vw,3.25rem)] font-normal leading-[1.08] tracking-[-0.025em] text-[#151311] dark:text-[#f4efe8]"
+      >
         Your bag
-      </h1>
+      </BlurRevealHeading>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
         <div className="lg:col-span-8 space-y-4">
@@ -140,14 +148,19 @@ export default function CartPage() {
       </div>
 
       <div className="border-t border-black/10 dark:border-white/10 pt-12 space-y-7">
-        <h2 className="font-heading text-[28px] font-normal text-[#151311] dark:text-[#f4efe8]">
+        <BlurRevealHeading
+          as="h2"
+          tier="section"
+          className="font-heading text-[28px] font-normal text-[#151311] dark:text-[#f4efe8]"
+        >
           Pairs well with
-        </h2>
+        </BlurRevealHeading>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-9">
           {suggestions.map((p) => (
             <ProductCard key={p.slug} product={p} />
           ))}
         </div>
+      </div>
       </div>
     </div>
   );

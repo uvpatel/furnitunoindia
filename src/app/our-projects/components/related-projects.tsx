@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { ArrowUpRightIcon } from "@/components/sites/furnituno/icons";
+import { BlurRevealHeading } from "@/components/animations/BlurRevealHeading";
+import { BlurRevealParagraph } from "@/components/animations/BlurRevealParagraph";
 import { IMAGE_QUALITY, IMAGE_SIZES } from "@/lib/assets/images";
 import type { PortfolioProject } from "@/lib/projects/types";
 
@@ -20,15 +22,20 @@ export function RelatedProjects({ projects }: RelatedProjectsProps) {
       <div className="border-t border-black/10 dark:border-white/10 pt-12 md:pt-16 space-y-8">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="eyebrow font-label text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--color-brand-terracotta)]">
+            <BlurRevealParagraph
+              tier="section"
+              className="eyebrow font-label text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--color-brand-terracotta)]"
+            >
               Continue Exploring
-            </p>
-            <h2
+            </BlurRevealParagraph>
+            <BlurRevealHeading
+              as="h2"
               id="related-projects-heading"
+              tier="section"
               className="mt-1 font-heading text-[28px] sm:text-[34px] font-normal tracking-[-0.02em] text-[#151311] dark:text-[#f4efe8]"
             >
               Related Projects
-            </h2>
+            </BlurRevealHeading>
           </div>
 
           <Link
@@ -61,12 +68,19 @@ export function RelatedProjects({ projects }: RelatedProjectsProps) {
 
               <div className="mt-3.5 flex items-baseline justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="font-label text-[11.5px] uppercase tracking-[0.1em] text-[var(--color-brand-terracotta)]">
+                  <BlurRevealParagraph
+                    tier="card"
+                    className="font-label text-[11.5px] uppercase tracking-[0.1em] text-[var(--color-brand-terracotta)]"
+                  >
                     {rel.category}
-                  </p>
-                  <h3 className="mt-0.5 truncate font-heading text-[20px] font-normal text-[#151311] dark:text-[#f4efe8] transition-colors duration-200 group-hover:text-[var(--color-brand-terracotta)]">
+                  </BlurRevealParagraph>
+                  <BlurRevealHeading
+                    as="h3"
+                    tier="card"
+                    className="mt-0.5 truncate font-heading text-[20px] font-normal text-[#151311] dark:text-[#f4efe8] transition-colors duration-200 group-hover:text-[var(--color-brand-terracotta)]"
+                  >
                     {rel.title}
-                  </h3>
+                  </BlurRevealHeading>
                 </div>
 
                 {rel.location && (

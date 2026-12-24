@@ -2,8 +2,10 @@
 'use client'
 
 import Image from 'next/image'
-import { motion, useReducedMotion } from 'motion/react'
+import { motion } from 'motion/react'
 import { DecorativeBackground } from '@/components/ui/decorative-background'
+import { BlurRevealHeading } from '@/components/animations/BlurRevealHeading'
+import { BlurRevealParagraph } from '@/components/animations/BlurRevealParagraph'
 
 const sections = [
   {
@@ -53,28 +55,14 @@ const reveal = {
 }
 
 export default function CraftsmanshipSection() {
-  const shouldReduceMotion = useReducedMotion()
-
   return (
     <section className="relative isolate overflow-hidden py-20 md:py-28">
-      <DecorativeBackground variant="editorial-left" />
-
-      {/* Subtle background decoration */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-40 top-1/4 h-[420px] w-[420px] rounded-full bg-[#B9A68B]/[0.06] blur-[110px]"
-      />
+      <DecorativeBackground variant="top-right" size="md" hideOnMobile />
 
       <div className="bp-container relative">
 
         {/* Section introduction */}
-        <motion.div
-          initial={shouldReduceMotion ? false : 'hidden'}
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.4 }}
-          variants={reveal}
-          className="mb-16 max-w-[680px] md:mb-24"
-        >
+        <div className="mb-16 max-w-[680px] md:mb-24">
           <div className="mb-5 flex items-center gap-3">
             <span className="h-px w-9 bg-[#9A8061] dark:bg-[#b89d7d]" />
             <span className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#8B7355] dark:text-[#b89d7d]">
@@ -82,29 +70,35 @@ export default function CraftsmanshipSection() {
             </span>
           </div>
 
-          <h2 className="font-heading text-[clamp(34px,5vw,58px)] font-normal leading-[1.08] tracking-[-0.035em] text-[#151311] dark:text-[#f4efe8]">
+          <BlurRevealHeading
+            as="h2"
+            tier="section"
+            className="font-heading text-[clamp(34px,5vw,58px)] font-normal leading-[1.08] tracking-[-0.035em] text-[#151311] dark:text-[#f4efe8]"
+          >
             A world of design,
             <br />
             <span className="text-[#A56247]">
               rooted in craftsmanship.
             </span>
-          </h2>
+          </BlurRevealHeading>
 
-          <p className="mt-6 max-w-[530px] text-[14px] leading-[1.9] text-[#6f6962] dark:text-[#a89f95] md:text-[15px]">
+          <BlurRevealParagraph
+            tier="section"
+            className="mt-6 max-w-[530px] text-[14px] leading-[1.9] text-[#6f6962] dark:text-[#a89f95] md:text-[15px]"
+          >
             Bringing together the finest global inspirations and the
             timeless artistry of Indian craftsmanship to create
             furniture that tells a story.
-          </p>
-        </motion.div>
+          </BlurRevealParagraph>
+        </div>
 
         {/* Editorial content rows */}
         <div className="space-y-20 md:space-y-32">
           {sections.map((section) => (
             <motion.article
               key={section.number}
-              initial={shouldReduceMotion ? false : 'hidden'}
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.2 }}
+              initial="hidden"
+              animate="visible"
               variants={reveal}
               className={`grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-20 ${
                 section.reverse ? 'lg:[&>*:first-child]:order-2' : ''
@@ -156,14 +150,21 @@ export default function CraftsmanshipSection() {
                 {/* Eyebrow */}
                
                 {/* Heading */}
-                <h3 className="max-w-[520px] font-heading text-[clamp(30px,3.6vw,46px)] font-normal leading-[1.12] tracking-[-0.035em] text-[#151311] dark:text-[#f4efe8]">
+                <BlurRevealHeading
+                  as="h3"
+                  tier="section"
+                  className="max-w-[520px] font-heading text-[clamp(30px,3.6vw,46px)] font-normal leading-[1.12] tracking-[-0.035em] text-[#151311] dark:text-[#f4efe8]"
+                >
                   {section.title}
-                </h3>
+                </BlurRevealHeading>
 
                 {/* Accent text */}
-                <p className="mt-4 font-heading text-[17px]  text-[#A56247] md:text-[19px]">
+                <BlurRevealParagraph
+                  tier="section"
+                  className="mt-4 font-heading text-[17px] text-[#A56247] md:text-[19px]"
+                >
                   {section.accent}
-                </p>
+                </BlurRevealParagraph>
 
                 {/* Divider */}
                 <div className="my-7 h-px w-full max-w-[420px] bg-[#DCD5CA] dark:bg-white/12" />
@@ -171,19 +172,13 @@ export default function CraftsmanshipSection() {
                 {/* Description */}
                 <div className="max-w-[560px] space-y-5">
                   {section.description.map((paragraph, paragraphIndex) => (
-                    <motion.p
+                    <BlurRevealParagraph
                       key={paragraphIndex}
-                      initial={shouldReduceMotion ? false : { opacity: 0, y: 15 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{
-                        duration: 0.7,
-                        delay: paragraphIndex * 0.12,
-                      }}
+                      tier="section"
                       className="text-[14px] leading-[1.9] text-[#6f6962] dark:text-[#a89f95] md:text-[15px]"
                     >
                       {paragraph}
-                    </motion.p>
+                    </BlurRevealParagraph>
                   ))}
                 </div>
 

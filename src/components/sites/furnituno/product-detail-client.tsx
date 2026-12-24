@@ -6,14 +6,14 @@ import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { ProductItem } from "@/types/furnituno";
 import { IMAGE_SIZES } from "@/lib/assets/images";
+import { BlurRevealHeading } from "@/components/animations/BlurRevealHeading";
+import { BlurRevealParagraph } from "@/components/animations/BlurRevealParagraph";
 import {
   DURATION,
   EASE_OUT,
   SPRING_TACTILE,
-  VIEWPORT_ONCE,
 } from "@/components/animations/motion-tokens";
 import { OptimizedImage } from "@/components/ui/optimized-image";
-import { DecorativeBackground } from "@/components/ui/decorative-background";
 import { useStore } from "./store-provider";
 import { ProductCard } from "./product-card";
 import {
@@ -218,12 +218,19 @@ export function ProductDetailClient({
         <div className="lg:col-span-5 space-y-6">
           <div className="space-y-2.5">
             <p className="eyebrow font-label text-[13px] text-[#6f6962] dark:text-[#a89f95]">{product.category}</p>
-            <h1 className="font-heading text-[clamp(1.875rem,4vw,2.625rem)] font-normal leading-[1.1] tracking-[-0.02em] text-[#151311] dark:text-[#f4efe8]">
+            <BlurRevealHeading
+              as="h1"
+              tier="hero"
+              className="font-heading text-[clamp(1.875rem,4vw,2.625rem)] font-normal leading-[1.1] tracking-[-0.02em] text-[#151311] dark:text-[#f4efe8]"
+            >
               {product.name}
-            </h1>
-            <p className="text-[15px] leading-[1.6] text-[#6f6962] dark:text-[#a89f95] pt-1">
+            </BlurRevealHeading>
+            <BlurRevealParagraph
+              tier="hero"
+              className="text-[15px] leading-[1.6] text-[#6f6962] dark:text-[#a89f95] pt-1"
+            >
               {product.shortDescription}
-            </p>
+            </BlurRevealParagraph>
           </div>
 
           {/* Swatch Selector */}
@@ -393,14 +400,18 @@ export function ProductDetailClient({
       {/* About this piece & Specification card */}
       <motion.div
         initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 16 }}
-        whileInView={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
-        viewport={VIEWPORT_ONCE}
+        animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
         transition={{ duration: reduceMotion ? 0.18 : 0.48, ease: EASE_OUT }}
         className="rounded-[24px] bg-[#f4f2ef] dark:bg-[#1d1a17] dark:border dark:border-white/[0.08] p-5 sm:p-8 md:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10"
       >
         <div className="lg:col-span-6 space-y-3">
           <p className="eyebrow font-label text-[13px] font-medium text-[#151311] dark:text-[#f4efe8]">About this piece</p>
-          <p className="text-[15px] leading-[1.7] text-[#6f6962] dark:text-[#a89f95]">{product.about}</p>
+          <BlurRevealParagraph
+            tier="section"
+            className="text-[15px] leading-[1.7] text-[#6f6962] dark:text-[#a89f95]"
+          >
+            {product.about}
+          </BlurRevealParagraph>
         </div>
 
         <div className="lg:col-span-6 space-y-3">
@@ -439,18 +450,20 @@ export function ProductDetailClient({
       </motion.div>
 
       {/* Related Products */}
-      <div className="relative isolate space-y-7">
-        <DecorativeBackground variant="corner-bleed-br" />
-        <h2 className="font-heading text-[30px] font-normal text-[#151311] dark:text-[#f4efe8]">
+      <div className="relative isolate overflow-hidden space-y-7 pb-12">
+        <BlurRevealHeading
+          as="h2"
+          tier="section"
+          className="font-heading text-[30px] font-normal text-[#151311] dark:text-[#f4efe8]"
+        >
           You may also like
-        </h2>
+        </BlurRevealHeading>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-9">
           {related.map((p, idx) => (
             <motion.div
               key={p.slug}
               initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 14 }}
-              whileInView={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
-              viewport={VIEWPORT_ONCE}
+              animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
               transition={{
                 duration: reduceMotion ? 0.16 : 0.42,
                 delay: reduceMotion ? 0 : idx * 0.05,

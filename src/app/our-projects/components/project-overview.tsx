@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRightIcon } from "@/components/sites/furnituno/icons";
+import { BlurRevealHeading } from "@/components/animations/BlurRevealHeading";
+import { BlurRevealParagraph } from "@/components/animations/BlurRevealParagraph";
 import type { PortfolioProject } from "@/lib/projects/types";
 
 interface ProjectOverviewProps {
@@ -30,28 +32,39 @@ export function ProjectOverview({
         {/* Section B: Editorial Introduction & Highlights */}
         <div className="space-y-8 lg:col-span-7">
           <div className="space-y-4">
-            <p className="eyebrow font-label text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--color-brand-terracotta)]">
+            <BlurRevealParagraph
+              tier="section"
+              className="eyebrow font-label text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--color-brand-terracotta)]"
+            >
               Project Overview
-            </p>
-            <h2
+            </BlurRevealParagraph>
+            <BlurRevealHeading
+              as="h2"
               id="project-overview-heading"
+              tier="section"
               className="font-heading text-[28px] sm:text-[34px] font-normal leading-[1.15] tracking-[-0.02em] text-[#151311] dark:text-[#f4efe8]"
             >
               Architecture, Craft &amp; Spatial Character
-            </h2>
+            </BlurRevealHeading>
           </div>
 
           <div className="space-y-4 font-body text-[15.5px] sm:text-[16px] leading-[1.75] text-[#151311]/85 dark:text-[#f4efe8]/85">
             {project.description.map((paragraph, idx) => (
-              <p key={idx}>{paragraph}</p>
+              <BlurRevealParagraph key={idx} tier="section">
+                {paragraph}
+              </BlurRevealParagraph>
             ))}
           </div>
 
           {project.highlights && project.highlights.length > 0 && (
             <div className="space-y-3 pt-2">
-              <h3 className="font-label text-[12px] font-medium uppercase tracking-[0.12em] text-[#6f6962] dark:text-[#a89f95]">
+              <BlurRevealHeading
+                as="h3"
+                tier="section"
+                className="font-label text-[12px] font-medium uppercase tracking-[0.12em] text-[#6f6962] dark:text-[#a89f95]"
+              >
                 Interior &amp; Architectural Highlights
-              </h3>
+              </BlurRevealHeading>
               <ul className="divide-y divide-black/8 dark:divide-white/10 border-y border-black/8 dark:border-white/10">
                 {project.highlights.map((highlight, idx) => (
                   <li
@@ -73,12 +86,19 @@ export function ProjectOverview({
         <aside className="lg:col-span-5">
           <div className="rounded-[20px] border border-black/8 dark:border-white/10 bg-[#f4f2ef]/75 dark:bg-[#1d1a17] p-6 sm:p-8 space-y-6">
             <div className="space-y-1">
-              <p className="eyebrow font-label text-[11.5px] font-medium uppercase tracking-[0.14em] text-[#6f6962] dark:text-[#a89f95]">
+              <BlurRevealParagraph
+                tier="section"
+                className="eyebrow font-label text-[11.5px] font-medium uppercase tracking-[0.14em] text-[#6f6962] dark:text-[#a89f95]"
+              >
                 Project Dossier
-              </p>
-              <h3 className="font-heading text-[22px] font-normal text-[#151311] dark:text-[#f4efe8]">
+              </BlurRevealParagraph>
+              <BlurRevealHeading
+                as="h3"
+                tier="section"
+                className="font-heading text-[22px] font-normal text-[#151311] dark:text-[#f4efe8]"
+              >
                 Project Information
-              </h3>
+              </BlurRevealHeading>
             </div>
 
             <dl className="divide-y divide-black/8 dark:divide-white/10 border-y border-black/8 dark:border-white/10">

@@ -4,6 +4,7 @@ import React, { useEffect } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { DURATION, EASE_DRAWER, EASE_OUT } from "@/components/animations/motion-tokens";
+import { BlurRevealHeading } from "@/components/animations/BlurRevealHeading";
 import { OptimizedImage } from "@/components/ui/optimized-image";
 import { useStore } from "./store-provider";
 import { ArrowRightIcon, CloseIcon } from "./icons";
@@ -60,7 +61,13 @@ export function BagDrawer() {
           >
             {/* Header */}
             <div className="flex items-center justify-between px-5 sm:px-7 pt-5 sm:pt-6 pb-4">
-              <h2 className="font-heading text-[22px] sm:text-[24px] font-normal text-[#151311] dark:text-[#f4efe8]">Your bag</h2>
+              <BlurRevealHeading
+                as="h2"
+                tier="section"
+                className="font-heading text-[22px] sm:text-[24px] font-normal text-[#151311] dark:text-[#f4efe8]"
+              >
+                Your bag
+              </BlurRevealHeading>
               <button
                 type="button"
                 aria-label="Close"

@@ -7,6 +7,7 @@ import {
 } from "@/components/sites/furnituno/icons";
 import { IMAGE_QUALITY } from "@/lib/assets/images";
 import type { PortfolioProject } from "@/lib/projects/types";
+import { BlurRevealParagraph } from "@/components/animations/BlurRevealParagraph";
 
 interface ProjectNavigationProps {
   previous: PortfolioProject;
@@ -44,9 +45,12 @@ export function ProjectNavigation({
               <ArrowLeftIcon className="h-3 w-3 transition-transform duration-200 group-hover:-translate-x-0.5" />
               <span>Previous Project</span>
             </span>
-            <p className="mt-1 truncate font-heading text-[18px] sm:text-[20px] font-normal text-[#151311] dark:text-[#f4efe8] transition-colors duration-200 group-hover:text-[var(--color-brand-terracotta)]">
+            <BlurRevealParagraph
+              tier="section"
+              className="mt-1 truncate font-heading text-[18px] sm:text-[20px] font-normal text-[#151311] dark:text-[#f4efe8] transition-colors duration-200 group-hover:text-[var(--color-brand-terracotta)]"
+            >
               {previous.title}
-            </p>
+            </BlurRevealParagraph>
           </div>
         </Link>
 
@@ -71,9 +75,12 @@ export function ProjectNavigation({
               <span>Next Project</span>
               <ArrowRightIcon className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5" />
             </span>
-            <p className="mt-1 truncate font-heading text-[18px] sm:text-[20px] font-normal text-[#151311] dark:text-[#f4efe8] transition-colors duration-200 group-hover:text-[var(--color-brand-terracotta)]">
+            <BlurRevealParagraph
+              tier="section"
+              className="mt-1 truncate font-heading text-[18px] sm:text-[20px] font-normal text-[#151311] dark:text-[#f4efe8] transition-colors duration-200 group-hover:text-[var(--color-brand-terracotta)]"
+            >
               {next.title}
-            </p>
+            </BlurRevealParagraph>
           </div>
         </Link>
       </div>

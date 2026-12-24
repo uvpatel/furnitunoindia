@@ -1,12 +1,10 @@
 "use client";
 
-import React, { useRef } from "react";
+import React from "react";
 import Link from "next/link";
 import {
   motion,
   useReducedMotion,
-  useScroll,
-  useTransform,
 } from "motion/react";
 
 import {
@@ -26,9 +24,11 @@ import { OptimizedImage } from "@/components/ui/optimized-image";
 import { IMAGE_SIZES } from "@/lib/assets/images";
 import { Reveal } from "@/components/animations/reveal";
 import { StaggerContainer } from "@/components/animations/stagger-container";
+import { BlurRevealHeading } from "@/components/animations/BlurRevealHeading";
+import { BlurRevealParagraph } from "@/components/animations/BlurRevealParagraph";
 import { StaggerItem } from "@/components/animations/stagger-item";
 import { EASE_EDITORIAL } from "@/components/animations/motion-tokens";
-import { DecorativeBackground } from "@/components/ui/decorative-background";
+import { PagePatternLayer } from "@/components/ui/page-pattern-layer";
 
 const SOCIAL_ICONS: Record<string, React.ComponentType<IconProps>> = {
   Instagram: InstagramIcon,
@@ -59,14 +59,6 @@ const STUDIO_STEPS = [
 
 export function ContactsExperience() {
   const reduceMotion = useReducedMotion();
-  const studioCardRef = useRef<HTMLDivElement>(null);
-
-  const { scrollYProgress } = useScroll({
-    target: studioCardRef,
-    offset: ["start end", "end start"],
-  });
-
-  const mediaParallaxY = useTransform(scrollYProgress, [0, 1], [-14, 14]);
 
   const scrollToInquiry = () => {
     const el = document.getElementById("inquiry-studio");
@@ -78,9 +70,9 @@ export function ContactsExperience() {
   };
 
   return (
-    <div className="relative isolate overflow-x-clip bg-white dark:bg-[#151311] transition-colors duration-200">
-      <DecorativeBackground variant="editorial-right" />
-      <div className="bp-container pt-10 pb-16 md:pt-14 md:pb-24 space-y-12 md:space-y-16">
+    <div className="relative isolate overflow-hidden bg-white dark:bg-[#151311] transition-colors duration-200">
+      <PagePatternLayer page="contacts" />
+      <div className="bp-container pt-10 pb-24 md:pt-14 md:pb-32 space-y-12 md:space-y-16">
         {/* =======================================================
             BAND 1: ARCHITECTURAL EDITORIAL OPENER
         ======================================================= */}
@@ -88,38 +80,28 @@ export function ContactsExperience() {
           
 
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end lg:gap-12">
-            <motion.div
-              initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: reduceMotion ? 0.16 : 0.65,
-                ease: EASE_EDITORIAL,
-              }}
-              className="lg:col-span-8"
-            >
-              <h1 className="font-heading text-[clamp(2.5rem,5vw,4.5rem)] font-medium leading-[1.03] tracking-[-0.035em] text-[#151311] dark:text-[#f4efe8] text-balance">
+            <div className="lg:col-span-8">
+              <BlurRevealHeading
+                as="h1"
+                tier="hero"
+                className="font-heading text-[clamp(2.5rem,5vw,4.5rem)] font-medium leading-[1.03] tracking-[-0.035em] text-[#151311] dark:text-[#f4efe8] text-balance"
+              >
                 Good spaces begin with{" "}
                 <span className="text-[var(--color-brand-terracotta)]">
                   good conversations.
                 </span>
-              </h1>
-            </motion.div>
+              </BlurRevealHeading>
+            </div>
 
-            <motion.div
-              initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: reduceMotion ? 0.16 : 0.65,
-                delay: reduceMotion ? 0 : 0.1,
-                ease: EASE_EDITORIAL,
-              }}
-              className="lg:col-span-4 space-y-5 lg:pb-1"
-            >
-              <p className="font-body text-[15.5px] leading-[1.68] text-[#6f6962] dark:text-[#a89f95]">
+            <div className="lg:col-span-4 space-y-5 lg:pb-1">
+              <BlurRevealParagraph
+                tier="hero"
+                className="font-body text-[15.5px] leading-[1.68] text-[#6f6962] dark:text-[#a89f95]"
+              >
                 Whether you are furnishing a residence, curating a hospitality
                 project, or commissioning bespoke pieces, our team is ready to
                 collaborate.
-              </p>
+              </BlurRevealParagraph>
 
               <div className="flex flex-wrap items-center gap-4">
                 <button
@@ -135,7 +117,7 @@ export function ContactsExperience() {
                   Replies within 24h
                 </span>
               </div>
-            </motion.div>
+            </div>
           </div>
 
           <motion.div
@@ -160,15 +142,11 @@ export function ContactsExperience() {
           <aside className="lg:col-span-5 lg:[@media(min-height:820px)]:sticky lg:top-28">
             <Reveal y={16}>
               <div
-                ref={studioCardRef}
                 className="overflow-hidden rounded-[24px] bg-[#2e2824] dark:bg-[#1d1a17] dark:border dark:border-white/[0.08] p-6 sm:p-8 text-white shadow-[0_24px_64px_rgba(21,19,17,0.12)] dark:shadow-[0_24px_64px_rgba(0,0,0,0.45)]"
               >
                 {/* Atelier Visual */}
                 <div className="group relative mb-7 aspect-[16/10] overflow-hidden rounded-[16px] bg-[#1f1a17]">
-                  <motion.div
-                    style={reduceMotion ? undefined : { y: mediaParallaxY }}
-                    className="h-[112%] w-full -mt-[6%]"
-                  >
+                  <div className="h-full w-full">
                     <OptimizedImage
                       src={HERO_ASSETS.showroom}
                       alt="Furnituno India showroom and bespoke furniture studio in Anand"
@@ -177,7 +155,7 @@ export function ContactsExperience() {
                       sizes={IMAGE_SIZES.halfSplit}
                       className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                     />
-                  </motion.div>
+                  </div>
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1f1a17]/80 via-[#1f1a17]/20 to-transparent" />
 
                   <div className="absolute bottom-3.5 left-4 right-4 flex items-end justify-between gap-3">
@@ -201,9 +179,13 @@ export function ContactsExperience() {
                     <p className="font-label text-[11.5px] font-medium uppercase tracking-[0.16em] text-[#939E80]">
                       Direct Channels
                     </p>
-                    <h2 className="font-heading text-[26px] sm:text-[30px] font-normal leading-[1.15] tracking-[-0.02em] text-white">
+                    <BlurRevealHeading
+                      as="h2"
+                      tier="section"
+                      className="font-heading text-[26px] sm:text-[30px] font-normal leading-[1.15] tracking-[-0.02em] text-white"
+                    >
                       Speak with our studio.
-                    </h2>
+                    </BlurRevealHeading>
                   </div>
 
                   <span className="font-heading text-[26px] font-normal text-white/25">
@@ -327,17 +309,22 @@ export function ContactsExperience() {
                       Your Project Starts Here
                     </p>
 
-                    <h2
+                    <BlurRevealHeading
+                      as="h2"
                       id="inquiry-heading"
+                      tier="section"
                       className="font-heading text-[28px] md:text-[34px] font-normal leading-[1.12] tracking-[-0.025em] text-[#151311] dark:text-[#f4efe8]"
                     >
                       Share your brief or schedule a visit.
-                    </h2>
+                    </BlurRevealHeading>
 
-                    <p className="max-w-[52ch] font-body text-[15px] leading-[1.65] text-[#6f6962] dark:text-[#a89f95]">
+                    <BlurRevealParagraph
+                      tier="section"
+                      className="max-w-[52ch] font-body text-[15px] leading-[1.65] text-[#6f6962] dark:text-[#a89f95]"
+                    >
                       Choose your consultation mode below and tell us a little
                       about your space.
-                    </p>
+                    </BlurRevealParagraph>
                   </div>
 
                   <span className="hidden font-heading text-[32px] font-normal tracking-[-0.02em] text-[#151311]/20 dark:text-[#f4efe8]/20 sm:block">
@@ -368,9 +355,13 @@ export function ContactsExperience() {
                 <p className="font-label text-[11.5px] font-medium uppercase tracking-[0.16em] text-[var(--color-brand-terracotta)]">
                   How We Work
                 </p>
-                <h2 className="font-heading text-[24px] sm:text-[28px] font-normal leading-[1.18] tracking-[-0.02em] text-[#151311] dark:text-[#f4efe8]">
+                <BlurRevealHeading
+                  as="h2"
+                  tier="section"
+                  className="font-heading text-[24px] sm:text-[28px] font-normal leading-[1.18] tracking-[-0.02em] text-[#151311] dark:text-[#f4efe8]"
+                >
                   From conversation to craft.
-                </h2>
+                </BlurRevealHeading>
               </div>
 
               <span className="font-heading text-[26px] font-normal text-[#151311]/20 dark:text-[#f4efe8]/20">
@@ -387,12 +378,19 @@ export function ContactsExperience() {
                   <span className="inline-block font-label text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--color-brand-terracotta)]">
                     Step {step.number}
                   </span>
-                  <h3 className="font-heading text-[18px] font-medium leading-[1.25] tracking-[-0.015em] text-[#151311] dark:text-[#f4efe8]">
+                  <BlurRevealHeading
+                    as="h3"
+                    tier="card"
+                    className="font-heading text-[18px] font-medium leading-[1.25] tracking-[-0.015em] text-[#151311] dark:text-[#f4efe8]"
+                  >
                     {step.title}
-                  </h3>
-                  <p className="font-body text-[13.5px] leading-[1.6] text-[#6f6962] dark:text-[#a89f95]">
+                  </BlurRevealHeading>
+                  <BlurRevealParagraph
+                    tier="card"
+                    className="font-body text-[13.5px] leading-[1.6] text-[#6f6962] dark:text-[#a89f95]"
+                  >
                     {step.description}
-                  </p>
+                  </BlurRevealParagraph>
                 </StaggerItem>
               ))}
             </StaggerContainer>
@@ -418,14 +416,21 @@ export function ContactsExperience() {
                 Helpful Information
               </p>
 
-              <h2 className="font-heading text-[26px] sm:text-[30px] font-normal leading-[1.15] tracking-[-0.02em] text-[#151311] dark:text-[#f4efe8]">
+              <BlurRevealHeading
+                as="h2"
+                tier="section"
+                className="font-heading text-[26px] sm:text-[30px] font-normal leading-[1.15] tracking-[-0.02em] text-[#151311] dark:text-[#f4efe8]"
+              >
                 Have a few questions?
-              </h2>
+              </BlurRevealHeading>
 
-              <p className="max-w-[40ch] font-body text-[14.5px] leading-[1.65] text-[#6f6962] dark:text-[#a89f95]">
+              <BlurRevealParagraph
+                tier="section"
+                className="max-w-[40ch] font-body text-[14.5px] leading-[1.65] text-[#6f6962] dark:text-[#a89f95]"
+              >
                 Explore answers on bespoke customization, international sourcing
                 from Italy, Turkey, and Bali, and pan-India delivery.
-              </p>
+              </BlurRevealParagraph>
             </div>
 
             <div className="relative mt-6 flex flex-wrap items-center gap-6 pt-2">

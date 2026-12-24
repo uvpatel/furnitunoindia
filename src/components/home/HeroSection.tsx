@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { BlurRevealHeading } from "@/components/animations/BlurRevealHeading";
 import { ArrowUpRightIcon } from "@/components/icons";
 import {
   IMAGE_QUALITY,
@@ -296,30 +297,23 @@ export default function HeroSection() {
         {/* Bottom row: headline (left) / CTA (right) */}
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <AnimatePresence mode="wait" initial={false}>
-            <motion.h2
+            <motion.div
               key={currentSlide.id}
-              style={{ fontFamily: "var(--font-heading), sans-serif" }}
-              className="max-w-[26ch] text-[clamp(1.5rem,2.6vw,2.4rem)] font-medium leading-[1.12] tracking-[-0.03em]"
+              exit={textOut}
+              transition={textTransition(0.02)}
             >
-              <motion.span
-                className="block"
-                initial={textIn}
-                animate={{ opacity: 1, y: 0 }}
-                exit={textOut}
-                transition={textTransition(0.02)}
+              <BlurRevealHeading
+                as="h2"
+                tier="hero"
+                style={{ fontFamily: "var(--font-heading), sans-serif" }}
+                className="max-w-[26ch] text-[clamp(1.5rem,2.6vw,2.4rem)] font-medium leading-[1.12] tracking-[-0.03em]"
               >
-                {currentSlide.headline[0]}
-              </motion.span>
-              <motion.span
-                className="block text-[#F8F5EF]/65"
-                initial={textIn}
-                animate={{ opacity: 1, y: 0 }}
-                exit={textOut}
-                transition={textTransition(0.08)}
-              >
-                {currentSlide.headline[1]}
-              </motion.span>
-            </motion.h2>
+                <span className="block">{currentSlide.headline[0]}</span>
+                <span className="block text-[#F8F5EF]/65">
+                  {currentSlide.headline[1]}
+                </span>
+              </BlurRevealHeading>
+            </motion.div>
           </AnimatePresence>
 
           <div className="flex items-center justify-between gap-6 sm:justify-end sm:gap-8">

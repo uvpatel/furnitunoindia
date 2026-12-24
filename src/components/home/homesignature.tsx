@@ -4,8 +4,10 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Caveat } from "next/font/google";
-import { ArrowUpRight, Pause, Play } from "lucide-react";
+import { Pause, Play } from "lucide-react";
 import { useReducedMotion } from "motion/react";
+import { BlurRevealHeading } from "@/components/animations/BlurRevealHeading";
+import { BlurRevealParagraph } from "@/components/animations/BlurRevealParagraph";
 
 import { PRODUCTS, PROJECTS } from "@/lib/furnituno-data";
 import { PROJECT_IMAGE_OVERRIDES } from "@/lib/furnituno-project-images";
@@ -206,32 +208,15 @@ function SignatureCardTile({
 
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#2E1A12]/55 via-transparent to-transparent opacity-70 transition-opacity duration-300 group-hover:opacity-90 motion-reduce:transition-none" />
 
-        {/* Frosted round indicator at bottom-left + hover piece title */}
+        {/* Hover piece title */}
         <div
-          className="pointer-events-none absolute flex items-center gap-1.5 sm:gap-2"
+          className="pointer-events-none absolute flex items-center"
           style={{
             bottom: isMobile ? "8px" : "calc(var(--u) * 14)",
             left: isMobile ? "8px" : "calc(var(--u) * 14)",
             right: isMobile ? "8px" : "calc(var(--u) * 14)",
           }}
         >
-          <span
-            className="inline-flex shrink-0 items-center justify-center rounded-full border border-white/40 bg-white/25 text-white backdrop-blur-md transition-transform duration-300 group-hover:scale-105 group-hover:border-[#A56247] group-hover:bg-[#A56247] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-            style={{
-              width: isMobile ? "22px" : "max(26px, calc(var(--u) * 32))",
-              height: isMobile ? "22px" : "max(26px, calc(var(--u) * 32))",
-            }}
-          >
-            <ArrowUpRight
-              className={
-                isMobile
-                  ? "h-3 w-3"
-                  : "h-[max(13px,calc(var(--u)*15))] w-[max(13px,calc(var(--u)*15))]"
-              }
-              strokeWidth={2}
-            />
-          </span>
-
           <span
             className="truncate rounded-full bg-white/20 px-2.5 py-0.5 font-medium text-white opacity-0 backdrop-blur-md transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
             style={{
@@ -259,18 +244,12 @@ export default function Homesignature() {
   const desktopCardRefs = useRef<(HTMLAnchorElement | null)[]>([]);
   const mobileCardRefs = useRef<(HTMLAnchorElement | null)[]>([]);
 
-  const headlineLine1Ref = useRef<HTMLSpanElement>(null);
-  const headlineLine2Ref = useRef<HTMLSpanElement>(null);
-  const sublineRef = useRef<HTMLParagraphElement>(null);
   const cardRowDesktopWrapRef = useRef<HTMLDivElement>(null);
   const doodleSlashRef = useRef<SVGSVGElement>(null);
   const noteRightRef = useRef<HTMLDivElement>(null);
   const arrowRightRef = useRef<SVGSVGElement>(null);
 
   const mobileBadgeRef = useRef<HTMLDivElement>(null);
-  const mobileHeadline1Ref = useRef<HTMLSpanElement>(null);
-  const mobileHeadline2Ref = useRef<HTMLSpanElement>(null);
-  const mobileSublineRef = useRef<HTMLParagraphElement>(null);
   const mobileCtaRef = useRef<HTMLDivElement>(null);
   const mobileNoteRef = useRef<HTMLDivElement>(null);
   const mobileArrowRef = useRef<SVGSVGElement>(null);
@@ -315,17 +294,11 @@ export default function Homesignature() {
     const entranceTargets = isCompactViewport
       ? [
           mobileBadgeRef.current,
-          mobileHeadline1Ref.current,
-          mobileHeadline2Ref.current,
-          mobileSublineRef.current,
           mobileBandRef.current,
           mobileCtaRef.current,
           mobileNoteRef.current,
         ]
       : [
-          headlineLine1Ref.current,
-          headlineLine2Ref.current,
-          sublineRef.current,
           cardRowDesktopWrapRef.current,
           noteRightRef.current,
         ];
@@ -360,30 +333,6 @@ export default function Homesignature() {
             { opacity: 1, transform: "scale(1) translateY(0)" },
           ],
           { duration: 460, delay: 40, easing: easePop }
-        );
-        runAnimation(
-          mobileHeadline1Ref.current,
-          [
-            { opacity: 0, transform: "translateY(20px)" },
-            { opacity: 1, transform: "translateY(0)" },
-          ],
-          { duration: 600, delay: 100, easing: easeOut }
-        );
-        runAnimation(
-          mobileHeadline2Ref.current,
-          [
-            { opacity: 0, transform: "translateY(22px)" },
-            { opacity: 1, transform: "translateY(0)" },
-          ],
-          { duration: 620, delay: 180, easing: easeOut }
-        );
-        runAnimation(
-          mobileSublineRef.current,
-          [
-            { opacity: 0, transform: "translateY(14px)" },
-            { opacity: 1, transform: "translateY(0)" },
-          ],
-          { duration: 540, delay: 260, easing: easeOut }
         );
         runAnimation(
           mobileBandRef.current,
@@ -425,34 +374,7 @@ export default function Homesignature() {
         return;
       }
 
-      // Desktop choreographed Web Animations sequence
-      runAnimation(
-        headlineLine1Ref.current,
-        [
-          { opacity: 0, transform: "translateY(28px)", filter: "blur(10px)" },
-          { opacity: 1, transform: "translateY(0)", filter: "blur(0px)" },
-        ],
-        { duration: 720, delay: 80, easing: easeOut }
-      );
-
-      runAnimation(
-        headlineLine2Ref.current,
-        [
-          { opacity: 0, transform: "translateY(30px)", filter: "blur(10px)" },
-          { opacity: 1, transform: "translateY(0)", filter: "blur(0px)" },
-        ],
-        { duration: 720, delay: 170, easing: easeOut }
-      );
-
-      runAnimation(
-        sublineRef.current,
-        [
-          { opacity: 0, transform: "translateY(18px)", filter: "blur(6px)" },
-          { opacity: 1, transform: "translateY(0)", filter: "blur(0px)" },
-        ],
-        { duration: 640, delay: 270, easing: easeOut }
-      );
-
+      // Desktop choreographed Web Animations sequence on mount
       runAnimation(
         cardRowDesktopWrapRef.current,
         [
@@ -493,18 +415,7 @@ export default function Homesignature() {
       );
     };
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          playEntrance();
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.1 }
-    );
-
-    observer.observe(section);
-    return () => observer.disconnect();
+    playEntrance();
   }, []);
 
   // Curved cylinder carousel loop with visibility gating + 1:1 drag & momentum
@@ -817,9 +728,11 @@ export default function Homesignature() {
             } as React.CSSProperties
           }
         >
-          {/* 2-line blurred rise headline */}
-          <h2
+          {/* 2-line BlurReveal headline */}
+          <BlurRevealHeading
+            as="h2"
             id="signature-collection-heading"
+            tier="section"
             className="font-heading absolute inset-x-0 text-center font-bold text-[#151311] dark:text-[#f4efe8]"
             style={{
               top: "calc(var(--u) * 121)",
@@ -828,28 +741,26 @@ export default function Homesignature() {
             }}
           >
             <span
-              ref={headlineLine1Ref}
               className="block"
               style={{ letterSpacing: "-0.035em" }}
             >
               The Furnituno
             </span>
             <span
-              ref={headlineLine2Ref}
               className="block text-[#A56247]"
               style={{ letterSpacing: "-0.022em" }}
             >
               Signature Collection
             </span>
-          </h2>
+          </BlurRevealHeading>
 
           {/* 3-line subline */}
           <div
             className="absolute inset-x-0 flex justify-center"
             style={{ top: "calc(var(--u) * 339)" }}
           >
-            <p
-              ref={sublineRef}
+            <BlurRevealParagraph
+              tier="section"
               className="text-center font-normal text-[#6F6962] dark:text-[#a89f95]"
               style={{
                 maxWidth: "calc(var(--u) * 690)",
@@ -863,7 +774,7 @@ export default function Homesignature() {
               blends masterful Indian craftsmanship with globally inspired
               <br />
               designs—tailored for homes, hotels, and signature spaces.
-            </p>
+            </BlurRevealParagraph>
           </div>
 
           {/* Left "//" self-drawing doodle */}
@@ -1000,34 +911,30 @@ export default function Homesignature() {
             Signature Collection · Curated Craft
           </div>
 
-          <h2
+          <BlurRevealHeading
+            as="h2"
+            tier="section"
             className="font-heading mt-4 font-bold text-[#151311] sm:mt-5 dark:text-[#f4efe8]"
             style={{
               fontSize: "clamp(32px, 9.2vw, 62px)",
               lineHeight: 1.04,
             }}
           >
-            <span
-              ref={mobileHeadline1Ref}
-              className="block tracking-[-0.035em]"
-            >
+            <span className="block tracking-[-0.035em]">
               The Furnituno
             </span>
-            <span
-              ref={mobileHeadline2Ref}
-              className="block tracking-[-0.022em] text-[#A56247]"
-            >
+            <span className="block tracking-[-0.022em] text-[#A56247]">
               Signature Collection
             </span>
-          </h2>
+          </BlurRevealHeading>
 
-          <p
-            ref={mobileSublineRef}
+          <BlurRevealParagraph
+            tier="section"
             className="mt-3.5 max-w-[38ch] text-[clamp(14.5px,3.8vw,17px)] leading-[1.6] text-[#6F6962] sm:mt-4 md:max-w-[50ch] dark:text-[#a89f95]"
           >
             Discover a carefully curated selection of exquisite furniture that
             blends masterful Indian craftsmanship with globally inspired designs.
-          </p>
+          </BlurRevealParagraph>
         </div>
 
         {/* Responsive curved carousel with seamless horizontal edge fade */}

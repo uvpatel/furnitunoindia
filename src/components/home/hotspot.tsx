@@ -26,6 +26,8 @@ import {
   EASE_OUT,
 } from "@/components/animations/motion-tokens";
 import { Reveal } from "@/components/animations/reveal";
+import { BlurRevealHeading } from "@/components/animations/BlurRevealHeading";
+import { BlurRevealParagraph } from "@/components/animations/BlurRevealParagraph";
 import { PRODUCTS } from "@/lib/furnituno-data";
 import { ROOM_HOTSPOT_SCENES } from "@/lib/hotspots-data";
 import {
@@ -269,15 +271,20 @@ export default function RoomHotspotsSectionHero() {
           <p className="eyebrow font-label mb-1.5 text-[13px] text-[#6f6962] dark:text-[#a89f95]">
             Featured Space
           </p>
-          <h2
+          <BlurRevealHeading
+            as="h2"
             id="room-hotspots-hero-title"
+            tier="section"
             className="font-heading text-[30px] font-normal tracking-[-0.02em] text-[#151311] dark:text-[#f4efe8] md:text-[36px]"
           >
             A Living Space, Thoughtfully Curated
-          </h2>
-          <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#6f6962] dark:text-[#a89f95]">
+          </BlurRevealHeading>
+          <BlurRevealParagraph
+            tier="section"
+            className="mt-2 max-w-xl text-sm leading-relaxed text-[#6f6962] dark:text-[#a89f95]"
+          >
             Discover the furniture pieces that bring this space together.
-          </p>
+          </BlurRevealParagraph>
         </div>
 
         <Link
@@ -403,9 +410,13 @@ export default function RoomHotspotsSectionHero() {
         {/* Compact Header */}
         <div className="mb-3 flex items-center justify-between gap-3">
           <div className="flex items-baseline gap-2.5">
-            <h3 className="font-heading text-[15px] font-medium tracking-[-0.01em] text-[#151311] dark:text-[#f4efe8] sm:text-[16px]">
+            <BlurRevealHeading
+              as="h3"
+              tier="card"
+              className="font-heading text-[15px] font-medium tracking-[-0.01em] text-[#151311] dark:text-[#f4efe8] sm:text-[16px]"
+            >
               Pieces in this space
-            </h3>
+            </BlurRevealHeading>
             <span className="hidden font-label text-[11.5px] text-[#6f6962] dark:text-[#a89f95] sm:inline">
               · {total} pieces
             </span>

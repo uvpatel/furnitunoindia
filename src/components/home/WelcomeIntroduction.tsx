@@ -1,14 +1,12 @@
 "use client";
 
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
   AnimatePresence,
   motion,
   useReducedMotion,
-  useScroll,
-  useTransform,
 } from "motion/react";
 
 import { SERVICES } from "@/lib/furnituno-data";
@@ -22,12 +20,12 @@ import {
 
 import { StaggerContainer } from "@/components/animations/stagger-container";
 import { StaggerItem } from "@/components/animations/stagger-item";
-import { DecorativeBackground } from "@/components/ui/decorative-background";
+import { BlurRevealHeading } from "@/components/animations/BlurRevealHeading";
+import { BlurRevealParagraph } from "@/components/animations/BlurRevealParagraph";
 
 import {
   DURATION,
   EASE_EDITORIAL,
-  VIEWPORT_ONCE,
 } from "@/components/animations/motion-tokens";
 
 const HERITAGE_HIGHLIGHTS = [
@@ -120,7 +118,11 @@ function ServiceCard({
       {/* Content */}
       <div className="flex flex-1 flex-col px-3 pb-3 pt-5">
         <div className="flex items-start justify-between gap-3">
-          <h3 className="font-heading text-[21px] font-medium leading-[1.25] tracking-[-0.025em] text-[#151311] dark:text-[#F4F2EF]">
+          <BlurRevealHeading
+            as="h3"
+            tier="card"
+            className="font-heading text-[21px] font-medium leading-[1.25] tracking-[-0.025em] text-[#151311] dark:text-[#F4F2EF]"
+          >
             {href ? (
               <Link
                 href={href}
@@ -131,7 +133,7 @@ function ServiceCard({
             ) : (
               title
             )}
-          </h3>
+          </BlurRevealHeading>
 
           <span
             aria-hidden="true"
@@ -146,9 +148,12 @@ function ServiceCard({
           className="my-3.5 h-px w-8 bg-[#A56247] transition-all duration-500 group-hover:w-16 motion-reduce:transition-none"
         />
 
-        <p className="font-body text-[13.5px] leading-[1.75] text-[#625B54] dark:text-[#A89F95]">
+        <BlurRevealParagraph
+          tier="card"
+          className="font-body text-[13.5px] leading-[1.75] text-[#625B54] dark:text-[#A89F95]"
+        >
           {description}
-        </p>
+        </BlurRevealParagraph>
 
         {href && (
           <span
@@ -170,7 +175,6 @@ function ServiceCard({
 
 export function WelcomeIntroduction() {
   const reduceMotion = useReducedMotion();
-  const imageWrapRef = useRef<HTMLDivElement>(null);
 
   const [[activeIndex, direction], setSlide] = useState<[number, number]>([
     0,
@@ -205,19 +209,11 @@ export function WelcomeIntroduction() {
     return () => clearInterval(timer);
   }, [isPaused, paginate, reduceMotion]);
 
-  const { scrollYProgress } = useScroll({
-    target: imageWrapRef,
-    offset: ["start end", "end start"],
-  });
-
-  const imageParallaxY = useTransform(scrollYProgress, [0, 1], [-16, 16]);
-
   return (
     <section
       aria-labelledby="welcome-furnituno-heading"
       className="bp-container relative isolate py-20 md:py-28 lg:py-32"
     >
-      <DecorativeBackground variant="editorial-right" />
       {/* =========================================
           INTRODUCTION — IMAGE + STORY
       ========================================= */}
@@ -226,10 +222,8 @@ export function WelcomeIntroduction() {
         {/* Studio Image Carousel */}
 
         <motion.div
-          ref={imageWrapRef}
           initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 22 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={VIEWPORT_ONCE}
+          animate={{ opacity: 1, y: 0 }}
           transition={{
             duration: reduceMotion ? 0.2 : DURATION.editorial,
             ease: EASE_EDITORIAL,
@@ -241,10 +235,7 @@ export function WelcomeIntroduction() {
             onMouseLeave={() => setIsPaused(false)}
             className="group relative h-full aspect-[4/3] min-h-[260px] overflow-hidden rounded-[22px] bg-[#f4f2ef] touch-pan-y dark:bg-[#24201c] sm:aspect-[16/10] lg:aspect-auto lg:min-h-[500px]"
           >
-            <motion.div
-              style={reduceMotion ? undefined : { y: imageParallaxY }}
-              className="absolute inset-x-0 -top-[6%] h-[112%] w-full"
-            >
+            <div className="absolute inset-0 h-full w-full">
               <AnimatePresence initial={false} custom={direction}>
                 <motion.div
                   key={STUDIO_IMAGES[activeIndex].src}
@@ -293,7 +284,7 @@ export function WelcomeIntroduction() {
                   />
                 </motion.div>
               </AnimatePresence>
-            </motion.div>
+            </div>
 
             <div
               aria-hidden="true"
@@ -335,17 +326,7 @@ export function WelcomeIntroduction() {
 
         {/* Introduction Content */}
 
-        <motion.div
-          initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 22 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={VIEWPORT_ONCE}
-          transition={{
-            duration: reduceMotion ? 0.2 : DURATION.editorial,
-            delay: reduceMotion ? 0 : 0.08,
-            ease: EASE_EDITORIAL,
-          }}
-          className="flex flex-col justify-between gap-8 lg:col-span-6 lg:py-2"
-        >
+        <div className="flex flex-col justify-between gap-8 lg:col-span-6 lg:py-2">
           <div className="space-y-5">
             <div className="flex items-center gap-3">
               <span className="h-px w-8 bg-[var(--color-brand-terracotta)]" />
@@ -355,18 +336,20 @@ export function WelcomeIntroduction() {
               </p>
             </div>
 
-            <h2
+            <BlurRevealHeading
+              as="h2"
               id="welcome-furnituno-heading"
+              tier="section"
               className="font-heading text-[clamp(2.2rem,3.6vw,3.25rem)] font-medium leading-[1.08] tracking-[-0.03em] text-[#151311] dark:text-[#f4efe8]"
             >
               Welcome to{" "}
               <span className="text-[var(--color-brand-terracotta)]">
                 Furnituno
               </span>
-            </h2>
+            </BlurRevealHeading>
 
             <div className="max-w-[54ch] space-y-4 font-body text-[15.5px] leading-[1.7] text-[#6f6962] dark:text-[#a89f95]">
-              <p>
+              <BlurRevealParagraph tier="section">
                 We specialize in blending bespoke Indian artistry with
                 world-class designs, offering tailored solutions for homes,
                 hotels, and commercial spaces. Our commitment to quality is
@@ -374,12 +357,12 @@ export function WelcomeIntroduction() {
                 every space they enter. From exclusive international sourcing to
                 state-of-the-art manufacturing, every Furnituno creation is a
                 statement of refined taste and timeless style.
-              </p>
+              </BlurRevealParagraph>
 
-              <p>
+              <BlurRevealParagraph tier="section">
                 Discover the perfect balance of design and function — Welcome to
                 Furnituno, where your dream interiors take shape.
-              </p>
+              </BlurRevealParagraph>
             </div>
           </div>
 
@@ -420,7 +403,7 @@ export function WelcomeIntroduction() {
               </Link>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
 
       {/* =========================================
@@ -429,10 +412,7 @@ export function WelcomeIntroduction() {
 
       <motion.div
         initial={reduceMotion ? { opacity: 0 } : { scaleX: 0, opacity: 0 }}
-        whileInView={
-          reduceMotion ? { opacity: 1 } : { scaleX: 1, opacity: 1 }
-        }
-        viewport={VIEWPORT_ONCE}
+        animate={reduceMotion ? { opacity: 1 } : { scaleX: 1, opacity: 1 }}
         transition={{
           duration: reduceMotion ? 0.2 : 0.72,
           ease: EASE_EDITORIAL,
@@ -455,15 +435,22 @@ export function WelcomeIntroduction() {
             </p>
           </div>
 
-          <h2 className="font-heading text-3xl font-medium leading-tight tracking-[-0.035em] text-[#151311] dark:text-[#F4F2EF] md:text-4xl">
+          <BlurRevealHeading
+            as="h2"
+            tier="section"
+            className="font-heading text-3xl font-medium leading-tight tracking-[-0.035em] text-[#151311] dark:text-[#F4F2EF] md:text-4xl"
+          >
             Our Expertise
-          </h2>
+          </BlurRevealHeading>
         </div>
 
-        <p className="max-w-[380px] font-body text-[14px] leading-[1.8] text-[#6f6962] dark:text-[#A89F95]">
+        <BlurRevealParagraph
+          tier="section"
+          className="max-w-[380px] font-body text-[14px] leading-[1.8] text-[#6f6962] dark:text-[#A89F95]"
+        >
           From bespoke creations to international sourcing and complete
           interior transformations, we bring every detail together.
-        </p>
+        </BlurRevealParagraph>
       </div>
 
       <StaggerContainer

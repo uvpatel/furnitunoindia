@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { StaggerItem } from "@/components/animations/stagger-item";
+import { BlurRevealHeading } from "@/components/animations/BlurRevealHeading";
+import { BlurRevealParagraph } from "@/components/animations/BlurRevealParagraph";
 import { OptimizedImage } from "@/components/ui/optimized-image";
 import { IMAGE_SIZES } from "@/lib/assets/images";
 import type { BlogArticle } from "@/lib/blog/blog-types";
@@ -25,12 +27,19 @@ export function BlogCard({ article }: BlogCardProps) {
         <p className="font-label mt-4 text-[13px] text-[#6f6962] dark:text-[#a89f95]">
           {article.date} — {article.category}
         </p>
-        <h3 className="mt-1.5 font-heading text-[21px] font-normal leading-[1.25] text-[#151311] dark:text-[#f4efe8] brand-link-group">
+        <BlurRevealHeading
+          as="h3"
+          tier="card"
+          className="mt-1.5 font-heading text-[21px] font-normal leading-[1.25] text-[#151311] dark:text-[#f4efe8] brand-link-group"
+        >
           {article.title}
-        </h3>
-        <p className="mt-2 text-[14px] leading-[1.6] text-[#6f6962] dark:text-[#a89f95]">
+        </BlurRevealHeading>
+        <BlurRevealParagraph
+          tier="card"
+          className="mt-2 text-[14px] leading-[1.6] text-[#6f6962] dark:text-[#a89f95]"
+        >
           {article.excerpt}
-        </p>
+        </BlurRevealParagraph>
       </Link>
     </StaggerItem>
   );

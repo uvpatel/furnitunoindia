@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { StaggerContainer } from "@/components/animations/stagger-container";
 import { StaggerItem } from "@/components/animations/stagger-item";
+import { BlurRevealHeading } from "@/components/animations/BlurRevealHeading";
 import { OptimizedImage } from "@/components/ui/optimized-image";
 import { IMAGE_SIZES } from "@/lib/assets/images";
 import type { BlogArticle } from "@/lib/blog/blog-types";
@@ -17,9 +18,13 @@ export function RelatedArticles({ articles }: RelatedArticlesProps) {
       aria-label="Keep reading"
       className="border-t border-black/10 dark:border-white/10 pt-12 space-y-7"
     >
-      <h2 className="font-heading text-[28px] font-normal text-[#151311] dark:text-[#f4efe8]">
+      <BlurRevealHeading
+        as="h2"
+        tier="section"
+        className="font-heading text-[28px] font-normal text-[#151311] dark:text-[#f4efe8]"
+      >
         Keep reading
-      </h2>
+      </BlurRevealHeading>
       <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {articles.map((art) => (
           <StaggerItem key={art.id}>
@@ -37,9 +42,13 @@ export function RelatedArticles({ articles }: RelatedArticlesProps) {
               <p className="font-label mt-3 text-[13px] text-[#6f6962] dark:text-[#a89f95]">
                 {art.date} — {art.category}
               </p>
-              <h3 className="mt-1 font-heading text-[19px] font-normal text-[#151311] dark:text-[#f4efe8] brand-link-group">
+              <BlurRevealHeading
+                as="h3"
+                tier="card"
+                className="mt-1 font-heading text-[19px] font-normal text-[#151311] dark:text-[#f4efe8] brand-link-group"
+              >
                 {art.title}
-              </h3>
+              </BlurRevealHeading>
             </Link>
           </StaggerItem>
         ))}

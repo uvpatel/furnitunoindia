@@ -6,6 +6,8 @@ import { motion, useReducedMotion } from "motion/react";
 import type { ProductItem } from "@/types/furnituno";
 import { IMAGE_SIZES } from "@/lib/assets/images";
 import { DURATION, EASE_OUT, SPRING_TACTILE } from "@/components/animations/motion-tokens";
+import { BlurRevealHeading } from "@/components/animations/BlurRevealHeading";
+import { BlurRevealParagraph } from "@/components/animations/BlurRevealParagraph";
 import { OptimizedImage } from "@/components/ui/optimized-image";
 import { useStore } from "./store-provider";
 import { HeartIcon } from "./icons";
@@ -117,11 +119,20 @@ export function ProductCard({
       {/* Text meta below */}
       <Link href={`/products/${product.slug}`} className="mt-3 flex flex-1 flex-col justify-between gap-1">
         <div className="flex items-baseline justify-between gap-2">
-          <h3 className="font-heading text-[15px] font-medium text-[#151311] dark:text-[#f4efe8] leading-snug line-clamp-2 brand-link-group">
+          <BlurRevealHeading
+            as="h3"
+            tier="card"
+            className="font-heading text-[15px] font-medium text-[#151311] dark:text-[#f4efe8] leading-snug line-clamp-2 brand-link-group"
+          >
             {product.name}
-          </h3>
+          </BlurRevealHeading>
         </div>
-        <p className="font-label mt-auto text-[13px] text-[#6f6962] dark:text-[#a89f95] brand-link-group">{product.category}</p>
+        <BlurRevealParagraph
+          tier="card"
+          className="font-label mt-auto text-[13px] text-[#6f6962] dark:text-[#a89f95] brand-link-group"
+        >
+          {product.category}
+        </BlurRevealParagraph>
       </Link>
     </div>
   );

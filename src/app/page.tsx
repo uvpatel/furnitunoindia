@@ -9,7 +9,8 @@ import { OptimizedImage } from "@/components/ui/optimized-image";
 import { IMAGE_SIZES } from "@/lib/assets/images";
 import { StaggerContainer } from "@/components/animations/stagger-container";
 import { StaggerItem } from "@/components/animations/stagger-item";
-import { DecorativeBackground } from "@/components/ui/decorative-background";
+import { BlurRevealHeading } from "@/components/animations/BlurRevealHeading";
+import { BlurRevealParagraph } from "@/components/animations/BlurRevealParagraph";
 
 import { FreshPicksCarousel } from "@/components/sites/furnituno/home/fresh-picks-carousel";
 
@@ -23,13 +24,15 @@ import Homesignature from "@/components/home/homesignature";
 import WelcomeIntroduction from "@/components/home/WelcomeIntroduction";
 import HeroSection3 from "@/components/home/HeroSection";
 import HeroSection from "@/components/home/HeroSection";
+import { PagePatternLayer } from "@/components/ui/page-pattern-layer";
 
 
 export default function HomePage() {
   const homeArticles = BLOG_ARTICLES.slice(0, 3);
 
   return (
-    <div>
+    <div className="relative isolate overflow-hidden">
+      <PagePatternLayer page="home" />
       {/* 1. Hero Section */}
       
 
@@ -65,12 +68,16 @@ export default function HomePage() {
 
 
       {/* 10. Our Blog Preview */}
-      <Reveal className="bp-container relative isolate py-12 md:py-16">
-        <DecorativeBackground variant="corner-bleed-br" />
+      <Reveal className="relative isolate overflow-hidden pt-12 pb-20 md:pt-16 md:pb-28">
+        <div className="bp-container">
         <div className="flex items-end justify-between gap-4 mb-8">
-          <h2 className="font-heading text-[30px] md:text-[36px] font-normal tracking-[-0.02em] text-[#151311] dark:text-[#f4efe8]">
+          <BlurRevealHeading
+            as="h2"
+            tier="section"
+            className="font-heading text-[30px] md:text-[36px] font-normal tracking-[-0.02em] text-[#151311] dark:text-[#f4efe8]"
+          >
             Our Blog
-          </h2>
+          </BlurRevealHeading>
           <Link
             href="/blog-page"
             className="brand-button inline-flex h-10 items-center rounded-full px-5 text-[14px] font-medium shrink-0"
@@ -96,14 +103,24 @@ export default function HomePage() {
                 <p className="font-label mt-4 text-[13px] text-[#6f6962] dark:text-[#a89f95]">
                   {art.category} · {art.date}
                 </p>
-                <h3 className="mt-1.5 font-heading text-[22px] font-normal leading-[1.25] text-[#151311] dark:text-[#f4efe8] brand-link-group">
+                <BlurRevealHeading
+                  as="h3"
+                  tier="card"
+                  className="mt-1.5 font-heading text-[22px] font-normal leading-[1.25] text-[#151311] dark:text-[#f4efe8] brand-link-group"
+                >
                   {art.title}
-                </h3>
-                <p className="mt-2 text-[14px] leading-[1.6] text-[#6f6962] dark:text-[#a89f95]">{art.excerpt}</p>
+                </BlurRevealHeading>
+                <BlurRevealParagraph
+                  tier="card"
+                  className="mt-2 text-[14px] leading-[1.6] text-[#6f6962] dark:text-[#a89f95]"
+                >
+                  {art.excerpt}
+                </BlurRevealParagraph>
               </Link>
             </StaggerItem>
           ))}
         </StaggerContainer>
+        </div>
       </Reveal>
           
      

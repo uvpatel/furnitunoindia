@@ -1,49 +1,77 @@
+import type { CSSProperties } from "react";
 import { cn } from "@/lib/utils";
 
 export type DecorativeBackgroundVariant =
-  | "editorial-right"
-  | "editorial-left"
-  | "corner-bleed-tl"
-  | "corner-bleed-br"
-  | "wide-horizon";
+  | "top-right"
+  | "bottom-left"
+  | "top-left"
+  | "bottom-right"
+  | "center-right"
+  | "center-left";
+
+export type DecorativeBackgroundSize = "sm" | "md" | "lg";
 
 interface DecorativeBackgroundProps {
   variant?: DecorativeBackgroundVariant;
+  size?: DecorativeBackgroundSize;
+  opacity?: number;
+  hideOnMobile?: boolean;
   className?: string;
 }
 
+/**
+ * Each variant positions `/pattern.svg` (1247.2 × 870.2) inside quiet
+ * whitespace zones. Combined with the radial edge-fading mask on
+ * `.bp-pattern-layer`, all four edges dissolve naturally into the background
+ * with no hard clipping or rectangular boundaries.
+ */
 const VARIANT_CLASSES: Record<DecorativeBackgroundVariant, string> = {
-  "editorial-right":
-    "bg-[length:440px_auto] bg-[position:right_-110px_top_-50px] md:bg-[length:760px_auto] md:bg-[position:right_-180px_top_-80px] lg:bg-[length:1080px_auto] lg:bg-[position:right_-240px_top_-110px]",
-  "editorial-left":
-    "bg-[length:420px_auto] bg-[position:left_-120px_bottom_-50px] md:bg-[length:740px_auto] md:bg-[position:left_-200px_bottom_-90px] lg:bg-[length:1040px_auto] lg:bg-[position:left_-250px_bottom_-120px]",
-  "corner-bleed-tl":
-    "bg-[length:380px_auto] bg-[position:left_-110px_top_-60px] md:bg-[length:660px_auto] md:bg-[position:left_-170px_top_-90px] lg:bg-[length:920px_auto] lg:bg-[position:left_-210px_top_-120px]",
-  "corner-bleed-br":
-    "bg-[length:400px_auto] bg-[position:right_-100px_bottom_-60px] md:bg-[length:680px_auto] md:bg-[position:right_-160px_bottom_-90px] lg:bg-[length:960px_auto] lg:bg-[position:right_-200px_bottom_-120px]",
-  "wide-horizon":
-    "bg-[length:540px_auto] bg-[position:center_bottom_-40px] md:bg-[length:900px_auto] md:bg-[position:right_-120px_center] lg:bg-[length:1240px_auto] lg:bg-[position:right_-160px_center]",
+  "top-right": "top-0 right-0 translate-x-[12%] -translate-y-[8%] rotate-180",
+  "bottom-left": "bottom-0 left-0 -translate-x-[12%] translate-y-[8%]",
+  "top-left": "top-0 left-0 -translate-x-[12%] -translate-y-[8%] -scale-y-100",
+  "bottom-right":
+    "bottom-0 right-0 translate-x-[12%] translate-y-[8%] -scale-x-100",
+  "center-right":
+    "top-1/2 right-0 translate-x-[14%] -translate-y-1/2 rotate-180",
+  "center-left": "top-1/2 left-0 -translate-x-[14%] -translate-y-1/2",
+};
+
+const SIZE_CLASSES: Record<DecorativeBackgroundSize, string> = {
+  sm: "w-[280px] sm:w-[360px] md:w-[460px] lg:w-[560px]",
+  md: "w-[320px] sm:w-[440px] md:w-[580px] lg:w-[720px]",
+  lg: "w-[360px] sm:w-[500px] md:w-[700px] lg:w-[880px]",
 };
 
 /**
- * Pure-CSS decorative background layer rendering the Furnituno organic
- * line-art pattern in quiet whitespace zones without affecting layout or pointer events.
+ * Pure-CSS decorative background layer rendering `/pattern.svg` exclusively
+ * in empty whitespace with smooth CSS-masked edge fading.
  */
 export function DecorativeBackground({
-  variant = "editorial-right",
+  variant = "top-right",
+  size = "md",
+  opacity,
+  hideOnMobile = false,
   className,
 }: DecorativeBackgroundProps) {
+  const customStyle =
+    opacity !== undefined
+      ? ({ "--pattern-custom-opacity": String(opacity) } as CSSProperties)
+      : undefined;
+
   return (
     <div
       aria-hidden="true"
       className={cn(
         "pointer-events-none absolute inset-0 -z-10 select-none overflow-hidden",
+        hideOnMobile && "hidden md:block",
         className
       )}
     >
       <div
+        style={customStyle}
         className={cn(
-          "bp-pattern-layer absolute inset-0",
+          "bp-pattern-layer absolute aspect-[1247/870]",
+          SIZE_CLASSES[size],
           VARIANT_CLASSES[variant]
         )}
       />

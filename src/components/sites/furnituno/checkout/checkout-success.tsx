@@ -6,6 +6,8 @@ import { motion, useReducedMotion } from "motion/react";
 import { BRAND } from "@/lib/furnituno-data";
 import type { BagItem } from "@/types/furnituno";
 import { CheckIcon, ArrowRightIcon } from "@/components/icons";
+import { BlurRevealHeading } from "@/components/animations/BlurRevealHeading";
+import { BlurRevealParagraph } from "@/components/animations/BlurRevealParagraph";
 import { OptimizedImage } from "@/components/ui/optimized-image";
 import {
   DURATION,
@@ -63,10 +65,17 @@ export function CheckoutSuccess({
       </div>
 
       <div className="space-y-3 max-w-2xl">
-        <h2 className="font-heading text-[28px] sm:text-[36px] font-normal leading-[1.12] tracking-[-0.02em] text-[#292624] dark:text-[#f4efe8]">
+        <BlurRevealHeading
+          as="h2"
+          tier="section"
+          className="font-heading text-[28px] sm:text-[36px] font-normal leading-[1.12] tracking-[-0.02em] text-[#292624] dark:text-[#f4efe8]"
+        >
           Your inquiry has been successfully submitted.
-        </h2>
-        <p className="text-[15px] leading-[1.65] text-[#81766C] dark:text-[#a89f95]">
+        </BlurRevealHeading>
+        <BlurRevealParagraph
+          tier="section"
+          className="text-[15px] leading-[1.65] text-[#81766C] dark:text-[#a89f95]"
+        >
           {confirmation.customerEmailSent === false ? (
             <>
               Our studio has received your inquiry and will reach out to you at{" "}
@@ -85,7 +94,7 @@ export function CheckoutSuccess({
               personalized quotation.
             </>
           )}
-        </p>
+        </BlurRevealParagraph>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 rounded-[16px] bg-white dark:bg-[#24201c] border border-[#E3DDD2] dark:border-white/10 p-5">
@@ -133,9 +142,13 @@ export function CheckoutSuccess({
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div className="lg:col-span-7 rounded-[16px] bg-white dark:bg-[#24201c] border border-[#E3DDD2] dark:border-white/10 p-5 space-y-4">
-          <h3 className="font-heading text-[17px] font-normal text-[#292624] dark:text-[#f4efe8]">
+          <BlurRevealHeading
+            as="h3"
+            tier="card"
+            className="font-heading text-[17px] font-normal text-[#292624] dark:text-[#f4efe8]"
+          >
             Inquired Pieces
-          </h3>
+          </BlurRevealHeading>
           <ul className="divide-y divide-[#E3DDD2] dark:divide-white/10">
             {confirmation.items.map((item) => (
               <li
@@ -172,17 +185,24 @@ export function CheckoutSuccess({
         </div>
 
         <div className="lg:col-span-5 rounded-[16px] bg-white dark:bg-[#24201c] border border-[#E3DDD2] dark:border-white/10 p-5 space-y-4">
-          <h3 className="font-heading text-[17px] font-normal text-[#292624] dark:text-[#f4efe8]">
+          <BlurRevealHeading
+            as="h3"
+            tier="card"
+            className="font-heading text-[17px] font-normal text-[#292624] dark:text-[#f4efe8]"
+          >
             Next Steps
-          </h3>
-          <p className="text-[13.5px] leading-[1.6] text-[#81766C] dark:text-[#a89f95]">
+          </BlurRevealHeading>
+          <BlurRevealParagraph
+            tier="card"
+            className="text-[13.5px] leading-[1.6] text-[#81766C] dark:text-[#a89f95]"
+          >
             Our team will review your requirements for{" "}
             <span className="text-[#292624] dark:text-[#f4efe8] font-medium">
               {confirmation.projectLocation}
             </span>{" "}
             ({confirmation.coordinationPreference}) and contact you to discuss
             pricing, materials, availability, and delivery timelines.
-          </p>
+          </BlurRevealParagraph>
 
           <div className="border-t border-[#E3DDD2] dark:border-white/10 pt-3 text-[12.5px] text-[#81766C] dark:text-[#a89f95] space-y-1">
             <p className="font-medium text-[#292624] dark:text-[#f4efe8]">Studio Support</p>

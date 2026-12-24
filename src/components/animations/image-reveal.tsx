@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { IMAGE_QUALITY, IMAGE_SIZES } from "@/lib/assets/images";
 import { cn } from "@/lib/utils";
-import { EASE_OUT, VIEWPORT_ONCE } from "./motion-tokens";
+import { EASE_OUT, useSafeReducedMotion } from "./motion-tokens";
 
 interface ImageRevealProps {
   src: string;
@@ -17,7 +17,7 @@ interface ImageRevealProps {
 }
 
 /**
- * Editorial image container with subtle entrance scale, static warm-stone placeholder,
+ * Editorial image container with subtle entrance scale on mount, static warm-stone placeholder,
  * and graceful fallback on load failure without delaying visibility.
  */
 export function ImageReveal({
@@ -28,7 +28,7 @@ export function ImageReveal({
   sizes = IMAGE_SIZES.fullContainer,
   immediate = false,
 }: ImageRevealProps) {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useSafeReducedMotion();
   const [failed, setFailed] = useState(false);
 
   const imageEl = failed ? (
@@ -69,8 +69,7 @@ export function ImageReveal({
   return (
     <motion.div
       initial={initialProps}
-      whileInView={targetProps}
-      viewport={VIEWPORT_ONCE}
+      animate={targetProps}
       transition={{
         duration: reduceMotion ? 0.2 : 0.55,
         ease: EASE_OUT,

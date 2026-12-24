@@ -1,0 +1,290 @@
+import type { PatternShapeProps } from "@/components/ui/pattern-shape";
+
+export type PatternPageKey =
+  | "home"
+  | "aboutUs"
+  | "collections"
+  | "ourProjects"
+  | "blog"
+  | "contacts"
+  | "subpage";
+
+export interface PatternPlacement extends PatternShapeProps {
+  id: string;
+}
+
+/**
+ * Large, crisp, unblurred wood-grain pattern placements across all pages.
+ * Uses `--pattern-color` (`#425051` in light mode) with natural edge bleed
+ * beyond the `overflow-hidden` container so lines never show hard box edges.
+ */
+export const PATTERN_PLACEMENTS: Record<PatternPageKey, PatternPlacement[]> = {
+  home: [
+    {
+      id: "home-upper-burl",
+      pattern: "/pattern-wood-burl.svg",
+      shape: "natural",
+      position: "top-[100vh] -right-44 2xl:-right-32",
+      size: { width: "680px", height: "680px" },
+      rotation: -14,
+      opacity: 0.28,
+      crop: { position: "50% 50%", size: "contain" },
+      hideBelow: "2xl",
+      drift: true,
+    },
+    {
+      id: "home-mid-grain",
+      pattern: "/pattern-wood-grain.svg",
+      shape: "natural",
+      position: "top-[38%] -left-48 2xl:-left-36",
+      size: { width: "640px", height: "640px" },
+      rotation: 22,
+      opacity: 0.26,
+      crop: { position: "50% 50%", size: "contain" },
+      hideBelow: "2xl",
+    },
+    {
+      id: "home-craft-rings",
+      pattern: "/pattern-wood-rings.svg",
+      shape: "natural",
+      position: "top-[64%] -right-44 2xl:-right-32",
+      size: { width: "620px", height: "620px" },
+      rotation: 18,
+      opacity: 0.26,
+      crop: { position: "50% 50%", size: "contain" },
+      hideBelow: "2xl",
+      drift: true,
+    },
+    {
+      id: "home-footer-pattern",
+      pattern: "/pattern-wood-burl.svg",
+      shape: "natural",
+      position: "-bottom-28 -right-28 md:-right-20",
+      size: { width: "560px", height: "560px" },
+      rotation: -10,
+      opacity: 0.28,
+      crop: { position: "50% 50%", size: "contain" },
+      hideBelow: "md",
+    },
+  ],
+
+  aboutUs: [
+    {
+      id: "about-gutter-grain-left",
+      pattern: "/pattern-wood-grain.svg",
+      shape: "natural",
+      position: "top-[8%] -left-48 2xl:-left-36",
+      size: { width: "620px", height: "620px" },
+      rotation: 16,
+      opacity: 0.28,
+      crop: { position: "50% 50%", size: "contain" },
+      hideBelow: "2xl",
+    },
+    {
+      id: "about-gutter-burl-right",
+      pattern: "/pattern-wood-burl.svg",
+      shape: "natural",
+      position: "top-[34%] -right-48 2xl:-right-36",
+      size: { width: "660px", height: "660px" },
+      rotation: -18,
+      opacity: 0.28,
+      crop: { position: "50% 50%", size: "contain" },
+      hideBelow: "2xl",
+      drift: true,
+    },
+    {
+      id: "about-gutter-flow-right",
+      pattern: "/pattern-wood-flow.svg",
+      shape: "natural",
+      position: "top-[66%] -right-24 lg:-right-16",
+      size: { width: "540px", height: "420px" },
+      rotation: -12,
+      opacity: 0.26,
+      crop: { position: "50% 50%", size: "contain" },
+      hideBelow: "lg",
+    },
+    {
+      id: "about-gutter-rings-left",
+      pattern: "/pattern-wood-rings.svg",
+      shape: "natural",
+      position: "-bottom-28 -left-32 2xl:-left-24",
+      size: { width: "560px", height: "560px" },
+      rotation: 10,
+      opacity: 0.26,
+      crop: { position: "50% 50%", size: "contain" },
+      hideBelow: "xl",
+    },
+  ],
+
+  collections: [
+    {
+      id: "collections-left-rings",
+      pattern: "/pattern-wood-rings.svg",
+      shape: "natural",
+      position: "top-[24%] -left-48 2xl:-left-36",
+      size: { width: "600px", height: "600px" },
+      rotation: 18,
+      opacity: 0.26,
+      crop: { position: "50% 50%", size: "contain" },
+      hideBelow: "2xl",
+      drift: true,
+    },
+    {
+      id: "collections-right-burl",
+      pattern: "/pattern-wood-burl.svg",
+      shape: "natural",
+      position: "top-[48%] -right-48 2xl:-right-36",
+      size: { width: "620px", height: "620px" },
+      rotation: -15,
+      opacity: 0.26,
+      crop: { position: "50% 50%", size: "contain" },
+      hideBelow: "2xl",
+    },
+    {
+      id: "collections-bottom-left-flow",
+      pattern: "/pattern-wood-flow.svg",
+      shape: "natural",
+      position: "-bottom-20 -left-24 md:-left-16",
+      size: { width: "520px", height: "380px" },
+      rotation: 8,
+      opacity: 0.25,
+      crop: { position: "50% 50%", size: "contain" },
+      hideBelow: "md",
+    },
+    {
+      id: "collections-bottom-right-pattern",
+      pattern: "/pattern-wood-rings.svg",
+      shape: "natural",
+      position: "-bottom-24 -right-24 md:-right-16",
+      size: { width: "520px", height: "520px" },
+      rotation: -14,
+      opacity: 0.26,
+      crop: { position: "50% 50%", size: "contain" },
+      hideBelow: "md",
+    },
+  ],
+
+  ourProjects: [
+    {
+      id: "projects-top-right-flow",
+      pattern: "/pattern-wood-flow.svg",
+      shape: "natural",
+      position: "top-[18%] -right-48 2xl:-right-36",
+      size: { width: "640px", height: "480px" },
+      rotation: -18,
+      opacity: 0.28,
+      crop: { position: "50% 50%", size: "contain" },
+      hideBelow: "2xl",
+    },
+    {
+      id: "projects-mid-left-grain",
+      pattern: "/pattern-wood-grain.svg",
+      shape: "natural",
+      position: "top-[48%] -left-48 2xl:-left-36",
+      size: { width: "640px", height: "640px" },
+      rotation: 20,
+      opacity: 0.26,
+      crop: { position: "50% 50%", size: "contain" },
+      hideBelow: "2xl",
+      drift: true,
+    },
+    {
+      id: "projects-bottom-right-burl",
+      pattern: "/pattern-wood-burl.svg",
+      shape: "natural",
+      position: "-bottom-24 -right-28 md:-right-16",
+      size: { width: "580px", height: "580px" },
+      rotation: -10,
+      opacity: 0.26,
+      crop: { position: "50% 50%", size: "contain" },
+      hideBelow: "lg",
+    },
+  ],
+
+  blog: [
+    {
+      id: "blog-corner-top-right",
+      pattern: "/pattern-wood-rings.svg",
+      shape: "natural",
+      position: "-top-24 -right-28 2xl:-right-20",
+      size: { width: "540px", height: "540px" },
+      rotation: 12,
+      opacity: 0.24,
+      crop: { position: "50% 50%", size: "contain" },
+      hideBelow: "xl",
+    },
+    {
+      id: "blog-corner-bottom-left",
+      pattern: "/pattern-wood-flow.svg",
+      shape: "natural",
+      position: "-bottom-24 -left-24 md:-left-16",
+      size: { width: "540px", height: "400px" },
+      rotation: -6,
+      opacity: 0.24,
+      crop: { position: "50% 50%", size: "contain" },
+      hideBelow: "md",
+    },
+    {
+      id: "blog-corner-bottom-right",
+      pattern: "/pattern-wood-grain.svg",
+      shape: "natural",
+      position: "-bottom-24 -right-24 md:-right-16",
+      size: { width: "520px", height: "520px" },
+      rotation: -14,
+      opacity: 0.24,
+      crop: { position: "50% 50%", size: "contain" },
+      hideBelow: "lg",
+    },
+  ],
+
+  contacts: [
+    {
+      id: "contacts-left-burl",
+      pattern: "/pattern-wood-burl.svg",
+      shape: "natural",
+      position: "top-[36%] -left-48 2xl:-left-36",
+      size: { width: "660px", height: "660px" },
+      rotation: -14,
+      opacity: 0.28,
+      crop: { position: "50% 50%", size: "contain" },
+      hideBelow: "2xl",
+      drift: true,
+    },
+    {
+      id: "contacts-bottom-right-rings",
+      pattern: "/pattern-wood-rings.svg",
+      shape: "natural",
+      position: "-bottom-28 -right-28 md:-right-20",
+      size: { width: "580px", height: "580px" },
+      rotation: 12,
+      opacity: 0.26,
+      crop: { position: "50% 50%", size: "contain" },
+      hideBelow: "md",
+    },
+  ],
+
+  subpage: [
+    {
+      id: "subpage-left-grain",
+      pattern: "/pattern-wood-grain.svg",
+      shape: "natural",
+      position: "top-[28%] -left-48 2xl:-left-36",
+      size: { width: "600px", height: "600px" },
+      rotation: 16,
+      opacity: 0.25,
+      crop: { position: "50% 50%", size: "contain" },
+      hideBelow: "2xl",
+    },
+    {
+      id: "subpage-bottom-right-burl",
+      pattern: "/pattern-wood-burl.svg",
+      shape: "natural",
+      position: "-bottom-24 -right-24 md:-right-16",
+      size: { width: "520px", height: "520px" },
+      rotation: -12,
+      opacity: 0.25,
+      crop: { position: "50% 50%", size: "contain" },
+      hideBelow: "md",
+    },
+  ],
+};

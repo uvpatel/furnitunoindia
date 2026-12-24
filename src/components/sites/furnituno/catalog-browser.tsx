@@ -5,7 +5,8 @@ import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { CATEGORIES, PRODUCTS } from "@/lib/furnituno-data";
 import { IMAGE_SIZES } from "@/lib/assets/images";
-import { DURATION, EASE_OUT, VIEWPORT_ONCE } from "@/components/animations/motion-tokens";
+import { DURATION, EASE_OUT } from "@/components/animations/motion-tokens";
+import { BlurRevealHeading } from "@/components/animations/BlurRevealHeading";
 import { OptimizedImage } from "@/components/ui/optimized-image";
 import { ProductCard } from "./product-card";
 import { ArrowUpRightIcon, SearchIcon } from "./icons";
@@ -60,8 +61,7 @@ export function CatalogBrowser({
               <motion.div
                 key={cat.slug}
                 initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 16 }}
-                whileInView={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
-                viewport={VIEWPORT_ONCE}
+                animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
                 transition={{
                   duration: reduceMotion ? 0.18 : 0.45,
                   delay: reduceMotion ? 0 : Math.min(idx, 5) * 0.045,
@@ -80,9 +80,13 @@ export function CatalogBrowser({
                     />
                   </div>
                   <div className="mt-3.5 space-y-1">
-                    <h2 className="font-heading text-[22px] font-normal text-[#151311] dark:text-[#f4efe8] brand-link-group">
+                    <BlurRevealHeading
+                      as="h2"
+                      tier="card"
+                      className="font-heading text-[22px] font-normal text-[#151311] dark:text-[#f4efe8] brand-link-group"
+                    >
                       {cat.name}
-                    </h2>
+                    </BlurRevealHeading>
                   
                     <span className="pt-1 inline-flex items-center gap-1.5 text-[13px] font-medium text-[#151311] dark:text-[#f4efe8] brand-link-group">
                       <span>Explore more </span>
@@ -169,8 +173,7 @@ export function CatalogBrowser({
               <motion.div
                 key={product.slug}
                 initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 14 }}
-                whileInView={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
-                viewport={VIEWPORT_ONCE}
+                animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
                 transition={{
                   duration: reduceMotion ? 0.16 : 0.4,
                   delay: reduceMotion ? 0 : Math.min(idx, 7) * 0.035,

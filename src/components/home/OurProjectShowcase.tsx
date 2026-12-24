@@ -5,7 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { ArrowUpRightIcon } from "@/components/icons";
-import { DecorativeBackground } from "@/components/ui/decorative-background";
+import { BlurRevealHeading } from "@/components/animations/BlurRevealHeading";
+import { BlurRevealParagraph } from "@/components/animations/BlurRevealParagraph";
 import { PROJECTS } from "@/lib/furnituno-data";
 import type { ProjectItem } from "@/types/furnituno";
 
@@ -267,7 +268,6 @@ export default function OurProjectShowcase() {
       aria-labelledby="projects-showcase-heading"
       tabIndex={0}
     >
-      <DecorativeBackground variant="wide-horizon" />
       <div className="bp-container">
         {/* Editorial header matching About page typography */}
         <div className="mb-10 flex flex-col justify-between gap-6 md:mb-12 md:flex-row md:items-end">
@@ -279,9 +279,10 @@ export default function OurProjectShowcase() {
               Spaces That Inspire
             </p>
 
-            <h2
+            <BlurRevealHeading
+              as="h2"
               id="projects-showcase-heading"
-              data-reveal
+              tier="section"
               className="font-heading text-[32px] font-normal leading-[1.12] tracking-[-0.02em] text-[#151311] dark:text-[#f4efe8] md:text-[40px]"
             >
               Thoughtfully designed.
@@ -289,7 +290,7 @@ export default function OurProjectShowcase() {
               <span className="text-[var(--color-brand-terracotta)]">
                 Beautifully lived.
               </span>
-            </h2>
+            </BlurRevealHeading>
           </div>
 
           <Link
@@ -354,14 +355,21 @@ export default function OurProjectShowcase() {
 
             <div className="flex items-start justify-between gap-3 px-2 pb-1.5 pt-4">
               <div className="min-w-0">
-                <h3 className="font-heading truncate text-[18px] font-normal leading-[1.3] tracking-[-0.01em] text-[#151311] dark:text-[#f4efe8] transition-colors duration-250 group-hover:text-[var(--color-brand-terracotta)] md:text-[19px]">
+                <BlurRevealHeading
+                  as="h3"
+                  tier="card"
+                  className="font-heading truncate text-[18px] font-normal leading-[1.3] tracking-[-0.01em] text-[#151311] dark:text-[#f4efe8] transition-colors duration-250 group-hover:text-[var(--color-brand-terracotta)] md:text-[19px]"
+                >
                   {project.title}
-                </h3>
+                </BlurRevealHeading>
 
                 {project.location && (
-                  <p className="font-body mt-1 truncate text-[13px] leading-[1.5] text-[#6f6962] dark:text-[#a89f95]">
+                  <BlurRevealParagraph
+                    tier="card"
+                    className="font-body mt-1 truncate text-[13px] leading-[1.5] text-[#6f6962] dark:text-[#a89f95]"
+                  >
                     {project.location}
-                  </p>
+                  </BlurRevealParagraph>
                 )}
               </div>
 

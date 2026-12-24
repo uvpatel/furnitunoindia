@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { BlurRevealHeading } from "@/components/animations/BlurRevealHeading";
+import { BlurRevealParagraph } from "@/components/animations/BlurRevealParagraph";
 import type { BlogContentBlock, EditorialStatus } from "@/lib/blog/blog-types";
 
 interface BlogContentProps {
@@ -103,42 +105,49 @@ export function BlogContent({
           case "heading": {
             if (block.level === 2) {
               return (
-                <h2
+                <BlurRevealHeading
                   key={index}
+                  as="h2"
+                  tier="section"
                   className="font-heading text-[26px] font-normal leading-[1.25] text-[#151311] dark:text-[#f4efe8] pt-3"
                 >
                   {block.text}
-                </h2>
+                </BlurRevealHeading>
               );
             }
             if (block.level === 3) {
               return (
-                <h3
+                <BlurRevealHeading
                   key={index}
+                  as="h3"
+                  tier="section"
                   className="font-heading text-[20px] font-normal leading-[1.3] text-[#151311] dark:text-[#f4efe8] pt-2"
                 >
                   {block.text}
-                </h3>
+                </BlurRevealHeading>
               );
             }
             return (
-              <h4
+              <BlurRevealHeading
                 key={index}
+                as="h4"
+                tier="section"
                 className="font-heading text-[17px] font-medium leading-[1.35] text-[#151311] dark:text-[#f4efe8] pt-1"
               >
                 {block.text}
-              </h4>
+              </BlurRevealHeading>
             );
           }
 
           case "paragraph":
             return (
-              <p
+              <BlurRevealParagraph
                 key={index}
+                tier="section"
                 className="text-[16px] leading-[1.75] text-[#151311]/85 dark:text-[#f4efe8]/85"
               >
                 {block.text}
-              </p>
+              </BlurRevealParagraph>
             );
 
           case "bullet-list":

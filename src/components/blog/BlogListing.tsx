@@ -2,10 +2,11 @@
 
 import * as React from "react";
 import { SearchIcon } from "@/components/sites/furnituno/icons";
+import { BlurRevealHeading } from "@/components/animations/BlurRevealHeading";
 import type { BlogArticle, BlogCategory } from "@/lib/blog/blog-types";
 import { BlogGrid } from "./BlogGrid";
 import { BlogHero } from "./BlogHero";
-import { DecorativeBackground } from "@/components/ui/decorative-background";
+import { PagePatternLayer } from "@/components/ui/page-pattern-layer";
 
 interface BlogListingProps {
   articles: BlogArticle[];
@@ -53,16 +54,22 @@ export function BlogListing({
   };
 
   return (
-    <div className="bp-container relative isolate py-12 md:py-16 space-y-16">
-      <DecorativeBackground variant="editorial-left" />
+    <div className="relative isolate overflow-hidden">
+      <PagePatternLayer page="blog" />
+      <div className="bp-container pt-12 pb-24 md:pt-16 md:pb-32 space-y-16">
       <BlogHero featured={featured} />
 
       <div className="space-y-8">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex items-baseline gap-3">
-            <h2 className="font-heading text-[26px] font-normal text-[#151311] dark:text-[#f4efe8]">
+            <BlurRevealHeading
+              key={isFiltering ? "filtered" : "default"}
+              as="h2"
+              tier="section"
+              className="font-heading text-[26px] font-normal text-[#151311] dark:text-[#f4efe8]"
+            >
               {isFiltering ? "Filtered articles" : "More from our blog"}
-            </h2>
+            </BlurRevealHeading>
             <span className="font-label text-[13px] text-[#6f6962] dark:text-[#a89f95] tabular-nums">
               {isFiltering
                 ? `${displayedArticles.length} of ${articles.length}`
@@ -116,6 +123,7 @@ export function BlogListing({
           articles={displayedArticles}
           onResetFilters={isFiltering ? handleResetFilters : undefined}
         />
+      </div>
       </div>
     </div>
   );

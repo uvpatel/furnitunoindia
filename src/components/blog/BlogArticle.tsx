@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { ImageReveal } from "@/components/animations/image-reveal";
+import { BlurRevealHeading } from "@/components/animations/BlurRevealHeading";
+import { BlurRevealParagraph } from "@/components/animations/BlurRevealParagraph";
 import type { BlogArticle as BlogArticleType } from "@/lib/blog/blog-types";
 import { getSlugForCategory } from "@/lib/blog/blog-utils";
 import { BlogContent } from "./BlogContent";
@@ -7,6 +9,7 @@ import { BlogNavigation } from "./BlogNavigation";
 import { BlogNewsletter } from "./BlogNewsletter";
 import { BlogShareActions } from "./BlogShareActions";
 import { RelatedArticles } from "./RelatedArticles";
+import { PagePatternLayer } from "@/components/ui/page-pattern-layer";
 
 interface BlogArticleProps {
   article: BlogArticleType;
@@ -22,7 +25,9 @@ export function BlogArticle({
   related,
 }: BlogArticleProps) {
   return (
-    <article className="bp-container py-12 md:py-16 space-y-16">
+    <div className="relative isolate overflow-hidden">
+      <PagePatternLayer page="blog" />
+      <article className="bp-container pt-12 pb-24 md:pt-16 md:pb-32 space-y-16">
       <div className="max-w-[820px] mx-auto space-y-5">
         <nav
           aria-label="Breadcrumb"
@@ -49,13 +54,20 @@ export function BlogArticle({
           {article.readingTime} · By {article.author}
         </p>
 
-        <h1 className="font-heading text-balance text-[clamp(1.875rem,4.2vw,3rem)] font-normal leading-[1.1] tracking-[-0.025em] text-[#151311] dark:text-[#f4efe8]">
+        <BlurRevealHeading
+          as="h1"
+          tier="hero"
+          className="font-heading text-balance text-[clamp(1.875rem,4.2vw,3rem)] font-normal leading-[1.1] tracking-[-0.025em] text-[#151311] dark:text-[#f4efe8]"
+        >
           {article.title}
-        </h1>
+        </BlurRevealHeading>
 
-        <p className="text-[16px] leading-[1.6] text-[#6f6962] dark:text-[#a89f95]">
+        <BlurRevealParagraph
+          tier="hero"
+          className="text-[16px] leading-[1.6] text-[#6f6962] dark:text-[#a89f95]"
+        >
           {article.description}
-        </p>
+        </BlurRevealParagraph>
       </div>
 
       <ImageReveal
@@ -80,6 +92,7 @@ export function BlogArticle({
       <BlogNewsletter />
 
       <RelatedArticles articles={related} />
-    </article>
+      </article>
+    </div>
   );
 }

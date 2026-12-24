@@ -5,6 +5,8 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { BRAND } from "@/lib/furnituno-data";
 import { FadeIn } from "@/components/animations/fade-in";
+import { BlurRevealHeading } from "@/components/animations/BlurRevealHeading";
+import { BlurRevealParagraph } from "@/components/animations/BlurRevealParagraph";
 import { LoadingSpinner } from "@/components/animations/loading-spinner";
 import { AnimatePresence, motion } from "motion/react";
 import { DURATION, EASE_OUT } from "@/components/animations/motion-tokens";
@@ -86,9 +88,13 @@ function FooterCollectionColumn({
 }: FooterCollection) {
   return (
     <div className="space-y-4">
-      <h3 className="text-[12px] font-semibold uppercase tracking-[0.14em] text-white">
+      <BlurRevealHeading
+        as="h3"
+        tier="footer"
+        className="text-[12px] font-semibold uppercase tracking-[0.14em] text-white"
+      >
         {title}
-      </h3>
+      </BlurRevealHeading>
 
       <ul className="space-y-1">
         {links.map((link) => (
@@ -150,7 +156,7 @@ export function SiteFooter() {
                   <AnimatedLogo
                     color="#FFFFFF"
                     showTopBar={false}
-                    trigger="inView"
+                    trigger="mount"
                     className="block h-auto w-full max-w-[260px] md:w-[320px] md:max-w-none lg:w-[350px]"
                   />
                 </Link>
@@ -187,7 +193,7 @@ export function SiteFooter() {
               </div>
 
               {/* Newsletter */}
-              <div className="space-y-4 pt-2">
+              {/* <div className="space-y-4 pt-2">
                 <div className="space-y-1.5">
                   <p className="text-[14px] font-medium text-white">
                     Stay updated with our latest furniture collections!
@@ -254,7 +260,7 @@ export function SiteFooter() {
                     </motion.p>
                   )}
                 </AnimatePresence>
-              </div>
+              </div> */}
             </div>
 
             {/* Three Collection Columns */}
@@ -271,7 +277,7 @@ export function SiteFooter() {
 
           {/* Bottom Legal Row */}
           <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/12 pt-6 text-[12px] text-white/60 sm:flex-row sm:items-center">
-            <p>{BRAND.copyright}</p>
+            <BlurRevealParagraph tier="footer">{BRAND.copyright}</BlurRevealParagraph>
 
             <div className="flex items-center gap-6">
               <Link href="/privacy" className="brand-link">

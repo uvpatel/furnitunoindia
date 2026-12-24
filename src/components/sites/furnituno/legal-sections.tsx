@@ -21,6 +21,8 @@ import {
   SPRING_TACTILE,
 } from "@/components/animations/motion-tokens";
 import { BRAND } from "@/lib/furnituno-data";
+import { BlurRevealHeading } from "@/components/animations/BlurRevealHeading";
+import { BlurRevealParagraph } from "@/components/animations/BlurRevealParagraph";
 
 export interface LegalBlock {
   id: string;
@@ -49,10 +51,19 @@ export function LegalPageHeader({
     <div className="flex flex-col gap-6 border-b border-black/10 dark:border-white/10 pb-8 md:flex-row md:items-end md:justify-between">
       <div className="max-w-[660px] space-y-3">
         <p className="eyebrow font-label text-[13px] text-[#6f6962] dark:text-[#a89f95]">Legal</p>
-        <h1 className="font-heading text-[40px] font-normal leading-[1.08] tracking-[-0.025em] text-[#151311] dark:text-[#f4efe8] md:text-[52px]">
+        <BlurRevealHeading
+          as="h1"
+          tier="hero"
+          className="font-heading text-[40px] font-normal leading-[1.08] tracking-[-0.025em] text-[#151311] dark:text-[#f4efe8] md:text-[52px]"
+        >
           {title}
-        </h1>
-        <p className="text-[15px] leading-[1.6] text-[#6f6962] dark:text-[#a89f95]">{subtitle}</p>
+        </BlurRevealHeading>
+        <BlurRevealParagraph
+          tier="hero"
+          className="text-[15px] leading-[1.6] text-[#6f6962] dark:text-[#a89f95]"
+        >
+          {subtitle}
+        </BlurRevealParagraph>
       </div>
 
       <nav
@@ -116,12 +127,32 @@ function SectionBody({
       </div>
 
       <div className="space-y-3">
-        <h2 className="font-heading text-[26px] sm:text-[30px] font-normal leading-[1.2] tracking-[-0.02em] text-[#151311] dark:text-[#f4efe8]">
-          {block.title}
-        </h2>
-        <p className="max-w-[62ch] text-[15px] sm:text-[15.5px] leading-[1.75] text-[#6f6962] dark:text-[#a89f95]">
-          {block.body}
-        </p>
+        {interactive ? (
+          <>
+            <BlurRevealHeading
+              as="h2"
+              tier="section"
+              className="font-heading text-[26px] sm:text-[30px] font-normal leading-[1.2] tracking-[-0.02em] text-[#151311] dark:text-[#f4efe8]"
+            >
+              {block.title}
+            </BlurRevealHeading>
+            <BlurRevealParagraph
+              tier="section"
+              className="max-w-[62ch] text-[15px] sm:text-[15.5px] leading-[1.75] text-[#6f6962] dark:text-[#a89f95]"
+            >
+              {block.body}
+            </BlurRevealParagraph>
+          </>
+        ) : (
+          <>
+            <h2 className="font-heading text-[26px] sm:text-[30px] font-normal leading-[1.2] tracking-[-0.02em] text-[#151311] dark:text-[#f4efe8]">
+              {block.title}
+            </h2>
+            <p className="max-w-[62ch] text-[15px] sm:text-[15.5px] leading-[1.75] text-[#6f6962] dark:text-[#a89f95]">
+              {block.body}
+            </p>
+          </>
+        )}
       </div>
 
       {block.showContactLinks && (

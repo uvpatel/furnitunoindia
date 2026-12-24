@@ -5,7 +5,7 @@ import Link from "next/link";
 import type { CategoryMeta } from "@/types/furnituno";
 import { IMAGE_SIZES } from "@/lib/assets/images";
 import { OptimizedImage } from "@/components/ui/optimized-image";
-import { DecorativeBackground } from "@/components/ui/decorative-background";
+import { BlurRevealHeading } from "@/components/animations/BlurRevealHeading";
 import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon } from "../icons";
 
 export function FreshPicksCarousel({
@@ -34,13 +34,17 @@ export function FreshPicksCarousel({
   };
 
   return (
-    <section className="bp-container relative isolate py-16 md:py-24">
-      <DecorativeBackground variant="corner-bleed-tl" />
+    <section className="relative isolate overflow-hidden py-16 md:py-24">
+      <div className="bp-container">
       <div className="mb-8 flex flex-col items-start gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h2 className="font-heading text-[clamp(1.65rem,3vw,2.25rem)] font-normal tracking-[-0.02em] text-[#151311] dark:text-[#f4efe8]">
+          <BlurRevealHeading
+            as="h2"
+            tier="section"
+            className="font-heading text-[clamp(1.65rem,3vw,2.25rem)] font-normal tracking-[-0.02em] text-[#151311] dark:text-[#f4efe8]"
+          >
             Our Product Range
-          </h2>
+          </BlurRevealHeading>
         </div>
         <Link
           href="/collections"
@@ -78,9 +82,13 @@ export function FreshPicksCarousel({
               </span>
              
             </div>
-            <h3 className="mt-0.5 font-heading text-[15px] font-medium text-[#151311] dark:text-[#f4efe8] brand-link-group">
+            <BlurRevealHeading
+              as="h3"
+              tier="card"
+              className="mt-0.5 font-heading text-[15px] font-medium text-[#151311] dark:text-[#f4efe8] brand-link-group"
+            >
               {cat.name}
-            </h3>
+            </BlurRevealHeading>
           </Link>
         ))}
       </div>
@@ -111,6 +119,7 @@ export function FreshPicksCarousel({
             <ArrowRightIcon className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
           </button>
         </div>
+      </div>
       </div>
     </section>
   );

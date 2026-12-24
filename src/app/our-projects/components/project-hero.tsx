@@ -4,6 +4,8 @@ import { ViewTransition } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
+import { BlurRevealHeading } from "@/components/animations/BlurRevealHeading";
+import { BlurRevealParagraph } from "@/components/animations/BlurRevealParagraph";
 
 import { ArrowLeftIcon, ArrowUpRightIcon } from "@/components/sites/furnituno/icons";
 import { IMAGE_QUALITY } from "@/lib/assets/images";
@@ -61,22 +63,20 @@ export function ProjectHero({ project, heroLightboxIndex }: ProjectHeroProps) {
               )}
             </motion.div>
 
-            <h1 className="font-heading text-[clamp(2.25rem,4.4vw,4rem)] font-medium leading-[1.04] tracking-[-0.03em] text-[#151311] dark:text-[#f4efe8] text-balance">
+            <BlurRevealHeading
+              as="h1"
+              tier="hero"
+              className="font-heading text-[clamp(2.25rem,4.4vw,4rem)] font-medium leading-[1.04] tracking-[-0.03em] text-[#151311] dark:text-[#f4efe8] text-balance"
+            >
               {project.title}
-            </h1>
+            </BlurRevealHeading>
 
-            <motion.p
-              initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: reduceMotion ? 0.16 : 0.55,
-                delay: reduceMotion ? 0 : 0.1,
-                ease: FOLIO_EASE_OUT,
-              }}
+            <BlurRevealParagraph
+              tier="hero"
               className="max-w-[48ch] font-body text-[16px] md:text-[17px] leading-[1.68] text-[#6f6962] dark:text-[#a89f95]"
             >
               {project.shortDescription}
-            </motion.p>
+            </BlurRevealParagraph>
 
             <motion.div
               initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
@@ -172,24 +172,22 @@ export function ProjectHero({ project, heroLightboxIndex }: ProjectHeroProps) {
               )}
             </motion.div>
 
-            <h1 className="font-heading text-[clamp(2.25rem,4.6vw,4.25rem)] font-medium leading-[1.03] tracking-[-0.035em] text-[#151311] dark:text-[#f4efe8] text-balance">
+            <BlurRevealHeading
+              as="h1"
+              tier="hero"
+              className="font-heading text-[clamp(2.25rem,4.6vw,4.25rem)] font-medium leading-[1.03] tracking-[-0.035em] text-[#151311] dark:text-[#f4efe8] text-balance"
+            >
               {project.title}
-            </h1>
+            </BlurRevealHeading>
           </div>
 
-          <motion.div
-            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: reduceMotion ? 0.16 : 0.55,
-              delay: reduceMotion ? 0 : 0.1,
-              ease: FOLIO_EASE_OUT,
-            }}
-            className="flex flex-col gap-4 lg:max-w-[44ch]"
-          >
-            <p className="font-body text-[15.5px] md:text-[16.5px] leading-[1.68] text-[#6f6962] dark:text-[#a89f95]">
+          <div className="flex flex-col gap-4 lg:max-w-[44ch]">
+            <BlurRevealParagraph
+              tier="hero"
+              className="font-body text-[15.5px] md:text-[16.5px] leading-[1.68] text-[#6f6962] dark:text-[#a89f95]"
+            >
               {project.shortDescription}
-            </p>
+            </BlurRevealParagraph>
             <button
               type="button"
               onClick={() => openLightbox(heroLightboxIndex)}
@@ -198,7 +196,7 @@ export function ProjectHero({ project, heroLightboxIndex }: ProjectHeroProps) {
               <span>Browse {totalImages} Gallery Photographs</span>
               <ArrowUpRightIcon className="h-3.5 w-3.5" />
             </button>
-          </motion.div>
+          </div>
         </div>
       </div>
 

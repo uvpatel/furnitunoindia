@@ -5,6 +5,7 @@ import {
   LegalSections,
   type LegalBlock,
 } from "@/components/sites/furnituno/legal-sections";
+import { PagePatternLayer } from "@/components/ui/page-pattern-layer";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | Furnituno India",
@@ -37,7 +38,9 @@ const BLOCKS: LegalBlock[] = [
 
 export default function PrivacyPage() {
   return (
-    <div className="bp-container space-y-12 py-12 md:py-16">
+    <div className="relative isolate overflow-hidden">
+      <PagePatternLayer page="subpage" />
+      <div className="bp-container space-y-12 pt-12 pb-24 md:pt-16 md:pb-32">
       <LegalPageHeader
         title="Privacy policy"
         subtitle={`How ${BRAND.fullName} handles inquiry details and studio communications.`}
@@ -49,6 +52,7 @@ export default function PrivacyPage() {
         idPrefix="privacy"
         navLabel="Privacy policy sections"
       />
+      </div>
     </div>
   );
 }

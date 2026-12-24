@@ -5,6 +5,7 @@ import {
   LegalSections,
   type LegalBlock,
 } from "@/components/sites/furnituno/legal-sections";
+import { PagePatternLayer } from "@/components/ui/page-pattern-layer";
 
 export const metadata: Metadata = {
   title: "Terms of Service | Furnituno India",
@@ -32,7 +33,9 @@ const BLOCKS: LegalBlock[] = [
 
 export default function TermsPage() {
   return (
-    <div className="bp-container space-y-12 py-12 md:py-16">
+    <div className="relative isolate overflow-hidden">
+      <PagePatternLayer page="subpage" />
+      <div className="bp-container space-y-12 pt-12 pb-24 md:pt-16 md:pb-32">
       <LegalPageHeader
         title="Terms of service"
         subtitle={`Terms governing inquiries, bespoke orders, and international sourcing with ${BRAND.fullName}.`}
@@ -44,6 +47,7 @@ export default function TermsPage() {
         idPrefix="terms"
         navLabel="Terms of service sections"
       />
+      </div>
     </div>
   );
 }

@@ -19,6 +19,8 @@ import {
   createStaggerItemVariants,
 } from "@/components/animations/motion-tokens";
 import { LoadingSpinner } from "@/components/animations/loading-spinner";
+import { BlurRevealHeading } from "@/components/animations/BlurRevealHeading";
+import { BlurRevealParagraph } from "@/components/animations/BlurRevealParagraph";
 
 type InquiryMode = "project" | "visit";
 
@@ -283,15 +285,22 @@ export function ContactInquiryForm() {
           </div>
 
           <div className="space-y-2.5">
-            <h3 className="font-heading text-[26px] sm:text-[30px] font-normal leading-[1.15] tracking-[-0.025em] text-[#151311] dark:text-[#f4efe8]">
+            <BlurRevealHeading
+              as="h3"
+              tier="section"
+              className="font-heading text-[26px] sm:text-[30px] font-normal leading-[1.15] tracking-[-0.025em] text-[#151311] dark:text-[#f4efe8]"
+            >
               Thank you{name.trim() ? `, ${name.trim().split(" ")[0]}` : ""} for
               reaching out.
-            </h3>
-            <p className="font-body text-[15px] leading-[1.68] text-[#6f6962] dark:text-[#a89f95]">
+            </BlurRevealHeading>
+            <BlurRevealParagraph
+              tier="section"
+              className="font-body text-[15px] leading-[1.68] text-[#6f6962] dark:text-[#a89f95]"
+            >
               {mode === "visit"
                 ? "We have noted your studio visit request. Our Anand atelier team will confirm your appointment shortly."
                 : "We have received your project brief. Our studio team will connect within 24 hours with tailored guidance."}
-            </p>
+            </BlurRevealParagraph>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3 rounded-[16px] bg-[#f4f2ef] dark:bg-[#1d1a17] border border-black/[0.06] dark:border-white/[0.08] p-4">

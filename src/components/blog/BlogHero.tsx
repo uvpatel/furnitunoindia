@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Reveal } from "@/components/animations/reveal";
-import { StaggerItem } from "@/components/animations/stagger-item";
+import { BlurRevealHeading } from "@/components/animations/BlurRevealHeading";
+import { BlurRevealParagraph } from "@/components/animations/BlurRevealParagraph";
 import { ArrowUpRightIcon } from "@/components/sites/furnituno/icons";
 import { OptimizedImage } from "@/components/ui/optimized-image";
 import { IMAGE_SIZES } from "@/lib/assets/images";
@@ -15,17 +16,24 @@ export function BlogHero({ featured }: BlogHeroProps) {
     <>
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-black/10 dark:border-white/10 pb-8">
         <div>
-          <StaggerItem className="space-y-4 lg:col-span-6">
-            <h1 className="font-heading text-[clamp(2.5rem,4vw,3.75rem)] font-medium leading-[1.02] tracking-[-0.035em] text-[#151311] dark:text-[#f4efe8] text-balance">
+          <div className="space-y-4 lg:col-span-6">
+            <BlurRevealHeading
+              as="h1"
+              tier="hero"
+              className="font-heading text-[clamp(2.5rem,4vw,3.75rem)] font-medium leading-[1.02] tracking-[-0.035em] text-[#151311] dark:text-[#f4efe8] text-balance"
+            >
               Blog Page
-            </h1>
-          </StaggerItem>
+            </BlurRevealHeading>
+          </div>
         </div>
-        <StaggerItem className="max-w-[54ch] text-pretty lg:col-span-6 lg:pt-8">
-          <p className="font-body text-[16px] leading-[1.7] text-[#6f6962] dark:text-[#a89f95]">
+        <div className="max-w-[54ch] text-pretty lg:col-span-6 lg:pt-8">
+          <BlurRevealParagraph
+            tier="hero"
+            className="font-body text-[16px] leading-[1.7] text-[#6f6962] dark:text-[#a89f95]"
+          >
             Notes on interiors, bespoke craftsmanship, upholstery choices, and timeless design from Furnituno.
-          </p>
-        </StaggerItem>
+          </BlurRevealParagraph>
+        </div>
       </div>
 
       {featured && (
@@ -49,12 +57,19 @@ export function BlogHero({ featured }: BlogHeroProps) {
               <p className="font-label text-[13px] text-[#6f6962] dark:text-[#a89f95]">
                 {featured.category} · {featured.date}
               </p>
-              <h2 className="font-heading text-[30px] md:text-[38px] font-normal leading-[1.15] text-[#151311] dark:text-[#f4efe8] brand-link-group">
+              <BlurRevealHeading
+                as="h2"
+                tier="section"
+                className="font-heading text-[30px] md:text-[38px] font-normal leading-[1.15] text-[#151311] dark:text-[#f4efe8] brand-link-group"
+              >
                 {featured.title}
-              </h2>
-              <p className="text-[15px] leading-[1.65] text-[#6f6962] dark:text-[#a89f95]">
+              </BlurRevealHeading>
+              <BlurRevealParagraph
+                tier="section"
+                className="text-[15px] leading-[1.65] text-[#6f6962] dark:text-[#a89f95]"
+              >
                 {featured.excerpt}
-              </p>
+              </BlurRevealParagraph>
               <span className="inline-flex items-center gap-2 text-[14px] font-medium text-[#151311] dark:text-[#f4efe8] pt-2 brand-link-group">
                 <span>Read the article</span>
                 <ArrowUpRightIcon className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

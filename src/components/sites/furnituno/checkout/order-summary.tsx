@@ -5,6 +5,7 @@ import Link from "next/link";
 import { BRAND } from "@/lib/furnituno-data";
 import type { BagItem } from "@/types/furnituno";
 import { OptimizedImage } from "@/components/ui/optimized-image";
+import { BlurRevealHeading } from "@/components/animations/BlurRevealHeading";
 
 interface OrderSummaryProps {
   bag: BagItem[];
@@ -39,9 +40,13 @@ export function OrderSummary({ bag, bagError }: OrderSummaryProps) {
     >
       <div className="flex items-start justify-between gap-3">
         <div className="space-y-0.5">
-          <h2 className="font-heading text-[19px] font-normal text-[#292624] dark:text-[#f4efe8]">
+          <BlurRevealHeading
+            as="h2"
+            tier="section"
+            className="font-heading text-[19px] font-normal text-[#292624] dark:text-[#f4efe8]"
+          >
             Selected furniture
-          </h2>
+          </BlurRevealHeading>
           {bag.length > 0 && (
             <p className="text-[12.5px] text-[#81766C] dark:text-[#a89f95]">
               {bag.length} {bag.length === 1 ? "design" : "designs"} ·{" "}

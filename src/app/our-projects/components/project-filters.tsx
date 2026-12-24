@@ -4,6 +4,7 @@ import React, { useRef } from "react";
 import { LayoutGroup, motion, useReducedMotion } from "motion/react";
 
 import { DURATION, EASE_OUT } from "@/components/animations/motion-tokens";
+import { BlurRevealParagraph } from "@/components/animations/BlurRevealParagraph";
 import type { ProjectFilterCategory } from "@/lib/projects/types";
 import { cn } from "@/lib/utils";
 
@@ -119,10 +120,13 @@ export function ProjectFilters({
       </LayoutGroup>
 
       <div className="flex items-center justify-between gap-4 border-t border-black/8 dark:border-white/10 pt-3 lg:border-t-0 lg:pt-0">
-        <p className="font-label text-[12px] font-medium uppercase tracking-[0.1em] text-[#6f6962] dark:text-[#a89f95] tabular-nums">
+        <BlurRevealParagraph
+          tier="section"
+          className="font-label text-[12px] font-medium uppercase tracking-[0.1em] text-[#6f6962] dark:text-[#a89f95] tabular-nums"
+        >
           Showing {visibleCount}{" "}
           {visibleCount === 1 ? "project" : "projects"}
-        </p>
+        </BlurRevealParagraph>
         <span className="font-label hidden sm:inline-block text-[12px] text-[#6f6962] dark:text-[#a89f95] transition-opacity duration-200">
           Select any work to view gallery
         </span>

@@ -23,6 +23,7 @@ const manrope = Manrope({
 
 import { StoreProvider } from "@/components/sites/furnituno/store-provider";
 import { MotionProvider } from "@/components/animations/motion-provider";
+import { GlobalTypographyProvider } from "@/components/animations/GlobalTypographyProvider";
 import { InitialLoader } from "@/components/animations/initial-loader";
 import { LenisProvider } from "@/components/sites/furnituno/lenis-provider";
 import { NavigationScrollManager } from "@/components/navigation/navigation-scroll-manager";
@@ -67,8 +68,10 @@ export default function RootLayout({
                 <NavigationScrollManager />
               </Suspense>
               <SiteHeader variant="standard" />
-              <main className="flex-1">{children}</main>
-              <SiteFooter />
+              <GlobalTypographyProvider>
+                <main className="flex-1">{children}</main>
+                <SiteFooter />
+              </GlobalTypographyProvider>
               <BagDrawer />
               <PromoModal />
             </StoreProvider>

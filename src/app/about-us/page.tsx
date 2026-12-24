@@ -11,11 +11,13 @@ import { StaggerContainer } from "@/components/animations/stagger-container";
 import { StaggerItem } from "@/components/animations/stagger-item";
 import CraftsmanshipSection from "@/components/home/Craftsmanship";
 import { DecorativeBackground } from "@/components/ui/decorative-background";
+import { PagePatternLayer } from "@/components/ui/page-pattern-layer";
+import { BlurRevealHeading } from "@/components/animations/BlurRevealHeading";
+import { BlurRevealParagraph } from "@/components/animations/BlurRevealParagraph";
 
 
 import {
   AboutPageIntro,
-  AboutPageIntroText,
 } from "@/components/about/about-page-intro";
 
 export const metadata: Metadata = {
@@ -27,29 +29,28 @@ export const metadata: Metadata = {
 export default function AboutUsPage() {
   return (
     <AboutPageIntro className="bp-container relative isolate py-12 md:py-16 space-y-20">
-      <DecorativeBackground variant="editorial-right" />
+      <PagePatternLayer page="aboutUs" />
       {/* Top Hero Header */}
       <div className="space-y-8">
         <div className="grid grid-cols-1 gap-y-8 lg:grid-cols-12 lg:gap-x-16 items-start">
-          <AboutPageIntroText delay={0.14} className="lg:col-span-6">
-            <h1 className="font-heading text-[clamp(2.5rem,4vw,3.75rem)] font-medium leading-[1.02] tracking-[-0.035em] text-black dark:text-[#f4efe8] text-balance">
+          <div className="lg:col-span-6">
+            <BlurRevealHeading
+              as="h1"
+              tier="hero"
+              className="font-heading text-[clamp(2.5rem,4vw,3.75rem)] font-medium leading-[1.02] tracking-[-0.035em] text-black dark:text-[#f4efe8] text-balance"
+            >
               Welcome to a World of Luxury
-            </h1>
-          </AboutPageIntroText>
-          <AboutPageIntroText
-            delay={0.5}
-            className="max-w-[58ch] space-y-5 text-pretty text-[16px] leading-[1.7] text-[#6f6962] dark:text-[#a89f95] lg:col-span-6"
-          >
-            <div className="flex h-full flex-col justify-center max-w-[58ch] space-y-5 text-pretty text-[16px] leading-[1.7] text-[#6f6962] dark:text-[#a89f95] lg:col-span-6">
-  <p>
-    The story of Furnituno began with a vision to redefine how Indian homes experience luxury. Inspired by global design trends and driven by a passion for interiors, ID Harsh Kharadi embarked on a journey to bring world-class furniture to Indian spaces. Rooted in Anand, Gujarat, this mission bridges international elegance with the rich tradition of Indian craftsmanship.
-  </p>
+            </BlurRevealHeading>
+          </div>
+          <div className="flex h-full flex-col justify-center max-w-[58ch] space-y-5 text-pretty text-[16px] leading-[1.7] text-[#6f6962] dark:text-[#a89f95] lg:col-span-6">
+            <BlurRevealParagraph tier="hero">
+              Founded by ID Harsh Kharadi in Anand, Gujarat, Furnituno brings world-class luxury furniture to Indian spaces—bridging international elegance with Indian craftsmanship.
+            </BlurRevealParagraph>
 
-  <p>
-    For over four decades, our parent brand Maruti Furniture has set the standard for precision and detail. Today, Furnituno builds on that legacy—uniting age-old artisanal skills with cutting-edge global design.
-  </p>
-</div>
-          </AboutPageIntroText>
+            <BlurRevealParagraph tier="hero">
+              Building on over four decades of precision from Maruti Furniture, we unite artisanal heritage with contemporary global design.
+            </BlurRevealParagraph>
+          </div>
         </div>
 
         <ImageReveal
@@ -76,19 +77,23 @@ export default function AboutUsPage() {
 
         <div className="lg:col-span-6 space-y-5">
           <p className="eyebrow font-label text-[13px] text-[#6f6962] dark:text-[#a89f95]">Our story</p>
-          <h2 className="font-heading text-[32px] md:text-[40px] font-normal leading-[1.12] tracking-[-0.02em] text-[#A56247]">
+          <BlurRevealHeading
+            as="h2"
+            tier="section"
+            className="font-heading text-[32px] md:text-[40px] font-normal leading-[1.12] tracking-[-0.02em] text-[#A56247]"
+          >
             From Vision to Perfection
-          </h2>
+          </BlurRevealHeading>
           <div className="space-y-4 text-[15px] leading-[1.65] text-[#6f6962] dark:text-[#a89f95]">
-            <p>
+            <BlurRevealParagraph tier="section">
               Transforming Indian living spaces with luxurious furniture, blending international elegance and bespoke Indian designs. At Furnituno, we are committed to redefining the way homes in India are furnished, offering a seamless fusion of global sophistication and personalized Indian aesthetics. Founded in 2020 by the innovative and charismatic ID Harsh Kharadi, Furnituno is the vision of a leader who lives and breathes quality, comfort, and design.
-            </p>
-            <p>
+            </BlurRevealParagraph>
+            <BlurRevealParagraph tier="section">
               A creative powerhouse and meticulous perfectionist, he personally oversees every detail—from global imports to customized excellence—driving Furnituno to set new standards in luxury furniture.
-            </p>
-            <p>
+            </BlurRevealParagraph>
+            <BlurRevealParagraph tier="section">
               Our journey is built on a legacy of craftsmanship and innovation. As a proud venture of Maruti Furniture, established in 1981, a trusted name with decades of expertise in delivering premium furniture, Furnituno, the sister brand of Maruti Furniture, marks a new chapter by focusing exclusively on bespoke and imported luxury furniture while continuing the tradition of excellence.
-            </p>
+            </BlurRevealParagraph>
           </div>
         </div>
       </Reveal>
@@ -121,12 +126,16 @@ export default function AboutUsPage() {
 
       {/* Why Choose Furnituno? */}
       <div className="relative isolate space-y-8">
-        <DecorativeBackground variant="corner-bleed-br" />
+        <DecorativeBackground variant="top-right" size="sm" hideOnMobile />
         <div>
           <p className="eyebrow font-label text-[13px] text-[#6f6962] dark:text-[#a89f95] mb-1.5">Why Us</p>
-          <h2 className="font-heading text-[32px] md:text-[38px] font-normal text-[#151311] dark:text-[#f4efe8]">
+          <BlurRevealHeading
+            as="h2"
+            tier="section"
+            className="font-heading text-[32px] md:text-[38px] font-normal text-[#151311] dark:text-[#f4efe8]"
+          >
             Why Choose Furnituno?
-          </h2>
+          </BlurRevealHeading>
         </div>
 
         <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
@@ -141,12 +150,19 @@ export default function AboutUsPage() {
                   className="w-5 h-5"
                 />
               </div>
-              <h2 className="font-heading text-[20px] leading-[1.2] font-bold text-[#151311] dark:text-[#f4efe8]">
+              <BlurRevealHeading
+                as="h2"
+                tier="card"
+                className="font-heading text-[20px] leading-[1.2] font-bold text-[#151311] dark:text-[#f4efe8]"
+              >
                 {b.title}
-              </h2>
-              <p className="text-[13px] leading-[1.6] text-[#6f6962] dark:text-[#a89f95]">
+              </BlurRevealHeading>
+              <BlurRevealParagraph
+                tier="card"
+                className="text-[13px] leading-[1.6] text-[#6f6962] dark:text-[#a89f95]"
+              >
                 {b.description}
-              </p>
+              </BlurRevealParagraph>
             </StaggerItem>
           ))}
         </StaggerContainer>

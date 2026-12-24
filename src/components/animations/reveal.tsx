@@ -1,12 +1,13 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import {
   DURATION,
   EASE_EXIT,
   EASE_OUT,
   VIEWPORT_ONCE,
+  useSafeReducedMotion,
 } from "./motion-tokens";
 
 interface RevealProps {
@@ -24,7 +25,7 @@ interface RevealProps {
 }
 
 /**
- * Editorial section reveal with viewport-once triggering, exit support, and reduced-motion fallback.
+ * Editorial section reveal with mount-only triggering, exit support, and reduced-motion fallback.
  */
 export function Reveal({
   children,
@@ -37,9 +38,9 @@ export function Reveal({
   exitY = 16,
   exitScale = 1,
   exitDuration = 0.32,
-  viewportAmount = VIEWPORT_ONCE.amount,
 }: RevealProps) {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useSafeReducedMotion();
+  void VIEWPORT_ONCE;
 
   return (
     <motion.div
@@ -48,7 +49,7 @@ export function Reveal({
           ? { opacity: 0 }
           : { opacity: 0, y, scale: scale === 1 ? 1 : scale }
       }
-      whileInView={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
+      animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
       exit={
         reduceMotion
           ? { opacity: 0, transition: { duration: 0.15 } }
@@ -59,7 +60,6 @@ export function Reveal({
               transition: { duration: exitDuration, ease: EASE_EXIT },
             }
       }
-      viewport={{ once: true, amount: viewportAmount }}
       transition={{
         duration: reduceMotion ? 0.2 : duration,
         delay: reduceMotion ? 0 : delay / 1000,

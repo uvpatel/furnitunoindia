@@ -5,6 +5,8 @@ import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { BRAND, HERO_ASSETS } from "@/lib/furnituno-data";
 import { DURATION, EASE_OUT } from "@/components/animations/motion-tokens";
+import { BlurRevealHeading } from "@/components/animations/BlurRevealHeading";
+import { BlurRevealParagraph } from "@/components/animations/BlurRevealParagraph";
 import { useStore } from "./store-provider";
 import { CloseIcon } from "./icons";
 
@@ -73,12 +75,19 @@ export function PromoModal() {
               <div className="eyebrow font-label text-[13px] sm:text-[14px] font-medium tracking-[0.01em] text-[#6f6962] dark:text-[#a89f95]">
                 Welcome to {BRAND.fullName}
               </div>
-              <h2 className="font-heading text-[24px] sm:text-[32px] font-normal leading-[1.15] tracking-[-0.02em] text-[#151311] dark:text-[#f4efe8]">
+              <BlurRevealHeading
+                as="h2"
+                tier="section"
+                className="font-heading text-[24px] sm:text-[32px] font-normal leading-[1.15] tracking-[-0.02em] text-[#151311] dark:text-[#f4efe8]"
+              >
                 {BRAND.closingHeading}
-              </h2>
-              <p className="text-[14px] sm:text-[15px] leading-[1.6] text-[#6f6962] dark:text-[#a89f95]">
+              </BlurRevealHeading>
+              <BlurRevealParagraph
+                tier="section"
+                className="text-[14px] sm:text-[15px] leading-[1.6] text-[#6f6962] dark:text-[#a89f95]"
+              >
                 Bespoke Indian craftsmanship, international furniture sourcing, and turnkey coordination for homes, hotels, and commercial spaces.
-              </p>
+              </BlurRevealParagraph>
 
               <button
                 type="button"

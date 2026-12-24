@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
+import { BlurRevealHeading } from "@/components/animations/BlurRevealHeading";
+import { BlurRevealParagraph } from "@/components/animations/BlurRevealParagraph";
 
 import { ArrowUpRightIcon } from "@/components/sites/furnituno/icons";
 import { IMAGE_QUALITY } from "@/lib/assets/images";
@@ -36,8 +38,7 @@ function GalleryTile({
   return (
     <motion.div
       initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.08 }}
+      animate={{ opacity: 1, y: 0 }}
       transition={{
         duration: reduceMotion ? 0.18 : 0.6,
         ease: FOLIO_EASE_OUT,
@@ -126,20 +127,28 @@ export function ProjectGallery({ rows, totalCount }: ProjectGalleryProps) {
     >
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div className="space-y-1.5">
-          <p className="eyebrow font-label text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--color-brand-terracotta)]">
+          <BlurRevealParagraph
+            tier="section"
+            className="eyebrow font-label text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--color-brand-terracotta)]"
+          >
             Visual Documentation
-          </p>
-          <h2
+          </BlurRevealParagraph>
+          <BlurRevealHeading
+            as="h2"
             id="project-gallery-heading"
+            tier="section"
             className="font-heading text-[28px] sm:text-[34px] font-normal tracking-[-0.02em] text-[#151311] dark:text-[#f4efe8]"
           >
             Curated Gallery
-          </h2>
+          </BlurRevealHeading>
         </div>
 
-        <p className="font-label text-[12px] font-medium uppercase tracking-[0.1em] text-[#6f6962] dark:text-[#a89f95] tabular-nums">
+        <BlurRevealParagraph
+          tier="section"
+          className="font-label text-[12px] font-medium uppercase tracking-[0.1em] text-[#6f6962] dark:text-[#a89f95] tabular-nums"
+        >
           {totalCount} Photographs · Select any plate to inspect
-        </p>
+        </BlurRevealParagraph>
       </div>
 
       <div className="space-y-6 md:space-y-8">

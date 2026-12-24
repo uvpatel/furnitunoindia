@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { BlurRevealHeading } from "@/components/animations/BlurRevealHeading";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { CheckIcon } from "@/components/icons";
 import { DURATION, EASE_OUT } from "@/components/animations/motion-tokens";
@@ -113,15 +114,17 @@ export function CustomerDetails({
       {/* 01 Contact */}
       <section aria-labelledby="checkout-sec-contact" className="space-y-4">
         <div className="flex flex-wrap items-baseline justify-between gap-2 pb-1">
-          <h2
+          <BlurRevealHeading
+            as="h2"
             id="checkout-sec-contact"
+            tier="section"
             className="font-heading text-[21px] sm:text-[22px] font-normal text-[#292624] dark:text-[#f4efe8]"
           >
             <span className="font-label text-[13px] font-medium text-[#A96749] mr-2.5">
               01
             </span>
             Contact
-          </h2>
+          </BlurRevealHeading>
           <span className="text-[12px] text-[#81766C] dark:text-[#a89f95]">
             Required fields marked with{" "}
             <span className="text-[#A96749]">*</span>
@@ -215,15 +218,17 @@ export function CustomerDetails({
 
       {/* 02 Project & Location */}
       <section aria-labelledby="checkout-sec-project" className="space-y-4">
-        <h2
+        <BlurRevealHeading
+          as="h2"
           id="checkout-sec-project"
+          tier="section"
           className="font-heading text-[21px] sm:text-[22px] font-normal text-[#292624] dark:text-[#f4efe8]"
         >
           <span className="font-label text-[13px] font-medium text-[#A96749] mr-2.5">
             02
           </span>
           Project &amp; Location
-        </h2>
+        </BlurRevealHeading>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
           <div className="space-y-1.5">

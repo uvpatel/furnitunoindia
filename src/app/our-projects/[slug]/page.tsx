@@ -17,6 +17,7 @@ import { ProjectLightboxProvider } from "../components/project-lightbox-context"
 import { ProjectNavigation } from "../components/project-navigation";
 import { ProjectOverview } from "../components/project-overview";
 import { RelatedProjects } from "../components/related-projects";
+import { PagePatternLayer } from "@/components/ui/page-pattern-layer";
 
 export function generateStaticParams() {
   return getAllProjects().map((project) => ({
@@ -83,7 +84,8 @@ export default async function ProjectDetailPage({
   const galleryRows = buildGalleryRows(galleryEntries);
 
   return (
-    <article className="bg-white dark:bg-[#151311]">
+    <article className="relative isolate overflow-hidden bg-white dark:bg-[#151311] pb-12">
+      <PagePatternLayer page="subpage" />
       <ProjectLightboxProvider
         projectTitle={project.title}
         images={lightboxImages}
