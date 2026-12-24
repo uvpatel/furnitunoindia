@@ -1,15 +1,16 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
+  AnimatePresence,
   motion,
   useReducedMotion,
   useScroll,
   useTransform,
 } from "motion/react";
 
-import { HERO_ASSETS, SERVICES } from "@/lib/furnituno-data";
+import { SERVICES } from "@/lib/furnituno-data";
 import { IMAGE_SIZES } from "@/lib/assets/images";
 import { OptimizedImage } from "@/components/ui/optimized-image";
 import {
@@ -38,9 +39,65 @@ const HERITAGE_HIGHLIGHTS = [
   { value: "Made to Order", label: "Custom Studio" },
 ] as const;
 
+const STUDIO_IMAGES = [
+  {
+    src: "/home/brushing.png",
+    alt: "Artisan hand-brushing wood grain at Furnituno studio",
+  },
+  {
+    src: "/home/spraying.png",
+    alt: "Precision wood finishing and spraying at Furnituno studio",
+  },
+  {
+    src: "/home/carving.jpg",
+    alt: "Detailed traditional wood carving by Furnituno craftsmen",
+  },
+] as const;
+
+const AUTOPLAY_INTERVAL_MS = 2000;
+const SWIPE_CONFIDENCE_THRESHOLD = 50;
+
+const slideVariants = {
+  enter: (direction: number) => ({
+    x: direction > 0 ? "100%" : "-100%",
+  }),
+  center: {
+    x: 0,
+  },
+  exit: (direction: number) => ({
+    x: direction > 0 ? "-100%" : "100%",
+  }),
+};
+
 export function WelcomeIntroduction() {
   const reduceMotion = useReducedMotion();
   const imageWrapRef = useRef<HTMLDivElement>(null);
+  const [[activeIndex, direction], setSlide] = useState<[number, number]>([
+    0, 1,
+  ]);
+  const [isPaused, setIsPaused] = useState(false);
+
+  const paginate = useCallback((newDirection: number) => {
+    setSlide(([prevIndex]) => [
+      (prevIndex + newDirection + STUDIO_IMAGES.length) % STUDIO_IMAGES.length,
+      newDirection,
+    ]);
+  }, []);
+
+  const goToSlide = useCallback((targetIndex: number) => {
+    setSlide(([prevIndex]) => {
+      if (targetIndex === prevIndex) return [prevIndex, 1];
+      return [targetIndex, targetIndex > prevIndex ? 1 : -1];
+    });
+  }, []);
+
+  useEffect(() => {
+    if (isPaused) return;
+    const timer = setInterval(() => {
+      paginate(1);
+    }, AUTOPLAY_INTERVAL_MS);
+    return () => clearInterval(timer);
+  }, [isPaused, paginate]);
 
   const { scrollYProgress } = useScroll({
     target: imageWrapRef,
@@ -68,19 +125,59 @@ export function WelcomeIntroduction() {
           }}
           className="lg:col-span-6"
         >
-          <div className="group relative h-full aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto min-h-[260px] lg:min-h-[500px] overflow-hidden rounded-[22px] bg-[#f4f2ef] dark:bg-[#24201c]">
+          <div
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+            className="group relative h-full aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto min-h-[260px] lg:min-h-[500px] overflow-hidden rounded-[22px] bg-[#f4f2ef] dark:bg-[#24201c] touch-pan-y"
+          >
             <motion.div
               style={reduceMotion ? undefined : { y: imageParallaxY }}
               className="absolute inset-x-0 -top-[6%] h-[112%] w-full"
             >
-              <OptimizedImage
-                src={HERO_ASSETS.aboutRoom}
-                alt="Warm tailored living interior by Furnituno"
-                fill
-                preset="editorial"
-                sizes={IMAGE_SIZES.halfSplit}
-                className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
-              />
+              <AnimatePresence initial={false} custom={direction}>
+                <motion.div
+                  key={STUDIO_IMAGES[activeIndex].src}
+                  custom={direction}
+                  variants={reduceMotion ? undefined : slideVariants}
+                  initial={reduceMotion ? { opacity: 0 } : "enter"}
+                  animate={reduceMotion ? { opacity: 1 } : "center"}
+                  exit={reduceMotion ? { opacity: 0 } : "exit"}
+                  transition={
+                    reduceMotion
+                      ? { duration: 0.2 }
+                      : {
+                          x: { type: "tween", duration: 0.55, ease: EASE_EDITORIAL },
+                        }
+                  }
+                  drag="x"
+                  dragConstraints={{ left: 0, right: 0 }}
+                  dragElastic={0.2}
+                  onDragEnd={(_, info) => {
+                    if (
+                      info.offset.x < -SWIPE_CONFIDENCE_THRESHOLD ||
+                      info.velocity.x < -400
+                    ) {
+                      paginate(1);
+                    } else if (
+                      info.offset.x > SWIPE_CONFIDENCE_THRESHOLD ||
+                      info.velocity.x > 400
+                    ) {
+                      paginate(-1);
+                    }
+                  }}
+                  className="absolute inset-0 cursor-grab active:cursor-grabbing"
+                >
+                  <OptimizedImage
+                    src={STUDIO_IMAGES[activeIndex].src}
+                    alt={STUDIO_IMAGES[activeIndex].alt}
+                    fill
+                    preset="editorial"
+                    sizes={IMAGE_SIZES.halfSplit}
+                    draggable={false}
+                    className="select-none object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+                  />
+                </motion.div>
+              </AnimatePresence>
             </motion.div>
 
             <div
@@ -96,6 +193,28 @@ export function WelcomeIntroduction() {
                 />
                 <span>Anand Studio · Est. 1981</span>
               </span>
+
+              <div
+                className="flex items-center gap-1.5 rounded-full bg-[#151311]/60 px-2.5 py-1.5 backdrop-blur-md"
+                role="tablist"
+                aria-label="Studio craft photos"
+              >
+                {STUDIO_IMAGES.map((img, idx) => (
+                  <button
+                    key={img.src}
+                    type="button"
+                    role="tab"
+                    aria-selected={idx === activeIndex}
+                    aria-label={`Show image ${idx + 1} of ${STUDIO_IMAGES.length}`}
+                    onClick={() => goToSlide(idx)}
+                    className={`h-1.5 rounded-full transition-all duration-300 ${
+                      idx === activeIndex
+                        ? "w-5 bg-white"
+                        : "w-1.5 bg-white/45 hover:bg-white/75"
+                    }`}
+                  />
+                ))}
+              </div>
             </div>
           </div>
         </motion.div>

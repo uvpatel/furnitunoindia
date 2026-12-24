@@ -7,22 +7,6 @@ import { motion, useReducedMotion } from 'motion/react'
 const sections = [
   {
     number: '01',
-    eyebrow: 'BEYOND BOUNDARIES',
-    title: 'International Sourcing',
-    accent: 'From the world, to your home.',
-    description: [
-      'At Furnituno, our international presence enables us to bring the finest furniture from across the world directly to your home. We collaborate with top manufacturers from regions renowned for their craftsmanship, including Italy, Bali, Vietnam, Turkey, and China. Whether it’s a part-load or full container load, we handle every aspect of the import process to ensure seamless delivery.',
-      'In addition to our curated selections, we offer custom-made furniture sourced from global manufacturers and crafted directly in their factories. These bespoke pieces are crafted to your unique specifications, blending international elegance with personalized designs. Through our network of trusted global manufacturers, we bring you furniture that reflects the latest international trends while meeting your individual style preferences.',
-    ],
-    image:
-      'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85',
-    imageAlt: 'Contemporary luxury furniture and international interior design',
-    imageLabel: 'A world of possibilities',
-    imageLocation: 'GLOBAL DESIGN',
-    reverse: false,
-  },
-  {
-    number: '02',
     eyebrow: 'ROOTED IN HERITAGE',
     title: 'Rooted in Indian Craftsmanship',
     accent: 'Made with heritage. Designed for today.',
@@ -35,6 +19,22 @@ const sections = [
     imageAlt: 'Warm handcrafted furniture and refined Indian-inspired interior',
     imageLabel: 'The beauty of craftsmanship',
     imageLocation: 'MADE WITH PURPOSE',
+    reverse: false,
+  },
+  {
+    number: '02',
+    eyebrow: 'BEYOND BOUNDARIES',
+    title: 'International Sourcing',
+    accent: 'From the world, to your home.',
+    description: [
+      'At Furnituno, our international presence enables us to bring the finest furniture from across the world directly to your home. We collaborate with top manufacturers from regions renowned for their craftsmanship, including Italy, Bali, Vietnam, Turkey, and China. Whether it’s a part-load or full container load, we handle every aspect of the import process to ensure seamless delivery.',
+      'In addition to our curated selections, we offer custom-made furniture sourced from global manufacturers and crafted directly in their factories. These bespoke pieces are crafted to your unique specifications, blending international elegance with personalized designs. Through our network of trusted global manufacturers, we bring you furniture that reflects the latest international trends while meeting your individual style preferences.',
+    ],
+    image:
+      'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85',
+    imageAlt: 'Contemporary luxury furniture and international interior design',
+    imageLabel: 'A world of possibilities',
+    imageLocation: 'GLOBAL DESIGN',
     reverse: true,
   },
 ]

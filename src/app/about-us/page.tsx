@@ -129,7 +129,7 @@ export default function AboutUsPage() {
                   className="w-5 h-5"
                 />
               </div>
-              <h2 className="font-heading text-[20px] font-bold text-[#151311] dark:text-[#f4efe8]">
+              <h2 className="font-heading text-[20px] leading-[1.2] font-bold text-[#151311] dark:text-[#f4efe8]">
                 {b.title}
               </h2>
               <p className="text-[13px] leading-[1.6] text-[#6f6962] dark:text-[#a89f95]">

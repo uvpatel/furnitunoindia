@@ -17,12 +17,98 @@ import {
   type IconProps,
 } from "@/components/icons";
 
+// -----------------------------------------------------------------------------
+// Types
+// -----------------------------------------------------------------------------
+
+type FooterLink = {
+  label: string;
+  href: string;
+};
+
+type FooterCollection = {
+  title: string;
+  links: FooterLink[];
+};
+
+// -----------------------------------------------------------------------------
+// Footer Data
+// -----------------------------------------------------------------------------
 
 const SOCIAL_ICONS: Record<string, React.ComponentType<IconProps>> = {
   Instagram: InstagramIcon,
   YouTube: YouTubeIcon,
   WhatsApp: WhatsAppIcon,
 };
+
+const FOOTER_COLLECTIONS: FooterCollection[] = [
+  {
+    title: "Lounge & Living",
+    links: [
+      { label: "Sofas", href: "/sofa" },
+      { label: "Console", href: "/consoles" },
+      { label: "Lounger", href: "/loungers" },
+      { label: "Ottoman & Puffy", href: "/puffy" },
+      { label: "Recliners", href: "/recliners" },
+      { label: "Book Shelves", href: "/book-shelves" },
+    ],
+  },
+  {
+    title: "Tables & Chairs",
+    links: [
+      { label: "Armchair", href: "/armchairs" },
+      { label: "Dining", href: "/dining" },
+      { label: "Chair", href: "/chairs" },
+      { label: "Bar Chair", href: "/bar-chair" },
+      { label: "Coffee Table", href: "/coffee-tables" },
+      { label: "Rocking Chair", href: "/rocking-chairs" },
+    ],
+  },
+  {
+    title: "Bedroom Furniture",
+    links: [
+      { label: "Bed", href: "/beds" },
+      { label: "Kids", href: "/kids" },
+      { label: "Sofa Cum Bed", href: "/sofa-cum-bed" },
+      { label: "Bench", href: "/bench" },
+      { label: "Lamps", href: "/lamps" },
+    ],
+  },
+];
+
+// -----------------------------------------------------------------------------
+// Reusable Components
+// -----------------------------------------------------------------------------
+
+function FooterCollectionColumn({
+  title,
+  links,
+}: FooterCollection) {
+  return (
+    <div className="space-y-4">
+      <h3 className="text-[12px] font-semibold uppercase tracking-[0.14em] text-white">
+        {title}
+      </h3>
+
+      <ul className="space-y-1">
+        {links.map((link) => (
+          <li key={link.href}>
+            <Link
+              href={link.href}
+              className="brand-link inline-flex min-h-8 items-center text-[13px] text-white/65 transition-colors duration-200 hover:text-white"
+            >
+              {link.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+// -----------------------------------------------------------------------------
+// Site Footer
+// -----------------------------------------------------------------------------
 
 export function SiteFooter() {
   const [email, setEmail] = useState("");
@@ -46,11 +132,16 @@ export function SiteFooter() {
   return (
     <footer className="mt-20">
       <FadeIn y={16} className="bp-hero-shell">
-        <div className="rounded-t-[24px] bg-[#2e2824] dark:bg-[#1d1a17] dark:border-t dark:border-x dark:border-white/[0.08] px-6 py-12 text-white md:px-14 md:py-16">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-            {/* Left: Brand, Contact & Newsletter */}
-            <div className="flex flex-col justify-between gap-8 lg:col-span-5">
-              <div className="space-y-4">
+        <div className="rounded-t-[24px] border-x border-t border-transparent bg-[#2e2824] px-6 py-12 text-white dark:border-white/[0.08] dark:bg-[#1d1a17] md:px-10 md:py-16 lg:px-14">
+
+          {/* Main Footer Content */}
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">
+
+            {/* Brand, Socials & Newsletter */}
+            <div className="flex flex-col justify-between gap-10 lg:col-span-5">
+
+              {/* Brand */}
+              <div className="space-y-6">
                 <Link
                   href="/"
                   aria-label="Furnituno Home"
@@ -62,12 +153,11 @@ export function SiteFooter() {
                   />
                 </Link>
 
-               
-
-
-                <div className="flex items-center gap-3 pt-2">
+                {/* Social Links */}
+                <div className="flex items-center gap-3">
                   {BRAND.socials.map((social) => {
                     const SocialIcon = SOCIAL_ICONS[social.name];
+
                     if (!SocialIcon) return null;
 
                     return (
@@ -95,10 +185,16 @@ export function SiteFooter() {
               </div>
 
               {/* Newsletter */}
-              <div className="space-y-3 pt-2">
-                <p className="text-[14px] font-medium text-white">
-                  Stay updated with our latest furniture collections!
-                </p>
+              <div className="space-y-4 pt-2">
+                <div className="space-y-1.5">
+                  <p className="text-[14px] font-medium text-white">
+                    Stay updated with our latest furniture collections!
+                  </p>
+
+                  <p className="text-[12px] text-white/50">
+                    Discover new arrivals, inspiration and exclusive updates.
+                  </p>
+                </div>
 
                 <form
                   onSubmit={handleSubscribe}
@@ -114,7 +210,7 @@ export function SiteFooter() {
                     }}
                     placeholder="Email address"
                     aria-label="Email address"
-                    className="brand-input h-12 min-w-[200px] max-w-full sm:max-w-[260px] flex-1 rounded-full bg-white/10 px-5 text-[16px] sm:text-[14px] text-white placeholder:text-white/55 focus:bg-white/15"
+                    className="brand-input h-12 min-w-[200px] max-w-full flex-1 rounded-full bg-white/10 px-5 text-[16px] text-white placeholder:text-white/55 focus:bg-white/15 sm:max-w-[260px] sm:text-[14px]"
                   />
 
                   <button
@@ -132,6 +228,7 @@ export function SiteFooter() {
                         <span>
                           {subscribed ? "Subscribed ✓" : "Subscribe"}
                         </span>
+
                         <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
                       </>
                     )}
@@ -145,7 +242,10 @@ export function SiteFooter() {
                       initial={{ opacity: 0, y: 4 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0 }}
-                      transition={{ duration: DURATION.fast, ease: EASE_OUT }}
+                      transition={{
+                        duration: DURATION.fast,
+                        ease: EASE_OUT,
+                      }}
                       className="text-[12px] text-[#939E80]"
                     >
                       Thank you for subscribing!
@@ -155,46 +255,30 @@ export function SiteFooter() {
               </div>
             </div>
 
-            {/* Right: Footer Navigation */}
-            <div className="grid grid-cols-2 gap-6 sm:gap-8 lg:col-span-7 lg:pl-12">
-              <div className="space-y-3">
-                <p className="text-[14px] font-medium text-white">
-                  Collections
-                </p>
-
-                <ul className="space-y-1 text-[14px] text-white/66">
-                  <li><Link href="/collections" className="brand-link inline-flex min-h-9 items-center">Collection</Link></li>
-                  <li><Link href="/sofa" className="brand-link inline-flex min-h-9 items-center">Living</Link></li>
-                  <li><Link href="/dining" className="brand-link inline-flex min-h-9 items-center">Dining</Link></li>
-                  <li><Link href="/beds" className="brand-link inline-flex min-h-9 items-center">Bedroom</Link></li>
-                  <li><Link href="/armchairs" className="brand-link inline-flex min-h-9 items-center">Armchairs</Link></li>
-                  <li><Link href="/coffee-tables" className="brand-link inline-flex min-h-9 items-center">Coffee Tables</Link></li>
-                  <li><Link href="/consoles" className="brand-link inline-flex min-h-9 items-center">Consoles</Link></li>
-                </ul>
-              </div>
-
-              <div className="space-y-3">
-                <p className="text-[14px] font-medium text-white">
-                  Studio
-                </p>
-
-                <ul className="space-y-1 text-[14px] text-white/66">
-                  <li><Link href="/about-us" className="brand-link inline-flex min-h-9 items-center">About Us</Link></li>
-                  <li><Link href="/our-projects" className="brand-link inline-flex min-h-9 items-center">Our Projects</Link></li>
-                  <li><Link href="/blog-page" className="brand-link inline-flex min-h-9 items-center">Blog Page</Link></li>
-                  <li><Link href="/contacts" className="brand-link inline-flex min-h-9 items-center">Contacts</Link></li>
-                </ul>
-              </div>
+            {/* Three Collection Columns */}
+            <div className="grid grid-cols-1 gap-8 border-t border-white/10 pt-10 sm:grid-cols-2 sm:gap-8 lg:col-span-7 lg:grid-cols-3 lg:gap-6 lg:border-t-0 lg:pt-1 lg:pl-10">
+              {FOOTER_COLLECTIONS.map((collection) => (
+                <FooterCollectionColumn
+                  key={collection.title}
+                  title={collection.title}
+                  links={collection.links}
+                />
+              ))}
             </div>
           </div>
 
           {/* Bottom Legal Row */}
-          <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/12 pt-6 text-[13px] text-white/60 sm:flex-row sm:items-center">
+          <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/12 pt-6 text-[12px] text-white/60 sm:flex-row sm:items-center">
             <p>{BRAND.copyright}</p>
 
             <div className="flex items-center gap-6">
-              <Link href="/privacy" className="brand-link">Privacy</Link>
-              <Link href="/terms" className="brand-link">Terms</Link>
+              <Link href="/privacy" className="brand-link">
+                Privacy
+              </Link>
+
+              <Link href="/terms" className="brand-link">
+                Terms
+              </Link>
             </div>
           </div>
         </div>
