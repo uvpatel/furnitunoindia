@@ -22,6 +22,7 @@ import {
 
 import { StaggerContainer } from "@/components/animations/stagger-container";
 import { StaggerItem } from "@/components/animations/stagger-item";
+import { DecorativeBackground } from "@/components/ui/decorative-background";
 
 import {
   DURATION,
@@ -214,8 +215,9 @@ export function WelcomeIntroduction() {
   return (
     <section
       aria-labelledby="welcome-furnituno-heading"
-      className="bp-container py-20 md:py-28 lg:py-32"
+      className="bp-container relative isolate py-20 md:py-28 lg:py-32"
     >
+      <DecorativeBackground variant="editorial-right" />
       {/* =========================================
           INTRODUCTION — IMAGE + STORY
       ========================================= */}

@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { ArrowUpRightIcon } from "@/components/icons";
+import { DecorativeBackground } from "@/components/ui/decorative-background";
 import { PROJECTS } from "@/lib/furnituno-data";
 import type { ProjectItem } from "@/types/furnituno";
 
@@ -266,6 +267,7 @@ export default function OurProjectShowcase() {
       aria-labelledby="projects-showcase-heading"
       tabIndex={0}
     >
+      <DecorativeBackground variant="wide-horizon" />
       <div className="bp-container">
         {/* Editorial header matching About page typography */}
         <div className="mb-10 flex flex-col justify-between gap-6 md:mb-12 md:flex-row md:items-end">

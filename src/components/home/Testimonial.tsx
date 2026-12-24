@@ -7,6 +7,7 @@ import {
   useAnimationControls,
   useReducedMotion,
 } from "motion/react";
+import { DecorativeBackground } from "@/components/ui/decorative-background";
 
 type Testimonial = {
   id: number;
@@ -214,8 +215,9 @@ export function Testimonials() {
   return (
     <section
       id="testimonials"
-      className="relative overflow-hidden bg-white dark:bg-[#151311] py-20 md:py-28 transition-colors duration-200"
+      className="relative isolate overflow-hidden bg-white dark:bg-[#151311] py-20 md:py-28 transition-colors duration-200"
     >
+      <DecorativeBackground variant="editorial-left" />
       <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-12 px-5 md:px-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 xl:px-20">
 
         {/* LEFT CONTENT */}

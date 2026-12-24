@@ -3,6 +3,7 @@
 
 import Image from 'next/image'
 import { motion, useReducedMotion } from 'motion/react'
+import { DecorativeBackground } from '@/components/ui/decorative-background'
 
 const sections = [
   {
@@ -55,7 +56,8 @@ export default function CraftsmanshipSection() {
   const shouldReduceMotion = useReducedMotion()
 
   return (
-    <section className="relative overflow-hidden py-20 md:py-28">
+    <section className="relative isolate overflow-hidden py-20 md:py-28">
+      <DecorativeBackground variant="editorial-left" />
 
       {/* Subtle background decoration */}
       <div

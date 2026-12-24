@@ -91,6 +91,11 @@
   --input: rgba(21, 19, 17, 0.12);
   --ring: rgba(165, 98, 71, 0.35);
   --radius: 0.75rem;
+
+  --pattern-opacity: 0.65;
+  --pattern-opacity-mobile: 0.4;
+  --pattern-blend: multiply;
+  --pattern-filter: none;
 }
 
 .dark {
@@ -118,6 +123,11 @@
   --bp-green: #5ca479;
   --bp-coral: #df7467;
   --bp-overlay: rgba(10, 9, 8, 0.76);
+
+  --pattern-opacity: 0.045;
+  --pattern-opacity-mobile: 0.028;
+  --pattern-blend: screen;
+  --pattern-filter: sepia(0.18) brightness(0.92);
   --bp-border: rgba(244, 239, 232, 0.12);
   --bp-border-subtle: rgba(244, 239, 232, 0.08);
   --bp-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), 0 24px 64px rgba(0, 0, 0, 0.55);
@@ -595,5 +605,21 @@ dialog.lightbox-dialog::backdrop {
   ::view-transition-group(*) {
     animation-duration: 0s !important;
     animation-delay: 0s !important;
+  }
+}
+
+/* Subtle organic line-art background texture */
+.bp-pattern-layer {
+  background-image: url("/images/patterns/pattern-01.svg");
+  background-repeat: no-repeat;
+  opacity: var(--pattern-opacity-mobile);
+  mix-blend-mode: var(--pattern-blend);
+  filter: var(--pattern-filter);
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .bp-pattern-layer {
+    opacity: var(--pattern-opacity);
   }
 }

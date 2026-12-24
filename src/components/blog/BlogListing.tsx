@@ -5,6 +5,7 @@ import { SearchIcon } from "@/components/sites/furnituno/icons";
 import type { BlogArticle, BlogCategory } from "@/lib/blog/blog-types";
 import { BlogGrid } from "./BlogGrid";
 import { BlogHero } from "./BlogHero";
+import { DecorativeBackground } from "@/components/ui/decorative-background";
 
 interface BlogListingProps {
   articles: BlogArticle[];
@@ -52,7 +53,8 @@ export function BlogListing({
   };
 
   return (
-    <div className="bp-container py-12 md:py-16 space-y-16">
+    <div className="bp-container relative isolate py-12 md:py-16 space-y-16">
+      <DecorativeBackground variant="editorial-left" />
       <BlogHero featured={featured} />
 
       <div className="space-y-8">

@@ -9,6 +9,7 @@ import { OptimizedImage } from "@/components/ui/optimized-image";
 import { IMAGE_SIZES } from "@/lib/assets/images";
 import { StaggerContainer } from "@/components/animations/stagger-container";
 import { StaggerItem } from "@/components/animations/stagger-item";
+import { DecorativeBackground } from "@/components/ui/decorative-background";
 
 import { FreshPicksCarousel } from "@/components/sites/furnituno/home/fresh-picks-carousel";
 
@@ -64,7 +65,8 @@ export default function HomePage() {
 
 
       {/* 10. Our Blog Preview */}
-      <Reveal className="bp-container py-12 md:py-16">
+      <Reveal className="bp-container relative isolate py-12 md:py-16">
+        <DecorativeBackground variant="corner-bleed-br" />
         <div className="flex items-end justify-between gap-4 mb-8">
           <h2 className="font-heading text-[30px] md:text-[36px] font-normal tracking-[-0.02em] text-[#151311] dark:text-[#f4efe8]">
             Our Blog

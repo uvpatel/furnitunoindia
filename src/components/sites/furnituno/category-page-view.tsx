@@ -3,6 +3,7 @@ import { CATEGORIES, getCategoryBySlug, getProductsByCategory } from "@/lib/furn
 import { ProductCard } from "./product-card";
 import { StaggerContainer } from "@/components/animations/stagger-container";
 import { StaggerItem } from "@/components/animations/stagger-item";
+import { DecorativeBackground } from "@/components/ui/decorative-background";
 
 export function CategoryPageView({ categorySlug }: { categorySlug: string }) {
   const category = getCategoryBySlug(categorySlug);
@@ -12,7 +13,8 @@ export function CategoryPageView({ categorySlug }: { categorySlug: string }) {
   if (!category) return null;
 
   return (
-    <div className="bp-container py-12 md:py-16 space-y-16">
+    <div className="bp-container relative isolate py-12 md:py-16 space-y-16">
+      <DecorativeBackground variant="corner-bleed-tl" />
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-black/10 dark:border-white/10 pb-8">
         <div>
           <p className="eyebrow font-label text-[13px] text-[#6f6962] dark:text-[#a89f95] mb-2">

@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { CategoryMeta } from "@/types/furnituno";
 import { IMAGE_SIZES } from "@/lib/assets/images";
 import { OptimizedImage } from "@/components/ui/optimized-image";
+import { DecorativeBackground } from "@/components/ui/decorative-background";
 import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon } from "../icons";
 
 export function FreshPicksCarousel({
@@ -33,7 +34,8 @@ export function FreshPicksCarousel({
   };
 
   return (
-    <section className="bp-container py-16 md:py-24">
+    <section className="bp-container relative isolate py-16 md:py-24">
+      <DecorativeBackground variant="corner-bleed-tl" />
       <div className="mb-8 flex flex-col items-start gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 className="font-heading text-[clamp(1.65rem,3vw,2.25rem)] font-normal tracking-[-0.02em] text-[#151311] dark:text-[#f4efe8]">

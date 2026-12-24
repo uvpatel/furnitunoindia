@@ -10,6 +10,7 @@ import { IMAGE_SIZES } from "@/lib/assets/images";
 import { StaggerContainer } from "@/components/animations/stagger-container";
 import { StaggerItem } from "@/components/animations/stagger-item";
 import CraftsmanshipSection from "@/components/home/Craftsmanship";
+import { DecorativeBackground } from "@/components/ui/decorative-background";
 
 export const metadata: Metadata = {
   title: "About Us — Welcome to a World of Luxury | Furnituno India",
@@ -19,7 +20,8 @@ export const metadata: Metadata = {
 
 export default function AboutUsPage() {
   return (
-    <div className="bp-container py-12 md:py-16 space-y-20">
+    <div className="bp-container relative isolate py-12 md:py-16 space-y-20">
+      <DecorativeBackground variant="editorial-right" />
       {/* Top Hero Header */}
       <div className="space-y-8">
         <div className="grid grid-cols-1 gap-y-8 lg:grid-cols-12 lg:gap-x-16 items-start">
@@ -109,7 +111,8 @@ export default function AboutUsPage() {
      
 
       {/* Why Choose Furnituno? */}
-      <div className="space-y-8">
+      <div className="relative isolate space-y-8">
+        <DecorativeBackground variant="corner-bleed-br" />
         <div>
           <p className="eyebrow font-label text-[13px] text-[#6f6962] dark:text-[#a89f95] mb-1.5">Why Us</p>
           <h2 className="font-heading text-[32px] md:text-[38px] font-normal text-[#151311] dark:text-[#f4efe8]">

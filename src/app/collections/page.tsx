@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { CatalogBrowser } from "@/components/sites/furnituno/catalog-browser";
 import { StaggerContainer } from "@/components/animations/stagger-container";
 import { StaggerItem } from "@/components/animations/stagger-item";
+import { DecorativeBackground } from "@/components/ui/decorative-background";
 
 export const metadata: Metadata = {
   title: "Collections — Our Product Range | Furnituno India",
@@ -18,7 +19,8 @@ export default async function CollectionsPage({
   const hasFilter = Boolean(sp.category || sp.q);
 
   return (
-    <div className="bp-container py-12 md:py-16">
+    <div className="bp-container relative isolate py-12 md:py-16">
+      <DecorativeBackground variant="editorial-right" />
       
 
         <StaggerContainer

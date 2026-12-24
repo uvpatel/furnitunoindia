@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { BRAND } from "@/lib/furnituno-data";
 import { CheckoutForm } from "@/components/sites/furnituno/checkout/checkout-form";
+import { DecorativeBackground } from "@/components/ui/decorative-background";
 
 export const metadata: Metadata = {
   title: "Quote & Inquiry Request | Furnituno India",
@@ -10,7 +11,8 @@ export const metadata: Metadata = {
 
 export default function CheckoutPage() {
   return (
-    <div className="bp-container py-10 md:py-16 space-y-8 md:space-y-10">
+    <div className="bp-container relative isolate py-10 md:py-16 space-y-8 md:space-y-10">
+      <DecorativeBackground variant="corner-bleed-tl" />
       <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#292624]/8 dark:border-white/10 pb-6 md:pb-8">
         <div className="space-y-2.5 max-w-2xl">
           <h1

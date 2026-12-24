@@ -28,6 +28,7 @@ import { Reveal } from "@/components/animations/reveal";
 import { StaggerContainer } from "@/components/animations/stagger-container";
 import { StaggerItem } from "@/components/animations/stagger-item";
 import { EASE_EDITORIAL } from "@/components/animations/motion-tokens";
+import { DecorativeBackground } from "@/components/ui/decorative-background";
 
 const SOCIAL_ICONS: Record<string, React.ComponentType<IconProps>> = {
   Instagram: InstagramIcon,
@@ -77,7 +78,8 @@ export function ContactsExperience() {
   };
 
   return (
-    <div className="overflow-x-clip bg-white dark:bg-[#151311] transition-colors duration-200">
+    <div className="relative isolate overflow-x-clip bg-white dark:bg-[#151311] transition-colors duration-200">
+      <DecorativeBackground variant="editorial-right" />
       <div className="bp-container pt-10 pb-16 md:pt-14 md:pb-24 space-y-12 md:space-y-16">
         {/* =======================================================
             BAND 1: ARCHITECTURAL EDITORIAL OPENER

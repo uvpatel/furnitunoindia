@@ -13,6 +13,7 @@ import {
   VIEWPORT_ONCE,
 } from "@/components/animations/motion-tokens";
 import { OptimizedImage } from "@/components/ui/optimized-image";
+import { DecorativeBackground } from "@/components/ui/decorative-background";
 import { useStore } from "./store-provider";
 import { ProductCard } from "./product-card";
 import {
@@ -438,7 +439,8 @@ export function ProductDetailClient({
       </motion.div>
 
       {/* Related Products */}
-      <div className="space-y-7">
+      <div className="relative isolate space-y-7">
+        <DecorativeBackground variant="corner-bleed-br" />
         <h2 className="font-heading text-[30px] font-normal text-[#151311] dark:text-[#f4efe8]">
           You may also like
         </h2>
