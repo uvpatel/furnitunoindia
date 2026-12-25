@@ -5,6 +5,7 @@ import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
 import {
+  ALL_MENU_CATEGORIES,
   CATEGORY_MENU_COLUMNS,
   getDefaultCategoryForPath,
   type FurnitureCategory,
@@ -12,7 +13,7 @@ import {
 import { preloadCategoryPreviewImage } from "@/lib/assets/categories";
 import { IMAGE_QUALITY, isOptimizedImageCached } from "@/lib/assets/images";
 import { DURATION, EASE_OUT } from "@/components/animations/motion-tokens";
-import { ArrowRightIcon } from "@/components/sites/furnituno/icons";
+import { ArrowRightIcon, ArrowUpRightIcon } from "@/components/icons";
 import { CategoryColumn } from "./category-column";
 import { CategoryPreview } from "./category-preview";
 
@@ -170,62 +171,108 @@ export function MobileCategoryMenu({
   pathname,
   onNavigate,
 }: MobileCategoryMenuProps) {
-  const defaultCategory = getDefaultCategoryForPath(pathname);
-  const [selectedCategory, setSelectedCategory] =
-    useState<FurnitureCategory>(defaultCategory);
+  const [activeGroup, setActiveGroup] = useState<string>("all");
+
+  const visibleGroups =
+    activeGroup === "all"
+      ? CATEGORY_MENU_COLUMNS
+      : CATEGORY_MENU_COLUMNS.filter((group) => group.label === activeGroup);
 
   return (
-    <div className="px-1 pb-4 pt-1">
-      <div className="[@media(min-height:700px)]:sticky [@media(min-height:700px)]:-top-6 z-20 -mx-1 mb-4 bg-white/95 dark:bg-[#151311]/95 px-1 pb-3 pt-2 backdrop-blur-xs">
-        <CategoryPreview
-          category={selectedCategory}
-          initialSlug={defaultCategory.slug}
-          onNavigate={onNavigate}
-          compact
-        />
+    <div id="mobile-collections-panel" className="pb-4 pt-2">
+      {/* Room filter pills */}
+      <div
+        role="group"
+        aria-label="Filter categories by room"
+        className="bp-scrollbar-none -mx-1 mb-4 flex items-center gap-1.5 overflow-x-auto px-1 py-0.5"
+      >
+        <button
+          type="button"
+          aria-pressed={activeGroup === "all"}
+          onClick={() => setActiveGroup("all")}
+          className={`inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-3 text-[12px] font-medium transition-colors duration-150 active:scale-[0.97] ${
+            activeGroup === "all"
+              ? "border-[#151311] bg-[#151311] text-white dark:border-[#f4efe8] dark:bg-[#f4efe8] dark:text-[#151311]"
+              : "border-black/10 bg-[#f4f2ef] text-[var(--color-text-secondary)] dark:border-white/10 dark:bg-[#24201c]"
+          }`}
+        >
+          <span>All</span>
+          <span className="font-label text-[10px] opacity-75">
+            {ALL_MENU_CATEGORIES.length}
+          </span>
+        </button>
+
+        {CATEGORY_MENU_COLUMNS.map((group) => {
+          const isSelected = activeGroup === group.label;
+          return (
+            <button
+              key={group.label}
+              type="button"
+              aria-pressed={isSelected}
+              onClick={() => setActiveGroup(group.label)}
+              className={`inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-3 text-[12px] font-medium transition-colors duration-150 active:scale-[0.97] ${
+                isSelected
+                  ? "border-[#151311] bg-[#151311] text-white dark:border-[#f4efe8] dark:bg-[#f4efe8] dark:text-[#151311]"
+                  : "border-black/10 bg-[#f4f2ef] text-[var(--color-text-secondary)] dark:border-white/10 dark:bg-[#24201c]"
+              }`}
+            >
+              <span>{group.label}</span>
+              <span className="font-label text-[10px] opacity-75">
+                {group.categories.length}
+              </span>
+            </button>
+          );
+        })}
       </div>
 
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3">
-        {CATEGORY_MENU_COLUMNS.map((group) => (
+      {/* Grouped clickable category grid (no preview card) */}
+      <div className="space-y-4">
+        {visibleGroups.map((group) => (
           <div key={group.label}>
-            <p className="mb-2 font-heading text-[17px] font-medium tracking-[-0.02em] text-[var(--color-text-primary)]">
-              {group.label}
-            </p>
+            <div className="mb-2 flex items-center justify-between px-0.5">
+              <p className="font-label text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--color-text-secondary)]">
+                {group.label}
+              </p>
+              <span className="font-label text-[11px] tabular-nums text-[var(--color-text-secondary)]">
+                0{group.categories.length}
+              </span>
+            </div>
 
-            <ul className="space-y-0.5">
+            <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
               {group.categories.map((category) => {
-                const isSelected = selectedCategory.slug === category.slug;
                 const isCurrent = pathname === category.href;
 
                 return (
-                  <li
-                    key={category.slug}
-                    className="flex items-center justify-between gap-2"
-                  >
-                    <button
-                      type="button"
-                      aria-pressed={isSelected}
-                      onClick={() => setSelectedCategory(category)}
-                      className={`inline-flex min-h-11 flex-1 cursor-pointer items-center text-left text-[15px] leading-5 transition-colors duration-150 focus-visible:rounded-[2px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-terracotta)] ${
-                        isSelected || isCurrent
-                          ? "font-medium text-[var(--color-brand-terracotta)]"
-                          : "text-[var(--color-text-primary)]"
-                      }`}
-                    >
-                      {category.title}
-                    </button>
-
+                  <li key={category.slug}>
                     <Link
                       href={category.href}
+                      aria-current={isCurrent ? "page" : undefined}
                       onClick={onNavigate}
-                      aria-label={`Browse ${category.title}`}
-                      className={`inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full no-underline transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-terracotta)] ${
-                        isSelected || isCurrent
-                          ? "text-[var(--color-brand-terracotta)]"
-                          : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
+                      className={`group flex min-h-[60px] flex-col justify-between rounded-[14px] border p-3 no-underline transition-[background-color,border-color,transform] duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-terracotta)] ${
+                        isCurrent
+                          ? "border-[var(--color-brand-terracotta)] bg-[var(--color-brand-terracotta)]/10 text-[var(--color-brand-terracotta)]"
+                          : "border-black/7 bg-[#f4f2ef]/85 text-[var(--color-text-primary)] dark:border-white/10 dark:bg-[#24201c]/85"
                       }`}
                     >
-                      <ArrowRightIcon className="h-4 w-4" />
+                      <div className="flex items-start justify-between gap-1.5">
+                        <span className="text-[14px] font-medium leading-snug">
+                          {category.title}
+                        </span>
+                        <ArrowUpRightIcon
+                          aria-hidden="true"
+                          className={`mt-0.5 h-3.5 w-3.5 shrink-0 transition-transform duration-150 group-active:translate-x-0.5 ${
+                            isCurrent
+                              ? "text-[var(--color-brand-terracotta)]"
+                              : "text-[var(--color-text-secondary)]"
+                          }`}
+                        />
+                      </div>
+
+                      {category.description && (
+                        <span className="mt-1 truncate text-[11px] leading-tight text-[var(--color-text-secondary)]">
+                          {category.description}
+                        </span>
+                      )}
                     </Link>
                   </li>
                 );
@@ -238,9 +285,9 @@ export function MobileCategoryMenu({
       <Link
         href="/collections"
         onClick={onNavigate}
-        className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-[14px] font-medium text-[var(--color-brand-terracotta)] no-underline"
+        className="mt-4 flex min-h-11 w-full items-center justify-between rounded-[14px] border border-black/10 bg-[#151311] px-4 py-2.5 text-[13px] font-medium text-white no-underline transition-transform duration-150 active:scale-[0.99] dark:border-white/10 dark:bg-[#f4efe8] dark:text-[#151311]"
       >
-        <span>Browse all collections</span>
+        <span>Browse all {ALL_MENU_CATEGORIES.length} collections</span>
         <ArrowRightIcon className="h-4 w-4" />
       </Link>
     </div>

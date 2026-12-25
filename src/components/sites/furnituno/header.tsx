@@ -11,13 +11,27 @@ import {
 } from "motion/react";
 
 import { BRAND, PRODUCTS } from "@/lib/furnituno-data";
-import { getDefaultCategoryForPath } from "@/lib/category-data";
+import {
+  ALL_MENU_CATEGORIES,
+  getDefaultCategoryForPath,
+} from "@/lib/category-data";
 import { preloadCategoryPreviewImage } from "@/lib/assets/categories";
 import { DURATION, EASE_OUT } from "@/components/animations/motion-tokens";
 import {
   CategoryMenu,
   MobileCategoryMenu,
 } from "@/components/navigation/category-menu";
+import {
+  ArrowUpRightIcon,
+  ChevronDownIcon,
+  InstagramIcon,
+  MailIcon,
+  MapPinIcon,
+  PhoneIcon,
+  WhatsAppIcon,
+  YouTubeIcon,
+  type IconProps,
+} from "@/components/icons";
 import { AnimatedLogo } from "@/components/ui/animated-logo";
 import { OptimizedImage } from "@/components/ui/optimized-image";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
@@ -31,6 +45,12 @@ import {
   MenuIcon,
   SearchIcon,
 } from "./icons";
+
+const MOBILE_SOCIAL_ICONS: Record<string, React.ComponentType<IconProps>> = {
+  Instagram: InstagramIcon,
+  YouTube: YouTubeIcon,
+  WhatsApp: WhatsAppIcon,
+};
 
 type SiteHeaderProps = {
   variant?: "centered" | "standard";
@@ -141,15 +161,25 @@ export function SiteHeader({
     };
   }, []);
 
-  // Lock background scroll while mobile drawer is open.
+  // Lock background scroll while mobile drawer is open, and close if viewport crosses to desktop.
   React.useEffect(() => {
     if (!mobileMenuOpen) return;
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
+    const desktopQuery = window.matchMedia("(min-width: 1024px)");
+    const handleViewportChange = (event: MediaQueryListEvent) => {
+      if (event.matches) {
+        setMobileMenuOpen(false);
+      }
+    };
+
+    desktopQuery.addEventListener("change", handleViewportChange);
+
     return () => {
       document.body.style.overflow = previousOverflow;
+      desktopQuery.removeEventListener("change", handleViewportChange);
     };
   }, [mobileMenuOpen]);
 
@@ -469,7 +499,7 @@ export function SiteHeader({
               type="button"
               aria-label="Bag"
               onClick={() => setBagOpen(true)}
-              className="relative inline-flex h-8 w-8 cursor-pointer items-center justify-center text-[var(--color-text-primary)] transition-transform duration-150 active:scale-95"
+              className="relative inline-flex h-9 w-9 lg:h-8 lg:w-8 cursor-pointer items-center justify-center text-[var(--color-text-primary)] transition-transform duration-150 active:scale-95"
             >
               <BagIcon className="h-[18px] w-[18px]" />
 
@@ -507,7 +537,11 @@ export function SiteHeader({
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-navigation"
               onClick={() => setMobileMenuOpen((open) => !open)}
-              className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-[#f4f2ef] dark:bg-[#24201c] text-[var(--color-text-primary)] transition-transform duration-150 active:scale-95 lg:hidden"
+              className={`inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full transition-colors duration-150 active:scale-95 lg:hidden ${
+                mobileMenuOpen
+                  ? "bg-[#151311] text-white dark:bg-[#f4efe8] dark:text-[#151311]"
+                  : "bg-[#f4f2ef] dark:bg-[#24201c] text-[var(--color-text-primary)]"
+              }`}
             >
               {mobileMenuOpen ? (
                 <CloseIcon className="h-3.5 w-3.5" />
@@ -524,10 +558,13 @@ export function SiteHeader({
         {mobileMenuOpen && (
           <motion.div
             id="mobile-navigation"
+            role="region"
+            aria-label="Mobile menu"
+            data-lenis-prevent
             initial={
               reduceMotion
                 ? { opacity: 0 }
-                : { opacity: 0, y: -12 }
+                : { opacity: 0, y: -10 }
             }
             animate={
               reduceMotion
@@ -537,155 +574,372 @@ export function SiteHeader({
             exit={
               reduceMotion
                 ? { opacity: 0 }
-                : { opacity: 0, y: -12 }
+                : { opacity: 0, y: -10 }
             }
             transition={{
               duration: DURATION.ui,
               ease: EASE_OUT,
             }}
-            className="fixed inset-x-0 bottom-0 top-[76px] z-40 overflow-y-auto bg-white dark:bg-[#151311] px-5 pt-6 pb-[max(2rem,env(safe-area-inset-bottom))] lg:hidden"
+            className="fixed inset-x-0 bottom-0 top-[76px] z-40 overflow-y-auto overscroll-contain bg-white dark:bg-[#151311] px-4 sm:px-6 pt-4 pb-[max(2rem,env(safe-area-inset-bottom))] lg:hidden"
           >
-            {/* Mobile Search */}
-            <form onSubmit={handleSearchSubmit} className="mb-6">
-              <div className="brand-input flex h-11 items-center gap-2 rounded-full bg-[#f4f2ef] dark:bg-[#24201c] px-4 focus-within:bg-white dark:focus-within:bg-[#1d1a17]">
-                <SearchIcon className="h-4 w-4 text-[#6f6962] dark:text-[#a89f95]" />
+            <div className="mx-auto max-w-[560px]">
+              {/* Mobile Search */}
+              <form onSubmit={handleSearchSubmit} className="mb-4">
+                <div className="brand-input flex h-12 items-center gap-2 rounded-full bg-[#f4f2ef] dark:bg-[#24201c] pl-4 pr-2 focus-within:bg-white dark:focus-within:bg-[#1d1a17]">
+                  <SearchIcon className="h-4 w-4 shrink-0 text-[#6f6962] dark:text-[#a89f95]" />
 
-                <input
-                  type="search"
-                  value={query}
-                  onChange={(event) => setQuery(event.target.value)}
-                  placeholder="Search furniture"
-                  aria-label="Search furniture"
-                  className="w-full bg-transparent text-[16px] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-secondary)] focus:outline-none"
-                />
-              </div>
-            </form>
+                  <input
+                    type="search"
+                    value={query}
+                    onChange={(event) => setQuery(event.target.value)}
+                    placeholder="Search bespoke furniture"
+                    aria-label="Search furniture"
+                    enterKeyHint="search"
+                    className="w-full bg-transparent text-[16px] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-secondary)] focus:outline-none"
+                  />
 
-            {/* Mobile Links */}
-            <nav
-              className="flex flex-col divide-y divide-black/8 dark:divide-white/10"
-              aria-label="Mobile navigation"
-            >
-              {NAV_LINKS.map((item) => {
-                const isActive =
-                  pathname === item.href ||
-                  (item.href !== "/" &&
-                    pathname.startsWith(item.href));
+                  {query.length > 0 && (
+                    <button
+                      type="button"
+                      aria-label="Clear search"
+                      onClick={() => setQuery("")}
+                      className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-[var(--color-text-secondary)] transition-colors hover:bg-black/5 dark:hover:bg-white/10"
+                    >
+                      <CloseIcon className="h-3 w-3" />
+                    </button>
+                  )}
 
-                if (item.href === "/collections") {
-                  return (
-                    <div key={item.href}>
-                      <button
-                        type="button"
-                        aria-expanded={mobileCollectionsOpen}
-                        onClick={() =>
-                          setMobileCollectionsOpen((open) => !open)
-                        }
-                        className={`group flex w-full cursor-pointer items-center justify-between py-4 text-left font-body text-[20px] ${
-                          isActive || mobileCollectionsOpen
-                            ? activeNavClass
-                            : inactiveNavClass
-                        }`}
-                      >
-                        <span>{item.label}</span>
+                  {query.trim().length > 0 && (
+                    <button
+                      type="submit"
+                      aria-label="Search all matching furniture"
+                      className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#151311] text-white dark:bg-[#f4efe8] dark:text-[#151311] transition-transform active:scale-95"
+                    >
+                      <ArrowRightIcon className="h-3.5 w-3.5" />
+                    </button>
+                  )}
+                </div>
+              </form>
 
-                        <span
-                          aria-hidden="true"
-                          className={`inline-flex h-6 w-6 items-center justify-center text-[18px] leading-none transition-transform duration-200 ${
-                            mobileCollectionsOpen ? "rotate-45" : "rotate-0"
+              {query.trim().length > 0 ? (
+                /* Instant Mobile Search Results */
+                <div className="space-y-2 pb-6">
+                  <p className="font-label px-1 text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--color-text-secondary)]">
+                    {searchResults.length > 0
+                      ? `${searchResults.length} matching pieces`
+                      : `No pieces matching "${query.trim()}"`}
+                  </p>
+
+                  {searchResults.length > 0 && (
+                    <div className="space-y-2">
+                      {searchResults.map((product) => (
+                        <Link
+                          key={product.slug}
+                          href={`/products/${product.slug}`}
+                          onClick={() => setMobileMenuOpen(false)}
+                          className="flex items-center justify-between gap-3 rounded-[14px] border border-black/7 bg-[#f4f2ef]/75 p-2.5 no-underline transition-transform duration-150 active:scale-[0.98] dark:border-white/10 dark:bg-[#24201c]/80"
+                        >
+                          <div className="flex min-w-0 items-center gap-3">
+                            <OptimizedImage
+                              src={product.studioImage}
+                              alt={product.name}
+                              width={48}
+                              height={48}
+                              preset="micro"
+                              sizes="48px"
+                              className={`h-12 w-12 shrink-0 rounded-xl bg-white dark:bg-[#e8e2da] ${
+                                product.studioFit === "cover"
+                                  ? "object-cover"
+                                  : "object-contain p-1"
+                              }`}
+                            />
+                            <div className="min-w-0">
+                              <p className="truncate text-[15px] font-medium text-[var(--color-text-primary)]">
+                                {product.name}
+                              </p>
+                              <p className="font-label text-[11px] uppercase tracking-[0.08em] text-[var(--color-text-secondary)]">
+                                {product.category}
+                              </p>
+                            </div>
+                          </div>
+
+                          <ArrowRightIcon className="mr-1 h-4 w-4 shrink-0 text-[var(--color-brand-terracotta)]" />
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+
+                  <Link
+                    href={`/collections?q=${encodeURIComponent(query.trim())}`}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="mt-2 flex min-h-11 w-full items-center justify-between rounded-[14px] bg-[#151311] px-4 py-3 text-[14px] font-medium text-white no-underline transition-transform active:scale-[0.99] dark:bg-[#f4efe8] dark:text-[#151311]"
+                  >
+                    <span>
+                      See all results for &ldquo;{query.trim()}&rdquo;
+                    </span>
+                    <ArrowRightIcon className="h-4 w-4" />
+                  </Link>
+                </div>
+              ) : (
+                <>
+                  {/* Quick Utility Actions */}
+                  <div className="mb-5 grid grid-cols-2 gap-2.5">
+                    <Link
+                      href="/wishlist"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={`flex min-h-[48px] items-center justify-between rounded-[14px] border px-3.5 py-2.5 no-underline transition-transform duration-150 active:scale-[0.98] ${
+                        pathname === "/wishlist"
+                          ? "border-[var(--color-brand-terracotta)] bg-[var(--color-brand-terracotta)]/10 text-[var(--color-brand-terracotta)]"
+                          : "border-black/7 bg-[#f4f2ef] text-[var(--color-text-primary)] dark:border-white/10 dark:bg-[#24201c]"
+                      }`}
+                    >
+                      <span className="inline-flex items-center gap-2 text-[14px] font-medium">
+                        <HeartIcon className="h-4 w-4" />
+                        <span>Wishlist</span>
+                      </span>
+
+                      {wishlist.length > 0 ? (
+                        <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--color-brand-terracotta)] px-1.5 text-[11px] font-medium text-white">
+                          {wishlist.length}
+                        </span>
+                      ) : (
+                        <ArrowUpRightIcon className="h-3.5 w-3.5 text-[var(--color-text-secondary)]" />
+                      )}
+                    </Link>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMobileMenuOpen(false);
+                        setBagOpen(true);
+                      }}
+                      className="flex min-h-[48px] cursor-pointer items-center justify-between rounded-[14px] border border-black/7 bg-[#f4f2ef] px-3.5 py-2.5 text-[var(--color-text-primary)] transition-transform duration-150 active:scale-[0.98] dark:border-white/10 dark:bg-[#24201c]"
+                    >
+                      <span className="inline-flex items-center gap-2 text-[14px] font-medium">
+                        <BagIcon className="h-4 w-4" />
+                        <span>Your Bag</span>
+                      </span>
+
+                      {bagCount > 0 ? (
+                        <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--color-brand-terracotta)] px-1.5 text-[11px] font-medium text-white">
+                          {bagCount}
+                        </span>
+                      ) : (
+                        <ArrowRightIcon className="h-3.5 w-3.5 text-[var(--color-text-secondary)]" />
+                      )}
+                    </button>
+                  </div>
+
+                  {/* Editorial Studio Navigation */}
+                  <p className="font-label mb-1 px-1 text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--color-text-secondary)]">
+                    Explore Studio
+                  </p>
+
+                  <nav
+                    className="flex flex-col divide-y divide-black/8 dark:divide-white/10"
+                    aria-label="Mobile navigation"
+                  >
+                    {NAV_LINKS.map((item, index) => {
+                      const isActive =
+                        item.href === "/"
+                          ? pathname === "/"
+                          : pathname.startsWith(item.href);
+                      const stepNumber = `0${index + 1}`;
+
+                      if (item.href === "/collections") {
+                        return (
+                          <div key={item.href}>
+                            <div className="flex items-center justify-between gap-2 py-2">
+                              <Link
+                                href={item.href}
+                                aria-current={isActive ? "page" : undefined}
+                                onClick={() => setMobileMenuOpen(false)}
+                                className={`flex min-h-11 flex-1 items-center gap-3 font-heading text-[20px] font-medium tracking-[-0.02em] no-underline transition-colors duration-150 active:opacity-75 ${
+                                  isActive
+                                    ? activeNavClass
+                                    : inactiveNavClass
+                                }`}
+                              >
+                                <span
+                                  aria-hidden="true"
+                                  className="font-label w-5 text-[11px] font-medium tabular-nums text-[var(--color-text-secondary)]"
+                                >
+                                  {stepNumber}
+                                </span>
+                                <span>{item.label}</span>
+                              </Link>
+
+                              <button
+                                type="button"
+                                aria-expanded={mobileCollectionsOpen}
+                                aria-controls="mobile-collections-panel"
+                                aria-label={
+                                  mobileCollectionsOpen
+                                    ? "Hide collection categories"
+                                    : "Show collection categories"
+                                }
+                                onClick={() =>
+                                  setMobileCollectionsOpen((open) => !open)
+                                }
+                                className={`inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-3 text-[12px] font-medium transition-colors duration-150 active:scale-[0.97] ${
+                                  mobileCollectionsOpen
+                                    ? "border-[var(--color-brand-terracotta)] bg-[var(--color-brand-terracotta)]/10 text-[var(--color-brand-terracotta)]"
+                                    : "border-black/10 bg-[#f4f2ef] text-[var(--color-text-primary)] dark:border-white/12 dark:bg-[#24201c]"
+                                }`}
+                              >
+                                <span>Categories</span>
+                                <span className="font-label text-[10px] opacity-70">
+                                  {ALL_MENU_CATEGORIES.length}
+                                </span>
+                                <ChevronDownIcon
+                                  aria-hidden="true"
+                                  className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                                    mobileCollectionsOpen
+                                      ? "rotate-180"
+                                      : "rotate-0"
+                                  }`}
+                                />
+                              </button>
+                            </div>
+
+                            <AnimatePresence initial={false}>
+                              {mobileCollectionsOpen && (
+                                <motion.div
+                                  initial={
+                                    reduceMotion
+                                      ? { opacity: 0 }
+                                      : { opacity: 0, height: 0 }
+                                  }
+                                  animate={
+                                    reduceMotion
+                                      ? { opacity: 1 }
+                                      : { opacity: 1, height: "auto" }
+                                  }
+                                  exit={
+                                    reduceMotion
+                                      ? { opacity: 0 }
+                                      : { opacity: 0, height: 0 }
+                                  }
+                                  transition={{
+                                    duration: DURATION.ui,
+                                    ease: EASE_OUT,
+                                  }}
+                                  className="overflow-hidden"
+                                >
+                                  <MobileCategoryMenu
+                                    pathname={pathname}
+                                    onNavigate={() => {
+                                      setMobileCollectionsOpen(false);
+                                      setMobileMenuOpen(false);
+                                    }}
+                                  />
+                                </motion.div>
+                              )}
+                            </AnimatePresence>
+                          </div>
+                        );
+                      }
+
+                      return (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          aria-current={isActive ? "page" : undefined}
+                          onClick={() => setMobileMenuOpen(false)}
+                          className={`group flex min-h-[54px] items-center justify-between py-2 font-heading text-[20px] font-medium tracking-[-0.02em] no-underline transition-opacity duration-150 active:opacity-75 ${
+                            isActive ? activeNavClass : inactiveNavClass
                           }`}
                         >
-                          +
-                        </span>
-                      </button>
+                          <span className="flex items-center gap-3">
+                            <span
+                              aria-hidden="true"
+                              className="font-label w-5 text-[11px] font-medium tabular-nums text-[var(--color-text-secondary)]"
+                            >
+                              {stepNumber}
+                            </span>
+                            <span>{item.label}</span>
+                          </span>
 
-                      <AnimatePresence initial={false}>
-                        {mobileCollectionsOpen && (
-                          <motion.div
-                            initial={
-                              reduceMotion
-                                ? { opacity: 0 }
-                                : { opacity: 0, y: -6 }
-                            }
-                            animate={
-                              reduceMotion
-                                ? { opacity: 1 }
-                                : { opacity: 1, y: 0 }
-                            }
-                            exit={
-                              reduceMotion
-                                ? { opacity: 0 }
-                                : { opacity: 0, y: -4 }
-                            }
-                            transition={{
-                              duration: DURATION.ui,
-                              ease: EASE_OUT,
-                            }}
-                          >
-                            <MobileCategoryMenu
-                              pathname={pathname}
-                              onNavigate={() => {
-                                setMobileCollectionsOpen(false);
-                                setMobileMenuOpen(false);
-                              }}
-                            />
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
+                          <ArrowRightIcon
+                            aria-hidden="true"
+                            className={`h-4 w-4 transition-transform duration-200 group-active:translate-x-0.5 ${
+                              isActive
+                                ? "text-[var(--color-brand-terracotta)]"
+                                : "text-[var(--color-text-secondary)]"
+                            }`}
+                          />
+                        </Link>
+                      );
+                    })}
+                  </nav>
+
+                  {/* Studio Contact & Socials */}
+                  <div className="mt-6 rounded-[18px] border border-black/7 bg-[#f4f2ef] p-4 dark:border-white/10 dark:bg-[#24201c]">
+                    <div className="mb-3 flex items-center justify-between gap-2">
+                      <div>
+                        <p className="font-heading text-[15px] font-medium text-[var(--color-text-primary)]">
+                          {BRAND.fullName}
+                        </p>
+                        <p className="text-[12px] text-[var(--color-text-secondary)]">
+                          {BRAND.tagline}
+                        </p>
+                      </div>
+
+                      <div className="flex items-center gap-1.5">
+                        {BRAND.socials.map((social) => {
+                          const Icon = MOBILE_SOCIAL_ICONS[social.name];
+                          return (
+                            <a
+                              key={social.name}
+                              href={social.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={social.name}
+                              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-black/8 bg-white text-[var(--color-text-primary)] no-underline transition-transform duration-150 active:scale-95 dark:border-white/10 dark:bg-[#1d1a17]"
+                            >
+                              {Icon ? (
+                                <Icon className="h-4 w-4" />
+                              ) : (
+                                <ArrowUpRightIcon className="h-4 w-4" />
+                              )}
+                            </a>
+                          );
+                        })}
+                      </div>
                     </div>
-                  );
-                }
 
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className={`group flex items-center justify-between py-4 font-body text-[20px] no-underline ${
-                      isActive
-                        ? activeNavClass
-                        : inactiveNavClass
-                    }`}
-                  >
-                    <span>{item.label}</span>
+                    <div className="grid grid-cols-1 gap-1.5 border-t border-black/8 pt-3 text-[13px] dark:border-white/10">
+                      <a
+                        href={BRAND.phoneHref}
+                        className="inline-flex min-h-9 items-center gap-2.5 text-[var(--color-text-primary)] no-underline"
+                      >
+                        <PhoneIcon className="h-3.5 w-3.5 shrink-0 text-[var(--color-brand-terracotta)]" />
+                        <span>{BRAND.phone}</span>
+                      </a>
 
-                    <ArrowRightIcon
-                      className={`h-4 w-4 transition-[color,transform] duration-200 group-hover:translate-x-0.5 group-hover:text-[var(--color-brand-sage)] ${
-                        isActive
-                          ? "text-[var(--color-brand-terracotta)]"
-                          : "text-[var(--color-text-secondary)]"
-                      }`}
-                    />
-                  </Link>
-                );
-              })}
-            </nav>
+                      <a
+                        href={BRAND.emailHref}
+                        className="inline-flex min-h-9 items-center gap-2.5 text-[var(--color-text-primary)] no-underline"
+                      >
+                        <MailIcon className="h-3.5 w-3.5 shrink-0 text-[var(--color-brand-terracotta)]" />
+                        <span>{BRAND.email}</span>
+                      </a>
 
-            {/* Brand Information */}
-            <div className="mt-6 space-y-2 border-t border-black/10 dark:border-white/10 pt-6 text-[14px] text-[#6f6962] dark:text-[#a89f95]">
-              <p className="font-medium text-[#151311] dark:text-[#f4efe8]">
-                {BRAND.fullName}
-              </p>
-
-              <p>
-                <a
-                  href={BRAND.phoneHref}
-                  className="no-underline"
-                >
-                  {BRAND.phone}
-                </a>
-              </p>
-
-              <p>
-                <a
-                  href={BRAND.emailHref}
-                  className="no-underline"
-                >
-                  {BRAND.email}
-                </a>
-              </p>
-
-              <p>{BRAND.address}</p>
+                      <Link
+                        href="/contacts"
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="inline-flex min-h-9 items-center justify-between gap-2 text-[var(--color-text-secondary)] no-underline"
+                      >
+                        <span className="inline-flex items-center gap-2.5">
+                          <MapPinIcon className="h-3.5 w-3.5 shrink-0 text-[var(--color-brand-terracotta)]" />
+                          <span>{BRAND.address}</span>
+                        </span>
+                        <ArrowUpRightIcon className="h-3.5 w-3.5 shrink-0" />
+                      </Link>
+                    </div>
+                  </div>
+                </>
+              )}
             </div>
           </motion.div>
         )}

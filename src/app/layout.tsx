@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, Inter, Manrope } from "next/font/google";
 import "./globals.css";
 
@@ -40,6 +40,12 @@ export const metadata: Metadata = {
   title: "Furnituno India — Bespoke Design Studio",
   description:
     "Bespoke Indian craftsmanship, international furniture sourcing, interior styling, and turnkey coordination for homes, hotels, and commercial spaces.",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({

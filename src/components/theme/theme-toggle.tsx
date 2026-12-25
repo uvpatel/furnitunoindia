@@ -19,7 +19,7 @@ export function ThemeToggle() {
       onClick={toggleTheme}
       aria-label={label}
       title={label}
-      className="relative inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-[var(--color-text-primary)] transition-colors duration-200 hover:bg-[#f4f2ef] dark:hover:bg-[#24201c] hover:text-[var(--color-brand-terracotta)] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-terracotta)]"
+      className="relative inline-flex h-9 w-9 lg:h-8 lg:w-8 cursor-pointer items-center justify-center rounded-full text-[var(--color-text-primary)] transition-colors duration-200 hover:bg-[#f4f2ef] dark:hover:bg-[#24201c] hover:text-[var(--color-brand-terracotta)] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-terracotta)]"
     >
       {!mounted ? (
         <span className="h-[18px] w-[18px]" aria-hidden="true" />
